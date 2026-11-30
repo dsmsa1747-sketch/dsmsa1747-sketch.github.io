@@ -1,0 +1,195 @@
+{
+  "slug": "four-percent-rule-examined",
+  "type": "guide",
+  "order": 8,
+  "date": "2026-12-03",
+  "updated": "2026-12-03",
+  "h1": "The Four Per Cent Rule, and Why It Is Not a Rule",
+  "title": "The 4 Percent Rule Examined - Where It Came From",
+  "description": "Where the four per cent withdrawal figure comes from, what it actually claimed, and how much the retirement target moves when you change it by one point.",
+  "lede": "The four per cent figure is the conclusion of one study of one market over one period. It is a useful anchor and a poor law, and the difference matters a great deal.",
+  "cardLede": "Where the 4 per cent withdrawal figure came from and what it assumed.",
+  "sections": [
+    {
+      "h": "What the original work actually said",
+      "blocks": [
+        {
+          "p": "The figure comes from work in the 1990s asking a narrow question: given historical United States market returns, what constant inflation-adjusted withdrawal rate could a portfolio of stocks and bonds have sustained for thirty years without running out, starting in any year on record? The answer, for the worst starting years in that record, was close to four per cent of the initial balance."
+        },
+        {
+          "p": "Every part of that sentence is a condition. It was United States data, which was among the strongest equity markets of the twentieth century. It was thirty years, not forty or fifty. It assumed a particular stock and bond mix, rebalanced annually. It assumed withdrawals rising with inflation regardless of how the portfolio performed. And it assumed no fees at all."
+        },
+        {
+          "p": "What it established was a historical lower bound under those conditions, which is a genuinely useful thing to know. What it did not establish is a safe rate for a different market, a longer retirement, a different asset mix or a portfolio paying a one per cent annual management charge. The gap between the finding and the way the finding is quoted is the entire subject of this article."
+        }
+      ]
+    },
+    {
+      "h": "What one percentage point does to the target",
+      "blocks": [
+        {
+          "p": "The withdrawal rate enters the planning arithmetic as a reciprocal, which is why it dominates everything else. At four per cent each unit of annual spending needs twenty-five units of capital; at three per cent it needs thirty-three. The examples below come from the engine behind the [retirement calculator](/retirement-savings-calculator/), with identical spending, savings and contributions in both."
+        },
+        {
+          "formula": "target = annual spending / withdrawal rate"
+        },
+        {
+          "example": {
+            "key": "q2-ret-4",
+            "engine": "retirement",
+            "input": {
+              "annualSpending": 45000,
+              "withdrawalRate": 4,
+              "currentSavings": 150000,
+              "monthlySaving": 900,
+              "annualReturn": 5,
+              "years": 22
+            },
+            "caption": "At a 4 per cent withdrawal rate",
+            "show": [
+              [
+                "Target pot",
+                "target",
+                "money"
+              ],
+              [
+                "Projected pot",
+                "projected",
+                "money"
+              ],
+              [
+                "Shortfall",
+                "gap",
+                "money"
+              ],
+              [
+                "Extra monthly saving needed",
+                "extraMonthlyNeeded",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "example": {
+            "key": "q2-ret-3",
+            "engine": "retirement",
+            "input": {
+              "annualSpending": 45000,
+              "withdrawalRate": 3,
+              "currentSavings": 150000,
+              "monthlySaving": 900,
+              "annualReturn": 5,
+              "years": 22
+            },
+            "caption": "At a 3 per cent withdrawal rate, everything else unchanged",
+            "show": [
+              [
+                "Target pot",
+                "target",
+                "money"
+              ],
+              [
+                "Shortfall",
+                "gap",
+                "money"
+              ],
+              [
+                "Extra monthly saving needed",
+                "extraMonthlyNeeded",
+                "money"
+              ],
+              [
+                "Total monthly saving needed",
+                "requiredMonthlyTotal",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The target rises by a third and the required monthly saving rises by considerably more, because the extra has to be accumulated over a fixed period. No plausible disagreement about expected returns moves the answer as much as this one assumption, which is why it deserves to be argued about first rather than accepted as a default."
+        }
+      ]
+    },
+    {
+      "h": "The arguments for a lower figure",
+      "blocks": [
+        {
+          "ul": [
+            "Fees. The original work assumed none. A portfolio carrying one per cent in fund and platform charges has materially less to draw on, and the effect compounds across a long retirement.",
+            "Longer retirements. Someone retiring at fifty-five may need the portfolio to last forty-five years rather than thirty, and the sustainable rate falls as the horizon lengthens.",
+            "Other markets. The United States record is unusually favourable. Studies using a broader set of countries generally find lower sustainable rates.",
+            "Starting valuations. Withdrawal rates that worked from a low market have more room than the same rate started from a high one, and valuations at the moment you retire are not something you choose.",
+            "Sequence risk. A severe fall in the first few years of drawdown is the scenario that breaks a plan, because withdrawals are taken from a shrunken balance and the recovery has less capital to work on."
+          ]
+        },
+        {
+          "p": "Tax deserves a line of its own, because it is absent from the headline figure entirely. A portfolio drawn down through accounts that tax withdrawals has to produce a larger gross amount than the spending it funds, and the size of that gap depends on where the money sits and where you live. Two retirees with identical portfolios and identical spending can face noticeably different sustainable rates for no reason other than account structure, which is one more argument against treating a single number as universal."
+        }
+      ]
+    },
+    {
+      "h": "The arguments for not panicking",
+      "blocks": [
+        {
+          "p": "The rule's harshest critics and its defenders are often arguing about different things. The four per cent finding describes a fixed, inflation-adjusted withdrawal maintained mechanically for thirty years regardless of circumstances. Almost nobody retires and then behaves that way. Real retirees notice a bad year and spend less, defer a large purchase, or take some part-time work."
+        },
+        {
+          "p": "That flexibility is worth a great deal and none of it appears in the model. Studies that allow even modest spending adjustments in poor years find that sustainable rates rise appreciably, because the mechanism that breaks a fixed-withdrawal plan is precisely the refusal to adjust."
+        },
+        {
+          "p": "Spending also tends not to be flat in practice. Many retirees spend more in the early active years, less in the middle, and more again at the end if care is needed. A model assuming constant real spending for thirty years is not describing a typical retirement either."
+        },
+        {
+          "p": "The honest conclusion is that the figure is a reasonable planning anchor and a poor operating instruction. Use it to size a target while you are accumulating, where precision is impossible anyway and a round number is fine. Do not use it as a withdrawal policy on the day you retire, where the right answer depends on your actual portfolio, your actual horizon and your willingness to adjust."
+        },
+        {
+          "p": "One practical consequence is that the figure is most useful at the point where it is least precise. While you are twenty years from retiring, nobody can know your returns, your costs or your spending, so a round anchor is as good as an elaborate model and far easier to act on. As the date approaches the anchor becomes less adequate and the specifics start to matter: what you actually hold, what it actually costs to run, what your pension entitlement actually is, and how much of your spending is genuinely fixed."
+        },
+        {
+          "p": "That is roughly the opposite of how the rule is usually discussed. It gets argued about most fiercely by people close to drawdown, where it is weakest, and used most casually by people decades out, where it is adequate. Reversing that would be an improvement."
+        }
+      ]
+    },
+    {
+      "h": "The limits of this article",
+      "blocks": [
+        {
+          "p": "The projections above assume a constant real return and uninterrupted contributions, neither of which happens. They also ignore tax entirely, which matters considerably in drawdown, since the gross amount a portfolio must produce is larger than the spending it funds. State and workplace pensions are absent unless you net them off the spending figure yourself."
+        },
+        {
+          "p": "Nothing here is retirement advice. The choice of withdrawal rate is one of the few financial decisions where the difference between a reasonable and an unreasonable assumption is measured in years of working life, and it is worth discussing with someone who can see your whole position rather than settling it from a web page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is four per cent safe?",
+      "a": "It was the historical floor for a specific thirty year test on United States data with no fees. Whether it is safe for you depends on your horizon, your costs, your asset mix and your willingness to adjust spending in bad years. Treating it as a sizing anchor is reasonable; treating it as a guarantee is not what the original work claimed."
+    },
+    {
+      "q": "Should I use three per cent instead?",
+      "a": "A lower rate buys margin and costs working years, and the examples above show how steep that trade-off is. Many planners now use something between three and three and a half for long retirements with real-world fees. The defensible approach is to pick a figure you can justify and see whether the plan still works a half point either side."
+    },
+    {
+      "q": "What is sequence risk?",
+      "a": "The risk that poor returns arrive early in drawdown, when the portfolio is at its largest and withdrawals are being taken from a falling balance. The same set of annual returns in a different order can leave a portfolio intact or exhausted, which is why the average return alone does not describe the risk."
+    },
+    {
+      "q": "Does the rule apply outside the United States?",
+      "a": "Less favourably. Research using data from a wider set of countries generally finds lower sustainable withdrawal rates, because the United States equity record over the twentieth century was exceptional rather than typical. Anyone planning on a globally diversified portfolio should treat four per cent as the optimistic end."
+    },
+    {
+      "q": "How does flexibility change the answer?",
+      "a": "Substantially. Models that allow retirees to reduce withdrawals in poor years, rather than mechanically raising them with inflation, find considerably higher sustainable rates. Since almost everyone would adjust in practice, the fixed-withdrawal assumption is the most pessimistic part of the original test."
+    }
+  ],
+  "related": [
+    "retirement-savings-calculator",
+    "compound-interest-calculator",
+    "sip-vs-lump-sum",
+    "sip-calculator"
+  ]
+}

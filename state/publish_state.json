@@ -1,6 +1,9 @@
 {
-  "lastRunDate": null,
-  "lastSlug": null,
+  "lastRunDate": "2026-12-01",
+  "lastSlug": "debt-to-income-ratio-explained",
   "failures": 1,
-  "failing": false
+  "failing": false,
+  "lastCommit": "7aa28f0",
+  "queueEmpty": false,
+  "lastLive": "deployed"
 }

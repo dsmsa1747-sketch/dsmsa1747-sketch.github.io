@@ -152,7 +152,7 @@ def main():
     step("build", "ok", r.stdout.strip().replace("\n", " | "))
 
     # ---- calculator tests when the engine is involved
-    if kind == "calculator" or page.get("usesEngine"):
+    if kind == "calculator" or item.get("usesEngine") or page.get("usesEngine"):
         r = python_script("test_calc.py")
         if r.returncode != 0:
             step("test_calc", "fail", r.stdout.strip()[-400:])

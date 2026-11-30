@@ -2,7 +2,7 @@
   "note": "Pre-written pages waiting to be published, one per daily run. Each item carries the complete page so publish_daily.py never has to generate prose from a template. When this list empties, refill it with written pages rather than letting a script produce variants of existing ones.",
   "items": [
     {
-      "status": "pending",
+      "status": "done",
       "usesEngine": true,
       "page": {
         "slug": "debt-to-income-ratio-explained",
@@ -248,7 +248,9 @@
           "how-emi-is-calculated",
           "home-loan-emi-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-01",
+      "commit": "7aa28f0"
     },
     {
       "status": "pending",
@@ -378,6 +380,9 @@
                   "Starting valuations. Withdrawal rates that worked from a low market have more room than the same rate started from a high one, and valuations at the moment you retire are not something you choose.",
                   "Sequence risk. A severe fall in the first few years of drawdown is the scenario that breaks a plan, because withdrawals are taken from a shrunken balance and the recovery has less capital to work on."
                 ]
+              },
+              {
+                "p": "Tax deserves a line of its own, because it is absent from the headline figure entirely. A portfolio drawn down through accounts that tax withdrawals has to produce a larger gross amount than the spending it funds, and the size of that gap depends on where the money sits and where you live. Two retirees with identical portfolios and identical spending can face noticeably different sustainable rates for no reason other than account structure, which is one more argument against treating a single number as universal."
               }
             ]
           },
@@ -395,6 +400,12 @@
               },
               {
                 "p": "The honest conclusion is that the figure is a reasonable planning anchor and a poor operating instruction. Use it to size a target while you are accumulating, where precision is impossible anyway and a round number is fine. Do not use it as a withdrawal policy on the day you retire, where the right answer depends on your actual portfolio, your actual horizon and your willingness to adjust."
+              },
+              {
+                "p": "One practical consequence is that the figure is most useful at the point where it is least precise. While you are twenty years from retiring, nobody can know your returns, your costs or your spending, so a round anchor is as good as an elaborate model and far easier to act on. As the date approaches the anchor becomes less adequate and the specifics start to matter: what you actually hold, what it actually costs to run, what your pension entitlement actually is, and how much of your spending is genuinely fixed."
+              },
+              {
+                "p": "That is roughly the opposite of how the rule is usually discussed. It gets argued about most fiercely by people close to drawdown, where it is weakest, and used most casually by people decades out, where it is adequate. Reversing that would be an improvement."
               }
             ]
           },

@@ -609,6 +609,26 @@
   "limitedBy": "front-end 28% rule",
   "dti": 28
  },
+ "q2-ret-4": {
+  "ok": true,
+  "target": 1125000,
+  "projected": 881014.87,
+  "gap": 243985.13,
+  "onTrack": false,
+  "extraMonthlyNeeded": 508.99,
+  "requiredMonthlyTotal": 1408.99,
+  "months": 264
+ },
+ "q2-ret-3": {
+  "ok": true,
+  "target": 1500000,
+  "projected": 881014.87,
+  "gap": 618985.13,
+  "onTrack": false,
+  "extraMonthlyNeeded": 1291.29,
+  "requiredMonthlyTotal": 2191.29,
+  "months": 264
+ },
  "guide-emi-20y": {
   "ok": true,
   "payment": 1791.08,

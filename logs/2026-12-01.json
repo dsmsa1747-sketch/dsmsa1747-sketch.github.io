@@ -1,25 +1,30 @@
 {
-  "startedAt": "2026-11-30T22:39:44+00:00",
+  "startedAt": "2026-11-30T22:41:38+00:00",
   "steps": [
     {
       "step": "queue",
       "status": "ok",
-      "detail": "next page /debt-to-income-ratio-explained/ (guide), 2 left after this"
+      "detail": "next page /four-percent-rule-examined/ (guide), 1 left after this"
     },
     {
       "step": "write content",
       "status": "ok",
-      "detail": "content\\guides\\debt-to-income-ratio-explained.json"
+      "detail": "content\\guides\\four-percent-rule-examined.json"
     },
     {
       "step": "build",
       "status": "ok",
-      "detail": "examples: 39 computed by the engine |   pages: 12 calculators, 12 tools, 7 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 41"
+      "detail": "examples: 41 computed by the engine |   pages: 12 calculators, 12 tools, 8 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 42"
+    },
+    {
+      "step": "test_calc",
+      "status": "ok",
+      "detail": "65 passed, 0 failed, 65 cases"
     },
     {
       "step": "check_site",
       "status": "fail",
-      "detail": "FAIL  word count: /debt-to-income-ratio-explained/ has 1145 words, needs 1200 | FAIL  /debt-to-income-ratio-explained/ contains banned phrase 'the only' | RESULT: 11 checks passed, 2 FAIL"
+      "detail": "FAIL  word count: /four-percent-rule-examined/ has 1176 words, needs 1200 | RESULT: 12 checks passed, 1 FAIL"
     },
     {
       "step": "reject",
@@ -27,6 +32,6 @@
       "detail": "check_site FAIL; moved to content/rejected/"
     }
   ],
-  "finishedAt": "2026-11-30T22:39:46+00:00",
+  "finishedAt": "2026-11-30T22:41:39+00:00",
   "status": "gate_failed"
 }
