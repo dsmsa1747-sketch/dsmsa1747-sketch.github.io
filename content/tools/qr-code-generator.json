@@ -1,0 +1,62 @@
+{
+  "slug": "qr-code-generator",
+  "order": 7,
+  "h1": "QR Code Generator",
+  "title": "Free QR Code Generator - PNG and SVG, No Tracking",
+  "description": "Generate a QR code from text or a URL with a choice of error correction level, and download it as PNG or SVG. No redirect, no tracking, no expiry.",
+  "lede": "The code encodes your text directly. There is no redirect through this site, so nothing can expire, be counted or stop working later.",
+  "cardLede": "QR codes as PNG or SVG, encoding your text directly with no redirect.",
+  "widget": "qr-code-generator",
+  "vendor": ["/assets/vendor/qrcode.min.js"],
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Type or paste the text or URL. The preview updates when you press Generate, and short URLs produce visibly simpler codes.",
+          "Choose an error correction level. Medium is the usual choice; go higher if the code will be printed small or somewhere it may get damaged.",
+          "Set a module size. This controls how many pixels each square occupies in the PNG, and therefore the overall image size.",
+          "Leave the quiet zone at four modules unless you have a strong reason to change it. That white border is part of the specification and scanners use it to find the code.",
+          "Download the PNG for immediate use, or the SVG if the code is going into a print layout where it may be resized."
+        ] }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "A QR code is a two-dimensional bit matrix with a fixed structure. Three corner squares let a scanner find the code and work out its rotation, timing patterns along two edges establish the grid spacing, and format information near the corners records which error correction level and masking pattern were used. Everything else is your data, encoded and then spread across the remaining cells in a defined order." },
+        { "p": "The data itself is encoded in one of several modes chosen by content: numeric digits pack most densely, uppercase alphanumeric text next, and arbitrary bytes least densely. That is why a URL in capital letters can fit in a smaller code than the same URL in mixed case. The library picks the smallest version, meaning grid size, that will hold your content at the error correction level you chose." },
+        { "p": "Error correction uses Reed-Solomon codes, the same family used on compact discs. Redundant blocks are added so that a proportion of the code can be unreadable while the data still recovers completely. Level L tolerates about seven per cent damage, M fifteen, Q twenty-five and H thirty. Higher protection means more redundant data, which means a denser grid for the same content." },
+        { "p": "All of this happens in your browser. The matrix is computed here, drawn to a canvas for the PNG and emitted as a vector path for the SVG. Your text is never sent anywhere." }
+      ]
+    },
+    {
+      "h": "Why there is no short link",
+      "blocks": [
+        { "p": "Many QR generators do not encode your URL at all. They encode a short link on their own domain that redirects to your destination, which lets them count scans and, on a free plan, often lets them disable the code later or put an advert in front of it. The code on your poster then depends on someone else's service continuing to exist and continuing to be free." },
+        { "p": "This tool encodes exactly what you typed. The resulting code works as long as your destination works, with no third party in the path. The trade-off is that you get no scan statistics, because there is nothing in the middle to count them. If you need analytics, point the code at a URL you control and measure the hits at your end." },
+        { "p": "It also means the code cannot be edited after printing. If the destination might change, encode a stable address on your own domain and redirect from there, so the printed code stays valid while the target moves." }
+      ]
+    },
+    {
+      "h": "Printing and scanning reliably",
+      "blocks": [
+        { "ul": [
+          "Use the SVG for print. It is resolution independent, so it stays sharp at any size, where a PNG scaled up in a layout program will look soft.",
+          "Keep the quiet zone. Four modules of white around the code is what lets a scanner locate it, and cropping tight is the most common reason a printed code fails.",
+          "Keep the contrast high and the polarity conventional: dark modules on a light background. Inverted codes confuse many scanners.",
+          "Do not stretch the code. The grid must stay square, so scale both dimensions by the same factor.",
+          "Test the printed code, not just the screen version, and test it at the distance and lighting people will actually use."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Does this code expire or get tracked?", "a": "No. Your text is encoded directly into the matrix, so there is no link through this site and nothing that can be turned off, rate limited or counted. The code keeps working for as long as whatever it points at keeps working, with no dependency on this site existing." },
+    { "q": "Which error correction level should I pick?", "a": "Medium for anything shown on a screen or printed cleanly at a decent size. Quartile or high for a code that will be printed small, placed outdoors, stuck on something that gets handled, or partly covered by a logo. Higher levels make the grid denser, so there is a trade-off against printing size." },
+    { "q": "How much text can a QR code hold?", "a": "The theoretical maximum is a few thousand characters, but that produces an enormous dense grid that phones struggle to read. In practice keep it under about three hundred characters, and well under a hundred for anything printed small. For a long URL, use a short path on your own domain." },
+    { "q": "Should I download PNG or SVG?", "a": "PNG for screens, messaging and anywhere a plain image is expected. SVG for print and for layout software, because it is vector and will not go soft or pixelated when resized. Both encode exactly the same matrix, so they scan identically." },
+    { "q": "Can I put a logo in the middle?", "a": "Often yes, if you use a high error correction level and keep the covered area small, because the redundancy can absorb the loss. This tool does not add logos, and if you overlay one yourself, test the result with several phones before printing anything." }
+  ],
+  "related": ["password-generator", "hash-generator", "image-converter", "third-party-licenses"]
+}

@@ -1,0 +1,121 @@
+{
+  "slug": "lease-vs-buy-car-real-cost",
+  "order": 2,
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "h1": "Lease vs Buy a Car: Where the Real Cost Hides",
+  "title": "Lease vs Buy a Car - Depreciation, Residuals and Five Year Cost",
+  "description": "Why the monthly payment is the wrong comparison, how lease arithmetic actually works, and a five year cost comparison under three resale assumptions.",
+  "lede": "A lease payment is lower because you are paying for part of a car rather than all of it. Comparing the two options properly means comparing totals, and the total turns on one estimate.",
+  "cardLede": "Depreciation, money factor and resale value compared over five years.",
+  "sections": [
+    {
+      "h": "The monthly payment is the wrong number",
+      "blocks": [
+        { "p": "Almost every lease advertisement leads with a monthly figure, and almost every comparison that follows is distorted by it. A lease payment is lower than a loan payment on the same car for a structural reason, not a promotional one: a lease charges you for the value the car loses during your term, while a loan charges you for the whole car. If a thirty-five thousand vehicle is worth twenty-one thousand after three years, the lease is financing fourteen thousand of value and the loan is financing thirty-five." },
+        { "p": "That makes the monthly comparison close to meaningless. The only comparison that answers the question is total cash out over a period you actually care about, with the value of anything you still own at the end subtracted. For a lease, nothing is owned at the end, so the total is simply everything paid. For a purchase, the car itself is an asset and its resale value is a recovery of earlier spending." },
+        { "p": "This is also why the question cannot be settled in general. Buying wins when the car holds its value, because you keep that value. Leasing closes the gap when depreciation is steep, because the residual was agreed in advance and the shortfall is the lessor's problem rather than yours." }
+      ]
+    },
+    {
+      "h": "How lease arithmetic works",
+      "blocks": [
+        { "p": "A lease payment has two separate components and they are calculated quite differently. The depreciation component spreads the fall in value evenly across the months: the capitalised cost minus the residual value, divided by the term. That part is straightforward and is usually the larger of the two." },
+        { "p": "The finance component is where lease maths departs from loan maths. It is charged on the capitalised cost plus the residual, not on a declining balance, and the rate is expressed as a money factor rather than a percentage." },
+        { "formula": "payment = (price - residual)/term + (price + residual) x MF,  MF = APR / 2400" },
+        { "p": "The reason for adding price and residual is that the average amount of capital tied up over the lease is roughly the midpoint between the two, and charging an appropriate rate on the sum is equivalent to charging twice that rate on the average. The constant 2400 folds together the division by twelve for months and by two for that averaging, along with the conversion from a percentage. A money factor of 0.0025 is therefore an APR of six per cent." },
+        { "p": "Two inputs in that expression are negotiable and one usually is not. The capitalised cost is a price and behaves like a price. The money factor is a finance rate and can often be improved, particularly if you know what it converts to. The residual is set by the lessor's own forecast and is rarely movable, although a higher residual lowers your payment and is worth noticing when comparing two offers on similar cars." }
+      ]
+    },
+    {
+      "h": "Five years, three resale assumptions",
+      "blocks": [
+        { "p": "The comparison below holds everything constant except the resale value of the purchased car at the end of five years. Every figure comes from the engine behind the [lease versus buy calculator](/car-lease-vs-buy-calculator/), so each case can be reproduced there." },
+        { "example": {
+          "key": "guide-lvb-high",
+          "engine": "leaseVsBuy",
+          "input": { "capCost": 35000, "residual": 21000, "term": 36, "apr": 6, "leaseDown": 2000, "leaseTax": 40, "buyDown": 5000, "loanRate": 7, "loanTerm": 60, "maintenance": 60, "resale": 19000, "horizon": 60 },
+          "caption": "Strong resale: the car is worth 19,000 after five years",
+          "show": [
+            ["Lease net cost over 60 months", "leaseTotal", "money"],
+            ["Purchase net cost over 60 months", "buyTotal", "money"],
+            ["Cheaper", "cheaper", "text"],
+            ["Gap", "difference", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "guide-lvb-mid",
+          "engine": "leaseVsBuy",
+          "input": { "capCost": 35000, "residual": 21000, "term": 36, "apr": 6, "leaseDown": 2000, "leaseTax": 40, "buyDown": 5000, "loanRate": 7, "loanTerm": 60, "maintenance": 60, "resale": 14000, "horizon": 60 },
+          "caption": "Average resale: 14,000 after five years",
+          "show": [
+            ["Lease net cost over 60 months", "leaseTotal", "money"],
+            ["Purchase net cost over 60 months", "buyTotal", "money"],
+            ["Cheaper", "cheaper", "text"],
+            ["Gap", "difference", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "guide-lvb-low",
+          "engine": "leaseVsBuy",
+          "input": { "capCost": 35000, "residual": 21000, "term": 36, "apr": 6, "leaseDown": 2000, "leaseTax": 40, "buyDown": 5000, "loanRate": 7, "loanTerm": 60, "maintenance": 60, "resale": 8000, "horizon": 60 },
+          "caption": "Weak resale: 8,000 after five years",
+          "show": [
+            ["Lease net cost over 60 months", "leaseTotal", "money"],
+            ["Purchase net cost over 60 months", "buyTotal", "money"],
+            ["Cheaper", "cheaper", "text"],
+            ["Gap", "difference", "money"]
+          ]
+        } },
+        { "p": "The lease total never moves across the three cases, because a lease is indifferent to what the car turns out to be worth. The purchase total moves by exactly the change in resale value, which is the whole story in one sentence: buying is a bet on residual value, and leasing is declining to take that bet in exchange for a fee." },
+        { "p": "Note that the purchase case stays ahead even under the weak assumption in this particular set of inputs. That is not a general result. Change the lease residual, the money factor or the loan rate and the crossover moves. The point of running it yourself is to find where your own crossover sits." }
+      ]
+    },
+    {
+      "h": "Costs that sit outside both calculations",
+      "blocks": [
+        { "table": {
+          "caption": "Items that commonly change the answer and are not in the monthly payment",
+          "head": ["Item", "Lease", "Purchase"],
+          "rows": [
+            ["Excess mileage", "Charged per unit over the contracted limit", "No limit; higher mileage reduces resale"],
+            ["Wear and damage", "Assessed at hand-back against a condition standard", "Reduces resale, your judgement when to repair"],
+            ["Disposition or acquisition fee", "Commonly charged at one or both ends", "Not applicable"],
+            ["Early exit", "Usually expensive; the contract runs the full term", "Sell any time, subject to the remaining balance"],
+            ["Maintenance after warranty", "Often inside the lease term and covered", "Falls on you in later years"],
+            ["Insurance", "Lessor may require higher cover", "Your choice of cover level"]
+          ]
+        } },
+        { "p": "Mileage is the item that most often turns a good lease into a bad one. A contract priced on twelve thousand units a year assumes that is what you will drive, and the per-unit charge above it is set to protect the residual rather than to reflect wear. If your actual usage is uncertain, that uncertainty is a cost of leasing that the monthly figure does not show." },
+        { "p": "On the purchase side, the equivalent hidden item is the later years. A five year comparison typically ends while the car is still fairly reliable. Extend to eight or ten years and the purchase case improves further, because the loan has finished and the only costs are running costs, but maintenance starts to arrive in larger and less predictable amounts." }
+      ]
+    },
+    {
+      "h": "So which one, when",
+      "blocks": [
+        { "ul": [
+          "Choose buying if you keep cars well past the loan term. Every year after the final payment is close to free use of an asset you already own, and that is where the purchase case wins decisively.",
+          "Choose buying if your mileage is high or unpredictable. There is no per-unit penalty, only a slower decline in resale value.",
+          "Consider leasing if you genuinely want a different car every three years. In that pattern you were never going to capture much residual value anyway, and the lease prices the depreciation for you.",
+          "Consider leasing if predictability matters more than total cost: a fixed payment, warranty cover throughout, and no resale negotiation at the end.",
+          "In either case negotiate the price first and only then compare, because a discounted lease price against a full retail purchase price is not a comparison."
+        ] }
+      ]
+    },
+    {
+      "h": "The limits of this article",
+      "blocks": [
+        { "p": "The model behind these figures is deliberately simple. It assumes the lease continues on comparable terms if the comparison window is longer than the lease term, which is optimistic because a replacement lease is priced on a newer and more expensive car. It takes maintenance as a flat monthly figure when real maintenance arrives in lumps. It has no field for mileage penalties, wear charges or fees, which have to be folded into the running cost line by hand." },
+        { "p": "Tax treatment is also left out beyond a flat monthly lease tax, because it varies enormously by jurisdiction and by whether the vehicle is a business expense. In some places business lease payments are deductible in a way that changes the comparison completely. None of the numbers here are market rates, residual values or resale forecasts, and nothing in this article is advice about a specific vehicle or contract." }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Is a lease ever cheaper in total than buying?", "a": "Yes, on a car that depreciates faster than the lessor assumed when setting the residual. In that case you pay for the agreed depreciation and the lessor absorbs the rest. It also happens when a manufacturer subsidises a lease to move stock, which shows up as an unusually low money factor or an unusually high residual." },
+    { "q": "What is a good money factor?", "a": "Convert it to an APR by multiplying by 2400 and judge it as a finance rate against what you could borrow. A money factor of 0.00125 is a three per cent APR, which is cheap; 0.00375 is nine per cent, which is not. Dealers quote the money factor partly because it is harder to evaluate at a glance." },
+    { "q": "Should I make a large down payment on a lease?", "a": "It lowers the monthly figure but buys no equity, and if the car is written off or stolen early that money is usually not recoverable. Many people keep the amount due at signing to the minimum for exactly that reason and accept the higher payment. The total cost over the term is similar either way." },
+    { "q": "Does buying used change the comparison?", "a": "Substantially, and in favour of buying. The steepest depreciation happens in the first two or three years, so a buyer of a three year old car avoids the part of the curve a lease is built to charge for. The trade-off is a shorter remaining warranty and less certainty about the car's history." },
+    { "q": "What if I want to buy the car at the end of the lease?", "a": "That turns the lease into a purchase at the residual price, and it is worth evaluating fresh rather than as part of the original decision. Compare the residual against what the car is actually worth at that point. If the residual was set optimistically you are overpaying; if the car held up better than expected, the buyout can be a good price." }
+  ],
+  "related": ["car-lease-vs-buy-calculator", "auto-loan-payoff-calculator", "home-loan-emi-calculator", "how-emi-is-calculated"]
+}

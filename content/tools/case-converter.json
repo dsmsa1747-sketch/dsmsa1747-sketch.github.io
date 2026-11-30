@@ -1,0 +1,61 @@
+{
+  "slug": "case-converter",
+  "order": 11,
+  "h1": "Case Converter",
+  "title": "Case Converter - Title, Sentence, camelCase, snake_case, kebab-case",
+  "description": "Convert text between upper, lower, title and sentence case plus camelCase, PascalCase, snake_case and kebab-case. Runs in your browser.",
+  "lede": "Eight conversions at once, each with its own copy button. Paste text in any convention and the tool works out the word boundaries.",
+  "cardLede": "Eight case conventions side by side, converted as you type.",
+  "widget": "case-converter",
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Paste or type your text. All eight conversions appear at once and update as you type.",
+          "Press the copy button next to the version you want. It copies the live conversion of whatever is currently in the box.",
+          "Input can be in any convention. A camelCase identifier, a snake_case column name or an ordinary sentence are all handled.",
+          "For code identifiers, use camelCase, PascalCase, snake_case or kebab-case. Punctuation is stripped in these, since identifiers cannot contain it.",
+          "For prose, use title or sentence case. Title case follows the usual convention of keeping short joining words lower case."
+        ] }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "The difficult part is not changing letter case, it is deciding where the words are. Input might arrive as a sentence with spaces, an identifier with underscores, a slug with hyphens or a camelCase name with no separators at all. The tool normalises all of these to a list of plain words before rebuilding them in the target convention." },
+        { "p": "Separator-based conventions are easy: split on anything that is not a letter or a digit. camelCase and PascalCase need more care, because the only boundary marker is a change in case. A boundary is inserted wherever a lower-case letter or digit is followed by an upper-case letter, which handles the ordinary case." },
+        { "p": "Runs of capitals need a second rule. In a name like HTTPServer, splitting on every case change would give H T T P Server. The tool looks for a run of capitals followed by a capital and a lower-case letter, and splits before the last capital in the run, giving HTTP and Server. That is the behaviour most developers expect." },
+        { "p": "Title case then applies a word list. Articles, short conjunctions and short prepositions stay lower case unless they are the first or last word, which is the convention most English style guides share. Sentence case takes a different approach, lowering everything and then capitalising the first letter after each sentence terminator." }
+      ]
+    },
+    {
+      "h": "Which convention to use where",
+      "blocks": [
+        { "p": "In code, the convention is set by the language rather than by preference. JavaScript, Java and Swift use camelCase for variables and functions and PascalCase for types and classes. Python and Ruby use snake_case for variables and functions, with PascalCase for classes. Rust follows the same split. CSS class names, URL slugs and HTML attributes conventionally use kebab-case, since hyphens are legal there and underscores are harder to read in a URL." },
+        { "p": "In prose, title case is for headings and names of works, and sentence case is for everything else. There is a long-running disagreement about which to use for headings, and the only wrong answer is to mix both in one document. Sentence case has become the more common choice for interface text and documentation because it reads faster." },
+        { "p": "Upper case for whole sentences is worth avoiding. It is slower to read, because the word shapes that help recognition disappear when every letter is the same height, and in most contexts it reads as shouting." }
+      ]
+    },
+    {
+      "h": "Limits and things to check",
+      "blocks": [
+        { "ul": [
+          "Acronyms are lower-cased by title and sentence case, so NASA becomes Nasa. Fix those by hand after converting.",
+          "Proper nouns are not recognised, since the tool has no dictionary. Sentence case will lower-case names.",
+          "Identifier conventions strip punctuation entirely, so an apostrophe in don't disappears rather than becoming an underscore.",
+          "The minor word list used by title case is the common English set. Specific house styles differ on words like versus and through.",
+          "Non-Latin scripts without upper and lower case pass through unchanged, which is correct but means the identifier styles only strip the separators."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What is the difference between title case and capitalising every word?", "a": "Capitalising every word puts a capital on articles and prepositions too, giving The Cat In The Hat. Title case leaves short joining words lower case unless they open or close the title, giving The Cat in the Hat. Nearly every English style guide follows the second form, which is what this tool produces." },
+    { "q": "Why did my acronym get lower-cased?", "a": "Because the tool has no way to tell an acronym from an ordinary word, so title and sentence case treat every word the same. There is no dictionary and no list of known abbreviations. Convert first and then fix acronyms by hand, which is quicker than it sounds for a short heading." },
+    { "q": "Should I use snake_case or kebab-case?", "a": "Follow the convention of what you are writing. Python, Ruby and most SQL dialects use snake_case for names. CSS classes, URL paths and HTML attributes use kebab-case, because hyphens are valid there and read better in an address. Mixing them inside one codebase is the thing to avoid." },
+    { "q": "Does PascalCase differ from camelCase?", "a": "Only in the first character. camelCase starts lower case, as in userAccountId, and PascalCase starts upper case, as in UserAccountId. Many languages use the two to distinguish values from types, so the difference carries meaning rather than being a style choice." },
+    { "q": "Is my text sent anywhere?", "a": "No. All eight conversions are computed in JavaScript in this tab as you type, and nothing is transmitted or stored. Closing the page clears everything." }
+  ],
+  "related": ["word-counter", "json-formatter", "hash-generator", "password-generator"]
+}

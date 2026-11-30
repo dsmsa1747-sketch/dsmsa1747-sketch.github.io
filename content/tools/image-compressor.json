@@ -1,0 +1,62 @@
+{
+  "slug": "image-compressor",
+  "order": 4,
+  "h1": "Compress Image",
+  "title": "Compress an Image Free - JPEG and WebP, No Upload",
+  "description": "Reduce image file size with a quality slider, as JPEG or WebP. The compression happens in your browser and the image is never uploaded.",
+  "lede": "Pick an image, choose a quality level, and get a smaller file. The comparison shows exactly how much was saved.",
+  "cardLede": "Shrink a JPEG or WebP with a quality slider, locally.",
+  "widget": "image-compressor",
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Choose the image. Anything your browser can display works, including PNG, JPEG, WebP and most GIF and BMP files.",
+          "Set the quality slider. Seventy-five per cent is a good starting point for photographs and is usually indistinguishable from the original at normal viewing size.",
+          "Choose JPEG for maximum compatibility or WebP for a smaller file at the same visual quality.",
+          "Press Compress. The new file downloads and the summary shows the old size, the new size and the percentage saved.",
+          "If the saving is too small, lower the quality a step and run it again. If the image looks soft, raise it."
+        ] },
+        { "note": "Location and camera metadata are not carried into the output, because the canvas copies pixels and nothing else." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "Compression here is a decode and re-encode cycle. Your browser decodes the image you chose into raw pixels, those pixels are drawn onto a canvas at the original dimensions, and the canvas is then encoded again with the quality setting you picked. No pixels are discarded by resizing, so the image keeps its full dimensions; what changes is how much detail the encoder preserves." },
+        { "p": "Both JPEG and WebP work by throwing away information the eye is least likely to miss. They convert the image into frequency components, keep the coarse structure accurately and store the fine detail roughly, and the quality slider controls how roughly. At high quality the loss is invisible at normal viewing size. At low quality you start to see blocky patches in smooth gradients and halos around hard edges." },
+        { "p": "WebP generally produces a smaller file than JPEG at the same visual quality, often by a quarter to a third, because it uses a more capable compression scheme. It is supported by every current browser. JPEG remains the safer choice for anything that will be opened by older software or submitted to a system with strict format rules." },
+        { "p": "The entire operation happens in this tab. Your image is read into memory, drawn, encoded and handed to the download mechanism, with no network request at any stage." }
+      ]
+    },
+    {
+      "h": "Why the output sometimes grows",
+      "blocks": [
+        { "p": "If you compress a file that was already compressed hard, the result can be larger than the input. This is not a bug. The decoder gives back pixels that already contain compression artefacts, and the encoder then has to spend bits describing those artefacts faithfully, because to the encoder they are simply detail in the image. Re-encoding at a high quality setting preserves noise that the original file had compressed away." },
+        { "p": "The same effect explains why repeatedly compressing an image degrades it. Each cycle bakes in the previous cycle's artefacts and then adds its own. If you need a smaller file than you have, go back to the original source image and compress once from there rather than compressing the compressed copy." },
+        { "p": "A PNG screenshot behaves differently again. PNG is lossless and very efficient for flat colour, so converting a screenshot to JPEG often makes it both larger and visibly worse. Screenshots of text and interface elements are the one case where compression is usually the wrong tool." }
+      ]
+    },
+    {
+      "h": "Limits and things to check",
+      "blocks": [
+        { "ul": [
+          "The output has the same pixel dimensions as the input. To make an image smaller in dimensions as well, use the resize tool first.",
+          "Transparency is lost when the output is JPEG, which has no alpha channel. Choose WebP if the image has transparent areas.",
+          "EXIF data including orientation, location and camera details is dropped. Some phone photos rely on an orientation flag, so check the result is the right way up.",
+          "Animated GIFs are flattened to a single frame, because a canvas holds one frame at a time.",
+          "Very large images are limited by your device's memory and by the maximum canvas size the browser allows."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What quality setting should I use?", "a": "Between 0.7 and 0.8 suits most photographs and is where the size saving is largest relative to the visible loss. Above 0.9 the file grows quickly for very little gain. Below 0.5 artefacts become obvious in skies, skin tones and any smooth gradient. Try two settings and compare at the size the image will actually be viewed." },
+    { "q": "Is losing the EXIF data a problem?", "a": "It is usually a benefit. EXIF can include the exact location a photo was taken, the device that took it and a timestamp, none of which you necessarily want to publish. The one thing worth checking is orientation, since some cameras store the image sideways and rely on a flag to rotate it for display." },
+    { "q": "Why is my PNG screenshot bigger as a JPEG?", "a": "PNG compresses flat areas of identical colour extremely efficiently, and a screenshot is mostly flat areas. JPEG has to describe every one of those areas as frequency data and also adds visible artefacts around text. For screenshots, keep PNG or crop out what you do not need." },
+    { "q": "Does compressing twice halve the size again?", "a": "No, and it will visibly damage the image. The second pass works on pixels that already contain the first pass's artefacts and has to encode those faithfully. Always compress once from the original rather than iterating on the output." },
+    { "q": "Can I compress several images at once?", "a": "Not in this tool, which handles one image at a time so the before and after comparison is clear. Running a handful one after another is quick, since nothing uploads and each pass takes a fraction of a second." }
+  ],
+  "related": ["image-resizer", "image-converter", "pdf-to-images", "pdf-tools-privacy-why-browser"]
+}

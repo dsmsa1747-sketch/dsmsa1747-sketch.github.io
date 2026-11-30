@@ -1,0 +1,121 @@
+{
+  "slug": "how-much-life-insurance-coverage",
+  "order": 3,
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "h1": "How Much Life Insurance Cover: The DIME Method Examined",
+  "title": "How Much Life Insurance Cover - DIME Method With Examples",
+  "description": "What the DIME method counts, why it ignores both investment return and inflation, and three household examples with the cover figure each produces.",
+  "lede": "DIME is a checklist pretending to be a formula. Its two simplifications pull in opposite directions, which is why a crude method has survived this long.",
+  "cardLede": "The DIME method explained, with three household examples.",
+  "sections": [
+    {
+      "h": "What the method counts",
+      "blocks": [
+        { "p": "DIME stands for debt, income, mortgage and education, and the name is the entire method. You total those four obligations, subtract the resources the household already has, and the remainder is the cover a policy would need to provide. There is no discounting, no return assumption and no actuarial adjustment." },
+        { "formula": "cover needed = debt + (income x years) + mortgage + education - existing assets" },
+        { "p": "Debt means everything except the mortgage: card balances, car finance, personal loans. By convention an allowance for funeral and estate administration costs goes here too, since there is no separate field for it and those costs arrive immediately. Leaving it out is one of the more common ways the estimate comes in low." },
+        { "p": "Income replacement is the largest term and the most judgemental. It is the annual income the household relies on, multiplied by the number of years it needs replacing. Both inputs deserve thought: the figure should be the part of your income the household actually lives on rather than your gross salary, and the number of years is a decision about how long support is needed rather than a fact to look up." },
+        { "p": "Mortgage and education are the two specific large obligations the method insists you name separately, precisely because they are the ones people forget. The mortgage is a balance you can read off a statement. The education figure is a target you choose, totalled across all children rather than per child." }
+      ]
+    },
+    {
+      "h": "Why it ignores investment return and inflation",
+      "blocks": [
+        { "p": "Multiplying income by years treats the payout as money sitting in a drawer being spent down. In reality a lump sum would be invested and would earn something while being drawn on, which means a smaller sum could support the same spending for the same number of years. On that count DIME is conservative and overstates the need." },
+        { "p": "At the same time the method ignores inflation. The household's costs rise over a fifteen or twenty year replacement period while the policy amount is fixed in nominal terms, so the later years of replacement income buy less than the early ones. On that count DIME is optimistic and understates the need." },
+        { "p": "Those two errors point in opposite directions and partially cancel. How completely depends on the relationship between the return you could earn and the inflation rate you face, and over a long period those two are not independent. The result is a method that is crude in a way that is roughly self-correcting, which is the honest reason it is still taught." }
+        ,
+        { "p": "The alternative is to pick a real rate of return, meaning return net of inflation, and compute the present value of the income stream properly. That is more defensible in principle and more fragile in practice, because the answer becomes sensitive to a number nobody knows. For a decision that is going to be rounded to the nearest round policy amount anyway, the extra precision rarely changes what you buy." }
+      ]
+    },
+    {
+      "h": "Three households",
+      "blocks": [
+        { "p": "The three cases below use the engine behind the [life insurance calculator](/life-insurance-needs-calculator/). The households differ in the stage they are at rather than in how carefully they have planned." },
+        { "example": {
+          "key": "guide-life-young",
+          "engine": "lifeInsurance",
+          "input": { "debts": 25000, "income": 60000, "years": 20, "mortgage": 300000, "education": 120000, "assets": 60000 },
+          "caption": "Young family: a newborn, a recent mortgage, little saved",
+          "show": [
+            ["Total obligation", "gross", "money"],
+            ["Income replacement portion", "incomeReplacement", "money"],
+            ["Already covered", "existing", "money"],
+            ["Additional cover needed", "need", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "guide-life-mid",
+          "engine": "lifeInsurance",
+          "input": { "debts": 15000, "income": 60000, "years": 10, "mortgage": 160000, "education": 60000, "assets": 220000 },
+          "caption": "Mid stage: teenagers, mortgage half repaid, savings building",
+          "show": [
+            ["Total obligation", "gross", "money"],
+            ["Income replacement portion", "incomeReplacement", "money"],
+            ["Already covered", "existing", "money"],
+            ["Additional cover needed", "need", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "guide-life-late",
+          "engine": "lifeInsurance",
+          "input": { "debts": 5000, "income": 60000, "years": 3, "mortgage": 20000, "education": 0, "assets": 400000 },
+          "caption": "Later stage: children independent, mortgage nearly clear",
+          "show": [
+            ["Total obligation", "gross", "money"],
+            ["Additional cover needed", "need", "money"],
+            ["Existing cover already sufficient", "alreadyCovered", "bool"]
+          ]
+        } },
+        { "p": "The income is identical in all three, and the cover figure collapses from a very large number to nothing. Nothing about the household's earnings changed. What changed is that the obligations ran down on their own schedule: the mortgage amortised, the education fund was no longer needed, the replacement period shortened and the savings grew." },
+        { "p": "That pattern is the single most useful thing the method reveals, and it has a direct product implication discussed in the next section." }
+      ]
+    },
+    {
+      "h": "What the shape of the need implies about the policy",
+      "blocks": [
+        { "p": "A need that falls on a largely predictable schedule is the shape term cover is built for. You buy a fixed amount for a fixed number of years, chosen to cover the period during which the household would struggle, and the policy expires around the time the need does. It is the cheapest form of cover per unit of protection by a wide margin, because the insurer is only exposed during a defined window." },
+        { "p": "Whole-of-life and similar permanent policies answer a different question: a need that does not expire, such as an estate liability, a business continuity arrangement or a dependant who will need support indefinitely. They cost substantially more for the same face amount, because the insurer will eventually pay out. Buying permanent cover for a need that disappears in fifteen years is paying for something you will not use." },
+        { "table": {
+          "caption": "Two ways of covering a falling need",
+          "head": ["Approach", "How it matches the need", "Trade-off"],
+          "rows": [
+            ["One level term policy", "Over-covers in later years as obligations fall", "Simplest to arrange and to understand"],
+            ["Two or three staggered terms", "Steps down as each one expires, tracking the need", "More paperwork, usually lower total premium"],
+            ["Decreasing term", "Falls on a set schedule, often matched to a mortgage", "Cheap, but the schedule may not match your actual need"],
+            ["Permanent cover", "Never expires", "Much higher cost for a need that does expire"]
+          ]
+        } },
+        { "p": "The staggered approach, sometimes called laddering, is worth knowing about because it is the closest fit to what the examples above show. Three policies of decreasing length cost less in total than one long policy at the highest amount, and the cover steps down roughly as the obligations do." }
+      ]
+    },
+    {
+      "h": "Mistakes that change the answer materially",
+      "blocks": [
+        { "ul": [
+          "Counting the mortgage both in the mortgage field and inside the debts total, which inflates the need by a large round number.",
+          "Treating employer cover as permanent. It usually ends with the job, so a household depending on it is uninsured the day after a change.",
+          "Counting illiquid assets. A pension that cannot be accessed and the home the family still needs to live in do not help pay the bills.",
+          "Replacing gross income when the household only ever lived on the net figure, which can overstate the need by a third.",
+          "Insuring only the earner. Childcare and household work have a real replacement cost, and a household can need cover on someone with no salary at all."
+        ] }
+      ]
+    },
+    {
+      "h": "The limits of this article",
+      "blocks": [
+        { "p": "DIME produces a cover amount and nothing else. It says nothing about what a policy will cost, which depends on age, health, smoking status, occupation, policy type and the insurer's own underwriting. Two people with identical needs can face very different premiums, and the only way to find yours is to get quotes." },
+        { "p": "The method also assumes the household's obligations are the ones in its four categories. Some are not: ongoing care costs for a dependant with a disability, a business loan with a personal guarantee, or an inheritance tax liability all sit outside the framework and need adding deliberately. Nothing in this article is insurance advice, and a regulated adviser who can see your actual circumstances is worth consulting before committing to a policy." }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Is a multiple of salary a reasonable shortcut?", "a": "Rules of thumb like ten times income are quick and ignore everything specific about your household. They will be badly wrong whenever your mortgage, your number of dependants or your existing assets are unusual relative to your income. DIME takes a few minutes longer and at least names the obligations it is counting." },
+    { "q": "How many years of income should I replace?", "a": "The two common anchors are the years until the youngest child is financially independent and the years until the surviving partner reaches retirement age. Pick the one that matches why the money would be needed, then try a value a few years either side and see how much the answer moves. If it moves a lot, that input deserves more thought than the others." },
+    { "q": "Should both partners be insured?", "a": "Usually yes, and the second policy is often overlooked. If one partner provides childcare or household work, replacing that has a real cost even though no salary stops. Run the method twice, once for the loss of each person, because the two answers are frequently quite different." },
+    { "q": "Does the payout get taxed?", "a": "It depends entirely on where you live and how the policy is written, including whether it sits inside your estate. Because the treatment varies so much, this method does not attempt it. If tax would reduce what the household receives, the cover figure needs grossing up, which is a question for a local adviser." },
+    { "q": "What if the method says I need nothing?", "a": "It means your stated assets and existing cover exceed the obligations you listed. Before relaxing, check two things: whether the existing cover is tied to your employment, and whether the assets are genuinely accessible rather than locked in a pension or the family home. Both are common reasons a zero answer is too optimistic." }
+  ],
+  "related": ["life-insurance-needs-calculator", "retirement-savings-calculator", "home-loan-emi-calculator", "compound-interest-calculator"]
+}

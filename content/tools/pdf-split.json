@@ -1,0 +1,63 @@
+{
+  "slug": "pdf-split",
+  "order": 2,
+  "h1": "Split PDF",
+  "title": "Split PDF by Page Range - Free, No Upload",
+  "description": "Extract pages or page ranges from a PDF into separate files. Everything runs in your browser, so the document is never uploaded.",
+  "lede": "Give a page range such as 1-3, 7, 10-12 and get one file per piece, extracted in this tab without the document leaving your device.",
+  "cardLede": "Pull pages or ranges out of a PDF into separate files, locally.",
+  "widget": "pdf-split",
+  "vendor": ["/assets/vendor/pdf-lib.min.js"],
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Choose the PDF you want to split. The tool reads it immediately and reports how many pages it contains, which is the number your ranges have to stay within.",
+          "Type the pages you want in the range box. A single number takes one page, a hyphen takes a span, and commas separate independent pieces.",
+          "Each comma-separated piece becomes its own file. Entering 1-3, 7 gives two downloads: one with three pages and one with a single page.",
+          "Press Split PDF. Your browser may ask permission to download multiple files, which is expected when you requested more than one piece.",
+          "Check each download before deleting the original, especially if the document had an unusual layout."
+        ] },
+        { "note": "Page numbers here are the positions in the file, counting the first page as 1. A document whose printed numbering starts later will not match." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "Extracting pages is a copy operation rather than a deletion. The tool creates a brand new empty PDF, then copies the pages you asked for into it, pulling along every resource those pages reference: embedded fonts, images, colour profiles and any content streams they use. Finally it writes a new cross-reference table and serialises the document to bytes." },
+        { "p": "Copying rather than deleting matters for file size. If a hundred page report embeds one large font and a set of images used throughout, extracting three pages copies only the resources those three pages actually need. The result is usually far smaller than a third of the original, which is the opposite of what happens with tools that simply hide unwanted pages." },
+        { "p": "The range text is parsed and validated before any work starts. Each piece must be a number or a number pair, the first number cannot exceed the second, and no page may be past the end of the document. If any piece fails, nothing is produced and the message says which piece was the problem, so you do not end up with a partial set of downloads." },
+        { "p": "The library doing the parsing and writing is pdf-lib, served from this site rather than from a content delivery network. Your file is read into this tab's memory, processed there and discarded when the tab closes." }
+      ]
+    },
+    {
+      "h": "What you get and what you lose",
+      "blocks": [
+        { "p": "The extracted pages are visually identical to the originals. Text remains selectable and searchable, embedded fonts are preserved, and images keep their resolution because nothing is re-rendered or re-compressed. A page that was vector artwork stays vector artwork." },
+        { "p": "What does not survive is document-level structure. Bookmarks, the outline tree, attached files and document-level metadata belong to the original container, not to individual pages, so they are not copied. Internal links that pointed to a page outside the extracted range have nothing to point at and will not work." },
+        { "p": "Interactive elements are the other casualty. Form fields may lose their connection to the document's field tree, and a digital signature is invalidated by definition, because the signature attests to a specific set of bytes that no longer exists once pages are removed." }
+      ]
+    },
+    {
+      "h": "Limits and things to check",
+      "blocks": [
+        { "ul": [
+          "Encrypted PDFs cannot be read. Remove the password in the application that created the file and try again.",
+          "Each comma-separated piece downloads as its own file. If your browser blocks the second and later downloads, allow multiple downloads for this site.",
+          "Ranges must be in file order. The tool does not reorder pages within a piece, so 5-1 is rejected rather than reversed.",
+          "Very large documents are bounded by your device's memory. A thousand page file may fail on a phone and succeed on a laptop.",
+          "Scanned documents split exactly as they are. If a page is a photograph of text, the extracted page is still a photograph of text."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "How do I get every page as a separate file?", "a": "List them individually, separated by commas: 1, 2, 3, 4 and so on. There is no single-click option for that because a long document would produce hundreds of downloads at once, which browsers handle badly. For more than about twenty pages, splitting in a few passes is more reliable." },
+    { "q": "Can I remove pages instead of keeping them?", "a": "Yes, by describing what you want to keep. To drop page 4 of a ten page file, enter 1-3, 5-10 and then merge the two results back together with the merge tool. The two tools together cover delete and reorder operations." },
+    { "q": "Why is the extracted file so much smaller than the original?", "a": "Because only the resources the extracted pages actually use are copied. A long document often embeds large fonts and shared images that appear on just a few pages, and none of that comes along unless your pages need it. Smaller output is normal and does not mean content was lost." },
+    { "q": "Do the page numbers match the numbers printed on the page?", "a": "Not necessarily. This tool counts physical pages from the start of the file, so a report with a cover and two unnumbered front pages will have its printed page 1 at file position 4. Check the first range on a small selection before splitting a long document." },
+    { "q": "Will a signed document still be valid after splitting?", "a": "No. A digital signature covers the exact bytes of the document it was applied to, so any change, including removing pages, breaks it. That is the signature working correctly. If the signature matters, keep the original intact and treat the extract as a copy for reading." }
+  ],
+  "related": ["pdf-merge", "pdf-to-images", "pdf-tools-privacy-why-browser", "image-converter"]
+}

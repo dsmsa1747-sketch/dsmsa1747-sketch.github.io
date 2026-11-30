@@ -1,0 +1,61 @@
+{
+  "slug": "image-converter",
+  "order": 6,
+  "h1": "Image Converter",
+  "title": "Convert PNG, JPEG and WebP Free - No Upload",
+  "description": "Convert images between PNG, JPEG and WebP in your browser, with control over quality and the background colour used behind transparency.",
+  "lede": "Convert between PNG, JPEG and WebP without uploading anything, and decide what happens to transparent areas when the target format cannot keep them.",
+  "cardLede": "Convert between PNG, JPEG and WebP with transparency control.",
+  "widget": "image-converter",
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Choose the image you want to convert. PNG, JPEG, WebP, GIF and BMP sources all work as long as your browser can display them.",
+          "Pick the target format. PNG and WebP keep transparency; JPEG does not and will fill transparent pixels instead.",
+          "If the target is JPEG or WebP, set the quality. Ninety per cent is a safe default that is visually indistinguishable from the source in most pictures.",
+          "If the source has transparency and the target is JPEG, choose whether the transparent areas become white or black.",
+          "Press Convert. The summary shows the old and new sizes so you can see whether the conversion was worth making."
+        ] }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "Conversion goes through pixels. Your browser decodes the source file into a raw bitmap, that bitmap is drawn onto a canvas, and the canvas is encoded into the target format. Nothing is translated directly from one container to another, which is why the output is a genuinely new file rather than a renamed copy of the input." },
+        { "p": "The consequence worth understanding is that converting from a lossy format never undoes the loss. A JPEG saved at low quality has already lost detail, and saving it as a PNG preserves exactly what is left, artefacts included, usually in a much larger file. Converting that way is useful when you need a lossless working copy, and pointless if you hoped to recover quality." },
+        { "p": "Going the other direction is where conversion earns its keep. A large PNG photograph re-encoded as JPEG or WebP at ninety per cent quality typically drops to a fraction of its size with no visible difference, because PNG is a poor fit for photographic content and both lossy formats are designed for it." },
+        { "p": "Transparency is the one place the formats genuinely disagree. PNG and WebP both carry an alpha channel; JPEG has none. When the target is JPEG the tool must put something behind the transparent pixels, so it fills the canvas with your chosen colour before drawing. Without that step those areas would come out black, which is rarely what anyone wants." }
+      ]
+    },
+    {
+      "h": "Which format to choose",
+      "blocks": [
+        { "p": "Choose PNG when the image has sharp edges, flat colour or transparency: logos, icons, diagrams, screenshots and anything with text in it. PNG is lossless, so text stays crisp, and its compression is well suited to large areas of identical colour. For photographs it is simply the wrong tool and produces very large files." },
+        { "p": "Choose JPEG when the image is a photograph and compatibility matters more than size. It is understood by everything, from twenty-year-old software to print services with strict upload rules, and at high quality the loss is invisible. Its weakness is hard edges, where it produces visible ringing." },
+        { "p": "Choose WebP when the image is going on a web page and you control what opens it. It handles both photographic content and transparency, and it is typically a quarter to a third smaller than JPEG at matching visual quality. Every current browser supports it; older desktop applications and some upload forms still do not." }
+      ]
+    },
+    {
+      "h": "Limits and things to check",
+      "blocks": [
+        { "ul": [
+          "Dimensions are never changed. Use the resize tool if you need different pixel dimensions as well as a different format.",
+          "EXIF metadata is not carried over. That removes location and camera details, and it also removes the orientation flag some phone photos depend on.",
+          "Animated GIFs convert to a single still frame, because the canvas holds one frame at a time.",
+          "Converting a lossy source to a lossless format locks in the existing artefacts and usually makes the file much larger.",
+          "WebP encoding depends on browser support. If the download does not appear, choose JPEG or PNG instead."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Will converting a JPEG to PNG improve the quality?", "a": "No. The JPEG has already discarded detail, and PNG will faithfully preserve whatever is left, including the compression artefacts. The file will usually get several times larger for no visible gain. Converting to PNG is worth doing only when you need a lossless working copy for further editing." },
+    { "q": "What happens to the transparent parts of a PNG?", "a": "If the target is PNG or WebP they are preserved exactly. If the target is JPEG they have to be filled with something, because JPEG cannot store transparency, so the tool fills them with the colour you choose. Converting a logo with a transparent background to JPEG is the usual way people end up with an unwanted white box." },
+    { "q": "Is WebP safe to use?", "a": "For the web, yes. Every current browser decodes it, and it is noticeably smaller than JPEG at comparable quality. Be more careful when a file is going to a third party, since some desktop applications, print services and upload forms still reject it. Keep a JPEG copy for those cases." },
+    { "q": "Why did my converted file get bigger?", "a": "Almost always because the target format suits the content less well than the source did. Photographs grow dramatically as PNG; screenshots grow as JPEG. Match the format to what is in the picture rather than to a general rule about which format is better." },
+    { "q": "Can I convert several files at once?", "a": "Not in this tool, which handles one file per run so the size comparison is unambiguous. Each conversion takes a fraction of a second and nothing uploads, so running a small batch one at a time is quick in practice." }
+  ],
+  "related": ["image-compressor", "image-resizer", "pdf-to-images", "third-party-licenses"]
+}

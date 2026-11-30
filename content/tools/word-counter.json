@@ -1,0 +1,62 @@
+{
+  "slug": "word-counter",
+  "order": 10,
+  "h1": "Word and Character Counter",
+  "title": "Word Counter - Characters, Sentences, Reading Time, Density",
+  "description": "Count words, characters, sentences and paragraphs, estimate reading time and see keyword density. Updates as you type, entirely in your browser.",
+  "lede": "Counts update as you type: words, characters with and without spaces, sentences, paragraphs, reading time and the ten most frequent words.",
+  "cardLede": "Live word, character and sentence counts with reading time and density.",
+  "widget": "word-counter",
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Paste or type your text into the box. Every count updates immediately, with no button to press.",
+          "Read the word count first if you are writing to a limit, and the character counts if the limit is in characters, as it usually is for metadata and social posts.",
+          "Pick a reading speed that matches the situation. Silent reading is faster than reading aloud, and the default sits near the measured average for adults reading prose.",
+          "Use the density table to check whether a word is repeating more than you intended.",
+          "Untick the common word filter if you want to see the raw frequency list including words like the and of."
+        ] },
+        { "note": "Your text stays in this tab. It is not sent anywhere and nothing is saved when you close the page." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "Words are counted by splitting the text on runs of whitespace, which is the convention almost every word processor uses. It means a hyphenated compound counts as one word and a number counts as one word. Character counts are reported both ways, with and without spaces, because different limits mean different things: a database field usually counts everything, while a style guide usually does not care about spaces." },
+        { "p": "Sentences are detected by looking for runs of text terminated by a full stop, question mark or exclamation mark. This is a heuristic rather than a parser, and it has known failure modes: abbreviations, decimal numbers and ellipses can each inflate the count. It is accurate enough for the number that actually matters, which is the average words per sentence." },
+        { "p": "Paragraphs are counted as blocks separated by a blank line. Reading time is the word count divided by the chosen words per minute, which is a rough but widely used estimate. Dense technical prose reads slower than narrative at the same word count, so treat the figure as a lower bound for anything demanding." },
+        { "p": "Keyword density is the frequency of each word as a share of the total. By default a list of common function words is filtered out, because otherwise the top ten is always the, of, and and to, which tells you nothing about the subject." }
+      ]
+    },
+    {
+      "h": "What to do with the numbers",
+      "blocks": [
+        { "p": "Average words per sentence is the most useful figure here for improving a draft. Prose that averages well above twenty-five words per sentence is hard going for most readers, and the fix is almost always to split the longest sentences rather than to shorten every sentence evenly. Varied length reads better than uniformly short." },
+        { "p": "Keyword density deserves a warning. It was once treated as something to optimise for search engines, with advice to hit a particular percentage. That advice is obsolete and following it produces text that reads badly. The useful way to read the table is as a check on accidental repetition: a word appearing far more than you expected usually signals a paragraph that keeps restating the same point." },
+        { "p": "Character counts matter most for fields with hard limits. Page titles are generally truncated in search results past about sixty characters and meta descriptions past about a hundred and fifty-five, so writing those in a box that counts as you type saves a round trip." }
+      ]
+    },
+    {
+      "h": "Limits and things to check",
+      "blocks": [
+        { "ul": [
+          "Sentence detection is a heuristic. Abbreviations such as e.g. and decimal numbers can each be counted as a sentence end.",
+          "Word splitting on whitespace does not suit languages that are written without spaces between words, where the count will be far too low.",
+          "Reading time ignores difficulty, images, tables and anything that makes a reader stop and think.",
+          "Markdown and HTML markup is counted as text, so a pasted draft with tags in it will read high.",
+          "Nothing is saved. Refreshing the page clears the box."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Why does my word count differ from my word processor?", "a": "Different tools make different choices about hyphenated compounds, numbers, footnote markers and text inside tables or captions. The gap is usually under one per cent for ordinary prose. If you are writing to a strict limit, count in whichever tool the limit will be checked in." },
+    { "q": "How accurate is the reading time?", "a": "It is arithmetic, not a measurement: word count divided by a words-per-minute figure. The default of 238 words per minute comes from research into silent reading of ordinary prose. Technical material, anything with code or formulas, and text a reader needs to retain all take substantially longer." },
+    { "q": "What keyword density should I aim for?", "a": "None. Targeting a density figure is advice from an earlier era of search engines and reliably produces awkward text. Use the table to notice unintended repetition instead. If a word is at five per cent and you did not intend emphasis, that is worth a look; if it is at two per cent because the article is about that thing, it is fine." },
+    { "q": "Does it count characters the way Twitter or a database would?", "a": "Approximately. This counts the characters as your browser sees them, which matches most systems for plain text. Platforms with their own counting rules treat links, emoji and some scripts differently, so check against the platform itself when you are close to a hard limit." },
+    { "q": "Is my text private?", "a": "Yes. Counting happens in JavaScript in this tab as you type, nothing is transmitted, and nothing is stored once you close the page. You can confirm it with your browser's network panel: typing produces no requests." }
+  ],
+  "related": ["case-converter", "json-formatter", "freelance-hourly-rate-calculator", "hash-generator"]
+}

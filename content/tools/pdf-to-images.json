@@ -1,0 +1,63 @@
+{
+  "slug": "pdf-to-images",
+  "order": 3,
+  "h1": "PDF to Images",
+  "title": "Convert PDF Pages to PNG or JPEG - Free, No Upload",
+  "description": "Render PDF pages as PNG or JPEG images at your chosen scale. The rendering happens in your browser and the file is never uploaded.",
+  "lede": "Choose a page range and a scale, and each page is rendered to an image in this tab. Up to ten pages at a time, nothing uploaded.",
+  "cardLede": "Render PDF pages to PNG or JPEG at 1x, 2x or 3x, locally.",
+  "widget": "pdf-to-images",
+  "vendor": ["/assets/vendor/pdf.min.js"],
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Pick the PDF file. Nothing is read until you press the convert button, so choosing a large file is instant.",
+          "Set the first and last page. The ceiling is ten pages per run, because each page is rendered at full resolution in memory.",
+          "Choose a scale. One times matches screen resolution, two times is the sensible default for anything you will look at closely, and three times is for print.",
+          "Choose PNG for sharp text and flat colour, or JPEG for pages that are mostly photographs.",
+          "Press Convert pages. Each finished image downloads on its own, and the summary lists the pixel dimensions so you can check you picked the right scale."
+        ] },
+        { "note": "Your browser may ask permission to download several files. That prompt is expected when you convert more than one page." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "A PDF page is a set of drawing instructions, not an image. Turning it into a picture means executing those instructions: laying out text with the embedded fonts, drawing vector paths, placing raster images and applying any transparency or blending the page specifies. That is rendering, and it is the same work a PDF viewer does every time you open a document." },
+        { "p": "The renderer here is pdf.js, the engine Firefox uses for its built-in PDF viewer, served from this site as a fixed version. It runs in a background worker thread so the page stays responsive while a complex document is being drawn. Each page is rendered onto an HTML canvas sized to the page dimensions multiplied by your chosen scale, and the canvas is then encoded to PNG or JPEG by the browser itself." },
+        { "p": "Scale is what controls quality, and it works multiplicatively on both dimensions. A page rendered at two times is four times the pixel area of the same page at one times, and at three times it is nine. That is why the page limit is low: ten pages at three times can mean a hundred million pixels held in memory at once." },
+        { "p": "The whole sequence runs locally. The file is read into this tab, rendered here and encoded here, so no part of the document is transmitted and nothing is stored once the tab closes." }
+      ]
+    },
+    {
+      "h": "Choosing a format and a scale",
+      "blocks": [
+        { "p": "PNG is lossless and compresses flat areas of colour very well, which makes it the right choice for the common case of a text document, a diagram or a form. Text edges stay crisp because no compression artefacts are introduced. The files are larger than JPEG for photographic content." },
+        { "p": "JPEG is lossy and much smaller for pages dominated by photographs or gradients. Its weakness is exactly where PNG is strong: high-contrast edges such as black text on white pick up visible ringing. If you are converting a scanned page of text, PNG at two times usually looks better and is not much larger." },
+        { "p": "On scale, two times is the useful default because most PDFs are sized for print at 72 points per inch, and doubling brings a page close to a comfortable screen resolution. Go to three times when the image will be printed or when you need to read small print in the result. One times is only worth using for a quick thumbnail." }
+      ]
+    },
+    {
+      "h": "Limits and things to check",
+      "blocks": [
+        { "ul": [
+          "Ten pages per run, because every rendered page occupies memory at full resolution until it has been encoded.",
+          "Password protected PDFs cannot be rendered. Remove the password first in the application that created the file.",
+          "The output is a flat image, so text in it is no longer selectable or searchable. This is often the point, but it is worth knowing.",
+          "Unusual or broken documents can render imperfectly. Check the result rather than assuming it matched the original.",
+          "Very large page sizes multiplied by a high scale can exceed what a browser allows on a single canvas, which appears as a failed page rather than a warning."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Which format should I choose?", "a": "PNG for anything with text, lines or flat colour, which covers most documents. JPEG for pages that are essentially photographs, where it is several times smaller with no visible loss. If you are unsure, convert one page both ways at two times and compare the result on screen." },
+    { "q": "What does the scale setting actually change?", "a": "It multiplies the rendering resolution in both directions. At one times a typical A4 page renders around 595 by 842 pixels, at two times around 1190 by 1684, and at three times around 1785 by 2526. Pixel count, memory use and file size all rise with the square of the scale." },
+    { "q": "Why only ten pages at a time?", "a": "Because each page is rendered at full resolution into memory before it is encoded, and a high scale on a large page is a lot of pixels. Ten keeps the tool reliable on a mid-range phone. For a long document, run it in batches by changing the first and last page." },
+    { "q": "Can I extract the original embedded images instead?", "a": "Not with this tool. Rendering draws the whole page, including text and vector artwork, as one flat picture. Pulling out the original image objects at their native resolution is a different operation and this tool does not do it." },
+    { "q": "Is the text in the image still searchable?", "a": "No. Once a page is rendered to PNG or JPEG it is just pixels, so no text layer remains. If you need searchable text, keep the PDF or run the image through optical character recognition, which this site does not provide." }
+  ],
+  "related": ["pdf-merge", "pdf-split", "image-converter", "pdf-tools-privacy-why-browser"]
+}

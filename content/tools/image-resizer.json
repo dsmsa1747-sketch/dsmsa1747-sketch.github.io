@@ -1,0 +1,62 @@
+{
+  "slug": "image-resizer",
+  "order": 5,
+  "h1": "Resize Image",
+  "title": "Resize an Image Free - Exact Pixels, No Upload",
+  "description": "Change an image's pixel dimensions with or without keeping the aspect ratio, and save as PNG, JPEG or WebP. Runs entirely in your browser.",
+  "lede": "Set a width or a height and the other side follows, or unlock the ratio and set both. The resize happens on your device.",
+  "cardLede": "Change pixel dimensions with optional aspect ratio lock, locally.",
+  "widget": "image-resizer",
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Choose the image. The current dimensions appear straight away so you know what you are working from.",
+          "Type the width you want. With the aspect ratio locked, the height updates automatically to keep the shape.",
+          "To stretch or squash deliberately, untick the ratio lock and set both numbers independently.",
+          "Pick an output format. PNG keeps transparency and never loses detail, JPEG is smallest for photographs, WebP sits between the two.",
+          "Press Resize. The file downloads with its new dimensions in the file name so you can tell versions apart."
+        ] },
+        { "note": "The ceiling on each side is 10,000 pixels, which is well beyond what any screen or ordinary print job needs." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "Resizing is resampling. The source image has a fixed grid of pixels and the output has a different grid, so every output pixel has to be calculated from the source pixels that fall nearest to its position. When shrinking, several source pixels are averaged into one. When enlarging, each output pixel is interpolated from its neighbours." },
+        { "p": "The browser does this with its built-in scaler, and this tool asks for the high quality setting rather than the fast one. The difference is visible when shrinking by a large factor: a fast scaler samples sparsely and produces jagged edges and shimmering detail, while a high quality scaler averages properly and gives a clean result." },
+        { "p": "Enlarging is a different proposition. Interpolation can only guess at values between the pixels that exist, so an image scaled up to twice its size has the same amount of real information spread over four times the area. It looks softer because it is softer. No resizing tool, including this one, can add detail that was never captured, and anything claiming otherwise is generating plausible-looking pixels rather than recovering real ones." },
+        { "p": "The whole operation runs in this tab. The image is decoded, drawn at the new size onto a canvas and encoded to your chosen format locally, with no upload." }
+      ]
+    },
+    {
+      "h": "Picking dimensions",
+      "blocks": [
+        { "p": "Work backwards from where the image will be used. For a web page, the useful number is the largest size the image will ever be displayed at, multiplied by two if you want it to stay sharp on a high density screen. Sending a four thousand pixel photograph to a space three hundred pixels wide wastes bandwidth and slows the page without improving anything." },
+        { "p": "For print, the arithmetic goes the other way: multiply the physical size in inches by the printer's resolution. A photograph printed six inches wide at three hundred dots per inch needs eighteen hundred pixels across. Below that it will look soft on paper even though it looked fine on screen." },
+        { "p": "Keep the aspect ratio unless you have a specific reason not to. Unlocking it lets you hit an exact box, but anything in the picture that should be round will become an oval and faces look immediately wrong. If you need an exact shape, resize to cover the box and crop the overflow rather than distorting." }
+      ]
+    },
+    {
+      "h": "Limits and things to check",
+      "blocks": [
+        { "ul": [
+          "There is no crop function here, so changing the aspect ratio distorts the picture rather than trimming it.",
+          "Converting to JPEG fills transparent areas with white, because JPEG has no alpha channel. Choose PNG or WebP to keep transparency.",
+          "EXIF metadata, including camera details and location, is not carried into the output. Check the orientation of phone photos in the result.",
+          "Animated GIFs come out as a single still frame.",
+          "Enlarging past the original dimensions always softens the image. The pixel count rises and the detail does not."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What size should an image be for a web page?", "a": "Match the largest size it will be displayed at, then double it if you want it to stay crisp on high density screens. For a full width banner that is often around 1600 to 2000 pixels; for a thumbnail, 600 is generous. Oversized images are the most common reason a page feels slow." },
+    { "q": "Why does my enlarged image look blurry?", "a": "Because the extra pixels are interpolated from the ones that already existed, not recovered from the scene. A 500 pixel image scaled to 1000 has the same detail spread over four times the area. Going back to the original file at a higher resolution is the only real fix." },
+    { "q": "How do I resize to an exact square without distortion?", "a": "Resize so the shorter side matches the square, which makes the longer side overflow, then crop the overflow in an image editor. This tool has no crop, so forcing both numbers to the same value will squash a rectangular photograph rather than trimming it." },
+    { "q": "Does resizing reduce the file size?", "a": "Usually a great deal, because file size scales roughly with pixel count. Halving both dimensions quarters the number of pixels and typically produces a much smaller file. If you want to reduce size without changing dimensions, use the compressor instead." },
+    { "q": "What is the largest image this can handle?", "a": "Each side is capped at 10,000 pixels, and in practice your device's memory and the browser's maximum canvas area will bind first. Very large photographs may fail on a phone and succeed on a desktop; the symptom is a failed conversion rather than a corrupt file." }
+  ],
+  "related": ["image-compressor", "image-converter", "pdf-to-images", "qr-code-generator"]
+}

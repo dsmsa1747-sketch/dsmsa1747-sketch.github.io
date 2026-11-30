@@ -1,0 +1,106 @@
+{
+  "slug": "sip-vs-lump-sum",
+  "order": 4,
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "h1": "Monthly Investing vs a Lump Sum",
+  "title": "SIP vs Lump Sum - What the Arithmetic Says and What It Misses",
+  "description": "Why a lump sum usually wins on paper, why monthly investing often wins in practice, and what sequence of returns does to each approach.",
+  "lede": "On a rising market, money invested earlier wins. That is arithmetic, not opinion. The interesting question is why the arithmetic so often loses to the behaviour.",
+  "cardLede": "Lump sum against monthly contributions, including sequence risk.",
+  "sections": [
+    {
+      "h": "The arithmetic case for the lump sum",
+      "blocks": [
+        { "p": "If returns are positive on average, exposure time is the thing that compounds. A sum invested today is exposed for the entire period; the same sum dripped in over two years is on average exposed for a year less. Over a long horizon that difference is worth real money, and it is the whole of the case for investing a windfall immediately rather than spreading it." },
+        { "p": "The two expressions make the point. A lump sum grows by a single factor over the whole period. A stream of equal contributions grows as a sum of factors, each one smaller than the last because each contribution has less time left:" },
+        { "formula": "lump:  FV = P x (1+i)^N" },
+        { "formula": "stream: FV = PMT x ((1+i)^N - 1)/i x (1+i)" },
+        { "p": "Historical studies of major equity markets consistently find that investing a lump sum immediately beats spreading it over six or twelve months in roughly two thirds of starting months. The reason is simply that markets rise in most periods, so waiting is on average waiting for a higher price. The one third where spreading wins are the periods that began just before a fall." },
+        { "p": "None of this applies to money you do not have yet. Someone investing from salary each month is not choosing between the two approaches, because the lump sum option does not exist. For them the monthly stream is not a strategy, it is a description of their cash flow, and the comparison that matters is how much and for how long rather than when." }
+      ]
+    },
+    {
+      "h": "What the numbers look like",
+      "blocks": [
+        { "p": "The cases below use the engines behind the [SIP calculator](/sip-calculator/) and the [compound interest calculator](/compound-interest-calculator/), with the same total amount invested in each." },
+        { "example": {
+          "key": "guide-sip-monthly",
+          "engine": "sip",
+          "input": { "monthly": 1000, "annualRate": 8, "years": 10 },
+          "caption": "1,000 a month for 10 years at 8 per cent: 120,000 invested",
+          "show": [
+            ["Value at the end", "futureValue", "money"],
+            ["Total invested", "invested", "money"],
+            ["Gain", "gain", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "guide-sip-lump",
+          "engine": "compound",
+          "input": { "principal": 120000, "annualRate": 8, "perYear": 12, "years": 10, "monthlyContribution": 0 },
+          "caption": "The same 120,000 invested all at once on day one",
+          "show": [
+            ["Balance at the end", "balance", "money"],
+            ["Total you put in", "deposited", "money"],
+            ["Growth on top", "interest", "money"]
+          ]
+        } },
+        { "p": "The lump sum ends far ahead, and the gap is not a subtlety: it is most of the lump sum's gain again. That is what ten extra years of average exposure buys. Anyone treating monthly investing as a way to get a better outcome from money they already hold is choosing the smaller number." },
+        { "p": "The comparison is also unfair in a way worth naming. The monthly investor did not have 120,000 on day one. If they had, and invested it, they would have the second figure. Comparing the two is useful for deciding what to do with a windfall and misleading as a judgement of monthly investing itself." }
+      ]
+    },
+    {
+      "h": "Sequence of returns changes who prefers a bad market",
+      "blocks": [
+        { "p": "Both calculators assume a constant rate, which no market delivers. Once returns vary, the order they arrive in matters, and it matters in opposite directions for the two approaches." },
+        { "table": {
+          "caption": "Who benefits from weak returns, and when",
+          "head": ["When returns are weak", "Lump sum investor", "Monthly investor"],
+          "rows": [
+            ["Early in the period", "Hurt: the whole balance falls at the start", "Helped: later contributions buy in cheaply"],
+            ["Late in the period", "Largely recovered by earlier growth", "Hurt: the balance is at its largest"],
+            ["Evenly spread", "Outcome close to the average rate", "Outcome close to the average rate"]
+          ]
+        } },
+        { "p": "A monthly investor genuinely benefits from a weak first few years, because the contributions that follow are buying more units for the same money. The effect is real and is the strongest honest argument for regular investing: it converts volatility from a pure cost into something that partly works in your favour while you are accumulating." },
+        { "p": "That reverses as the balance grows. In the final years of a long plan, the monthly contribution is small relative to the accumulated total, so the plan behaves much more like a lump sum. A poor final stretch hits the largest balance with the least time to recover, which is why people approaching a known spending date usually reduce risk rather than relying on an average." }
+      ]
+    },
+    {
+      "h": "The behavioural argument, stated honestly",
+      "blocks": [
+        { "p": "The strongest case for monthly investing is not about returns. It is that a plan which runs automatically from salary tends to survive, and a decision to invest a large sum tends to be postponed. Someone waiting for a better entry point frequently waits through the rise they were trying to avoid buying into, and ends up either paying more or staying out altogether." },
+        { "p": "A monthly plan removes the timing decision entirely, which removes the opportunity to get it wrong and the opportunity to agonise over it. Twenty years of contributions at a mediocre average beats two years of perfect timing followed by eighteen years on the sidelines, by a margin no spreadsheet captures." },
+        { "p": "This is a genuine advantage and it is also the point where investment writing tends to overreach. Spreading a lump sum does not reduce risk in any technical sense; it reduces the chance of regret, which is a different thing and is worth something to most people. Saying so plainly is more useful than dressing it up as a return-improving strategy." }
+      ]
+    },
+    {
+      "h": "Practical conclusions",
+      "blocks": [
+        { "ul": [
+          "If you are investing from income, invest monthly, because there is no alternative. Focus on the contribution amount and the horizon, which are the inputs you control.",
+          "If you have a lump sum and the horizon is long, the arithmetic favours investing it now. The gap grows the longer the period.",
+          "If investing it all at once would stop you sleeping, spreading it over six to twelve months is a reasonable price to pay for actually doing it. Decide the schedule in advance and follow it regardless of the news.",
+          "If the money is needed within a few years, neither approach makes it safe. A short horizon is a reason to take less risk, not a reason to pick a different contribution pattern.",
+          "Subtract charges from any rate you assume. A one and a half per cent annual fee compounds against you exactly as returns compound for you."
+        ] }
+      ]
+    },
+    {
+      "h": "The limits of this article",
+      "blocks": [
+        { "p": "Both calculators assume a constant return, no fees, no tax and no interruption to contributions. All four assumptions are wrong in reality, and the first is the one that matters most: a portfolio averaging eight per cent does so through years that look nothing like eight per cent. Treat the figures as illustrations of the shape of the two approaches, not as projections of an outcome." },
+        { "p": "The eight per cent used here is a round number chosen to make the comparison legible. It is not a forecast, not a recommendation and not a statement about any asset class. Nothing in this article is investment advice, and the right balance between the two approaches depends on circumstances no web page can see." }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Does monthly investing reduce risk?", "a": "Not in the technical sense. While you are still contributing, your exposure is growing rather than shrinking, and once the balance is large the plan behaves much like a lump sum. What it reduces is the chance of putting everything in at an unlucky moment, which is concentration of timing rather than reduction of risk." },
+    { "q": "Over how long should I spread a lump sum if I decide to?", "a": "Six to twelve months is the usual range, and the longer you spread, the more expected return you give up for the comfort. The important part is deciding the schedule in advance and sticking to it, because a plan that gets paused when the market falls has reintroduced exactly the timing decision it was meant to remove." },
+    { "q": "Why is the monthly plan's total so much lower in the example?", "a": "Because the average amount invested over the period is far lower. The monthly investor reaches 120,000 only on the last day, while the lump sum investor had it working from day one. Average exposure time is roughly half as long, and ten years of compounding on the difference is a large number." },
+    { "q": "Should I increase my contributions over time?", "a": "It helps considerably and neither calculator models it. A plan that rises with your income puts more money in during the years when it still has a long time to compound. Approximating it is easy: run a few years at the current amount, then feed the resulting balance into the compound calculator as a starting sum while running a higher contribution for the remainder." },
+    { "q": "What return should I assume?", "a": "Whatever you can defend for the assets you are actually buying, minus your charges, and then check the plan still works a couple of points lower. If the plan only reaches its goal at the optimistic end of the range, the problem is the plan rather than the assumption." }
+  ],
+  "related": ["sip-calculator", "compound-interest-calculator", "cagr-calculator", "retirement-savings-calculator"]
+}

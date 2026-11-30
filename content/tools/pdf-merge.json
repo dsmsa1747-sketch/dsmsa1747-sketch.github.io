@@ -1,0 +1,62 @@
+{
+  "slug": "pdf-merge",
+  "order": 1,
+  "h1": "Merge PDF",
+  "title": "Merge PDF Files Free - In Your Browser, No Upload",
+  "description": "Combine up to 20 PDF files into one document. The merge happens in your browser, so your files are never uploaded to a server.",
+  "lede": "Pick several PDFs, confirm the order, and download one combined document. The files stay on your device from start to finish.",
+  "cardLede": "Combine up to 20 PDFs into one file without uploading anything.",
+  "widget": "pdf-merge",
+  "vendor": ["/assets/vendor/pdf-lib.min.js"],
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Press the file button and select every PDF you want to combine. Hold the control or command key to pick more than one at a time.",
+          "Check the table that appears. It lists the files in the order they will be joined, together with each file size and the total.",
+          "If the order is wrong, clear the selection and pick the files again in the order you want. Most file pickers follow the order you click them.",
+          "Press Merge PDFs. The work happens in this tab, and the combined file downloads automatically when it is done.",
+          "Open the result and check the page count before deleting any originals."
+        ] },
+        { "note": "The limits are 20 files and 50 MB in total. They exist because the whole job runs in your device's memory." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "A PDF is a container holding page objects, fonts, images and a cross-reference table that says where everything lives. Merging two documents is not a matter of pasting bytes together: every object from the second file has to be renumbered so it does not collide with the first, the page tree has to be rebuilt to list all the pages in order, and a fresh cross-reference table has to be written for the combined result." },
+        { "p": "That work is done here by pdf-lib, an open source library that runs as plain JavaScript. When you choose files, the browser gives this page a reference to them. Each one is read into memory as an array of bytes, parsed into its object structure, and its pages are copied into a new empty document along with every resource those pages depend on. The new document is then serialised back to bytes and handed to your browser as a download." },
+        { "p": "Nothing in that sequence needs a server. There is no upload step, no queue, no temporary copy on anyone else's disk and no retention period, because the document only ever exists in this tab's memory. Closing the tab is enough to get rid of it." }
+      ]
+    },
+    {
+      "h": "What this means for your documents",
+      "blocks": [
+        { "p": "Most free merge tools on the web work the opposite way: you upload, a server does the work, and you download a result. That is why they can process a four hundred page file on a phone, and it is also why their privacy pages have to talk about how long your file is kept. If a document contains contracts, medical letters, bank statements or anything else you would not email to a stranger, that upload is the part worth avoiding." },
+        { "p": "The trade-off is that your device does the work, so its memory is the real limit. A modern laptop handles the fifty megabyte ceiling here without noticing. An older phone with several tabs open may struggle well before that, and the symptom is usually the tab becoming unresponsive rather than a clear error message." },
+        { "p": "Page content is copied as-is. Text stays selectable, embedded fonts come along, and images keep their original resolution, so the merged file is typically close to the sum of the inputs in size. Nothing is re-compressed, because re-compressing would quietly degrade the pages." }
+      ]
+    },
+    {
+      "h": "Limits and things to check",
+      "blocks": [
+        { "ul": [
+          "Password protected PDFs are not supported. An encrypted file has to be decrypted before its objects can be read, so remove the password in the application that created it first.",
+          "Form fields and digital signatures do not survive a merge reliably. A signature covers a specific document, so combining that document with another breaks it by design.",
+          "Bookmarks and the document outline are not carried over. Internal links that point to a page may land in the wrong place once the page numbering changes.",
+          "Mixed page sizes are preserved rather than normalised, so merging A4 and letter pages gives a document with both.",
+          "File order comes from your selection order, not from the file names. Check the table before merging."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Are my files really not uploaded?", "a": "They are not. The merge is performed by JavaScript running in this tab, using a library served from this site, and the result is created in memory and handed to your browser's download mechanism. You can confirm it by opening your browser's network panel and watching for requests while a merge runs: there are none." },
+    { "q": "Why is there a 20 file and 50 MB limit?", "a": "Because every byte has to fit in your device's memory at once, along with the parsed object structures and the output document. The ceiling is set conservatively so that a mid-range phone can finish the job rather than freezing. On a desktop you could go further, but a limit that works everywhere is more useful than one that works sometimes." },
+    { "q": "Can I change the page order inside a file?", "a": "Not with this tool, which joins whole documents in the order you selected them. To reorder pages, split the file into pieces with the split tool, then merge those pieces back in the order you want. It is two steps rather than one but it uses the same local processing." },
+    { "q": "The merged file is larger than I expected. Why?", "a": "Because nothing is re-compressed. Each page keeps its original fonts and images, so the output is roughly the sum of the inputs plus a small amount of structural overhead. If size matters more than fidelity, compress the images before building the PDF rather than after." },
+    { "q": "Does it work offline?", "a": "Once the page and its library have loaded, yes. The merge itself needs no network, so a merge started after you lose connection will still finish. Reloading the page while offline will not work unless your browser has cached it." }
+  ],
+  "related": ["pdf-split", "pdf-to-images", "pdf-tools-privacy-why-browser", "image-compressor"]
+}

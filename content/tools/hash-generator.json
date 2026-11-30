@@ -1,0 +1,62 @@
+{
+  "slug": "hash-generator",
+  "order": 9,
+  "h1": "SHA Hash Generator",
+  "title": "SHA-256, SHA-384 and SHA-512 Hash Generator - No Upload",
+  "description": "Compute SHA-1, SHA-256, SHA-384 or SHA-512 hashes of text or a file in your browser. MD5 is deliberately not offered.",
+  "lede": "Hash text or a whole file with the SHA family, computed by your browser's Web Crypto implementation. MD5 is not offered, and the page explains why.",
+  "cardLede": "SHA-1 to SHA-512 over text or a file, computed locally.",
+  "widget": "hash-generator",
+  "sections": [
+    {
+      "h": "How to use this tool",
+      "blocks": [
+        { "ol": [
+          "Type or paste text into the box, or pick a file instead if you want to hash its exact bytes.",
+          "A chosen file takes priority over the text box. Clear the file selection to go back to hashing text.",
+          "Choose the algorithm. SHA-256 is the right default for almost everything.",
+          "Press Compute hash. The digest appears as lower-case hexadecimal, which is the conventional way checksums are published.",
+          "To verify a download, compare the result against the published checksum character by character, or paste both into a text comparison."
+        ] },
+        { "note": "Text is encoded as UTF-8 before hashing. A file is hashed byte for byte exactly as stored." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "A cryptographic hash reduces any amount of input to a fixed-length value. SHA-256 always produces 256 bits, written as 64 hexadecimal characters, whether the input is one letter or a four gigabyte disk image. The function is deterministic, so identical input always gives identical output, and it is one way: there is no procedure for working backwards from a digest to the data that produced it." },
+        { "p": "The property that makes hashes useful is extreme sensitivity to change. Flipping a single bit anywhere in the input changes roughly half the output bits, in a way that cannot be predicted from the original digest. That is why a checksum detects corruption reliably: any difference at all, however small, produces a completely different value rather than a slightly different one." },
+        { "p": "The computation here uses the browser's own Web Crypto digest implementation, which is native code rather than JavaScript. That makes it fast enough to hash a large file in a second or two, and it means the implementation has been reviewed far more thoroughly than any script could be. Your text or file is read into memory in this tab and passed straight to that function." },
+        { "p": "Nothing is uploaded. For file hashing in particular this matters, because the usual way to get a checksum of a sensitive file online is to upload it, which rather defeats the purpose of checking it yourself." }
+      ]
+    },
+    {
+      "h": "Why MD5 is not offered",
+      "blocks": [
+        { "p": "MD5 is not a secure hash and has not been one for a long time. Practical collision attacks, meaning the ability to construct two different inputs with the same digest, have been demonstrated since 2004 and can now be performed in seconds on ordinary hardware. A matching MD5 digest therefore proves almost nothing about whether a file is the file you expected." },
+        { "p": "That matters most in exactly the situation where checksums are used. If an attacker can substitute a file and produce a document with the same MD5, the checksum you carefully verified has confirmed nothing. SHA-1 has the same weakness, with a full collision demonstrated in 2017; it is offered here only for checking old published checksums where no alternative exists, and it is labelled accordingly." },
+        { "p": "SHA-256 and its larger siblings have no practical collision attacks and are the current standard for checksums, signatures and integrity verification. There is no reason to prefer a shorter digest: the computation cost difference is irrelevant, and the extra characters cost nothing to paste." }
+      ]
+    },
+    {
+      "h": "Limits and things to check",
+      "blocks": [
+        { "ul": [
+          "A hash verifies integrity, not authenticity. It tells you a file matches a published value; it cannot tell you the published value itself was not tampered with.",
+          "Get the expected checksum from a different place than the file where possible, ideally over a connection you trust.",
+          "Hashing text depends on exact bytes. A trailing newline, a different line ending or a non-breaking space produces a different digest.",
+          "This page requires a secure connection, because the Web Crypto digest function is unavailable on insecure pages.",
+          "Very large files are bounded by your device's memory, since the whole file is read before hashing."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Can a hash be reversed?", "a": "No. The function discards information by design, mapping inputs of any size onto a fixed-length output, so there is no inverse to compute. What attackers do instead is guess: hash enormous numbers of candidate inputs and look for a match. That works against short or predictable inputs such as weak passwords, which is why passwords are stored with a deliberately slow function and a salt rather than a plain hash." },
+    { "q": "Which algorithm should I use?", "a": "SHA-256 unless something specifically requires another. It is the current default across software distribution, version control and certificate infrastructure. SHA-512 is not meaningfully more secure for practical purposes and is sometimes faster on 64-bit hardware. SHA-1 is only for checking old checksums." },
+    { "q": "Why does my digest not match the published one?", "a": "Usually a whitespace difference when hashing text, or the wrong algorithm. Check that you selected the same algorithm the publisher used, and if hashing text, check for a trailing newline. When verifying a download, always hash the file rather than pasting its contents as text." },
+    { "q": "Is hashing a file here safe for confidential documents?", "a": "Yes. The file is read into this tab and passed to your browser's built-in digest function, and no part of it is transmitted. That is precisely why local hashing is worth doing: uploading a confidential file to get its checksum would expose the thing you were trying to verify." },
+    { "q": "What is a collision and why does it matter?", "a": "A collision is two different inputs that produce the same digest. Every hash function has them in theory, because there are more possible inputs than outputs. What matters is whether anyone can construct one deliberately. For MD5 and SHA-1 they can, cheaply, which is why neither can be relied on to confirm that a file is the one you expected." }
+  ],
+  "related": ["password-generator", "json-formatter", "qr-code-generator", "privacy"]
+}
