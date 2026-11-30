@@ -19,94 +19,235 @@
           {
             "h": "Two ratios, not one",
             "blocks": [
-              { "p": "A debt-to-income ratio divides a monthly payment obligation by gross monthly income. Lenders calculate two of them and apply both. The front-end ratio counts only housing costs, conventionally capped at twenty-eight per cent. The back-end ratio counts housing plus every other recurring debt payment, conventionally capped at thirty-six per cent. An application has to satisfy both, so the binding constraint is whichever produces the smaller housing allowance." },
-              { "p": "The distinction matters because the two respond to completely different actions. The front-end limit depends only on your income, so nothing you do about other debts can move it. The back-end limit depends on your income minus your other obligations, so clearing a loan raises it directly. If you do not know which one is binding, you do not know which lever is worth pulling." },
-              { "formula": "front end = housing / income,  back end = (housing + other debt) / income" },
-              { "p": "Note that both use gross income, before tax. That is a convention rather than a judgement about affordability, and it is one reason the ratios feel generous: a borrower at the thirty-six per cent back-end limit may be spending well over half their take-home pay on debt, depending on where they live and how they are taxed." }
+              {
+                "p": "A debt-to-income ratio divides a monthly payment obligation by gross monthly income. Lenders calculate two of them and apply both. The front-end ratio counts only housing costs, conventionally capped at twenty-eight per cent. The back-end ratio counts housing plus every other recurring debt payment, conventionally capped at thirty-six per cent. An application has to satisfy both, so the binding constraint is whichever produces the smaller housing allowance."
+              },
+              {
+                "p": "The distinction matters because the two respond to completely different actions. The front-end limit depends only on your income, so nothing you do about other debts can move it. The back-end limit depends on your income minus your other obligations, so clearing a loan raises it directly. If you do not know which one is binding, you do not know which lever is worth pulling."
+              },
+              {
+                "formula": "front end = housing / income,  back end = (housing + other debt) / income"
+              },
+              {
+                "p": "Note that both use gross income, before tax. That is a convention rather than a judgement about affordability, and it is one reason the ratios feel generous: a borrower at the thirty-six per cent back-end limit may be spending well over half their take-home pay on debt, depending on where they live and how they are taxed."
+              }
             ]
           },
           {
             "h": "What counts and what does not",
             "blocks": [
-              { "table": {
-                "caption": "Typical treatment of common monthly items",
-                "head": ["Item", "Counted in the ratio", "Why"],
-                "rows": [
-                  ["Mortgage principal and interest", "Yes, front and back end", "The core housing obligation"],
-                  ["Property tax and building insurance", "Usually yes, front and back end", "Often escrowed with the loan payment"],
-                  ["Car loan or lease payment", "Yes, back end only", "A contractual monthly debt"],
-                  ["Student loan payment", "Yes, back end only", "Even when deferred, an assumed payment is often used"],
-                  ["Credit card minimum due", "Yes, back end only", "The minimum, not the full balance"],
-                  ["Current rent", "No", "It ends when the purchase completes"],
-                  ["Utilities, food, childcare, transport", "No", "Not debt obligations, however large"],
-                  ["Insurance premiums other than buildings", "No", "Not debt obligations"]
-                ]
-              } },
-              { "p": "Two entries on that list surprise people regularly. Rent is excluded, which feels wrong to anyone currently paying a lot of it, but the logic is sound: the lender is assessing your position after the purchase, and after the purchase the rent is gone. Including it would double-count housing." },
-              { "p": "The other is that credit cards contribute their minimum payment rather than their balance. A card carrying a large balance at a two per cent minimum adds surprisingly little to the ratio, which means the ratios can understate the real pressure on a household. That is a weakness of the measure, not a loophole worth exploiting." }
+              {
+                "table": {
+                  "caption": "Typical treatment of common monthly items",
+                  "head": [
+                    "Item",
+                    "Counted in the ratio",
+                    "Why"
+                  ],
+                  "rows": [
+                    [
+                      "Mortgage principal and interest",
+                      "Yes, front and back end",
+                      "The core housing obligation"
+                    ],
+                    [
+                      "Property tax and building insurance",
+                      "Usually yes, front and back end",
+                      "Often escrowed with the loan payment"
+                    ],
+                    [
+                      "Car loan or lease payment",
+                      "Yes, back end only",
+                      "A contractual monthly debt"
+                    ],
+                    [
+                      "Student loan payment",
+                      "Yes, back end only",
+                      "Even when deferred, an assumed payment is often used"
+                    ],
+                    [
+                      "Credit card minimum due",
+                      "Yes, back end only",
+                      "The minimum, not the full balance"
+                    ],
+                    [
+                      "Current rent",
+                      "No",
+                      "It ends when the purchase completes"
+                    ],
+                    [
+                      "Utilities, food, childcare, transport",
+                      "No",
+                      "Not debt obligations, however large"
+                    ],
+                    [
+                      "Insurance premiums other than buildings",
+                      "No",
+                      "Not debt obligations"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Two entries on that list surprise people regularly. Rent is excluded, which feels wrong to anyone currently paying a lot of it, but the logic is sound: the lender is assessing your position after the purchase, and after the purchase the rent is gone. Including it would double-count housing."
+              },
+              {
+                "p": "The other is that credit cards contribute their minimum payment rather than their balance. A card carrying a large balance at a two per cent minimum adds surprisingly little to the ratio, which means the ratios can understate the real pressure on a household. That is a weakness of the measure, not a loophole worth exploiting."
+              },
+              {
+                "p": "Self-employed income is the other place the ratio gets slippery. Lenders generally want two years of filed accounts and will use an average, sometimes after adding back certain deductions and sometimes not. A good year followed by a weaker one can therefore produce a figure well below what you currently earn, and a business that reinvests heavily can look poorer on paper than it feels in practice. If this applies to you, the number a lender arrives at is worth establishing early rather than discovering at application."
+              }
             ]
           },
           {
             "h": "Which lever is worth more",
             "blocks": [
-              { "p": "The two examples below come from the engine behind the [affordability calculator](/mortgage-affordability-calculator/). Both describe a household earning 84,000 a year with 60,000 of deposit, looking at a thirty year loan at six and a half per cent. The only difference is 400 a month of other debt." },
-              { "example": {
-                "key": "q1-dti-debt",
-                "engine": "affordability",
-                "input": { "annualIncome": 84000, "monthlyDebts": 400, "downPayment": 60000, "annualRate": 6.5, "months": 360 },
-                "caption": "With 400 a month of other debt payments",
-                "show": [
-                  ["Monthly housing budget", "monthlyBudget", "money"],
-                  ["Loan supported", "maxLoan", "money"],
-                  ["Purchase price", "maxHomePrice", "money"],
-                  ["Binding limit", "limitedBy", "text"]
-                ]
-              } },
-              { "example": {
-                "key": "q1-dti-clear",
-                "engine": "affordability",
-                "input": { "annualIncome": 84000, "monthlyDebts": 0, "downPayment": 60000, "annualRate": 6.5, "months": 360 },
-                "caption": "With those debts cleared",
-                "show": [
-                  ["Monthly housing budget", "monthlyBudget", "money"],
-                  ["Loan supported", "maxLoan", "money"],
-                  ["Purchase price", "maxHomePrice", "money"],
-                  ["Binding limit", "limitedBy", "text"]
-                ]
-              } },
-              { "p": "Clearing 400 a month of payments moves the purchase price by tens of thousands, because the monthly allowance is multiplied by the present value factor of a thirty year loan. Saving the same 400 a month as additional deposit for a year would add 4,800 to the price and nothing else. The two actions are nowhere near equivalent, and the ratio arithmetic is why." },
-              { "p": "The binding limit field tells you when that logic stops applying. Once the other debts are gone the front-end rule takes over and the budget settles at a flat twenty-eight per cent of income. From that point further debt reduction changes nothing, and deposit becomes the only remaining lever." }
+              {
+                "p": "The two examples below come from the engine behind the [affordability calculator](/mortgage-affordability-calculator/). Both describe a household earning 84,000 a year with 60,000 of deposit, looking at a thirty year loan at six and a half per cent. They differ in one input: 400 a month of other debt."
+              },
+              {
+                "example": {
+                  "key": "q1-dti-debt",
+                  "engine": "affordability",
+                  "input": {
+                    "annualIncome": 84000,
+                    "monthlyDebts": 400,
+                    "downPayment": 60000,
+                    "annualRate": 6.5,
+                    "months": 360
+                  },
+                  "caption": "With 400 a month of other debt payments",
+                  "show": [
+                    [
+                      "Monthly housing budget",
+                      "monthlyBudget",
+                      "money"
+                    ],
+                    [
+                      "Loan supported",
+                      "maxLoan",
+                      "money"
+                    ],
+                    [
+                      "Purchase price",
+                      "maxHomePrice",
+                      "money"
+                    ],
+                    [
+                      "Binding limit",
+                      "limitedBy",
+                      "text"
+                    ]
+                  ]
+                }
+              },
+              {
+                "example": {
+                  "key": "q1-dti-clear",
+                  "engine": "affordability",
+                  "input": {
+                    "annualIncome": 84000,
+                    "monthlyDebts": 0,
+                    "downPayment": 60000,
+                    "annualRate": 6.5,
+                    "months": 360
+                  },
+                  "caption": "With those debts cleared",
+                  "show": [
+                    [
+                      "Monthly housing budget",
+                      "monthlyBudget",
+                      "money"
+                    ],
+                    [
+                      "Loan supported",
+                      "maxLoan",
+                      "money"
+                    ],
+                    [
+                      "Purchase price",
+                      "maxHomePrice",
+                      "money"
+                    ],
+                    [
+                      "Binding limit",
+                      "limitedBy",
+                      "text"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Clearing 400 a month of payments moves the purchase price by tens of thousands, because the monthly allowance is multiplied by the present value factor of a thirty year loan. Saving the same 400 a month as additional deposit for a year would add 4,800 to the price and nothing else. The two actions are nowhere near equivalent, and the ratio arithmetic is why."
+              },
+              {
+                "p": "The binding limit field tells you when that logic stops applying. Once the other debts are gone the front-end rule takes over and the budget settles at a flat twenty-eight per cent of income. From that point further debt reduction changes nothing, and deposit becomes the single remaining lever."
+              },
+              {
+                "p": "There is a sequencing point buried in all this. Because clearing debt moves the back-end allowance and saving deposit does not, the order in which you do things changes what you can buy. A household with both a car loan and a growing deposit usually gets further by directing spare cash at the loan first, until the front-end rule becomes the binding one, and only then switching to deposit. The affordability calculator reports which limit binds precisely so that this switch point is visible rather than guessed at."
+              }
             ]
           },
           {
             "h": "Where the conventions break down",
             "blocks": [
-              { "ul": [
-                "The 28 and 36 figures are not rules. Government-backed and specialist programmes routinely allow higher back-end ratios, sometimes well above forty-five per cent, with compensating factors such as reserves or a strong credit history.",
-                "Lenders treat variable income differently. Bonus, commission and self-employed profit are often averaged over two years, and some lenders discount them.",
-                "Gross income ignores tax, so the same ratio means very different things in a high-tax and a low-tax jurisdiction.",
-                "A deferred student loan may still contribute an assumed payment, calculated as a percentage of the balance, which can be larger than the real payment.",
-                "Nothing in the ratio accounts for childcare, medical costs or job security, which are often the real constraints on what a household can carry."
-              ] },
-              { "p": "The last point deserves emphasis because it is where the measure is most often misused. A ratio is an underwriting filter designed to keep default rates acceptable across a portfolio. It is not a budget, and passing it is not evidence that a payment is comfortable. Plenty of borrowers who qualify at the maximum would be better served by stopping well short of it." }
+              {
+                "ul": [
+                  "The 28 and 36 figures are not rules. Government-backed and specialist programmes routinely allow higher back-end ratios, sometimes well above forty-five per cent, with compensating factors such as reserves or a strong credit history.",
+                  "Lenders treat variable income differently. Bonus, commission and self-employed profit are often averaged over two years, and some lenders discount them.",
+                  "Gross income ignores tax, so the same ratio means very different things in a high-tax and a low-tax jurisdiction.",
+                  "A deferred student loan may still contribute an assumed payment, calculated as a percentage of the balance, which can be larger than the real payment.",
+                  "Nothing in the ratio accounts for childcare, medical costs or job security, which are often the real constraints on what a household can carry."
+                ]
+              },
+              {
+                "p": "The last point deserves emphasis because it is where the measure is most often misused. A ratio is an underwriting filter designed to keep default rates acceptable across a portfolio. It is not a budget, and passing it is not evidence that a payment is comfortable. Plenty of borrowers who qualify at the maximum would be better served by stopping well short of it."
+              },
+              {
+                "p": "It is also worth knowing that the ratio is calculated on the payment, not the debt. Refinancing a car loan over a longer term lowers the monthly payment and therefore improves the back-end ratio, while increasing the total interest paid. That is a real way to qualify for more housing and a poor way to be better off, and it is the kind of trade a ratio-based test cannot see."
+              }
             ]
           },
           {
             "h": "The limits of this article",
             "blocks": [
-              { "p": "The figures above use one set of conventional limits and a single illustrative rate. Individual lenders set their own ceilings, count income differently, and may include or exclude particular obligations in ways this description does not capture. No rate here is a market rate, and the examples exist to show the shape of the arithmetic rather than to describe any product." },
-              { "p": "Nothing in this article is advice about whether to borrow or how much. If you are close to a limit, the practical next step is a pre-qualification with an actual lender, which applies their rules to your actual file rather than a convention to an estimate." }
+              {
+                "p": "The figures above use one set of conventional limits and a single illustrative rate. Individual lenders set their own ceilings, count income differently, and may include or exclude particular obligations in ways this description does not capture. No rate here is a market rate, and the examples exist to show the shape of the arithmetic rather than to describe any product."
+              },
+              {
+                "p": "Nothing in this article is advice about whether to borrow or how much. If you are close to a limit, the practical next step is a pre-qualification with an actual lender, which applies their rules to your actual file rather than a convention to an estimate."
+              }
             ]
           }
         ],
         "faq": [
-          { "q": "Which ratio should I worry about?", "a": "Whichever is binding, and the affordability calculator reports that directly. If the back-end rule binds, other debt is holding your budget down and clearing it is the strongest available move. If the front-end rule binds, your budget is already at the income cap and only a higher income, a lower rate or a larger deposit changes the answer." },
-          { "q": "Does paying off a card raise my budget immediately?", "a": "It raises the back-end allowance as soon as the payment obligation is gone, which usually means after the account is closed or shows a zero balance on a statement. Lenders look at reported obligations, so timing matters: clearing a balance a week before an application may not yet be reflected in what they see." },
-          { "q": "Why is rent excluded?", "a": "Because the lender is assessing your finances after the purchase, and after the purchase you are no longer paying rent. Counting it would charge you twice for housing. It does mean the ratios say nothing about whether the new payment is higher or lower than what you pay now, which is the comparison most buyers actually care about." },
-          { "q": "Can I qualify above 36 per cent?", "a": "Frequently, yes. The conventional pair is a conservative starting point, and many programmes permit considerably higher back-end ratios where other factors are strong. The flip side is that a higher ratio leaves less room to absorb a rate rise, a repair or a period of lower income." },
-          { "q": "Do lenders use gross or net income?", "a": "Gross, before tax, almost universally. That is why a ratio can look moderate while consuming a large share of take-home pay. If you want a sanity check, recompute the same payment against your actual net income and judge the result on that basis instead." }
+          {
+            "q": "Which ratio should I worry about?",
+            "a": "Whichever is binding, and the affordability calculator reports that directly. If the back-end rule binds, other debt is holding your budget down and clearing it is the strongest available move. If the front-end rule binds, your budget is already at the income cap and only a higher income, a lower rate or a larger deposit changes the answer."
+          },
+          {
+            "q": "Does paying off a card raise my budget immediately?",
+            "a": "It raises the back-end allowance as soon as the payment obligation is gone, which usually means after the account is closed or shows a zero balance on a statement. Lenders look at reported obligations, so timing matters: clearing a balance a week before an application may not yet be reflected in what they see."
+          },
+          {
+            "q": "Why is rent excluded?",
+            "a": "Because the lender is assessing your finances after the purchase, and after the purchase you are no longer paying rent. Counting it would charge you twice for housing. It does mean the ratios say nothing about whether the new payment is higher or lower than what you pay now, which is the comparison most buyers actually care about."
+          },
+          {
+            "q": "Can I qualify above 36 per cent?",
+            "a": "Frequently, yes. The conventional pair is a conservative starting point, and many programmes permit considerably higher back-end ratios where other factors are strong. The flip side is that a higher ratio leaves less room to absorb a rate rise, a repair or a period of lower income."
+          },
+          {
+            "q": "Do lenders use gross or net income?",
+            "a": "Gross, before tax, almost universally. That is why a ratio can look moderate while consuming a large share of take-home pay. If you want a sanity check, recompute the same payment against your actual net income and judge the result on that basis instead."
+          }
         ],
-        "related": ["mortgage-affordability-calculator", "credit-card-payoff-calculator", "how-emi-is-calculated", "home-loan-emi-calculator"]
+        "related": [
+          "mortgage-affordability-calculator",
+          "credit-card-payoff-calculator",
+          "how-emi-is-calculated",
+          "home-loan-emi-calculator"
+        ]
       }
     },
     {
@@ -127,80 +268,176 @@
           {
             "h": "What the original work actually said",
             "blocks": [
-              { "p": "The figure comes from work in the 1990s asking a narrow question: given historical United States market returns, what constant inflation-adjusted withdrawal rate could a portfolio of stocks and bonds have sustained for thirty years without running out, starting in any year on record? The answer, for the worst starting years in that record, was close to four per cent of the initial balance." },
-              { "p": "Every part of that sentence is a condition. It was United States data, which was among the strongest equity markets of the twentieth century. It was thirty years, not forty or fifty. It assumed a particular stock and bond mix, rebalanced annually. It assumed withdrawals rising with inflation regardless of how the portfolio performed. And it assumed no fees at all." },
-              { "p": "What it established was a historical lower bound under those conditions, which is a genuinely useful thing to know. What it did not establish is a safe rate for a different market, a longer retirement, a different asset mix or a portfolio paying a one per cent annual management charge. The gap between the finding and the way the finding is quoted is the entire subject of this article." }
+              {
+                "p": "The figure comes from work in the 1990s asking a narrow question: given historical United States market returns, what constant inflation-adjusted withdrawal rate could a portfolio of stocks and bonds have sustained for thirty years without running out, starting in any year on record? The answer, for the worst starting years in that record, was close to four per cent of the initial balance."
+              },
+              {
+                "p": "Every part of that sentence is a condition. It was United States data, which was among the strongest equity markets of the twentieth century. It was thirty years, not forty or fifty. It assumed a particular stock and bond mix, rebalanced annually. It assumed withdrawals rising with inflation regardless of how the portfolio performed. And it assumed no fees at all."
+              },
+              {
+                "p": "What it established was a historical lower bound under those conditions, which is a genuinely useful thing to know. What it did not establish is a safe rate for a different market, a longer retirement, a different asset mix or a portfolio paying a one per cent annual management charge. The gap between the finding and the way the finding is quoted is the entire subject of this article."
+              }
             ]
           },
           {
             "h": "What one percentage point does to the target",
             "blocks": [
-              { "p": "The withdrawal rate enters the planning arithmetic as a reciprocal, which is why it dominates everything else. At four per cent each unit of annual spending needs twenty-five units of capital; at three per cent it needs thirty-three. The examples below come from the engine behind the [retirement calculator](/retirement-savings-calculator/), with identical spending, savings and contributions in both." },
-              { "formula": "target = annual spending / withdrawal rate" },
-              { "example": {
-                "key": "q2-ret-4",
-                "engine": "retirement",
-                "input": { "annualSpending": 45000, "withdrawalRate": 4, "currentSavings": 150000, "monthlySaving": 900, "annualReturn": 5, "years": 22 },
-                "caption": "At a 4 per cent withdrawal rate",
-                "show": [
-                  ["Target pot", "target", "money"],
-                  ["Projected pot", "projected", "money"],
-                  ["Shortfall", "gap", "money"],
-                  ["Extra monthly saving needed", "extraMonthlyNeeded", "money"]
-                ]
-              } },
-              { "example": {
-                "key": "q2-ret-3",
-                "engine": "retirement",
-                "input": { "annualSpending": 45000, "withdrawalRate": 3, "currentSavings": 150000, "monthlySaving": 900, "annualReturn": 5, "years": 22 },
-                "caption": "At a 3 per cent withdrawal rate, everything else unchanged",
-                "show": [
-                  ["Target pot", "target", "money"],
-                  ["Shortfall", "gap", "money"],
-                  ["Extra monthly saving needed", "extraMonthlyNeeded", "money"],
-                  ["Total monthly saving needed", "requiredMonthlyTotal", "money"]
-                ]
-              } },
-              { "p": "The target rises by a third and the required monthly saving rises by considerably more, because the extra has to be accumulated over a fixed period. No plausible disagreement about expected returns moves the answer as much as this one assumption, which is why it deserves to be argued about first rather than accepted as a default." }
+              {
+                "p": "The withdrawal rate enters the planning arithmetic as a reciprocal, which is why it dominates everything else. At four per cent each unit of annual spending needs twenty-five units of capital; at three per cent it needs thirty-three. The examples below come from the engine behind the [retirement calculator](/retirement-savings-calculator/), with identical spending, savings and contributions in both."
+              },
+              {
+                "formula": "target = annual spending / withdrawal rate"
+              },
+              {
+                "example": {
+                  "key": "q2-ret-4",
+                  "engine": "retirement",
+                  "input": {
+                    "annualSpending": 45000,
+                    "withdrawalRate": 4,
+                    "currentSavings": 150000,
+                    "monthlySaving": 900,
+                    "annualReturn": 5,
+                    "years": 22
+                  },
+                  "caption": "At a 4 per cent withdrawal rate",
+                  "show": [
+                    [
+                      "Target pot",
+                      "target",
+                      "money"
+                    ],
+                    [
+                      "Projected pot",
+                      "projected",
+                      "money"
+                    ],
+                    [
+                      "Shortfall",
+                      "gap",
+                      "money"
+                    ],
+                    [
+                      "Extra monthly saving needed",
+                      "extraMonthlyNeeded",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "example": {
+                  "key": "q2-ret-3",
+                  "engine": "retirement",
+                  "input": {
+                    "annualSpending": 45000,
+                    "withdrawalRate": 3,
+                    "currentSavings": 150000,
+                    "monthlySaving": 900,
+                    "annualReturn": 5,
+                    "years": 22
+                  },
+                  "caption": "At a 3 per cent withdrawal rate, everything else unchanged",
+                  "show": [
+                    [
+                      "Target pot",
+                      "target",
+                      "money"
+                    ],
+                    [
+                      "Shortfall",
+                      "gap",
+                      "money"
+                    ],
+                    [
+                      "Extra monthly saving needed",
+                      "extraMonthlyNeeded",
+                      "money"
+                    ],
+                    [
+                      "Total monthly saving needed",
+                      "requiredMonthlyTotal",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "The target rises by a third and the required monthly saving rises by considerably more, because the extra has to be accumulated over a fixed period. No plausible disagreement about expected returns moves the answer as much as this one assumption, which is why it deserves to be argued about first rather than accepted as a default."
+              }
             ]
           },
           {
             "h": "The arguments for a lower figure",
             "blocks": [
-              { "ul": [
-                "Fees. The original work assumed none. A portfolio carrying one per cent in fund and platform charges has materially less to draw on, and the effect compounds across a long retirement.",
-                "Longer retirements. Someone retiring at fifty-five may need the portfolio to last forty-five years rather than thirty, and the sustainable rate falls as the horizon lengthens.",
-                "Other markets. The United States record is unusually favourable. Studies using a broader set of countries generally find lower sustainable rates.",
-                "Starting valuations. Withdrawal rates that worked from a low market have more room than the same rate started from a high one, and valuations at the moment you retire are not something you choose.",
-                "Sequence risk. A severe fall in the first few years of drawdown is the scenario that breaks a plan, because withdrawals are taken from a shrunken balance and the recovery has less capital to work on."
-              ] }
+              {
+                "ul": [
+                  "Fees. The original work assumed none. A portfolio carrying one per cent in fund and platform charges has materially less to draw on, and the effect compounds across a long retirement.",
+                  "Longer retirements. Someone retiring at fifty-five may need the portfolio to last forty-five years rather than thirty, and the sustainable rate falls as the horizon lengthens.",
+                  "Other markets. The United States record is unusually favourable. Studies using a broader set of countries generally find lower sustainable rates.",
+                  "Starting valuations. Withdrawal rates that worked from a low market have more room than the same rate started from a high one, and valuations at the moment you retire are not something you choose.",
+                  "Sequence risk. A severe fall in the first few years of drawdown is the scenario that breaks a plan, because withdrawals are taken from a shrunken balance and the recovery has less capital to work on."
+                ]
+              }
             ]
           },
           {
             "h": "The arguments for not panicking",
             "blocks": [
-              { "p": "The rule's harshest critics and its defenders are often arguing about different things. The four per cent finding describes a fixed, inflation-adjusted withdrawal maintained mechanically for thirty years regardless of circumstances. Almost nobody retires and then behaves that way. Real retirees notice a bad year and spend less, defer a large purchase, or take some part-time work." },
-              { "p": "That flexibility is worth a great deal and none of it appears in the model. Studies that allow even modest spending adjustments in poor years find that sustainable rates rise appreciably, because the mechanism that breaks a fixed-withdrawal plan is precisely the refusal to adjust." },
-              { "p": "Spending also tends not to be flat in practice. Many retirees spend more in the early active years, less in the middle, and more again at the end if care is needed. A model assuming constant real spending for thirty years is not describing a typical retirement either." },
-              { "p": "The honest conclusion is that the figure is a reasonable planning anchor and a poor operating instruction. Use it to size a target while you are accumulating, where precision is impossible anyway and a round number is fine. Do not use it as a withdrawal policy on the day you retire, where the right answer depends on your actual portfolio, your actual horizon and your willingness to adjust." }
+              {
+                "p": "The rule's harshest critics and its defenders are often arguing about different things. The four per cent finding describes a fixed, inflation-adjusted withdrawal maintained mechanically for thirty years regardless of circumstances. Almost nobody retires and then behaves that way. Real retirees notice a bad year and spend less, defer a large purchase, or take some part-time work."
+              },
+              {
+                "p": "That flexibility is worth a great deal and none of it appears in the model. Studies that allow even modest spending adjustments in poor years find that sustainable rates rise appreciably, because the mechanism that breaks a fixed-withdrawal plan is precisely the refusal to adjust."
+              },
+              {
+                "p": "Spending also tends not to be flat in practice. Many retirees spend more in the early active years, less in the middle, and more again at the end if care is needed. A model assuming constant real spending for thirty years is not describing a typical retirement either."
+              },
+              {
+                "p": "The honest conclusion is that the figure is a reasonable planning anchor and a poor operating instruction. Use it to size a target while you are accumulating, where precision is impossible anyway and a round number is fine. Do not use it as a withdrawal policy on the day you retire, where the right answer depends on your actual portfolio, your actual horizon and your willingness to adjust."
+              }
             ]
           },
           {
             "h": "The limits of this article",
             "blocks": [
-              { "p": "The projections above assume a constant real return and uninterrupted contributions, neither of which happens. They also ignore tax entirely, which matters considerably in drawdown, since the gross amount a portfolio must produce is larger than the spending it funds. State and workplace pensions are absent unless you net them off the spending figure yourself." },
-              { "p": "Nothing here is retirement advice. The choice of withdrawal rate is one of the few financial decisions where the difference between a reasonable and an unreasonable assumption is measured in years of working life, and it is worth discussing with someone who can see your whole position rather than settling it from a web page." }
+              {
+                "p": "The projections above assume a constant real return and uninterrupted contributions, neither of which happens. They also ignore tax entirely, which matters considerably in drawdown, since the gross amount a portfolio must produce is larger than the spending it funds. State and workplace pensions are absent unless you net them off the spending figure yourself."
+              },
+              {
+                "p": "Nothing here is retirement advice. The choice of withdrawal rate is one of the few financial decisions where the difference between a reasonable and an unreasonable assumption is measured in years of working life, and it is worth discussing with someone who can see your whole position rather than settling it from a web page."
+              }
             ]
           }
         ],
         "faq": [
-          { "q": "Is four per cent safe?", "a": "It was the historical floor for a specific thirty year test on United States data with no fees. Whether it is safe for you depends on your horizon, your costs, your asset mix and your willingness to adjust spending in bad years. Treating it as a sizing anchor is reasonable; treating it as a guarantee is not what the original work claimed." },
-          { "q": "Should I use three per cent instead?", "a": "A lower rate buys margin and costs working years, and the examples above show how steep that trade-off is. Many planners now use something between three and three and a half for long retirements with real-world fees. The defensible approach is to pick a figure you can justify and see whether the plan still works a half point either side." },
-          { "q": "What is sequence risk?", "a": "The risk that poor returns arrive early in drawdown, when the portfolio is at its largest and withdrawals are being taken from a falling balance. The same set of annual returns in a different order can leave a portfolio intact or exhausted, which is why the average return alone does not describe the risk." },
-          { "q": "Does the rule apply outside the United States?", "a": "Less favourably. Research using data from a wider set of countries generally finds lower sustainable withdrawal rates, because the United States equity record over the twentieth century was exceptional rather than typical. Anyone planning on a globally diversified portfolio should treat four per cent as the optimistic end." },
-          { "q": "How does flexibility change the answer?", "a": "Substantially. Models that allow retirees to reduce withdrawals in poor years, rather than mechanically raising them with inflation, find considerably higher sustainable rates. Since almost everyone would adjust in practice, the fixed-withdrawal assumption is the most pessimistic part of the original test." }
+          {
+            "q": "Is four per cent safe?",
+            "a": "It was the historical floor for a specific thirty year test on United States data with no fees. Whether it is safe for you depends on your horizon, your costs, your asset mix and your willingness to adjust spending in bad years. Treating it as a sizing anchor is reasonable; treating it as a guarantee is not what the original work claimed."
+          },
+          {
+            "q": "Should I use three per cent instead?",
+            "a": "A lower rate buys margin and costs working years, and the examples above show how steep that trade-off is. Many planners now use something between three and three and a half for long retirements with real-world fees. The defensible approach is to pick a figure you can justify and see whether the plan still works a half point either side."
+          },
+          {
+            "q": "What is sequence risk?",
+            "a": "The risk that poor returns arrive early in drawdown, when the portfolio is at its largest and withdrawals are being taken from a falling balance. The same set of annual returns in a different order can leave a portfolio intact or exhausted, which is why the average return alone does not describe the risk."
+          },
+          {
+            "q": "Does the rule apply outside the United States?",
+            "a": "Less favourably. Research using data from a wider set of countries generally finds lower sustainable withdrawal rates, because the United States equity record over the twentieth century was exceptional rather than typical. Anyone planning on a globally diversified portfolio should treat four per cent as the optimistic end."
+          },
+          {
+            "q": "How does flexibility change the answer?",
+            "a": "Substantially. Models that allow retirees to reduce withdrawals in poor years, rather than mechanically raising them with inflation, find considerably higher sustainable rates. Since almost everyone would adjust in practice, the fixed-withdrawal assumption is the most pessimistic part of the original test."
+          }
         ],
-        "related": ["retirement-savings-calculator", "compound-interest-calculator", "sip-vs-lump-sum", "sip-calculator"]
+        "related": [
+          "retirement-savings-calculator",
+          "compound-interest-calculator",
+          "sip-vs-lump-sum",
+          "sip-calculator"
+        ]
       }
     },
     {
@@ -221,79 +458,163 @@
           {
             "h": "Three different numbers",
             "blocks": [
-              { "p": "Loan paperwork routinely carries three figures that all look like interest rates and are not interchangeable. The nominal annual rate is the headline: it sets the monthly rate used to calculate interest, conventionally by dividing by twelve. The effective annual rate accounts for the fact that monthly compounding makes a year cost slightly more than the nominal figure suggests. The annual percentage rate folds fees into the calculation and expresses the whole cost as a single yearly rate." },
-              { "formula": "monthly rate = nominal / 12,  effective = (1 + nominal/12)^12 - 1" },
-              { "p": "At six per cent nominal, the effective annual rate is about 6.17 per cent. That gap is the compounding, and it exists even with no fees at all. It is the reason a savings account advertises an effective rate while a loan advertises a nominal one: each side quotes the number that flatters it." },
-              { "p": "The APR goes further by adding costs that are not interest: arrangement fees, origination points, mandatory insurance, and sometimes broker charges. It then asks what single rate, applied to the amount you actually received, would produce the payments you actually make. A loan with a low nominal rate and a large fee can carry a higher APR than a loan with a higher rate and no fee." }
+              {
+                "p": "Loan paperwork routinely carries three figures that all look like interest rates and are not interchangeable. The nominal annual rate is the headline: it sets the monthly rate used to calculate interest, conventionally by dividing by twelve. The effective annual rate accounts for the fact that monthly compounding makes a year cost slightly more than the nominal figure suggests. The annual percentage rate folds fees into the calculation and expresses the whole cost as a single yearly rate."
+              },
+              {
+                "formula": "monthly rate = nominal / 12,  effective = (1 + nominal/12)^12 - 1"
+              },
+              {
+                "p": "At six per cent nominal, the effective annual rate is about 6.17 per cent. That gap is the compounding, and it exists even with no fees at all. It is the reason a savings account advertises an effective rate while a loan advertises a nominal one: each side quotes the number that flatters it."
+              },
+              {
+                "p": "The APR goes further by adding costs that are not interest: arrangement fees, origination points, mandatory insurance, and sometimes broker charges. It then asks what single rate, applied to the amount you actually received, would produce the payments you actually make. A loan with a low nominal rate and a large fee can carry a higher APR than a loan with a higher rate and no fee."
+              }
             ]
           },
           {
             "h": "Why a fee raises the rate",
             "blocks": [
-              { "p": "The mechanism is easier to see than to describe. Suppose you borrow 200,000 at six per cent over thirty years, and the lender charges a 4,000 fee deducted at the start. You sign for 200,000 and the payments are calculated on 200,000, but only 196,000 reaches you. You are paying the payment stream of a 200,000 loan while having received 196,000, so the true cost of the money is higher than six per cent." },
-              { "p": "The examples below use the engine behind the [EMI calculator](/home-loan-emi-calculator/) to show the two loans an APR comparison is meant to distinguish. The first has a lower rate; the second has a higher rate and no fee." },
-              { "example": {
-                "key": "q3-apr-lowrate",
-                "engine": "emi",
-                "input": { "principal": 200000, "annualRate": 6, "months": 360 },
-                "caption": "200,000 at 6 per cent, with a 4,000 fee taken from the advance",
-                "show": [
-                  ["Monthly instalment", "payment", "money"],
-                  ["Total interest", "totalInterest", "money"],
-                  ["Total repaid", "totalPaid", "money"]
-                ]
-              } },
-              { "example": {
-                "key": "q3-apr-nofee",
-                "engine": "emi",
-                "input": { "principal": 200000, "annualRate": 6.35, "months": 360 },
-                "caption": "200,000 at 6.35 per cent with no fee",
-                "show": [
-                  ["Monthly instalment", "payment", "money"],
-                  ["Total interest", "totalInterest", "money"],
-                  ["Total repaid", "totalPaid", "money"]
-                ]
-              } },
-              { "p": "The second loan has the higher payment and the higher total, so on the nominal rate the first looks better. Once the 4,000 fee is treated as part of the cost of the first loan rather than as a separate expense, the gap narrows sharply and the ranking depends on how long you keep the loan. That is exactly the comparison an APR is designed to make, and exactly the comparison a rate alone cannot." }
+              {
+                "p": "The mechanism is easier to see than to describe. Suppose you borrow 200,000 at six per cent over thirty years, and the lender charges a 4,000 fee deducted at the start. You sign for 200,000 and the payments are calculated on 200,000, but only 196,000 reaches you. You are paying the payment stream of a 200,000 loan while having received 196,000, so the true cost of the money is higher than six per cent."
+              },
+              {
+                "p": "The examples below use the engine behind the [EMI calculator](/home-loan-emi-calculator/) to show the two loans an APR comparison is meant to distinguish. The first has a lower rate; the second has a higher rate and no fee."
+              },
+              {
+                "example": {
+                  "key": "q3-apr-lowrate",
+                  "engine": "emi",
+                  "input": {
+                    "principal": 200000,
+                    "annualRate": 6,
+                    "months": 360
+                  },
+                  "caption": "200,000 at 6 per cent, with a 4,000 fee taken from the advance",
+                  "show": [
+                    [
+                      "Monthly instalment",
+                      "payment",
+                      "money"
+                    ],
+                    [
+                      "Total interest",
+                      "totalInterest",
+                      "money"
+                    ],
+                    [
+                      "Total repaid",
+                      "totalPaid",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "example": {
+                  "key": "q3-apr-nofee",
+                  "engine": "emi",
+                  "input": {
+                    "principal": 200000,
+                    "annualRate": 6.35,
+                    "months": 360
+                  },
+                  "caption": "200,000 at 6.35 per cent with no fee",
+                  "show": [
+                    [
+                      "Monthly instalment",
+                      "payment",
+                      "money"
+                    ],
+                    [
+                      "Total interest",
+                      "totalInterest",
+                      "money"
+                    ],
+                    [
+                      "Total repaid",
+                      "totalPaid",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "The second loan has the higher payment and the higher total, so on the nominal rate the first looks better. Once the 4,000 fee is treated as part of the cost of the first loan rather than as a separate expense, the gap narrows sharply and the ranking depends on how long you keep the loan. That is exactly the comparison an APR is designed to make, and exactly the comparison a rate alone cannot."
+              }
             ]
           },
           {
             "h": "When APR misleads",
             "blocks": [
-              { "ul": [
-                "It assumes you keep the loan for the full term. Fees are spread across thirty years in the calculation, so a loan sold in year four was far more expensive than its APR implied.",
-                "What counts as a fee varies by jurisdiction and sometimes by lender, so two APRs are only comparable if the same items went into both.",
-                "On a variable rate loan the APR has to assume something about future rates, and that assumption is frequently just the current rate held constant.",
-                "On credit cards the APR usually excludes annual fees and says nothing about how interest is charged, including whether there is a grace period on purchases.",
-                "A very short loan has an APR that looks absurd, because annualising a fee charged over a few weeks produces a large number that is accurate and almost useless for comparison."
-              ] },
-              { "p": "The first point is the one that changes decisions. If you expect to move or refinance within five years, paying a fee to secure a lower rate is a bad trade even when the APR says otherwise, because you will absorb the whole fee and collect only a fraction of the rate saving. The right comparison in that case is total cost over your actual expected horizon, not over the contractual term." }
+              {
+                "ul": [
+                  "It assumes you keep the loan for the full term. Fees are spread across thirty years in the calculation, so a loan sold in year four was far more expensive than its APR implied.",
+                  "What counts as a fee varies by jurisdiction and sometimes by lender, so two APRs are only comparable if the same items went into both.",
+                  "On a variable rate loan the APR has to assume something about future rates, and that assumption is frequently just the current rate held constant.",
+                  "On credit cards the APR usually excludes annual fees and says nothing about how interest is charged, including whether there is a grace period on purchases.",
+                  "A very short loan has an APR that looks absurd, because annualising a fee charged over a few weeks produces a large number that is accurate and almost useless for comparison."
+                ]
+              },
+              {
+                "p": "The first point is the one that changes decisions. If you expect to move or refinance within five years, paying a fee to secure a lower rate is a bad trade even when the APR says otherwise, because you will absorb the whole fee and collect only a fraction of the rate saving. The right comparison in that case is total cost over your actual expected horizon, not over the contractual term."
+              }
             ]
           },
           {
             "h": "How to compare two offers properly",
             "blocks": [
-              { "p": "Start by writing down how long you realistically expect to hold the loan. For a mortgage that is usually shorter than the term; the common experience is to move or refinance well before the end. For a car loan it is often the full term, because there is less reason to refinance." },
-              { "p": "Then compute total cash out over that horizon for each offer: all fees, plus the payments you would make, plus any remaining balance at the end. The offer with the lower total wins over your horizon, which is the only horizon that matters. The APR answers the same question over the contractual term, so the two agree when you keep the loan and diverge when you do not." },
-              { "p": "Finally, check what is not in either number. Early settlement charges, the cost of mandatory insurance you would not otherwise buy, and the practical difficulty of dealing with a particular lender are all real costs that no single rate captures. A slightly higher APR from a lender who will actually complete on time can be the cheaper option." }
+              {
+                "p": "Start by writing down how long you realistically expect to hold the loan. For a mortgage that is usually shorter than the term; the common experience is to move or refinance well before the end. For a car loan it is often the full term, because there is less reason to refinance."
+              },
+              {
+                "p": "Then compute total cash out over that horizon for each offer: all fees, plus the payments you would make, plus any remaining balance at the end. The offer with the lower total wins over your horizon, which is the horizon that matters. The APR answers the same question over the contractual term, so the two agree when you keep the loan and diverge when you do not."
+              },
+              {
+                "p": "Finally, check what is not in either number. Early settlement charges, the cost of mandatory insurance you would not otherwise buy, and the practical difficulty of dealing with a particular lender are all real costs that no single rate captures. A slightly higher APR from a lender who will actually complete on time can be the cheaper option."
+              }
             ]
           },
           {
             "h": "The limits of this article",
             "blocks": [
-              { "p": "The calculators on this site work with a nominal rate and no fees, which is why this distinction is worth stating explicitly. To approximate the effect of a fee, reduce the principal by the fee while keeping the payment calculated on the full amount, or simply add the fee to the total cost when comparing. Neither is a substitute for a regulated disclosure." },
-              { "p": "Rules about what must be included in an APR differ considerably between jurisdictions, and the figures above use round illustrative rates rather than market ones. Nothing in this article is advice about a specific loan or lender, and a regulated disclosure document from the lender is the authoritative statement of what a particular loan costs." }
+              {
+                "p": "The calculators on this site work with a nominal rate and no fees, which is why this distinction is worth stating explicitly. To approximate the effect of a fee, reduce the principal by the fee while keeping the payment calculated on the full amount, or simply add the fee to the total cost when comparing. Neither is a substitute for a regulated disclosure."
+              },
+              {
+                "p": "Rules about what must be included in an APR differ considerably between jurisdictions, and the figures above use round illustrative rates rather than market ones. Nothing in this article is advice about a specific loan or lender, and a regulated disclosure document from the lender is the authoritative statement of what a particular loan costs."
+              }
             ]
           }
         ],
         "faq": [
-          { "q": "Which number should I compare offers on?", "a": "APR, provided both offers come from the same jurisdiction and include the same categories of fee, and provided you expect to keep the loan for most of its term. If your horizon is much shorter, compute total cash out over that horizon instead, because the APR spreads fees over a period you will not be there for." },
-          { "q": "Why is the effective rate higher than the quoted rate?", "a": "Because interest is charged monthly on a balance that already includes earlier interest. Dividing an annual rate by twelve and applying it twelve times produces slightly more than the annual rate itself. At six per cent the difference is about 0.17 percentage points, and it exists before any fee is added." },
-          { "q": "Do points ever make sense?", "a": "When you will hold the loan long enough to recover them. Divide the cost of the points by the monthly payment saving to get the break-even in months, then compare that against how long you expect to keep the loan. Beyond the break-even the points pay; before it they do not." },
-          { "q": "Why do credit card APRs feel disconnected from what I pay?", "a": "Because a card APR is a nominal annual figure divided by twelve each month and applied to a balance that changes daily, and because it usually excludes annual fees. It also says nothing about the grace period, which is why a card can charge a high APR and cost nothing at all if the balance is cleared every month." },
-          { "q": "Is a lower APR always the cheaper loan?", "a": "Over the full contractual term and with comparable fee treatment, generally yes. Over a shorter holding period, frequently not, because the fee that lowered the rate is paid in full at the start while the rate saving accrues slowly. The APR is a fair summary of a loan held to term and a poor one of a loan held briefly." }
+          {
+            "q": "Which number should I compare offers on?",
+            "a": "APR, provided both offers come from the same jurisdiction and include the same categories of fee, and provided you expect to keep the loan for most of its term. If your horizon is much shorter, compute total cash out over that horizon instead, because the APR spreads fees over a period you will not be there for."
+          },
+          {
+            "q": "Why is the effective rate higher than the quoted rate?",
+            "a": "Because interest is charged monthly on a balance that already includes earlier interest. Dividing an annual rate by twelve and applying it twelve times produces slightly more than the annual rate itself. At six per cent the difference is about 0.17 percentage points, and it exists before any fee is added."
+          },
+          {
+            "q": "Do points ever make sense?",
+            "a": "When you will hold the loan long enough to recover them. Divide the cost of the points by the monthly payment saving to get the break-even in months, then compare that against how long you expect to keep the loan. Beyond the break-even the points pay; before it they do not."
+          },
+          {
+            "q": "Why do credit card APRs feel disconnected from what I pay?",
+            "a": "Because a card APR is a nominal annual figure divided by twelve each month and applied to a balance that changes daily, and because it usually excludes annual fees. It also says nothing about the grace period, which is why a card can charge a high APR and cost nothing at all if the balance is cleared every month."
+          },
+          {
+            "q": "Is a lower APR always the cheaper loan?",
+            "a": "Over the full contractual term and with comparable fee treatment, generally yes. Over a shorter holding period, frequently not, because the fee that lowered the rate is paid in full at the start while the rate saving accrues slowly. The APR is a fair summary of a loan held to term and a poor one of a loan held briefly."
+          }
         ],
-        "related": ["home-loan-emi-calculator", "how-emi-is-calculated", "auto-loan-payoff-calculator", "compound-interest-calculator"]
+        "related": [
+          "home-loan-emi-calculator",
+          "how-emi-is-calculated",
+          "auto-loan-payoff-calculator",
+          "compound-interest-calculator"
+        ]
       }
     }
   ]

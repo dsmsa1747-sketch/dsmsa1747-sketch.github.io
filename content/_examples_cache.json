@@ -593,6 +593,22 @@
   "interestSaved": 52440.58,
   "firstMinimumPayment": 120
  },
+ "q1-dti-debt": {
+  "ok": true,
+  "monthlyBudget": 1960,
+  "maxLoan": 310093.21,
+  "maxHomePrice": 370093.21,
+  "limitedBy": "front-end 28% rule",
+  "dti": 33.7
+ },
+ "q1-dti-clear": {
+  "ok": true,
+  "monthlyBudget": 1960,
+  "maxLoan": 310093.21,
+  "maxHomePrice": 370093.21,
+  "limitedBy": "front-end 28% rule",
+  "dti": 28
+ },
  "guide-emi-20y": {
   "ok": true,
   "payment": 1791.08,

@@ -1,0 +1,245 @@
+{
+  "slug": "debt-to-income-ratio-explained",
+  "type": "guide",
+  "order": 7,
+  "date": "2026-12-02",
+  "updated": "2026-12-02",
+  "h1": "Debt-to-Income Ratio: What Lenders Actually Measure",
+  "title": "Debt to Income Ratio Explained - Front End and Back End",
+  "description": "What goes into the two debt-to-income ratios lenders use, which one binds in practice, and how much clearing a small debt changes your housing budget.",
+  "lede": "There are two debt-to-income ratios, not one, and which of them binds decides your budget. Knowing which is which tells you whether to save more deposit or clear a car loan.",
+  "cardLede": "The two DTI ratios, which one binds, and what each lever is worth.",
+  "sections": [
+    {
+      "h": "Two ratios, not one",
+      "blocks": [
+        {
+          "p": "A debt-to-income ratio divides a monthly payment obligation by gross monthly income. Lenders calculate two of them and apply both. The front-end ratio counts only housing costs, conventionally capped at twenty-eight per cent. The back-end ratio counts housing plus every other recurring debt payment, conventionally capped at thirty-six per cent. An application has to satisfy both, so the binding constraint is whichever produces the smaller housing allowance."
+        },
+        {
+          "p": "The distinction matters because the two respond to completely different actions. The front-end limit depends only on your income, so nothing you do about other debts can move it. The back-end limit depends on your income minus your other obligations, so clearing a loan raises it directly. If you do not know which one is binding, you do not know which lever is worth pulling."
+        },
+        {
+          "formula": "front end = housing / income,  back end = (housing + other debt) / income"
+        },
+        {
+          "p": "Note that both use gross income, before tax. That is a convention rather than a judgement about affordability, and it is one reason the ratios feel generous: a borrower at the thirty-six per cent back-end limit may be spending well over half their take-home pay on debt, depending on where they live and how they are taxed."
+        }
+      ]
+    },
+    {
+      "h": "What counts and what does not",
+      "blocks": [
+        {
+          "table": {
+            "caption": "Typical treatment of common monthly items",
+            "head": [
+              "Item",
+              "Counted in the ratio",
+              "Why"
+            ],
+            "rows": [
+              [
+                "Mortgage principal and interest",
+                "Yes, front and back end",
+                "The core housing obligation"
+              ],
+              [
+                "Property tax and building insurance",
+                "Usually yes, front and back end",
+                "Often escrowed with the loan payment"
+              ],
+              [
+                "Car loan or lease payment",
+                "Yes, back end only",
+                "A contractual monthly debt"
+              ],
+              [
+                "Student loan payment",
+                "Yes, back end only",
+                "Even when deferred, an assumed payment is often used"
+              ],
+              [
+                "Credit card minimum due",
+                "Yes, back end only",
+                "The minimum, not the full balance"
+              ],
+              [
+                "Current rent",
+                "No",
+                "It ends when the purchase completes"
+              ],
+              [
+                "Utilities, food, childcare, transport",
+                "No",
+                "Not debt obligations, however large"
+              ],
+              [
+                "Insurance premiums other than buildings",
+                "No",
+                "Not debt obligations"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Two entries on that list surprise people regularly. Rent is excluded, which feels wrong to anyone currently paying a lot of it, but the logic is sound: the lender is assessing your position after the purchase, and after the purchase the rent is gone. Including it would double-count housing."
+        },
+        {
+          "p": "The other is that credit cards contribute their minimum payment rather than their balance. A card carrying a large balance at a two per cent minimum adds surprisingly little to the ratio, which means the ratios can understate the real pressure on a household. That is a weakness of the measure, not a loophole worth exploiting."
+        },
+        {
+          "p": "Self-employed income is the other place the ratio gets slippery. Lenders generally want two years of filed accounts and will use an average, sometimes after adding back certain deductions and sometimes not. A good year followed by a weaker one can therefore produce a figure well below what you currently earn, and a business that reinvests heavily can look poorer on paper than it feels in practice. If this applies to you, the number a lender arrives at is worth establishing early rather than discovering at application."
+        }
+      ]
+    },
+    {
+      "h": "Which lever is worth more",
+      "blocks": [
+        {
+          "p": "The two examples below come from the engine behind the [affordability calculator](/mortgage-affordability-calculator/). Both describe a household earning 84,000 a year with 60,000 of deposit, looking at a thirty year loan at six and a half per cent. They differ in one input: 400 a month of other debt."
+        },
+        {
+          "example": {
+            "key": "q1-dti-debt",
+            "engine": "affordability",
+            "input": {
+              "annualIncome": 84000,
+              "monthlyDebts": 400,
+              "downPayment": 60000,
+              "annualRate": 6.5,
+              "months": 360
+            },
+            "caption": "With 400 a month of other debt payments",
+            "show": [
+              [
+                "Monthly housing budget",
+                "monthlyBudget",
+                "money"
+              ],
+              [
+                "Loan supported",
+                "maxLoan",
+                "money"
+              ],
+              [
+                "Purchase price",
+                "maxHomePrice",
+                "money"
+              ],
+              [
+                "Binding limit",
+                "limitedBy",
+                "text"
+              ]
+            ]
+          }
+        },
+        {
+          "example": {
+            "key": "q1-dti-clear",
+            "engine": "affordability",
+            "input": {
+              "annualIncome": 84000,
+              "monthlyDebts": 0,
+              "downPayment": 60000,
+              "annualRate": 6.5,
+              "months": 360
+            },
+            "caption": "With those debts cleared",
+            "show": [
+              [
+                "Monthly housing budget",
+                "monthlyBudget",
+                "money"
+              ],
+              [
+                "Loan supported",
+                "maxLoan",
+                "money"
+              ],
+              [
+                "Purchase price",
+                "maxHomePrice",
+                "money"
+              ],
+              [
+                "Binding limit",
+                "limitedBy",
+                "text"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Clearing 400 a month of payments moves the purchase price by tens of thousands, because the monthly allowance is multiplied by the present value factor of a thirty year loan. Saving the same 400 a month as additional deposit for a year would add 4,800 to the price and nothing else. The two actions are nowhere near equivalent, and the ratio arithmetic is why."
+        },
+        {
+          "p": "The binding limit field tells you when that logic stops applying. Once the other debts are gone the front-end rule takes over and the budget settles at a flat twenty-eight per cent of income. From that point further debt reduction changes nothing, and deposit becomes the single remaining lever."
+        },
+        {
+          "p": "There is a sequencing point buried in all this. Because clearing debt moves the back-end allowance and saving deposit does not, the order in which you do things changes what you can buy. A household with both a car loan and a growing deposit usually gets further by directing spare cash at the loan first, until the front-end rule becomes the binding one, and only then switching to deposit. The affordability calculator reports which limit binds precisely so that this switch point is visible rather than guessed at."
+        }
+      ]
+    },
+    {
+      "h": "Where the conventions break down",
+      "blocks": [
+        {
+          "ul": [
+            "The 28 and 36 figures are not rules. Government-backed and specialist programmes routinely allow higher back-end ratios, sometimes well above forty-five per cent, with compensating factors such as reserves or a strong credit history.",
+            "Lenders treat variable income differently. Bonus, commission and self-employed profit are often averaged over two years, and some lenders discount them.",
+            "Gross income ignores tax, so the same ratio means very different things in a high-tax and a low-tax jurisdiction.",
+            "A deferred student loan may still contribute an assumed payment, calculated as a percentage of the balance, which can be larger than the real payment.",
+            "Nothing in the ratio accounts for childcare, medical costs or job security, which are often the real constraints on what a household can carry."
+          ]
+        },
+        {
+          "p": "The last point deserves emphasis because it is where the measure is most often misused. A ratio is an underwriting filter designed to keep default rates acceptable across a portfolio. It is not a budget, and passing it is not evidence that a payment is comfortable. Plenty of borrowers who qualify at the maximum would be better served by stopping well short of it."
+        },
+        {
+          "p": "It is also worth knowing that the ratio is calculated on the payment, not the debt. Refinancing a car loan over a longer term lowers the monthly payment and therefore improves the back-end ratio, while increasing the total interest paid. That is a real way to qualify for more housing and a poor way to be better off, and it is the kind of trade a ratio-based test cannot see."
+        }
+      ]
+    },
+    {
+      "h": "The limits of this article",
+      "blocks": [
+        {
+          "p": "The figures above use one set of conventional limits and a single illustrative rate. Individual lenders set their own ceilings, count income differently, and may include or exclude particular obligations in ways this description does not capture. No rate here is a market rate, and the examples exist to show the shape of the arithmetic rather than to describe any product."
+        },
+        {
+          "p": "Nothing in this article is advice about whether to borrow or how much. If you are close to a limit, the practical next step is a pre-qualification with an actual lender, which applies their rules to your actual file rather than a convention to an estimate."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which ratio should I worry about?",
+      "a": "Whichever is binding, and the affordability calculator reports that directly. If the back-end rule binds, other debt is holding your budget down and clearing it is the strongest available move. If the front-end rule binds, your budget is already at the income cap and only a higher income, a lower rate or a larger deposit changes the answer."
+    },
+    {
+      "q": "Does paying off a card raise my budget immediately?",
+      "a": "It raises the back-end allowance as soon as the payment obligation is gone, which usually means after the account is closed or shows a zero balance on a statement. Lenders look at reported obligations, so timing matters: clearing a balance a week before an application may not yet be reflected in what they see."
+    },
+    {
+      "q": "Why is rent excluded?",
+      "a": "Because the lender is assessing your finances after the purchase, and after the purchase you are no longer paying rent. Counting it would charge you twice for housing. It does mean the ratios say nothing about whether the new payment is higher or lower than what you pay now, which is the comparison most buyers actually care about."
+    },
+    {
+      "q": "Can I qualify above 36 per cent?",
+      "a": "Frequently, yes. The conventional pair is a conservative starting point, and many programmes permit considerably higher back-end ratios where other factors are strong. The flip side is that a higher ratio leaves less room to absorb a rate rise, a repair or a period of lower income."
+    },
+    {
+      "q": "Do lenders use gross or net income?",
+      "a": "Gross, before tax, almost universally. That is why a ratio can look moderate while consuming a large share of take-home pay. If you want a sanity check, recompute the same payment against your actual net income and judge the result on that basis instead."
+    }
+  ],
+  "related": [
+    "mortgage-affordability-calculator",
+    "credit-card-payoff-calculator",
+    "how-emi-is-calculated",
+    "home-loan-emi-calculator"
+  ]
+}
