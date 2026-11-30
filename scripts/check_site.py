@@ -253,6 +253,40 @@ def main():
     else:
         ok(f"ads: exactly {ADS_PER_PAGE} slots on every page")
 
+    # ---- every referenced asset exists, and tool pages embed usable wiring
+    asset_fail = []
+    for slug, p in pages.items():
+        refs = re.findall(r'(?:src|href)="(/assets/[^"]+)"', p["html"])
+        for ref in set(refs):
+            if not (ROOT / ref.lstrip("/")).exists():
+                asset_fail.append(f"/{slug}/ references missing {ref}")
+        if p["kind"] == "calculator":
+            cfg = re.search(r'id="calc-config">(.*?)</script>', p["html"], re.S)
+            if not cfg:
+                asset_fail.append(f"/{slug}/ has no calc-config block")
+            else:
+                try:
+                    c = json.loads(cfg.group(1))
+                    if not c.get("engine") or not c.get("fields") or not c.get("outputs"):
+                        asset_fail.append(f"/{slug}/ calc-config is incomplete")
+                except json.JSONDecodeError as e:
+                    asset_fail.append(f"/{slug}/ calc-config is not valid JSON: {e}")
+            for need in ("/assets/calc/core.js", "/assets/calc/ui.js"):
+                if need not in p["html"]:
+                    asset_fail.append(f"/{slug}/ does not load {need}")
+        if p["kind"] == "tool":
+            w = re.search(r'data-tool="([^"]+)"', p["html"])
+            if not w:
+                asset_fail.append(f"/{slug}/ has no data-tool root")
+            elif f'/assets/tools/{w.group(1)}.js' not in p["html"]:
+                asset_fail.append(f"/{slug}/ does not load its widget script")
+    if asset_fail:
+        for a in asset_fail[:30]:
+            fail("assets: " + a)
+    else:
+        ok("assets: every referenced asset exists; calculator configs parse and "
+           "tool pages load their widget")
+
     # ---- page weight
     heavy = [f"/{s}/ is {p['bytes'] // 1024} KB" for s, p in pages.items()
              if p["bytes"] > MAX_HTML_BYTES]
