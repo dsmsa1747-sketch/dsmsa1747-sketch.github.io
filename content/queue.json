@@ -253,7 +253,7 @@
       "commit": "7aa28f0"
     },
     {
-      "status": "pending",
+      "status": "done",
       "usesEngine": true,
       "page": {
         "slug": "four-percent-rule-examined",
@@ -449,7 +449,9 @@
           "sip-vs-lump-sum",
           "sip-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-01",
+      "commit": "6e52338"
     },
     {
       "status": "pending",
@@ -462,7 +464,7 @@
         "updated": "2026-12-04",
         "h1": "APR vs Interest Rate: Why the Two Numbers Differ",
         "title": "APR vs Interest Rate - Why Two Numbers, Not One",
-        "description": "What the annual percentage rate includes that a nominal interest rate does not, why monthly compounding raises the effective cost, and when each number is the right one.",
+        "description": "What the annual percentage rate includes that a nominal interest rate does not, and when each number is the right one to compare two loan offers on.",
         "lede": "A quoted interest rate prices the borrowing. An APR tries to price the whole deal. Neither is wrong, and comparing one against the other is how people pick the worse loan.",
         "cardLede": "What APR includes, what a nominal rate leaves out, and when to use each.",
         "sections": [

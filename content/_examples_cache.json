@@ -565,6 +565,382 @@
   "interestSaved": 0,
   "monthlyInterest": 160.42
  },
+ "q3-apr-lowrate": {
+  "ok": true,
+  "payment": 1199.1,
+  "totalPaid": 431676,
+  "totalInterest": 231676,
+  "schedule": [
+   {
+    "year": 1,
+    "interest": 11933.19,
+    "principal": 2456.02,
+    "balance": 197543.98
+   },
+   {
+    "year": 2,
+    "interest": 11781.71,
+    "principal": 2607.51,
+    "balance": 194936.47
+   },
+   {
+    "year": 3,
+    "interest": 11620.88,
+    "principal": 2768.33,
+    "balance": 192168.14
+   },
+   {
+    "year": 4,
+    "interest": 11450.14,
+    "principal": 2939.08,
+    "balance": 189229.06
+   },
+   {
+    "year": 5,
+    "interest": 11268.86,
+    "principal": 3120.35,
+    "balance": 186108.71
+   },
+   {
+    "year": 6,
+    "interest": 11076.41,
+    "principal": 3312.81,
+    "balance": 182795.91
+   },
+   {
+    "year": 7,
+    "interest": 10872.08,
+    "principal": 3517.13,
+    "balance": 179278.77
+   },
+   {
+    "year": 8,
+    "interest": 10655.15,
+    "principal": 3734.06,
+    "balance": 175544.71
+   },
+   {
+    "year": 9,
+    "interest": 10424.84,
+    "principal": 3964.37,
+    "balance": 171580.34
+   },
+   {
+    "year": 10,
+    "interest": 10180.33,
+    "principal": 4208.89,
+    "balance": 167371.45
+   },
+   {
+    "year": 11,
+    "interest": 9920.73,
+    "principal": 4468.48,
+    "balance": 162902.97
+   },
+   {
+    "year": 12,
+    "interest": 9645.13,
+    "principal": 4744.09,
+    "balance": 158158.88
+   },
+   {
+    "year": 13,
+    "interest": 9352.52,
+    "principal": 5036.69,
+    "balance": 153122.19
+   },
+   {
+    "year": 14,
+    "interest": 9041.87,
+    "principal": 5347.34,
+    "balance": 147774.85
+   },
+   {
+    "year": 15,
+    "interest": 8712.06,
+    "principal": 5677.16,
+    "balance": 142097.69
+   },
+   {
+    "year": 16,
+    "interest": 8361.9,
+    "principal": 6027.31,
+    "balance": 136070.38
+   },
+   {
+    "year": 17,
+    "interest": 7990.15,
+    "principal": 6399.06,
+    "balance": 129671.31
+   },
+   {
+    "year": 18,
+    "interest": 7595.47,
+    "principal": 6793.74,
+    "balance": 122877.57
+   },
+   {
+    "year": 19,
+    "interest": 7176.45,
+    "principal": 7212.77,
+    "balance": 115664.81
+   },
+   {
+    "year": 20,
+    "interest": 6731.58,
+    "principal": 7657.63,
+    "balance": 108007.17
+   },
+   {
+    "year": 21,
+    "interest": 6259.27,
+    "principal": 8129.94,
+    "balance": 99877.23
+   },
+   {
+    "year": 22,
+    "interest": 5757.84,
+    "principal": 8631.38,
+    "balance": 91245.86
+   },
+   {
+    "year": 23,
+    "interest": 5225.47,
+    "principal": 9163.74,
+    "balance": 82082.12
+   },
+   {
+    "year": 24,
+    "interest": 4660.27,
+    "principal": 9728.94,
+    "balance": 72353.17
+   },
+   {
+    "year": 25,
+    "interest": 4060.21,
+    "principal": 10329,
+    "balance": 62024.17
+   },
+   {
+    "year": 26,
+    "interest": 3423.14,
+    "principal": 10966.07,
+    "balance": 51058.1
+   },
+   {
+    "year": 27,
+    "interest": 2746.78,
+    "principal": 11642.43,
+    "balance": 39415.67
+   },
+   {
+    "year": 28,
+    "interest": 2028.7,
+    "principal": 12360.51,
+    "balance": 27055.16
+   },
+   {
+    "year": 29,
+    "interest": 1266.33,
+    "principal": 13122.88,
+    "balance": 13932.27
+   },
+   {
+    "year": 30,
+    "interest": 456.94,
+    "principal": 13932.27,
+    "balance": 0
+   }
+  ]
+ },
+ "q3-apr-nofee": {
+  "ok": true,
+  "payment": 1244.47,
+  "totalPaid": 448009.2,
+  "totalInterest": 248009.2,
+  "schedule": [
+   {
+    "year": 1,
+    "interest": 12633.83,
+    "principal": 2299.83,
+    "balance": 197700.17
+   },
+   {
+    "year": 2,
+    "interest": 12483.47,
+    "principal": 2450.19,
+    "balance": 195249.98
+   },
+   {
+    "year": 3,
+    "interest": 12323.27,
+    "principal": 2610.39,
+    "balance": 192639.6
+   },
+   {
+    "year": 4,
+    "interest": 12152.6,
+    "principal": 2781.06,
+    "balance": 189858.54
+   },
+   {
+    "year": 5,
+    "interest": 11970.77,
+    "principal": 2962.89,
+    "balance": 186895.65
+   },
+   {
+    "year": 6,
+    "interest": 11777.05,
+    "principal": 3156.6,
+    "balance": 183739.05
+   },
+   {
+    "year": 7,
+    "interest": 11570.67,
+    "principal": 3362.99,
+    "balance": 180376.06
+   },
+   {
+    "year": 8,
+    "interest": 11350.8,
+    "principal": 3582.86,
+    "balance": 176793.2
+   },
+   {
+    "year": 9,
+    "interest": 11116.54,
+    "principal": 3817.11,
+    "balance": 172976.09
+   },
+   {
+    "year": 10,
+    "interest": 10866.98,
+    "principal": 4066.68,
+    "balance": 168909.41
+   },
+   {
+    "year": 11,
+    "interest": 10601.09,
+    "principal": 4332.56,
+    "balance": 164576.85
+   },
+   {
+    "year": 12,
+    "interest": 10317.83,
+    "principal": 4615.83,
+    "balance": 159961.02
+   },
+   {
+    "year": 13,
+    "interest": 10016.04,
+    "principal": 4917.62,
+    "balance": 155043.4
+   },
+   {
+    "year": 14,
+    "interest": 9694.52,
+    "principal": 5239.14,
+    "balance": 149804.26
+   },
+   {
+    "year": 15,
+    "interest": 9351.98,
+    "principal": 5581.68,
+    "balance": 144222.58
+   },
+   {
+    "year": 16,
+    "interest": 8987.04,
+    "principal": 5946.62,
+    "balance": 138275.97
+   },
+   {
+    "year": 17,
+    "interest": 8598.25,
+    "principal": 6335.41,
+    "balance": 131940.55
+   },
+   {
+    "year": 18,
+    "interest": 8184.03,
+    "principal": 6749.63,
+    "balance": 125190.93
+   },
+   {
+    "year": 19,
+    "interest": 7742.73,
+    "principal": 7190.93,
+    "balance": 118000
+   },
+   {
+    "year": 20,
+    "interest": 7272.58,
+    "principal": 7661.08,
+    "balance": 110338.92
+   },
+   {
+    "year": 21,
+    "interest": 6771.69,
+    "principal": 8161.97,
+    "balance": 102176.96
+   },
+   {
+    "year": 22,
+    "interest": 6238.05,
+    "principal": 8695.6,
+    "balance": 93481.35
+   },
+   {
+    "year": 23,
+    "interest": 5669.52,
+    "principal": 9264.13,
+    "balance": 84217.22
+   },
+   {
+    "year": 24,
+    "interest": 5063.82,
+    "principal": 9869.83,
+    "balance": 74347.39
+   },
+   {
+    "year": 25,
+    "interest": 4418.52,
+    "principal": 10515.13,
+    "balance": 63832.25
+   },
+   {
+    "year": 26,
+    "interest": 3731.03,
+    "principal": 11202.62,
+    "balance": 52629.63
+   },
+   {
+    "year": 27,
+    "interest": 2998.59,
+    "principal": 11935.06,
+    "balance": 40694.57
+   },
+   {
+    "year": 28,
+    "interest": 2218.27,
+    "principal": 12715.39,
+    "balance": 27979.18
+   },
+   {
+    "year": 29,
+    "interest": 1386.92,
+    "principal": 13546.74,
+    "balance": 14432.44
+   },
+   {
+    "year": 30,
+    "interest": 501.22,
+    "principal": 14432.44,
+    "balance": 0
+   }
+  ]
+ },
  "guide-card-3": {
   "ok": true,
   "minimumMonths": 221,
