@@ -1,20 +1,20 @@
 {
-  "startedAt": "2026-11-30T22:43:04+00:00",
+  "startedAt": "2026-11-30T22:50:05+00:00",
   "steps": [
     {
       "step": "queue",
       "status": "ok",
-      "detail": "next page /apr-vs-interest-rate/ (guide), 0 left after this"
+      "detail": "next page /why-two-calculators-disagree/ (guide), 1 left after this"
     },
     {
       "step": "write content",
       "status": "ok",
-      "detail": "content\\guides\\apr-vs-interest-rate.json"
+      "detail": "content\\guides\\why-two-calculators-disagree.json"
     },
     {
       "step": "build",
       "status": "ok",
-      "detail": "examples: 43 computed by the engine |   pages: 12 calculators, 12 tools, 9 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 43"
+      "detail": "examples: 45 computed by the engine |   pages: 12 calculators, 12 tools, 10 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 44"
     },
     {
       "step": "test_calc",
@@ -23,15 +23,15 @@
     },
     {
       "step": "check_site",
-      "status": "fail",
-      "detail": "FAIL  metadata: /apr-vs-interest-rate/ description is 169 chars, limit 155 | RESULT: 12 checks passed, 1 FAIL"
+      "status": "ok",
+      "detail": "RESULT: 13 checks passed, 0 FAIL"
     },
     {
-      "step": "reject",
-      "status": "ok",
-      "detail": "check_site FAIL; moved to content/rejected/"
+      "step": "commit",
+      "status": "skipped",
+      "detail": "--dry; generated page removed and site rebuilt"
     }
   ],
-  "finishedAt": "2026-11-30T22:43:06+00:00",
-  "status": "gate_failed"
+  "finishedAt": "2026-11-30T22:50:07+00:00",
+  "status": "dry_run"
 }

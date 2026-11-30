@@ -181,7 +181,11 @@ def main():
         return finish(state, "built_not_pushed", 0)
 
     if args.dry:
-        step("commit", "skipped", "--dry")
+        # Put the working tree back as it was, or the next real run would see the
+        # page already present and mark it published without pushing anything.
+        target.unlink(missing_ok=True)
+        python_script("build.py")
+        step("commit", "skipped", "--dry; generated page removed and site rebuilt")
         item["status"] = "pending"
         save(QUEUE, queue)
         return finish(state, "dry_run", 0)
