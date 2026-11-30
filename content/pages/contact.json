@@ -1,0 +1,46 @@
+{
+  "slug": "contact",
+  "order": 2,
+  "h1": "Contact",
+  "title": "Contact ToolMint",
+  "description": "How to reach ToolMint about a calculation error, a tool that failed, a privacy question, or advertising and partnership enquiries.",
+  "lede": "One address handles everything. Put the reason in the subject line and it reaches the right place faster.",
+  "sections": [
+    {
+      "h": "Email",
+      "blocks": [
+        { "p": "Write to dsmsa1747+toolbox@gmail.com. Messages are read on working days and answered within two working days in most cases. There is no phone line and no live chat, because this is a small operation and an address that is actually monitored is more useful than a channel that is not." },
+        { "p": "The site is operated by Oh Geumju, trading as DSCompany, in the Republic of Korea. Correspondence in English or Korean is fine." }
+      ]
+    },
+    {
+      "h": "Reporting a calculation error",
+      "blocks": [
+        { "p": "This is the most valuable kind of message and it is worth a little extra detail. Please include the page address, every value you entered, the result you were shown and the result you expected. With those four things a calculation can be reproduced immediately. Without the inputs it usually cannot be checked at all." },
+        { "p": "Confirmed errors in a formula or an explanation are corrected as soon as they are verified, and the page is rebuilt at the next publish. Use the subject line Calculation error so the message is not mistaken for a general question." }
+      ]
+    },
+    {
+      "h": "A tool that would not work",
+      "blocks": [
+        { "p": "The browser tools depend on features in your browser, so a failure is often specific to a version or a device. Include which tool you used, your browser and version, the device type, the approximate size of the file and any message that appeared. If a PDF was involved, note whether it was password protected, since encrypted files are not supported and that is the most common cause." },
+        { "p": "Please do not attach the file itself. The tools are built so that your documents never reach anyone, and sending one by email would defeat that. A description of the file is enough." }
+      ]
+    },
+    {
+      "h": "Privacy requests",
+      "blocks": [
+        { "p": "For questions about cookies, advertising personalisation, or a request relating to your data under the GDPR, UK data protection law or a United States state privacy law, use the subject line Privacy. The privacy page explains what the site does and does not collect, which answers most questions without needing to write at all." }
+      ]
+    },
+    {
+      "h": "Advertising and partnerships",
+      "blocks": [
+        { "p": "Advertising on this site is served through Google AdSense and there are no direct placements, sponsored calculators or paid links available. Content is not written to order and no result is adjusted for an advertiser. Enquiries of that kind are read but will be declined, so the subject line Advertising saves everyone time." },
+        { "p": "Requests to add a calculator or a tool are welcome and are the main source of new pages. Say what you were trying to work out and what you could not find, which is more useful than a feature name." }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": ["about", "privacy", "terms", "disclaimer"]
+}

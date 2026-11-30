@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dsmsa1747-sketch.github.io/sitemap.xml

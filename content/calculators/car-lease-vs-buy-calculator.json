@@ -1,0 +1,117 @@
+{
+  "slug": "car-lease-vs-buy-calculator",
+  "order": 3,
+  "h1": "Lease vs Buy a Car",
+  "title": "Car Lease vs Buy Calculator - Net Cost Comparison",
+  "description": "Compare the total cost of leasing a car against buying it with a loan over the same period, including residual value, money factor and resale value.",
+  "lede": "Put the lease terms and the loan terms side by side over one comparison window and see which option costs less in total, not just which has the lower monthly figure.",
+  "cardLede": "Total cost of a lease against a loan over the same window, including resale.",
+  "keyword": "lease vs buy car calculator",
+  "ui": {
+    "engine": "leaseVsBuy",
+    "fields": [
+      { "id": "capCost", "label": "Vehicle price", "value": 35000, "min": 1, "help": "The negotiated price, sometimes called the capitalised cost on a lease." },
+      { "id": "residual", "label": "Lease residual value", "value": 21000, "min": 0, "help": "What the lease contract says the car is worth at the end of the term." },
+      { "id": "term", "label": "Lease term", "value": 36, "min": 1, "max": 120, "suffix": "months" },
+      { "id": "apr", "label": "Lease APR", "value": 6, "min": 0, "max": 100, "suffix": "% per year", "help": "If the dealer quoted a money factor, multiply it by 2400 to get the APR." },
+      { "id": "leaseDown", "label": "Lease due at signing", "value": 2000, "min": 0 },
+      { "id": "leaseTax", "label": "Monthly lease tax", "value": 40, "min": 0, "help": "Enter the actual monthly tax on your lease. Leave at zero if it is not charged monthly." },
+      { "id": "buyDown", "label": "Purchase down payment", "value": 5000, "min": 0 },
+      { "id": "loanRate", "label": "Loan rate", "value": 7, "min": 0, "max": 100, "suffix": "% per year" },
+      { "id": "loanTerm", "label": "Loan term", "value": 60, "min": 1, "max": 120, "suffix": "months" },
+      { "id": "maintenance", "label": "Monthly running cost difference", "value": 60, "min": 0, "help": "Maintenance or wear costs you expect to pay either way." },
+      { "id": "resale", "label": "Resale value if you buy", "value": 18000, "min": 0, "help": "What you expect the car to sell for at the end of the comparison window." },
+      { "id": "horizon", "label": "Comparison window", "value": 60, "min": 1, "max": 240, "suffix": "months" }
+    ],
+    "outputs": [
+      { "key": "cheaper", "label": "Lower total cost", "fmt": "text", "primary": true },
+      { "key": "difference", "label": "Total cost gap", "fmt": "money" },
+      { "key": "leaseMonthly", "label": "Lease payment before tax", "fmt": "money" },
+      { "key": "leaseTotal", "label": "Lease net cost over the window", "fmt": "money" },
+      { "key": "buyMonthly", "label": "Loan payment", "fmt": "money" },
+      { "key": "buyTotal", "label": "Purchase net cost over the window", "fmt": "money" },
+      { "key": "moneyFactor", "label": "Money factor used", "fmt": "num" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Enter the same negotiated vehicle price in the first field for both options. Comparing a discounted lease price against a full retail purchase price produces a meaningless answer.",
+          "Copy the residual value and term straight off the lease worksheet. If the dealer gave you a money factor instead of an APR, multiply the money factor by 2400 and enter that.",
+          "Fill in what each option asks for up front: the lease amount due at signing, and the purchase down payment.",
+          "Set the comparison window to the longest period you are willing to plan for. Sixty months is a fair default because it lets a typical loan finish.",
+          "Estimate the resale value at the end of that window for the purchase case. This single number usually decides the comparison, so try a pessimistic figure as well as an optimistic one."
+        ] },
+        { "note": "The running cost field is for costs that differ between the two options, not for fuel and insurance you would pay either way." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "A lease payment has two parts that are calculated separately. The depreciation part spreads the fall in value, the price minus the residual, evenly across the months of the lease. The finance part charges you for the money tied up in the car, and it is calculated on the price plus the residual rather than on a declining balance, which is why lease arithmetic looks unusual. The money factor is simply the APR divided by 2400." },
+        { "formula": "lease payment = (price - residual)/term + (price + residual) x MF,  MF = APR/2400" },
+        { "p": "Buying is a straight instalment loan on the price minus the down payment, so the monthly figure uses the ordinary annuity formula. The total cost of buying is everything you paid out across the window, minus whatever the car is still worth at the end, because that value is yours to recover:" },
+        { "formula": "buy net cost = down + payment x months paid + running costs - resale value" },
+        { "example": {
+          "key": "lease-base",
+          "engine": "leaseVsBuy",
+          "input": { "capCost": 35000, "residual": 21000, "term": 36, "apr": 6, "leaseDown": 2000, "leaseTax": 40, "buyDown": 5000, "loanRate": 7, "loanTerm": 60, "maintenance": 60, "resale": 18000, "horizon": 60 },
+          "caption": "A 35,000 car: 36 month lease against a 60 month loan, compared over 60 months",
+          "lead": "A worked example on the default inputs. The lease ends at 36 months, so the cost shown assumes a comparable lease continues through the window.",
+          "show": [
+            ["Lease payment before tax", "leaseMonthly", "money"],
+            ["Lease net cost", "leaseTotal", "money"],
+            ["Loan payment", "buyMonthly", "money"],
+            ["Purchase net cost", "buyTotal", "money"],
+            ["Cheaper over the window", "cheaper", "text"],
+            ["Gap", "difference", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "lease-lowresale",
+          "engine": "leaseVsBuy",
+          "input": { "capCost": 35000, "residual": 21000, "term": 36, "apr": 6, "leaseDown": 2000, "leaseTax": 40, "buyDown": 5000, "loanRate": 7, "loanTerm": 60, "maintenance": 60, "resale": 11000, "horizon": 60 },
+          "caption": "The same deal if the car only resells for 11,000",
+          "lead": "Now only the resale estimate changes, from 18,000 down to 11,000:",
+          "show": [
+            ["Purchase net cost", "buyTotal", "money"],
+            ["Lease net cost", "leaseTotal", "money"],
+            ["Cheaper over the window", "cheaper", "text"],
+            ["Gap", "difference", "money"]
+          ]
+        } },
+        { "p": "The comparison turns on resale value more than on either monthly payment. Buying wins when the car holds its value, because you keep that value. Leasing narrows the gap when depreciation is steep, because the residual was agreed in advance and the fall in value is the lessor's problem rather than yours." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "The figure to compare is the net cost over the window, not the monthly payment. A lease almost always shows the lower monthly number because you are paying for part of the car rather than all of it, and that lower number is exactly why the comparison needs a total. At the end of a lease you own nothing; at the end of a loan you own an asset, and the resale estimate is how that asset enters the arithmetic." },
+        { "p": "The model also assumes the comparison window is the period you care about. If the window is longer than the lease term, the cost shown treats the lease as continuing on similar terms, which is optimistic because a second lease is priced on a newer, more expensive car. If the window is shorter than the loan term, the purchase case still carries the remaining balance, and selling early rarely recovers it cleanly." },
+        { "p": "Costs that are the same either way, such as fuel and insurance, are deliberately left out because they cancel. Costs that are not the same, such as a maintenance plan bundled into a lease, belong in the running cost field." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Entering a money factor in the APR field. A money factor of 0.0025 is an APR of 6 per cent, so typing 0.0025 understates the finance charge roughly two thousand fold.",
+          "Comparing different prices. Leases are often advertised on a discounted capitalised cost, so always negotiate the price first and compare both options at that one price.",
+          "Ignoring mileage limits. A lease that charges for excess distance can add a large sum at hand-back, and this model has no field for it. Add an estimate to the running cost line if it applies.",
+          "Being optimistic about resale. The purchase case is strongest when resale is high, so an inflated estimate quietly decides the answer before the maths starts.",
+          "Forgetting wear charges and disposition fees at the end of a lease, and tyres or servicing at the end of a loan. Both land in the final months rather than spread across the term."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Is leasing always more expensive overall?", "a": "No, but it usually is when the car holds its value, because in that case the depreciation you pay for on a lease is high relative to the value you give up. On a model that depreciates sharply, a residual agreed in advance can make leasing the cheaper way to use the car for three years. The resale field is where that difference shows up." },
+    { "q": "What is a money factor and why 2400?", "a": "A money factor is the lease industry's way of writing the finance rate as a small decimal. Multiplying by 2400 converts it to an annual percentage rate, and dividing an APR by 2400 goes the other way. The constant comes from the lease convention of charging interest on the price plus residual rather than on a declining balance." },
+    { "q": "Should I put money down on a lease?", "a": "Putting a large sum down on a lease reduces the monthly payment but buys you no equity, and if the car is written off early that money is generally not recovered. The comparison here treats it simply as cash out at the start. Many people prefer to keep the amount due at signing small for exactly that reason." },
+    { "q": "How do I pick a comparison window?", "a": "Use the period you can realistically commit to. If you know you want a different car every three years, set the window to 36 months and accept that the purchase case ends with an early sale. If you keep cars for a decade, a 120 month window makes buying look much stronger, which is a fair reflection of reality." },
+    { "q": "Does this handle a lease buyout at the end?", "a": "Not directly. A buyout turns the lease into a purchase at the residual price, which is a separate decision made with information you do not have today. You can approximate it by running this page as a purchase using the residual as the price and your remaining horizon as the window." }
+  ],
+  "related": ["auto-loan-payoff-calculator", "lease-vs-buy-car-real-cost", "home-loan-emi-calculator", "break-even-point-calculator"]
+}

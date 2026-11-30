@@ -1,0 +1,71 @@
+{
+  "slug": "privacy",
+  "order": 3,
+  "h1": "Privacy Policy",
+  "title": "Privacy Policy - ToolMint",
+  "description": "What ToolMint collects, what it does not, how advertising cookies work, and your choices under the GDPR, UK data protection law and US state privacy laws.",
+  "lede": "The calculators and file tools process your input on your own device. Advertising is the only part of this site that involves a third party.",
+  "sections": [
+    {
+      "h": "Last updated",
+      "blocks": [
+        { "p": "This policy was last updated on 1 December 2026. It applies to the whole of this website. If it changes, the date here changes with it and the new version replaces this one from the moment it is published." }
+      ]
+    },
+    {
+      "h": "What this site does not collect",
+      "blocks": [
+        { "p": "There is no account system, so there is nothing to register and no profile to store. The site installs no analytics package, no tracking pixel and no behavioural profiling of its own. No newsletter list is operated." },
+        { "p": "Values you type into a calculator are processed by JavaScript in your browser and are never transmitted to this site or anywhere else. Files you open in a PDF, image or text tool are read by your browser and processed in your device's memory. They are not uploaded, not stored and not seen by anyone operating this site. Closing the tab removes them from memory." },
+        { "p": "The one exception to local-only processing is that a few tools remember a preference, such as a chosen output format, using your browser's local storage. That data stays on your device, is readable only by this site, and can be cleared at any time through your browser settings." }
+      ]
+    },
+    {
+      "h": "Server logs",
+      "blocks": [
+        { "p": "The site is hosted as static files on GitHub Pages. Like any web host, the hosting provider records technical request data such as IP address, requested address, timestamp and user agent, for the purposes of delivering the page and protecting the service against abuse. That processing is carried out by the host under its own terms and this site has no access to those logs and does not use them." }
+      ]
+    },
+    {
+      "h": "Advertising and cookies",
+      "blocks": [
+        { "p": "We use Google AdSense to display ads. Third party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet. Users may opt out of personalised advertising by visiting Google Ads Settings (https://www.google.com/settings/ads). For more information, see Google's How Google uses information from sites or apps that use our services (https://policies.google.com/technologies/partner-sites)." },
+        { "p": "Advertising cookies are set by Google and its advertising partners, not by this site, and this site cannot read them. They are the only cookies involved in the operation of these pages. You can block or delete cookies in your browser at any time; the calculators and tools will continue to work normally because none of them depend on a cookie." }
+      ]
+    },
+    {
+      "h": "Retention",
+      "blocks": [
+        { "p": "Because this site collects nothing itself, it retains nothing itself. There is no database of inputs, results, files or visitors to keep or to delete. Retention of hosting request logs is governed by the hosting provider, and retention of advertising cookies is governed by Google and set out in its own policies." },
+        { "p": "Email you send to the contact address is kept only as long as needed to deal with the matter and any follow-up, and is not added to any list or used for marketing." }
+      ]
+    },
+    {
+      "h": "Your choices under the GDPR and UK data protection law",
+      "blocks": [
+        { "p": "Visitors in the European Economic Area, the United Kingdom and Switzerland are shown a consent message, provided through Google's consent management for publishers, before personalised advertising cookies are used. You may accept or refuse personalised advertising, and you may change that choice later through the same message or through your browser and Google account settings. Refusing personalised advertising does not restrict access to anything on this site." },
+        { "p": "Where Google acts as a controller for advertising data, requests to exercise rights of access, correction, erasure, restriction, objection or portability in respect of that data are best directed to Google, because this site holds no copy of it. For anything this site does hold, which in practice means correspondence you have sent to the contact address, write to dsmsa1747+toolbox@gmail.com and the request will be actioned." }
+      ]
+    },
+    {
+      "h": "Your choices under United States state privacy laws",
+      "blocks": [
+        { "p": "Residents of California and other states with comparable privacy laws have rights to know about, delete and opt out of the sale or sharing of personal information. This site does not sell personal information and does not share it for cross-context behavioural advertising on its own account. Advertising personalisation can be limited through Google Ads Settings and through the opt-out mechanisms provided by Google and its partners, and a request may also be sent to the contact address." }
+      ]
+    },
+    {
+      "h": "Children",
+      "blocks": [
+        { "p": "This site is not directed to children under 13 and its content is aimed at adults dealing with loans, insurance, investing and document handling. No personal information is knowingly collected from children under 13. If you believe a child has sent personal information to the contact address, write to us and it will be deleted." }
+      ]
+    },
+    {
+      "h": "Changes to this policy",
+      "blocks": [
+        { "p": "This policy may be updated to reflect changes to the site or to the advertising arrangements described above. Material changes will be reflected in the last updated date at the top of this page. Continuing to use the site after a change takes effect means the revised policy applies to that use." }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": ["terms", "disclaimer", "about", "contact"]
+}

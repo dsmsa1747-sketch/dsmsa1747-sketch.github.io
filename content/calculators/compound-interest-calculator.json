@@ -1,0 +1,108 @@
+{
+  "slug": "compound-interest-calculator",
+  "order": 6,
+  "h1": "Compound Interest Calculator",
+  "title": "Compound Interest Calculator - With Monthly Contributions",
+  "description": "Calculate a future balance from a starting amount, a rate, a compounding frequency and optional monthly contributions, and see how much of it is interest.",
+  "lede": "See what a starting amount plus regular contributions grows to, split into what you deposited and what the interest added.",
+  "cardLede": "Future balance from a lump sum plus contributions, split by source.",
+  "keyword": "compound interest calculator",
+  "ui": {
+    "engine": "compound",
+    "fields": [
+      { "id": "principal", "label": "Starting amount", "value": 10000, "min": 0 },
+      { "id": "annualRate", "label": "Annual return", "value": 6, "min": -100, "max": 100, "suffix": "% per year", "help": "Example value only. Use a rate you have a reason to expect." },
+      { "id": "perYear", "label": "Compounding periods per year", "value": 12, "min": 1, "max": 365, "help": "1 for annual, 4 for quarterly, 12 for monthly, 365 for daily." },
+      { "id": "years", "label": "Years", "value": 20, "min": 0.01, "max": 100 },
+      { "id": "monthlyContribution", "label": "Monthly contribution", "value": 200, "min": 0, "help": "Set to zero for a pure lump sum calculation." }
+    ],
+    "outputs": [
+      { "key": "balance", "label": "Balance at the end", "fmt": "money", "primary": true },
+      { "key": "deposited", "label": "Total you put in", "fmt": "money" },
+      { "key": "interest", "label": "Growth on top", "fmt": "money" },
+      { "key": "fromPrincipal", "label": "Grown from the starting amount", "fmt": "money" },
+      { "key": "fromContributions", "label": "Grown from the contributions", "fmt": "money" },
+      { "key": "effectiveAnnualRate", "label": "Effective annual rate", "fmt": "pct" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Enter the amount you are starting with. Zero is fine if you are beginning from nothing and only contributing monthly.",
+          "Put in the annual rate as a percentage. This page does not know what any account or investment pays, so the default is an example and nothing more.",
+          "Choose how often interest is added. Savings accounts are usually monthly or daily, bonds are often semi-annual, and simple models use annual.",
+          "Set the number of years. Decimals are accepted, so six months is 0.5.",
+          "Add a monthly contribution if you intend to keep paying in. Compare the two growth lines in the result to see which part of the balance is doing the work."
+        ] },
+        { "note": "A rate you type here is an assumption, not a forecast. Nothing on this page predicts what any investment will return." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "Compounding means interest is calculated on a balance that already contains previously credited interest. The more often that happens, the more the balance earns, because each credit starts earning in the next period. The standard formula for a single lump sum takes the annual rate, divides it by the number of compounding periods in a year and raises the result to the total number of periods:" },
+        { "formula": "A = P x (1 + r/k)^(k x t)" },
+        { "p": "P is the starting amount, r is the annual rate as a decimal, k is the number of compounding periods per year and t is the number of years. Regular contributions need a second term, because each contribution compounds for a different length of time. The future value of a stream of equal monthly payments is:" },
+        { "formula": "FV = PMT x ((1+i)^N - 1) / i,  i = r/12, N = 12t" },
+        { "p": "The calculator adds the two results together and also reports the effective annual rate, which is what the stated rate actually works out to once the compounding frequency is taken into account. Six per cent compounded monthly is slightly more than six per cent compounded annually, and the effective rate is how you compare two accounts quoting different frequencies." },
+        { "example": {
+          "key": "comp-lump",
+          "engine": "compound",
+          "input": { "principal": 10000, "annualRate": 6, "perYear": 12, "years": 20, "monthlyContribution": 0 },
+          "caption": "10,000 for 20 years at 6 per cent compounded monthly, no contributions",
+          "lead": "Two examples from the engine. The first is a pure lump sum:",
+          "show": [
+            ["Balance at the end", "balance", "money"],
+            ["Total you put in", "deposited", "money"],
+            ["Growth on top", "interest", "money"],
+            ["Effective annual rate", "effectiveAnnualRate", "pct"]
+          ]
+        } },
+        { "example": {
+          "key": "comp-contrib",
+          "engine": "compound",
+          "input": { "principal": 10000, "annualRate": 6, "perYear": 12, "years": 20, "monthlyContribution": 200 },
+          "caption": "The same 20 years with 200 a month added",
+          "lead": "The second adds a 200 monthly contribution and changes nothing else:",
+          "show": [
+            ["Balance at the end", "balance", "money"],
+            ["Total you put in", "deposited", "money"],
+            ["Growth on top", "interest", "money"],
+            ["Grown from the contributions", "fromContributions", "money"]
+          ]
+        } },
+        { "p": "The contributions column is usually the surprise. Over a long period a modest monthly amount can end up contributing more to the final balance than a starting sum several times its size, because the total paid in is larger. The starting amount wins on growth per unit, the contributions win on volume." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "The balance is what the arithmetic produces if the rate you typed arrives every single period without variation. Savings accounts behave roughly like that, at least until the bank changes the rate. Investments do not: a portfolio averaging six per cent does so through good and bad years, and the order of those years changes the outcome when you are also contributing or withdrawing." },
+        { "p": "Nothing here accounts for tax, platform fees or fund charges, all of which come out of the return before you see it. A one per cent annual fee on a six per cent return removes far more than one sixth of the growth over twenty years, because the fee compounds against you exactly as the return compounds for you. If you want a realistic figure, subtract known fees from the rate before entering it." },
+        { "p": "Inflation is also absent. A balance that is nominally twice as large in twenty years does not buy twice as much. One honest way to use this page is to enter a real rate, meaning your expected return minus expected inflation, and read the result as today's purchasing power." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Entering the rate as a decimal. The field expects 6 for six per cent, so typing 0.06 produces almost no growth.",
+          "Confusing compounding frequency with contribution frequency. Contributions here are monthly regardless of the compounding setting, which is how most accounts actually work.",
+          "Using a long-run average rate for a short period. Over three years the average is almost irrelevant and the sequence of returns dominates.",
+          "Ignoring fees and tax, which both reduce the effective rate and compound against the balance year after year.",
+          "Reading a nominal balance as real spending power. Twenty years of inflation sits between the two and the gap is large."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What is the difference between simple and compound interest?", "a": "Simple interest is always calculated on the original amount, so it adds the same sum every period. Compound interest is calculated on the current balance, which includes interest already credited, so each period adds slightly more than the last. Over a few months the difference is trivial; over decades it is most of the balance." },
+    { "q": "Does daily compounding beat monthly by much?", "a": "Barely. At six per cent, monthly compounding gives an effective rate of about 6.17 per cent and daily gives about 6.18. The gap between annual and monthly is noticeable, the gap between monthly and daily is close to a rounding error. Compare accounts on the effective annual rate and ignore the marketing around frequency." },
+    { "q": "Should I use this for a stock market projection?", "a": "Only as a rough sketch. The formula assumes a constant rate, and markets deliver anything but. It is useful for seeing the shape of long-term growth and for comparing contribution levels, and it is misleading if you treat the output as a number you will actually have on a specific date." },
+    { "q": "Why is the growth from contributions so large?", "a": "Because the total amount contributed is usually larger than the starting sum. A 200 monthly payment over twenty years is 48,000 paid in, against a 10,000 start. Each contribution compounds for less time than the opening balance does, but there are a lot of them." },
+    { "q": "How do I model a one-off withdrawal?", "a": "This page has no withdrawal field, so split the calculation. Run the years up to the withdrawal, subtract the amount from the resulting balance, then run a second calculation using that figure as the new starting amount for the remaining years." }
+  ],
+  "related": ["sip-calculator", "retirement-savings-calculator", "cagr-calculator", "sip-vs-lump-sum"]
+}

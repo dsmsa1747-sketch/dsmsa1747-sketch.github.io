@@ -1,0 +1,103 @@
+{
+  "slug": "sip-calculator",
+  "order": 7,
+  "h1": "SIP Calculator",
+  "title": "SIP Calculator - Future Value of a Monthly Investment Plan",
+  "description": "Calculate the future value of a systematic investment plan from the monthly amount, the expected annual return and the number of years.",
+  "lede": "A systematic investment plan puts the same amount in every month. This works out what the plan is worth at the end, how much of that you paid in, and the rest.",
+  "cardLede": "Future value of a fixed monthly investment, split into paid in and gained.",
+  "keyword": "sip calculator",
+  "ui": {
+    "engine": "sip",
+    "fields": [
+      { "id": "monthly", "label": "Monthly investment", "value": 500, "min": 1 },
+      { "id": "annualRate", "label": "Expected annual return", "value": 10, "min": 0, "max": 100, "suffix": "% per year", "help": "An assumption you choose. This page does not know what any fund will return." },
+      { "id": "years", "label": "Years", "value": 15, "min": 0.1, "max": 60 }
+    ],
+    "outputs": [
+      { "key": "futureValue", "label": "Value at the end", "fmt": "money", "primary": true },
+      { "key": "invested", "label": "Total invested", "fmt": "money" },
+      { "key": "gain", "label": "Gain above what you paid in", "fmt": "money" },
+      { "key": "multiple", "label": "Times your money", "fmt": "num" },
+      { "key": "months", "label": "Instalments made", "fmt": "int" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Enter the amount you invest each month. Keep it to the figure that leaves your account for this plan only.",
+          "Choose an expected annual return. This is the one input nobody can verify in advance, so pick a figure you can justify and test the result against a lower one.",
+          "Set the number of years you intend to keep contributing.",
+          "Read the value at the end alongside the total invested. The gap between them is the part the return produced.",
+          "Change the return by two percentage points either way and watch how far the final figure moves. That spread is the honest uncertainty in any projection like this."
+        ] },
+        { "note": "The expected return is an assumption you supply, not a prediction this site makes." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "A systematic investment plan is a stream of equal payments, and its future value is the sum of what each payment grows to by the end. The first instalment compounds for the whole period, the last for almost no time at all. Adding up that series gives a closed form rather than requiring a month-by-month table:" },
+        { "formula": "FV = PMT x (((1+i)^N - 1) / i) x (1+i)" },
+        { "p": "PMT is the monthly amount, i is the monthly rate, which is the annual rate divided by twelve and by one hundred, and N is the number of months. The final multiplication by one plus the monthly rate is there because this version assumes each instalment is invested at the start of the month rather than the end, which is how most plans with a fixed debit date behave. Dropping that factor gives the end-of-period version and a slightly smaller answer." },
+        { "example": {
+          "key": "sip-10",
+          "engine": "sip",
+          "input": { "monthly": 500, "annualRate": 10, "years": 15 },
+          "caption": "500 a month for 15 years at 10 per cent",
+          "lead": "Two examples from the engine. The first uses the default inputs:",
+          "show": [
+            ["Value at the end", "futureValue", "money"],
+            ["Total invested", "invested", "money"],
+            ["Gain", "gain", "money"],
+            ["Times your money", "multiple", "num"]
+          ]
+        } },
+        { "example": {
+          "key": "sip-7",
+          "engine": "sip",
+          "input": { "monthly": 500, "annualRate": 7, "years": 15 },
+          "caption": "The same plan if the return is 7 per cent instead of 10",
+          "lead": "The second changes only the assumed return, from ten per cent to seven:",
+          "show": [
+            ["Value at the end", "futureValue", "money"],
+            ["Total invested", "invested", "money"],
+            ["Gain", "gain", "money"],
+            ["Times your money", "multiple", "num"]
+          ]
+        } },
+        { "p": "Three percentage points off the return takes a large bite out of the ending value while the amount you paid in does not change at all. That asymmetry is worth sitting with. The contribution is the part you control and the return is the part you are guessing at, so a plan that only works at the optimistic rate is a fragile plan." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "The figure is what a constant monthly payment becomes at a constant rate. Real markets do not deliver a constant rate, and for a plan that is contributing rather than sitting still, the order of the good and bad years matters. Weak returns early are actually helpful to a contributor, because later instalments buy more units; weak returns late are painful, because they hit the largest balance." },
+        { "p": "Returns here are before tax and before charges. Fund fees, platform fees and any transaction cost come out of the return, so a plan quoted at ten per cent gross and carrying one and a half per cent of annual charges behaves like one at eight and a half. The simplest honest adjustment is to subtract known charges from the rate before you type it in." },
+        { "p": "The multiple is useful for sanity checking. If a projection tells you a fifteen year plan turns into five times what you paid in, the assumed rate is doing something extraordinary and deserves a second look." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Using a headline past return as the expected return. Last decade's figure is a fact about the past, not an input for the future, and recent strong periods make the most tempting mistakes.",
+          "Forgetting that contributions usually rise. A plan that steps up with income ends far ahead of a flat one, and this page models only the flat version.",
+          "Ignoring charges, which reduce the effective rate every year and compound against the balance.",
+          "Reading the ending value as a nominal figure and then spending it in today's prices. Fifteen years of inflation separates the two.",
+          "Assuming the plan runs uninterrupted. Pausing contributions for a year removes those instalments and all the growth they would have produced."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What does SIP actually stand for?", "a": "Systematic investment plan. It is simply an arrangement to invest a fixed amount at a regular interval, usually monthly, rather than in one lump. The term is most common in Indian fund marketing, but the mechanism is identical to a monthly direct debit into a fund anywhere else." },
+    { "q": "Is a monthly plan better than investing a lump sum?", "a": "They answer different problems. A lump sum invested earlier is exposed to growth for longer, so with a rising market it usually ends higher. A monthly plan spreads the entry price and removes the decision of when to buy, which matters more for how long you stay invested than for the arithmetic. The guide on this comparison walks through both." },
+    { "q": "Why multiply by one plus the monthly rate?", "a": "Because the instalments are treated as arriving at the start of each month, so every one of them earns a full extra month of growth compared with the end-of-period convention. It is a small adjustment per instalment and a visible one over fifteen years. If your plan debits at month end, the unadjusted figure is closer." },
+    { "q": "What return should I assume?", "a": "There is no correct answer and this page deliberately does not supply one. A defensible approach is to use a long-run figure for the asset class you are actually buying, subtract your charges, and then check the plan still works a few points lower. If it only works at the top of the range, the plan is the problem, not the input." },
+    { "q": "Can I model increasing contributions?", "a": "Not directly. The quickest approximation is to run the calculation in segments: five years at the current amount, then take that balance into the compound interest calculator as a starting amount while running a second plan at the higher contribution for the remaining years." }
+  ],
+  "related": ["compound-interest-calculator", "sip-vs-lump-sum", "cagr-calculator", "retirement-savings-calculator"]
+}

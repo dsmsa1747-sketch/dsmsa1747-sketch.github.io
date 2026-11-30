@@ -1,0 +1,62 @@
+{
+  "slug": "terms",
+  "order": 4,
+  "h1": "Terms of Use",
+  "title": "Terms of Use - ToolMint",
+  "description": "The terms that apply to using ToolMint: no warranty, limitation of liability, intellectual property, acceptable use and governing law.",
+  "lede": "Plain terms for a free site: use the tools as you like, but the results come with no warranty and no liability attaches to them.",
+  "sections": [
+    {
+      "h": "Agreement",
+      "blocks": [
+        { "p": "By using this website you agree to these terms. If you do not agree with them, do not use the site. These terms were last updated on 1 December 2026 and apply to every page here, including the calculators, the browser tools and the guides." },
+        { "p": "The site is operated by Oh Geumju, trading as DSCompany, Republic of Korea. References below to we, us and our mean that operator." }
+      ]
+    },
+    {
+      "h": "No warranty",
+      "blocks": [
+        { "p": "Everything on this site is provided as is and as available, without warranty of any kind, whether express or implied. We do not warrant that the site will be uninterrupted, that it will be free of errors, that any calculation is accurate or fit for a particular purpose, or that any file produced by a browser tool will be complete or usable." },
+        { "p": "The calculators are simplified models. They use the formulas published on each page and nothing more, and they deliberately ignore factors such as fees, taxes, rate changes, local regulation and the specific terms of any product you are considering. A result is an arithmetic estimate from the values you entered, not a statement about any real product and not a prediction." }
+      ]
+    },
+    {
+      "h": "Limitation of liability",
+      "blocks": [
+        { "p": "To the fullest extent permitted by law, we are not liable for any loss or damage arising from your use of this site or from reliance on anything published here. This includes, without limitation, financial loss, lost profit, lost data, loss of or damage to a document processed by a browser tool, and any consequential or indirect loss." },
+        { "p": "Because the site is free and collects nothing from users, no fee has been paid against which a liability could be measured. Nothing in these terms excludes liability that cannot lawfully be excluded, and nothing in them affects your statutory rights as a consumer where those rights apply." },
+        { "p": "You remain responsible for keeping your own copies of any document you process with a tool on this site. The tools work on your device and we never receive your files, so we cannot recover one for you." }
+      ]
+    },
+    {
+      "h": "Intellectual property",
+      "blocks": [
+        { "p": "The text, page designs, calculation code and other original material on this site belong to the operator. You may read, print and share pages for your own personal or internal business use, and you may link to any page freely. You may not republish substantial portions of the text elsewhere, present the material as your own, or redistribute the site as a product without written permission." },
+        { "p": "Third-party open source libraries are used for some of the browser tools. Those libraries remain the property of their authors and are used under their own licences, which are listed on the licences page along with the version of each library included here." },
+        { "p": "Files you process using the tools remain entirely yours. We acquire no rights in them, because we never receive them." }
+      ]
+    },
+    {
+      "h": "Acceptable use",
+      "blocks": [
+        { "p": "Do not use this site to break the law, to infringe anyone's rights, or to process material you have no right to process. Do not attempt to interfere with the site or the hosting that serves it, to introduce malicious code, or to use automated means to scrape pages at a volume that degrades the service for others." },
+        { "p": "Do not reproduce the calculators or guides in a way that presents an altered result as ours. If you build on the ideas here, that is fine; attributing a different number to this site is not." }
+      ]
+    },
+    {
+      "h": "Advertising",
+      "blocks": [
+        { "p": "The pages carry advertising served by Google AdSense. Advertisements are selected by Google and its partners, not by us, and their appearance here is not an endorsement of the advertiser, the product or the terms offered. We have no direct advertising relationships and no result produced by a calculator is influenced by any advertiser." }
+      ]
+    },
+    {
+      "h": "Changes and governing law",
+      "blocks": [
+        { "p": "We may change these terms, the site and the tools at any time, and may add or remove pages without notice. The current version of these terms is the one that applies to your use at the time." },
+        { "p": "These terms are governed by the laws of the Republic of Korea, and the courts of the Republic of Korea have jurisdiction over any dispute arising from them, without affecting any right you may have under mandatory consumer law in your own country of residence." }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": ["privacy", "disclaimer", "third-party-licenses", "contact"]
+}

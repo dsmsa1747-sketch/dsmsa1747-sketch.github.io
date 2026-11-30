@@ -1,0 +1,101 @@
+{
+  "slug": "cagr-calculator",
+  "order": 11,
+  "h1": "CAGR Calculator",
+  "title": "CAGR Calculator - Compound Annual Growth Rate",
+  "description": "Calculate the compound annual growth rate between a starting and an ending value over any number of years, plus the total growth and doubling time.",
+  "lede": "Two values and a number of years give one annual rate: the steady growth that would have taken the first figure to the second.",
+  "cardLede": "Annual growth rate between two values, with total growth and doubling time.",
+  "keyword": "cagr calculator",
+  "ui": {
+    "engine": "cagr",
+    "fields": [
+      { "id": "begin", "label": "Starting value", "value": 15000, "min": 0.01 },
+      { "id": "end", "label": "Ending value", "value": 42000, "min": 0 },
+      { "id": "years", "label": "Years between them", "value": 7, "min": 0.01, "max": 100, "help": "Decimals are fine. Eighteen months is 1.5." }
+    ],
+    "outputs": [
+      { "key": "cagrPercent", "label": "Compound annual growth rate", "fmt": "pct", "primary": true },
+      { "key": "totalGrowthPercent", "label": "Total growth over the period", "fmt": "pct" },
+      { "key": "multiple", "label": "Times the starting value", "fmt": "num" },
+      { "key": "doublingYears", "label": "Years to double at this rate", "fmt": "num" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Enter the value at the start of the period. For an investment this is what it was worth on the first day, not what you paid in across the period.",
+          "Enter the value at the end of the same period.",
+          "Put in the number of years between the two measurements. Use decimals for part years rather than rounding, since the exponent is sensitive to it.",
+          "Read the annual rate alongside the total growth. The two answer different questions and quoting the wrong one is the usual error.",
+          "Use the doubling time as a sanity check: if a rate implies doubling every two years, confirm that the period really behaved that way."
+        ] }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "Compound annual growth rate is the constant yearly rate that connects two endpoints. It is a smoothing device: it ignores everything that happened in between and reports the single rate that would have produced the same result if growth had been perfectly steady. That makes it useful for comparing periods of different lengths, and useless for describing volatility." },
+        { "formula": "CAGR = (ending / starting)^(1 / years) - 1" },
+        { "p": "Raising the ratio to the reciprocal of the number of years undoes the compounding, leaving the per-year growth factor; subtracting one converts the factor into a rate. The result can be negative, which simply means the ending value is lower than the starting value and the constant rate is a decline. The doubling time follows from asking how many years at that rate multiply a value by two:" },
+        { "formula": "doubling years = ln(2) / ln(1 + CAGR)" },
+        { "example": {
+          "key": "cagr-up",
+          "engine": "cagr",
+          "input": { "begin": 15000, "end": 42000, "years": 7 },
+          "caption": "15,000 growing to 42,000 over 7 years",
+          "lead": "Two examples from the engine. The first is growth:",
+          "show": [
+            ["Compound annual growth rate", "cagrPercent", "pct"],
+            ["Total growth", "totalGrowthPercent", "pct"],
+            ["Times the starting value", "multiple", "num"],
+            ["Years to double at this rate", "doublingYears", "num"]
+          ]
+        } },
+        { "example": {
+          "key": "cagr-down",
+          "engine": "cagr",
+          "input": { "begin": 42000, "end": 15000, "years": 7 },
+          "caption": "The same two values reversed: 42,000 falling to 15,000",
+          "lead": "The second reverses them, which produces a negative rate:",
+          "show": [
+            ["Compound annual growth rate", "cagrPercent", "pct"],
+            ["Total growth", "totalGrowthPercent", "pct"],
+            ["Times the starting value", "multiple", "num"]
+          ]
+        } },
+        { "p": "The two rates are not mirror images. A gain and the loss that exactly undoes it have different percentage sizes, because the loss is measured against a larger base. This is the same arithmetic that makes a fifty per cent fall require a hundred per cent gain to recover, and it is the most frequently misread property of percentage growth." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "A compound annual growth rate describes two points and nothing else. A holding that rose sharply, collapsed and partly recovered can show the same figure as one that climbed steadily, and an investor's experience of those two is completely different. Whenever a single growth rate is quoted for a long period, the useful follow-up question is what the path looked like." },
+        { "p": "The choice of endpoints therefore decides the answer. Starting at a market low or ending at a peak produces a flattering rate, and shifting either date by a year can change the figure substantially. If you are using the number to compare options, make sure both are measured over the same window." },
+        { "p": "The rate also says nothing about money added or taken out along the way. If you contributed during the period, the ending value includes those contributions and the rate overstates the return on your original capital. For a portfolio with cash flows, a money-weighted measure is the right tool and this is not it." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Quoting total growth as if it were annual growth. A figure that trebles over seven years grew 180 per cent in total and about 16 per cent a year, and the two are often confused.",
+          "Counting years by subtracting calendar years. From the end of 2020 to the start of 2024 is a little over three years, not four, and the exponent notices.",
+          "Including contributions in the ending value. Added money inflates the rate and makes the result describe your deposits rather than the asset's growth.",
+          "Cherry-picking endpoints. Any long series contains windows that flatter and windows that flatter the opposite way.",
+          "Reading a past rate as an expected rate. The calculation is a description of what happened, with no predictive content at all."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What is the difference between CAGR and average annual return?", "a": "An arithmetic average adds the yearly returns and divides, which ignores compounding and is always equal to or higher than the compound rate. The compound rate is what actually connects the two endpoints. A pair of years at plus fifty and minus fifty averages zero but leaves you down twenty-five per cent, and only the compound figure shows that." },
+    { "q": "Can the rate be negative?", "a": "Yes, whenever the ending value is below the starting value. The formula handles it without any special case and the result is a constant annual rate of decline. The calculator does stop short of an ending value of exactly zero, because a total loss cannot be expressed as a finite annual percentage." },
+    { "q": "Does CAGR account for dividends?", "a": "Only if your ending value does. If you enter a price at the start and a price at the end, dividends received along the way are missing and the rate understates total return. Using a total return value, which assumes income was reinvested, includes them." },
+    { "q": "Why is the doubling time useful?", "a": "It converts a percentage into something easier to judge. Most people have no intuition for whether sixteen per cent a year is high, but doubling every four and a half years is immediately recognisable as fast. It is also a quick plausibility test on any quoted growth rate." },
+    { "q": "Can I use this for revenue or users instead of money?", "a": "Yes. The formula is indifferent to what the values represent, so it works for revenue, headcount, subscribers or any other quantity measured at two dates. The same caution applies: the rate smooths away everything between the endpoints." }
+  ],
+  "related": ["compound-interest-calculator", "sip-calculator", "sip-vs-lump-sum", "freelance-hourly-rate-calculator"]
+}

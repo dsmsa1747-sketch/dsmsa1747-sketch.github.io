@@ -1,0 +1,107 @@
+{
+  "slug": "freelance-hourly-rate-calculator",
+  "order": 12,
+  "h1": "Freelance Hourly Rate Calculator",
+  "title": "Freelance Hourly Rate Calculator - Work Back From Target Income",
+  "description": "Work out the hourly rate a freelancer needs from a target take-home income, business expenses, tax rate, working days and the share of hours that are billable.",
+  "lede": "Start from what you want to take home, add expenses and tax, divide by the hours you can actually bill, and the rate falls out.",
+  "cardLede": "The hourly rate a target income needs once expenses, tax and unbilled hours are counted.",
+  "keyword": "freelance hourly rate calculator",
+  "ui": {
+    "engine": "freelanceRate",
+    "fields": [
+      { "id": "targetIncome", "label": "Target take-home income", "value": 70000, "min": 1, "help": "What you want left after tax and business costs." },
+      { "id": "businessExpenses", "label": "Annual business expenses", "value": 10000, "min": 0, "help": "Software, hardware, insurance, accounting, workspace, training." },
+      { "id": "taxRate", "label": "Effective tax rate", "value": 28, "min": 0, "max": 90, "suffix": "%", "help": "Your own combined rate including self-employment contributions. This page does not know any tax table." },
+      { "id": "workDays", "label": "Working days per year", "value": 230, "min": 1, "max": 366, "help": "260 weekdays minus holiday and expected sick days." },
+      { "id": "hoursPerDay", "label": "Hours per working day", "value": 8, "min": 0.5, "max": 24 },
+      { "id": "utilization", "label": "Share of hours that are billable", "value": 65, "min": 1, "max": 100, "suffix": "%", "help": "The rest goes to sales, admin, invoicing and unpaid revisions." }
+    ],
+    "outputs": [
+      { "key": "hourlyRate", "label": "Hourly rate needed", "fmt": "money", "primary": true },
+      { "key": "dayRate", "label": "Equivalent day rate", "fmt": "money" },
+      { "key": "requiredRevenue", "label": "Revenue needed", "fmt": "money" },
+      { "key": "taxAmount", "label": "Of which tax", "fmt": "money" },
+      { "key": "billableHours", "label": "Billable hours per year", "fmt": "num" },
+      { "key": "effectiveHoursPerWeek", "label": "Billable hours per week", "fmt": "num" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Enter the income you want to be left with after tax and after business costs. This is the figure that reaches your personal account.",
+          "Add up the annual cost of running the business: software subscriptions, hardware, insurance, accounting, co-working, training and travel you are not reimbursed for.",
+          "Put in your own effective tax rate, including any self-employment or social contribution. This page holds no tax tables and cannot look it up.",
+          "Set working days and hours per day honestly. Starting from 260 weekdays and subtracting holiday and sick days is more realistic than using 365 or 250.",
+          "The billable share is the input most people get wrong. Track a month of your actual time before trusting a guess here."
+        ] },
+        { "note": "No tax rates are built into this page. The rate you enter is the rate used." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "The calculation runs backwards from what you want to keep. Your target take-home plus your business expenses is what the business has to produce after tax. Grossing that up by the tax rate gives the revenue you need to invoice:" },
+        { "formula": "revenue = (target income + expenses) / (1 - tax rate)" },
+        { "p": "The denominator is where freelancers underestimate most severely. Dividing by one minus the tax rate is not the same as adding the tax rate: at a twenty-eight per cent rate the gross-up is about thirty-nine per cent, not twenty-eight. The second half of the calculation divides that revenue by hours you can actually charge for, which is far fewer than the hours you work:" },
+        { "formula": "billable hours = days x hours per day x billable share,  rate = revenue / billable hours" },
+        { "example": {
+          "key": "free-65",
+          "engine": "freelanceRate",
+          "input": { "targetIncome": 70000, "businessExpenses": 10000, "taxRate": 28, "workDays": 230, "hoursPerDay": 8, "utilization": 65 },
+          "caption": "70,000 take-home, 10,000 expenses, 28 per cent tax, 65 per cent billable",
+          "lead": "Two examples from the engine. The first uses the default inputs:",
+          "show": [
+            ["Revenue needed", "requiredRevenue", "money"],
+            ["Billable hours per year", "billableHours", "num"],
+            ["Hourly rate needed", "hourlyRate", "money"],
+            ["Equivalent day rate", "dayRate", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "free-85",
+          "engine": "freelanceRate",
+          "input": { "targetIncome": 70000, "businessExpenses": 10000, "taxRate": 28, "workDays": 230, "hoursPerDay": 8, "utilization": 85 },
+          "caption": "The same freelancer assuming 85 per cent of hours are billable",
+          "lead": "The second raises the billable share from sixty-five to eighty-five per cent:",
+          "show": [
+            ["Billable hours per year", "billableHours", "num"],
+            ["Hourly rate needed", "hourlyRate", "money"],
+            ["Billable hours per week", "effectiveHoursPerWeek", "num"]
+          ]
+        } },
+        { "p": "An eighty-five per cent billable share is the assumption behind most of the rates freelancers quote themselves, and almost nobody sustains it. Sales calls, proposals, invoicing, chasing payment, admin, learning and unpaid revisions all come out of the same working day. Setting a rate on an optimistic share means working the extra hours unpaid to hit the income." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "This is a floor, not a price. It tells you what you must average to reach your target under your own assumptions. What the market pays is a separate question, and when the floor sits above the market rate the response is not to accept less indefinitely but to change one of the inputs: lower the target, cut expenses, raise the billable share, or move to work that pays better per hour." },
+        { "p": "The figure is an average across the year, which matters for how you quote. A fixed-price project pays whatever it pays regardless of hours, so the useful discipline is to estimate the hours, multiply by this rate and treat the result as your reserve price. Projects that come in below it have to be balanced by ones above it." },
+        { "p": "Everything an employee receives without thinking about it is absent here unless you added it. Paid holiday, sick leave, employer pension contributions and equipment are all costs a freelancer carries. Holiday and sick days belong in the working days field, pension in either the target income or the expenses, and equipment in expenses." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Adding the tax rate instead of dividing by one minus it. At 28 per cent that error alone understates the required rate by around eight per cent.",
+          "Using 260 working days with no allowance for holiday or illness, which quietly assumes you never stop.",
+          "Guessing the billable share at 80 or 90 per cent. Measured shares for solo freelancers commonly land between 50 and 70.",
+          "Leaving out pension contributions, which an employer would otherwise pay on top of a salary.",
+          "Forgetting irregular costs such as a laptop replacement, professional insurance renewal or a tax bill that arrives in one lump."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Why is the rate so much higher than an equivalent salary?", "a": "Because it has to cover things a salary does not. An employee's gross pay sits on top of employer contributions, paid holiday, sick leave, equipment and office costs, and every hour at a desk is paid. A freelance rate has to produce all of that from billable hours only, which is why dividing a salary by 2,080 hours gives a figure well below a viable rate." },
+    { "q": "What billable share should I assume?", "a": "Measure rather than assume. Track two weeks of work split into client time and everything else, then use the real ratio. Most solo freelancers find they are between fifty and seventy per cent once proposals, invoicing and admin are counted, and the first measurement is usually a shock." },
+    { "q": "Should I quote hourly or by project?", "a": "This calculation works either way, because it gives you a cost per hour of your own time. For project pricing, estimate the hours, multiply by the rate and add a contingency for revisions. Project pricing rewards you for working efficiently, which hourly pricing does not, but only if the estimate was sound." },
+    { "q": "How do I handle an irregular income year?", "a": "Work in annual terms, which is what this page does. A quiet quarter followed by a busy one still has to average out to the required revenue, so judge yourself against the yearly figure rather than any single month. Setting aside the tax portion as each invoice is paid makes the irregularity far easier to manage." },
+    { "q": "Does the tax figure here include everything?", "a": "Only what you put in. There are no tax tables on this page, so the rate you enter should be your own combined effective rate including income tax and any self-employment or social contributions. If you are unsure, an accountant's estimate for your situation is worth more than any default this site could offer." }
+  ],
+  "related": ["cagr-calculator", "compound-interest-calculator", "word-counter", "retirement-savings-calculator"]
+}

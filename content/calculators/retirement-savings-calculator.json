@@ -1,0 +1,110 @@
+{
+  "slug": "retirement-savings-calculator",
+  "order": 10,
+  "h1": "Retirement Savings Calculator",
+  "title": "Retirement Savings Calculator - Target, Gap and Monthly Need",
+  "description": "Estimate the retirement pot your spending needs at a chosen withdrawal rate, what your current saving pace reaches, and the monthly amount that closes the gap.",
+  "lede": "Turn the spending you want into a target pot, project what your current pace reaches, and work out the extra monthly saving that closes the difference.",
+  "cardLede": "Target pot, projected pot and the monthly saving that closes the gap.",
+  "keyword": "how much should i save for retirement",
+  "ui": {
+    "engine": "retirement",
+    "fields": [
+      { "id": "annualSpending", "label": "Annual spending in retirement", "value": 40000, "min": 1, "help": "What you want the pot to pay out each year, in today's money." },
+      { "id": "withdrawalRate", "label": "Withdrawal rate", "value": 4, "min": 0.5, "max": 20, "suffix": "% per year", "help": "An assumption, not a rule. 4 per cent is a convention from one historical study." },
+      { "id": "currentSavings", "label": "Saved so far", "value": 80000, "min": 0 },
+      { "id": "monthlySaving", "label": "Saving each month now", "value": 600, "min": 0 },
+      { "id": "annualReturn", "label": "Expected annual return", "value": 5, "min": 0, "max": 100, "suffix": "% per year", "help": "Use a real return, after inflation, to keep the answer in today's money." },
+      { "id": "years", "label": "Years until retirement", "value": 25, "min": 0.1, "max": 70 }
+    ],
+    "outputs": [
+      { "key": "target", "label": "Target pot", "fmt": "money", "primary": true },
+      { "key": "projected", "label": "Projected at your current pace", "fmt": "money" },
+      { "key": "gap", "label": "Shortfall", "fmt": "money" },
+      { "key": "extraMonthlyNeeded", "label": "Extra monthly saving needed", "fmt": "money", "primary": true },
+      { "key": "requiredMonthlyTotal", "label": "Total monthly saving needed", "fmt": "money" },
+      { "key": "onTrack", "label": "Already on track", "fmt": "bool" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Enter the annual spending you want the pot to support, in today's prices. Subtract any pension or state benefit you expect, because the pot only has to cover the rest.",
+          "Set the withdrawal rate. Four per cent is the usual starting convention; a lower figure is more cautious and produces a larger target.",
+          "Put in what you have saved and what you are adding each month.",
+          "For the return, use a figure net of inflation if you entered spending in today's money. Mixing a nominal return with real spending overstates the outcome badly.",
+          "Read the shortfall and the extra monthly saving together. If the extra is unaffordable, try a later retirement date before trying a higher return."
+        ] },
+        { "note": "The four per cent withdrawal rate is an assumption drawn from historical studies of one market. It is not a guarantee and not a rule." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "The calculation runs in three steps. First the target: a withdrawal rate turns a desired annual income into the pot needed to produce it. At four per cent, every unit of annual spending needs twenty-five units of pot, which is simply the reciprocal of the rate." },
+        { "formula": "target = annual spending / withdrawal rate" },
+        { "p": "Second the projection: what you already hold grows for the whole period, and each monthly contribution grows for the time remaining after it is paid in. Those are the lump sum and annuity future value expressions added together." },
+        { "formula": "projected = S x (1+i)^N + PMT x ((1+i)^N - 1) / i" },
+        { "p": "Third the gap: if the projection falls short, the shortfall is converted back into a monthly amount by inverting the annuity formula, which gives the extra contribution whose future value is exactly the missing sum." },
+        { "formula": "extra = gap x i / ((1+i)^N - 1)" },
+        { "example": {
+          "key": "ret-4",
+          "engine": "retirement",
+          "input": { "annualSpending": 40000, "withdrawalRate": 4, "currentSavings": 80000, "monthlySaving": 600, "annualReturn": 5, "years": 25 },
+          "caption": "40,000 of spending at a 4 per cent withdrawal rate, 25 years out",
+          "lead": "Two examples from the engine. The first uses the default inputs:",
+          "show": [
+            ["Target pot", "target", "money"],
+            ["Projected pot", "projected", "money"],
+            ["Shortfall", "gap", "money"],
+            ["Extra monthly saving needed", "extraMonthlyNeeded", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "ret-3",
+          "engine": "retirement",
+          "input": { "annualSpending": 40000, "withdrawalRate": 3, "currentSavings": 80000, "monthlySaving": 600, "annualReturn": 5, "years": 25 },
+          "caption": "The same plan with a more cautious 3 per cent withdrawal rate",
+          "lead": "The second lowers the withdrawal rate from four per cent to three:",
+          "show": [
+            ["Target pot", "target", "money"],
+            ["Shortfall", "gap", "money"],
+            ["Extra monthly saving needed", "extraMonthlyNeeded", "money"],
+            ["Total monthly saving needed", "requiredMonthlyTotal", "money"]
+          ]
+        } },
+        { "p": "Dropping the withdrawal rate by one point raises the target by a third, because the target is the reciprocal of the rate. That single assumption moves the answer more than any plausible change in return or contribution, which is why it is the input to argue about first." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "The target is a planning anchor, not a finish line. A withdrawal rate is a summary of how long a pot survives being drawn down under historical conditions, and the familiar four per cent figure comes from studying a specific market over a specific period with a specific portfolio. Applied to a different market, a longer retirement or a different asset mix, the safe figure is not necessarily four." },
+        { "p": "The projection assumes a steady return, which no portfolio delivers. For someone decades from retirement that smoothing is tolerable, because there is time for averages to assert themselves. For someone a few years out it is misleading, since a bad final stretch arrives when the pot is largest and there is no time to recover. Nearer the date, the spread of possible outcomes matters more than the central estimate." },
+        { "p": "Keep the whole calculation in one set of units. If spending is in today's money, use a return net of inflation. If you prefer nominal returns, inflate the spending figure to the retirement date first. Mixing the two is the single most common way a retirement projection ends up wildly optimistic." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Entering a nominal return alongside spending in today's money, which overstates the projected pot by decades of inflation.",
+          "Forgetting to subtract a state or workplace pension from the spending figure, which makes the pot cover income it does not need to.",
+          "Treating four per cent as a law. It is one convention from one study, and lower rates are common in more cautious planning.",
+          "Ignoring tax in retirement. Withdrawals are often taxable, so the gross amount the pot must produce is larger than the spending you listed.",
+          "Assuming contributions continue uninterrupted for twenty-five years. Career breaks and gaps are normal and they remove both the contributions and their growth."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Where does the four per cent rate come from?", "a": "It originates in historical studies of US market data asking what withdrawal rate a balanced portfolio could sustain over a thirty year retirement. It became shorthand because it is memorable, not because it is universal. Longer retirements, different markets and higher fees all argue for a lower figure, and the calculator lets you choose." },
+    { "q": "Should I use a real or a nominal return?", "a": "Whichever matches your spending figure. Real returns, meaning after inflation, pair with spending in today's money and give an answer you can interpret directly. Nominal returns pair with spending inflated to the retirement date. The combination to avoid is a nominal return with present-day spending." },
+    { "q": "What if the extra monthly saving is impossible?", "a": "Then one of the other inputs has to move, and working later is usually the most powerful lever. Extra years add contributions, add growth and shorten the retirement the pot must fund, so they help from three directions at once. Reducing target spending is the next strongest, and raising the assumed return is the least reliable." },
+    { "q": "Does this include my state pension?", "a": "Only if you account for it yourself by reducing the spending figure. The pot in this calculation covers whatever the spending figure says, so if a pension will pay part of your costs, enter only the remainder. Leaving it in makes the target substantially larger than it needs to be." },
+    { "q": "Why does the gap shrink so much when I add years?", "a": "Because extra years act on both sides. The contributions you make compound for longer, the existing balance grows for longer, and the target itself does not move. The combination is why a plan that looks impossible at twenty years can look routine at thirty." }
+  ],
+  "related": ["compound-interest-calculator", "sip-calculator", "life-insurance-needs-calculator", "cagr-calculator"]
+}

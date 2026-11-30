@@ -1,0 +1,105 @@
+{
+  "slug": "life-insurance-needs-calculator",
+  "order": 5,
+  "h1": "How Much Life Insurance Do I Need?",
+  "title": "Life Insurance Needs Calculator - DIME Method",
+  "description": "Estimate the life insurance cover your household would need using the DIME method: debt, income replacement, mortgage and education, less existing assets.",
+  "lede": "Add up what your household would still have to pay for, subtract what it already has, and the gap is the cover a policy would have to fill.",
+  "cardLede": "Cover estimate from debt, income replacement, mortgage and education needs.",
+  "keyword": "how much life insurance do i need",
+  "ui": {
+    "engine": "lifeInsurance",
+    "fields": [
+      { "id": "debts", "label": "Debts other than the mortgage", "value": 20000, "min": 0, "help": "Card balances, car finance, personal loans, plus an allowance for final expenses." },
+      { "id": "income", "label": "Annual income to replace", "value": 70000, "min": 0, "help": "The part of your income the household actually relies on." },
+      { "id": "years", "label": "Years of income to replace", "value": 15, "min": 0, "max": 60, "suffix": "years", "help": "Often the years until the youngest child is independent." },
+      { "id": "mortgage", "label": "Mortgage balance", "value": 250000, "min": 0 },
+      { "id": "education", "label": "Education fund", "value": 80000, "min": 0, "help": "Total you would want set aside for all children combined." },
+      { "id": "assets", "label": "Existing cover and savings", "value": 150000, "min": 0, "help": "Employer cover, existing policies and liquid savings the family could use." }
+    ],
+    "outputs": [
+      { "key": "need", "label": "Additional cover needed", "fmt": "money", "primary": true },
+      { "key": "gross", "label": "Total obligation", "fmt": "money" },
+      { "key": "incomeReplacement", "label": "Of which income replacement", "fmt": "money" },
+      { "key": "existing", "label": "Already covered", "fmt": "money" },
+      { "key": "suggestedTermYears", "label": "Term that matches the income years", "fmt": "int" },
+      { "key": "alreadyCovered", "label": "Existing cover is already enough", "fmt": "bool" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Add up every debt except the mortgage and enter the total. Include card balances, car finance and personal loans, and add a reasonable allowance for funeral and administration costs.",
+          "Enter the part of your annual income the household genuinely depends on. If some of your pay goes to your own commuting and personal spending, that part does not need replacing.",
+          "Choose how many years of income to replace. A common anchor is the number of years until the youngest child finishes education.",
+          "Enter the mortgage balance and whatever you would want available for education, as a single total across all children.",
+          "In the last field put existing employer cover, any policy already in force and liquid savings the family could draw on. The result is the gap those do not fill."
+        ] }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "The DIME method is a checklist disguised as a formula. Its name comes from the four things it tells you not to forget: debt, income, mortgage and education. You total those four obligations, subtract the resources the household already has, and whatever remains is the shortfall a policy would need to cover." },
+        { "formula": "need = D + (I x Y) + M + E - A" },
+        { "p": "D is non-mortgage debt, I is the annual income being replaced, Y is the number of years to replace it for, M is the mortgage balance, E is the education fund and A is existing cover plus available savings. The income replacement term is deliberately the simplest possible: income multiplied by years, with no discounting and no assumed investment return." },
+        { "example": {
+          "key": "life-base",
+          "engine": "lifeInsurance",
+          "input": { "debts": 20000, "income": 70000, "years": 15, "mortgage": 250000, "education": 80000, "assets": 150000 },
+          "caption": "A household replacing 70,000 of income for 15 years",
+          "lead": "A worked example on the default inputs, calculated by the engine:",
+          "show": [
+            ["Total obligation", "gross", "money"],
+            ["Income replacement portion", "incomeReplacement", "money"],
+            ["Already covered", "existing", "money"],
+            ["Additional cover needed", "need", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "life-shortyears",
+          "engine": "lifeInsurance",
+          "input": { "debts": 20000, "income": 70000, "years": 8, "mortgage": 250000, "education": 80000, "assets": 150000 },
+          "caption": "The same household replacing income for 8 years instead of 15",
+          "lead": "The second example changes only the number of years of income to replace:",
+          "show": [
+            ["Total obligation", "gross", "money"],
+            ["Income replacement portion", "incomeReplacement", "money"],
+            ["Additional cover needed", "need", "money"]
+          ]
+        } },
+        { "p": "The years field is by far the strongest lever, because it multiplies the largest component. That is also where honest disagreement lives: a household with a teenager and a household with a newborn can have identical finances and very different answers. The mortgage and education figures are facts you can look up; the years figure is a judgement about how long the family needs support." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "The result is a cover amount, not a premium and not a recommendation. What a policy costs depends on age, health, the type of policy and the insurer, none of which this page knows. Two people needing the same cover can face very different prices, and the only way to find out yours is to get quotes." },
+        { "p": "The method is deliberately conservative in one direction and optimistic in another. It is conservative because it ignores investment return: in reality a lump sum paid out would be invested and would earn something while being drawn down, so a slightly smaller sum might last the same number of years. It is optimistic because it ignores inflation: the cost of the household's needs rises over the replacement period, while the lump sum is fixed." },
+        { "p": "Those two simplifications pull in opposite directions and partly cancel, which is why the method survives despite being crude. Treat the output as the right order of magnitude rather than a precise target, and round it to a sensible policy amount." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Counting the mortgage twice, once in the mortgage field and again inside the debts total. Keep it in the mortgage field only.",
+          "Replacing gross income when the household only ever saw the net figure. Replacing more than the family actually lives on inflates the answer.",
+          "Treating employer cover as permanent. It usually ends when the job does, so a household relying on it is uninsured the day after a job change.",
+          "Counting illiquid assets as available. A pension that cannot be accessed, or the home the family still needs to live in, does not help pay the bills.",
+          "Forgetting the non-earning partner. Childcare and household work have a real replacement cost, and a household can need cover on someone with no salary."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Why does DIME ignore investment returns?", "a": "It trades accuracy for something you can check in your head. Adding a return assumption means also choosing an inflation assumption and a drawdown pattern, and the answer becomes very sensitive to numbers nobody can know. The simple multiplication errs slightly high, which is the safer direction for an insurance estimate." },
+    { "q": "Should I use term or whole life cover?", "a": "This page cannot answer that, but it does hint at it. The need shown here mostly disappears over time: the mortgage amortises, the children finish education and the income replacement years run down. A need that shrinks on a known schedule is the shape term cover is designed for, which is why the suggested term matches the income replacement years." },
+    { "q": "How many years of income should I replace?", "a": "The most common anchors are the years until the youngest child is financially independent, or the years until the surviving partner reaches retirement age. Pick the one that matches why the household would need the money, then try a value a few years either side to see how much the answer moves." },
+    { "q": "What if the calculator says I am already covered?", "a": "It means your stated assets and existing cover exceed the obligations you listed, so the gap is zero. Check two things before relaxing: whether the existing cover is tied to your job, and whether the assets are genuinely available rather than locked in a pension or the family home." },
+    { "q": "Does this include funeral costs?", "a": "Only if you put them in. There is no separate field, so the convention is to add an allowance for funeral and estate administration to the debts total. It is a real and immediate cost, and leaving it out is one of the more common ways this estimate comes in low." }
+  ],
+  "related": ["how-much-life-insurance-coverage", "retirement-savings-calculator", "home-loan-emi-calculator", "compound-interest-calculator"]
+}

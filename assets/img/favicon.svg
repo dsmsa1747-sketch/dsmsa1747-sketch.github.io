@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ToolMint">
+  <rect width="64" height="64" rx="12" fill="#0b6b58"/>
+  <path d="M14 20h36v7H36v23h-8V27H14z" fill="#ffffff"/>
+  <circle cx="48" cy="46" r="6" fill="#ffffff" opacity=".85"/>
+</svg>

@@ -1,0 +1,104 @@
+{
+  "slug": "student-loan-payoff-calculator",
+  "order": 8,
+  "h1": "Student Loan Payoff Calculator",
+  "title": "Student Loan Payoff Calculator - Months and Interest",
+  "description": "Work out how long a student loan takes to clear at your current payment, what the interest costs, and what an extra monthly payment changes.",
+  "lede": "Enter the balance, the rate and what you pay now to see how many months remain, what the interest totals, and how much an overpayment removes.",
+  "cardLede": "Payoff timeline and interest on a student loan, with and without overpayment.",
+  "keyword": "student loan payoff calculator",
+  "ui": {
+    "engine": "studentLoan",
+    "fields": [
+      { "id": "balance", "label": "Current balance", "value": 35000, "min": 1, "help": "The total across all loans if they share a rate, otherwise run them separately." },
+      { "id": "annualRate", "label": "Interest rate", "value": 5.5, "min": 0, "max": 100, "suffix": "% per year" },
+      { "id": "payment", "label": "Current monthly payment", "value": 400, "min": 0.01 },
+      { "id": "extra", "label": "Extra each month", "value": 75, "min": 0 }
+    ],
+    "outputs": [
+      { "key": "monthsBase", "label": "Months left at the current payment", "fmt": "months", "primary": true },
+      { "key": "monthsWithExtra", "label": "Months left with the extra", "fmt": "months" },
+      { "key": "monthsSaved", "label": "Months removed", "fmt": "int" },
+      { "key": "interestBase", "label": "Interest at the current payment", "fmt": "money" },
+      { "key": "interestWithExtra", "label": "Interest with the extra", "fmt": "money" },
+      { "key": "interestSaved", "label": "Interest avoided", "fmt": "money", "primary": true },
+      { "key": "monthlyInterest", "label": "Interest charged this month", "fmt": "money" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Enter the balance you owe today. If you hold several loans at different rates, run each one separately rather than totalling them, because a blended rate produces a misleading timeline.",
+          "Put in the annual interest rate for that loan. On subsidised or government schemes check whether the rate is fixed or linked to an index.",
+          "Enter the monthly payment you are making now, excluding any extra you already send.",
+          "Put whatever extra you could realistically sustain in the last field, then try a smaller and a larger figure.",
+          "Compare the interest avoided against what that money would do elsewhere. On a low-rate loan the answer is not automatically to overpay."
+        ] }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "A student loan repaid at a fixed monthly amount behaves like any other amortising debt. Interest accrues on the outstanding balance each month and the payment covers that interest first, with the remainder reducing the balance. Because the balance falls, next month's interest is smaller, so the principal share of each payment grows. The number of months to clear it follows from rearranging that process:" },
+        { "formula": "n = -ln(1 - B x i / PMT) / ln(1 + i),  total interest = PMT x n - B" },
+        { "p": "B is the balance, i is the monthly rate and PMT is the payment. The calculator runs this with your payment and then again with the payment plus the extra, and the difference between the two interest totals is what overpaying saves. The same expression also tells you when a payment is too small to work: if the payment is no larger than the first month's interest, the logarithm has no valid value and the balance never falls." },
+        { "example": {
+          "key": "student-75",
+          "engine": "studentLoan",
+          "input": { "balance": 35000, "annualRate": 5.5, "payment": 400, "extra": 75 },
+          "caption": "35,000 at 5.5 per cent, paying 400 plus 75 extra",
+          "lead": "Two examples from the engine. The first is the default case:",
+          "show": [
+            ["Months at the current payment", "monthsBase", "months"],
+            ["Months with the extra", "monthsWithExtra", "months"],
+            ["Interest at the current payment", "interestBase", "money"],
+            ["Interest avoided", "interestSaved", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "student-0",
+          "engine": "studentLoan",
+          "input": { "balance": 35000, "annualRate": 5.5, "payment": 400, "extra": 0 },
+          "caption": "The same loan with no overpayment at all",
+          "lead": "The second removes the extra payment so you can see the baseline alone:",
+          "show": [
+            ["Months to clear", "monthsBase", "months"],
+            ["Total interest", "interestBase", "money"],
+            ["Interest charged in the first month", "monthlyInterest", "money"]
+          ]
+        } },
+        { "p": "The first-month interest figure is the most useful single number on a student loan. Compare it against your payment: whatever is left over is all that is reducing the balance this month. On a large balance at a middling rate, that leftover can be a small fraction of the payment, which explains why the balance seems to move so slowly in the early years." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "This is the arithmetic of a standard repayment plan and nothing more. Many student loans sit inside schemes that change the picture completely: income-driven plans where the payment is a percentage of earnings, forgiveness after a set number of qualifying payments, interest subsidies during study, or balances that are written off at a fixed age. Under any of those, paying the loan off fast can be the wrong move even when the interest saving looks attractive." },
+        { "p": "The interest avoided is still the right benchmark for a loan you intend to repay in full. Treat it as a guaranteed return at the loan's rate, then compare it against other uses for the same money: clearing higher-rate debt, capturing an employer retirement match, or keeping an emergency buffer. Overpaying a five per cent loan while carrying a twenty per cent card balance is strictly worse arithmetic." },
+        { "p": "Note also that overpaying reduces your flexibility. Money sent to a loan generally cannot come back out, while money in savings can. On a low-rate loan that liquidity has real value." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Blending several loans into one average rate. The high-rate loan should usually receive the extra payment first, and a blend hides which one that is.",
+          "Applying this to an income-driven plan. Those payments change with earnings and may end in forgiveness, so a fixed-payment timeline does not describe them.",
+          "Assuming extra payments reduce the principal. Some servicers advance the due date instead, which saves almost no interest. Ask for extra money to be applied to principal.",
+          "Overpaying before claiming a full employer retirement match, which is usually a larger immediate gain than the interest saved.",
+          "Ignoring capitalised interest. On loans where accrued interest is added to the balance at the end of a deferment, the starting balance is higher than you expect."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Should I pay off a student loan early?", "a": "It depends on the rate and the scheme. On a private loan at a high fixed rate the interest saving is real and immediate. On a government loan with income-linked payments and eventual write-off, extra payments can go entirely to a balance that would never have been collected. Check the scheme rules before using the interest figure as a reason to overpay." },
+    { "q": "Which loan should get the extra payment?", "a": "Mathematically the highest rate, because that is where each unit of balance costs the most. Some people prefer to clear the smallest balance first for the sense of progress, which costs a little more interest and can be worth it if it keeps you going. Run both orders through this page to see what the choice actually costs." },
+    { "q": "What does it mean if the calculator says the balance does not go down?", "a": "Your payment is not covering the interest charged each month, so the balance is flat or growing. The page shows the monthly interest so you can see the gap. That situation calls for a different payment plan, a rate reduction or a scheme that caps payments, not for continuing as you are." },
+    { "q": "Does the interest saving account for tax relief?", "a": "No. Where student loan interest is deductible, part of the interest you avoid also removes a deduction, so the net saving is smaller than shown. The size of that effect depends on your tax position, which this page does not ask for and should not guess." },
+    { "q": "How accurate is the month count?", "a": "The formula gives a fractional number of months and the result is rounded up, since you cannot make most of a payment. Real servicers also apply daily interest accrual and specific posting dates, so the actual final payment can differ by a small amount. The timeline is accurate to about a month." }
+  ],
+  "related": ["auto-loan-payoff-calculator", "credit-card-payoff-calculator", "mortgage-affordability-calculator", "how-emi-is-calculated"]
+}

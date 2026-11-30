@@ -1,0 +1,109 @@
+{
+  "slug": "credit-card-payoff-calculator",
+  "order": 9,
+  "h1": "Credit Card Payoff Calculator",
+  "title": "Credit Card Payoff Calculator - Minimum vs Fixed Payment",
+  "description": "Compare paying only the card minimum against a fixed monthly payment: months to clear, total interest and how much the fixed payment saves.",
+  "lede": "The card minimum shrinks as the balance falls, which is what makes it so slow. This compares it against a fixed payment on the same balance.",
+  "cardLede": "Minimum payment against a fixed payment: months and interest side by side.",
+  "keyword": "credit card payoff calculator",
+  "ui": {
+    "engine": "creditCard",
+    "fields": [
+      { "id": "balance", "label": "Card balance", "value": 6000, "min": 1 },
+      { "id": "apr", "label": "APR", "value": 21.9, "min": 0, "max": 100, "suffix": "% per year", "help": "The purchase rate on your statement." },
+      { "id": "minPercent", "label": "Minimum payment", "value": 3, "min": 0.5, "max": 25, "suffix": "% of balance", "help": "Check your statement. Most cards use between 1 and 5 per cent." },
+      { "id": "minFloor", "label": "Minimum payment floor", "value": 25, "min": 0, "help": "The fixed amount charged when the percentage would be smaller." },
+      { "id": "fixedPayment", "label": "Fixed payment you would make instead", "value": 250, "min": 0.01 }
+    ],
+    "outputs": [
+      { "key": "fixedMonths", "label": "Months at the fixed payment", "fmt": "months", "primary": true },
+      { "key": "minimumMonths", "label": "Months at the minimum", "fmt": "months" },
+      { "key": "monthsSaved", "label": "Months removed", "fmt": "int" },
+      { "key": "fixedInterest", "label": "Interest at the fixed payment", "fmt": "money" },
+      { "key": "minimumInterest", "label": "Interest at the minimum", "fmt": "money" },
+      { "key": "interestSaved", "label": "Interest avoided", "fmt": "money", "primary": true },
+      { "key": "firstMinimumPayment", "label": "First minimum payment due", "fmt": "money" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Enter the balance currently on the card and the purchase APR from your statement. Promotional and cash advance rates are usually different and need separate runs.",
+          "Find the minimum payment rule on your statement. It is typically a percentage of the balance with a small fixed floor, and both numbers go in the next two fields.",
+          "Enter the fixed monthly payment you could commit to instead. It has to be larger than the first minimum for the comparison to mean anything.",
+          "Read the two month figures together. The minimum path is often measured in years where the fixed path is measured in months.",
+          "If the minimum path reports no answer, that is the model telling you the minimum barely exceeds the interest and the balance crawls for longer than the calculation runs."
+        ] },
+        { "note": "This assumes no new spending on the card. Adding purchases while repaying resets the timeline." }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "A fixed payment can be handled with a formula, because the payment never changes. The months to clear a balance at a constant payment come from rearranging the amortisation process, exactly as for a loan:" },
+        { "formula": "n = -ln(1 - B x i / PMT) / ln(1 + i)" },
+        { "p": "The minimum payment cannot be handled that way, because it is defined as a percentage of the current balance. As the balance falls the required payment falls with it, so there is no constant PMT to put in the formula. The calculator therefore simulates the minimum path month by month: it charges interest, works out the larger of the percentage and the floor, subtracts that, and repeats. The floor is what eventually finishes the job, because once the percentage drops below it the payment stops shrinking." },
+        { "p": "The simulation stops after one thousand two hundred months. If the balance has not cleared by then the page reports that rather than printing the cap as if it were an answer, because a card that takes more than a century at the minimum is better described in words than in a number." },
+        { "example": {
+          "key": "card-250",
+          "engine": "creditCard",
+          "input": { "balance": 6000, "apr": 21.9, "minPercent": 3, "minFloor": 25, "fixedPayment": 250 },
+          "caption": "6,000 at 21.9 per cent: a 3 per cent minimum against a fixed 250",
+          "lead": "Two examples from the engine. The first uses a three per cent minimum:",
+          "show": [
+            ["Months at the minimum", "minimumMonths", "months"],
+            ["Interest at the minimum", "minimumInterest", "money"],
+            ["Months at the fixed payment", "fixedMonths", "months"],
+            ["Interest at the fixed payment", "fixedInterest", "money"],
+            ["Interest avoided", "interestSaved", "money"]
+          ]
+        } },
+        { "example": {
+          "key": "card-2pct",
+          "engine": "creditCard",
+          "input": { "balance": 6000, "apr": 21.9, "minPercent": 2, "minFloor": 25, "fixedPayment": 250 },
+          "caption": "The same card if the minimum were 2 per cent of the balance",
+          "lead": "The second lowers the minimum to two per cent, which is enough to break it:",
+          "show": [
+            ["Months at the minimum", "minimumMonths", "months"],
+            ["Minimum exceeds the calculation limit", "minimumStalls", "bool"],
+            ["First minimum payment due", "firstMinimumPayment", "money"],
+            ["Months at the fixed payment", "fixedMonths", "months"]
+          ]
+        } },
+        { "p": "At two per cent of a six thousand balance the minimum is a hundred and twenty, while the interest in that first month is close to a hundred and ten. Roughly ten units of the payment reduce the balance, and that ratio holds as the balance falls, so the debt takes longer than a working lifetime to clear. The difference between a two and a three per cent minimum is not a detail." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "The gap between the two paths is the cost of paying what is asked rather than what clears the debt. It is usually the largest saving available anywhere in a household's finances, because card rates are far above loan rates and the minimum payment is engineered to keep the balance alive. Nothing about the minimum is a mistake by the card issuer: a balance that persists is the product." },
+        { "p": "Both paths assume you stop spending on the card. If new purchases continue, the balance is being refilled while you empty it and neither timeline applies. Most people who find a payoff plan fails have not miscalculated the payment, they have kept using the card." },
+        { "p": "The model also uses a single rate. Real statements often carry several balances at different rates, and payments above the minimum are typically allocated to the highest rate first. If your card has a promotional balance alongside a standard one, run them as separate calculations and treat the result as approximate." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Guessing the minimum percentage. A one point difference changes the answer from years to decades, so it is worth reading off the statement.",
+          "Entering a fixed payment below the first minimum. The card would not accept it, and the comparison becomes meaningless.",
+          "Continuing to spend on the card during repayment, which invalidates both timelines.",
+          "Using the APR on a promotional balance for the whole amount. When the promotion ends the rate jumps and the plan has to be redone.",
+          "Treating a balance transfer as a solution rather than a deadline. It moves the balance to a lower rate for a fixed window, and the window matters more than the rate."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Why is the minimum payment so slow?", "a": "Because it is a percentage of the balance, it shrinks exactly as fast as the balance does, which keeps the ratio of interest to principal almost constant. On a high-rate card the percentage is only a little above the monthly interest, so a small slice of each payment reduces the debt. The balance then declines geometrically and very slowly." },
+    { "q": "Is paying slightly more than the minimum enough?", "a": "It helps far more than it looks, because the extra goes entirely against principal. Fixing your payment at today's minimum and never letting it fall is itself a large improvement, since the payment stops shrinking while the balance keeps falling. The fixed payment field is how you model that." },
+    { "q": "Should I pay the highest rate card or the smallest balance first?", "a": "Highest rate first saves the most interest, which is what the arithmetic says. Smallest balance first clears accounts sooner and some people find that easier to sustain. The difference in total interest is usually modest across a few cards, so the plan you will actually finish is the better plan." },
+    { "q": "Does a balance transfer change this calculation?", "a": "Yes, substantially. During a zero or low rate window almost all of your payment reduces principal, so the payoff is much faster. Run the calculation at the promotional rate for the length of the window, then at the standard rate on whatever balance is left, because the second part is where transfers usually go wrong." },
+    { "q": "What does the calculation limit mean?", "a": "The minimum payment path is simulated and stops after 1,200 months. Reaching that limit means the payment is so close to the monthly interest that the balance would take over a century to clear. The page reports it as unknown rather than printing 1,200, because that figure would be an artefact of the limit rather than a payoff date." }
+  ],
+  "related": ["credit-card-minimum-payment-trap", "student-loan-payoff-calculator", "auto-loan-payoff-calculator", "mortgage-affordability-calculator"]
+}

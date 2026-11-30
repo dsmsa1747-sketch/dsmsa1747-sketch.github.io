@@ -1,0 +1,105 @@
+{
+  "slug": "mortgage-affordability-calculator",
+  "order": 2,
+  "h1": "How Much House Can I Afford?",
+  "title": "Home Affordability Calculator - 28/36 Rule Estimate",
+  "description": "Estimate the housing payment, loan size and purchase price your income supports using the 28 and 36 per cent debt-to-income limits lenders commonly apply.",
+  "lede": "Work backwards from your income instead of forwards from a price: see the monthly housing budget, the loan it supports and the purchase price that follows.",
+  "cardLede": "Turn income and existing debt into a housing budget, a loan size and a price.",
+  "keyword": "how much house can i afford",
+  "ui": {
+    "engine": "affordability",
+    "fields": [
+      { "id": "annualIncome", "label": "Gross annual income", "value": 90000, "min": 1, "help": "Before tax, including reliable bonus or commission your lender will count." },
+      { "id": "monthlyDebts", "label": "Other monthly debt payments", "value": 450, "min": 0, "help": "Car loans, student loans, card minimums. Not rent, utilities or groceries." },
+      { "id": "downPayment", "label": "Down payment available", "value": 60000, "min": 0, "help": "Cash you will put in, excluding closing costs and moving money." },
+      { "id": "annualRate", "label": "Interest rate", "value": 6.5, "min": 0, "max": 100, "suffix": "% per year", "help": "Example value only. Use a quote you have actually been given." },
+      { "id": "months", "label": "Term", "value": 360, "min": 1, "max": 600, "suffix": "months" }
+    ],
+    "outputs": [
+      { "key": "maxHomePrice", "label": "Estimated purchase price", "fmt": "money", "primary": true },
+      { "key": "monthlyBudget", "label": "Monthly housing budget", "fmt": "money" },
+      { "key": "maxLoan", "label": "Loan this budget supports", "fmt": "money" },
+      { "key": "limitedBy", "label": "Which limit binds", "fmt": "text" },
+      { "key": "dti", "label": "Total debt to income", "fmt": "pct" }
+    ]
+  },
+  "sections": [
+    {
+      "h": "How to use this calculator",
+      "blocks": [
+        { "ol": [
+          "Enter gross annual income, the figure before tax. If two people are buying together and both will be on the loan, add the two incomes.",
+          "Add up the minimum monthly payments on every other debt and put the total in the second field. Include car finance, student loans and the minimum due on each card, but leave out rent, food and utilities.",
+          "Enter the cash you will actually put down. Keep closing costs and moving expenses out of this number, because that money is spent elsewhere.",
+          "Put in a rate you have been quoted and the term in months. A thirty year loan is 360 months.",
+          "Read the price first, then look at which limit binds. If the back-end rule binds, clearing a small debt will raise your budget more than saving a little extra deposit."
+        ] }
+      ]
+    },
+    {
+      "h": "How it works",
+      "blocks": [
+        { "p": "Lenders rarely start from a price. They start from your income and apply two debt-to-income ceilings, then work out the largest loan whose payment fits under the lower of the two. The first ceiling, often called the front-end ratio, caps housing costs at twenty-eight per cent of gross monthly income. The second, the back-end ratio, caps housing plus every other debt payment at thirty-six per cent. Whichever produces the smaller housing allowance is the one that decides your budget." },
+        { "formula": "budget = min(income/12 x 0.28, income/12 x 0.36 - other debts)" },
+        { "p": "Once the monthly budget is known, the loan is the present value of that payment stream. Rearranging the instalment formula gives the amount a given payment can support over a given term and rate. Adding the down payment turns that loan into a purchase price:" },
+        { "formula": "max loan = PMT x (1 - (1+i)^-n) / i,  price = max loan + down payment" },
+        { "example": {
+          "key": "afford-base",
+          "engine": "affordability",
+          "input": { "annualIncome": 90000, "monthlyDebts": 450, "downPayment": 60000, "annualRate": 6.5, "months": 360 },
+          "caption": "90,000 income, 450 of other debt, 60,000 down, 6.5 per cent over 360 months",
+          "lead": "A worked example using the default inputs, produced by the same engine the page runs:",
+          "show": [
+            ["Monthly housing budget", "monthlyBudget", "money"],
+            ["Loan supported", "maxLoan", "money"],
+            ["Purchase price", "maxHomePrice", "money"],
+            ["Binding limit", "limitedBy", "text"]
+          ]
+        } },
+        { "example": {
+          "key": "afford-nodebt",
+          "engine": "affordability",
+          "input": { "annualIncome": 90000, "monthlyDebts": 0, "downPayment": 60000, "annualRate": 6.5, "months": 360 },
+          "caption": "The same buyer with the other debts cleared",
+          "lead": "The second example changes one thing only: the other monthly debts drop to zero.",
+          "show": [
+            ["Monthly housing budget", "monthlyBudget", "money"],
+            ["Loan supported", "maxLoan", "money"],
+            ["Purchase price", "maxHomePrice", "money"],
+            ["Binding limit", "limitedBy", "text"]
+          ]
+        } },
+        { "p": "In the first case the back-end rule is doing the work, because the other debts eat into the thirty-six per cent allowance. In the second the front-end rule takes over and the budget settles at a flat twenty-eight per cent of income. That is why clearing a modest debt can move the price you qualify for by a surprising amount while saving the same sum as deposit moves it by only that sum." }
+      ]
+    },
+    {
+      "h": "What the result means",
+      "blocks": [
+        { "p": "This is a qualification estimate, not a recommendation. The twenty-eight and thirty-six per cent limits are conventions, not law. Individual lenders and loan programmes use different ceilings, count bonus income differently, and may stretch the ratios for a strong credit profile or tighten them for a weak one. Two lenders looking at the same file routinely produce different maximums." },
+        { "p": "The housing budget is also meant to cover more than the loan payment. Property tax, building insurance, mortgage insurance and any association fee come out of that same twenty-eight per cent in most lender arithmetic. The loan figure shown here therefore overstates what you can borrow once those items are loaded in, and the gap is larger in places with high property tax." },
+        { "p": "Finally, qualifying and being comfortable are different questions. The ratios say nothing about childcare, medical costs, how stable your income is or how much you want to save. Plenty of buyers deliberately stop well short of the maximum, and this page cannot tell you whether you should." }
+      ]
+    },
+    {
+      "h": "Common mistakes and assumptions",
+      "blocks": [
+        { "ul": [
+          "Using take-home pay. The ratios are built on gross income, so entering net pay understates the budget by roughly the whole tax bill.",
+          "Counting rent as a debt payment. Rent disappears when you buy, so lenders leave it out of the back-end ratio. Including it double-counts your housing cost.",
+          "Treating the whole down payment field as spare cash. Closing costs, taxes and moving expenses are extra, and spending the deposit on them shrinks the price you can reach.",
+          "Reading the loan figure as the mortgage you will be offered. Tax and insurance are usually charged against the same allowance, which leaves less room for principal and interest.",
+          "Assuming the ratios are universal. Government-backed and specialist programmes use their own ceilings, sometimes well above thirty-six per cent."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Where does the 28/36 rule come from?", "a": "It is a long-standing underwriting convention rather than a regulation. The pair of limits caps housing cost at 28 per cent of gross monthly income and total debt service at 36 per cent, which lenders found left most borrowers enough room to absorb ordinary shocks. Many programmes now allow higher ratios, so treat it as a conservative starting point." },
+    { "q": "Should I include my partner's income?", "a": "Only if your partner will be named on the loan. Lenders count the income of people who are legally responsible for repaying. If one person applies alone, the other's salary does not raise the ratio, although it may still change how comfortable the payment feels in practice." },
+    { "q": "Why did my budget barely move when I added deposit?", "a": "Deposit does not change the monthly allowance at all. It only adds to the price on top of the loan the allowance supports, so a 10,000 larger deposit raises the price by about 10,000. Lowering the rate or clearing another debt changes the monthly allowance itself, which moves the price by a multiple." },
+    { "q": "Does a longer term let me buy a bigger place?", "a": "On paper, yes: a 360 month term supports a larger loan from the same payment than a 300 month term, so the price rises. The interest paid over the life of the loan rises too, often by a six-figure amount. Run the loan figure through the EMI calculator at both terms before deciding the extra price is worth it." },
+    { "q": "What if the calculator says there is no budget?", "a": "That means existing debt payments already use up the whole 36 per cent allowance, so this method leaves nothing for housing. It does not mean no lender will lend. It does mean that reducing other monthly obligations is the fastest route to a usable budget under these conventional limits." }
+  ],
+  "related": ["home-loan-emi-calculator", "credit-card-payoff-calculator", "how-emi-is-calculated", "student-loan-payoff-calculator"]
+}

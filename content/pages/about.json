@@ -1,0 +1,47 @@
+{
+  "slug": "about",
+  "order": 1,
+  "h1": "About ToolMint",
+  "title": "About ToolMint - Who Makes These Calculators",
+  "description": "What ToolMint is, how the calculators are built and checked, how the browser tools handle your files, and how the site pays for itself.",
+  "lede": "A small independent site of finance calculators and browser utilities, built so that every number can be checked and no file ever leaves your device.",
+  "sections": [
+    {
+      "h": "What this site is",
+      "blocks": [
+        { "p": "ToolMint is a collection of finance calculators and file utilities published as plain static web pages. It is run by Oh Geumju, trading as DSCompany, a small business based in the Republic of Korea. There is no venture funding behind it, no editorial team and no sales department. The site exists because the tools were useful enough to build properly and cheap enough to give away." },
+        { "p": "Everything here is free and nothing requires an account. There is no trial, no usage cap, no upsell and no newsletter gate. If a tool works, it works on the first visit without any transaction." }
+      ]
+    },
+    {
+      "h": "How the calculators are built and checked",
+      "blocks": [
+        { "p": "Each calculator prints the formula it uses, defines every variable in that formula, and shows worked examples. Those examples are not typed in by hand. They are generated at build time by running the same calculation code the page loads into your browser, which means the numbers in the explanation and the numbers the tool produces can never drift apart." },
+        { "p": "The calculation code is covered by a unit test suite that runs before anything is published. It checks fixed reference values, checks derived properties such as whether an amortisation schedule actually sums back to the loan amount, and checks that bad input is rejected with a readable message instead of producing a wrong answer. A page is not published if those tests fail." },
+        { "p": "Where a calculation depends on an assumption rather than a fact, the assumption is stated on the page. The twenty-eight and thirty-six per cent debt-to-income limits, the four per cent withdrawal rate and the DIME method for insurance cover are all conventions, not laws, and each page says so. No interest rate, tax rate, inflation figure or market statistic is presented as current. Every rate used in a result is a rate you typed in." }
+      ]
+    },
+    {
+      "h": "How the browser tools handle files",
+      "blocks": [
+        { "p": "The PDF, image and text utilities run entirely as JavaScript inside your browser. When you choose a file, the browser hands the page a reference to it and the work happens in your device's memory. Nothing is transmitted, so there is no upload step, no queue, no server-side copy and no retention period to worry about." },
+        { "p": "The libraries that make this possible are stored in this repository rather than loaded from a content delivery network at page load. That keeps the tools working when a CDN is unavailable or blocked, and it means no third party sees a request every time you open a tool. The libraries, their versions and their licences are listed on the licences page." }
+      ]
+    },
+    {
+      "h": "How the site pays for itself",
+      "blocks": [
+        { "p": "Hosting static files costs effectively nothing, and advertising on the pages covers the rest. That is the whole business model: there is no paid tier, no affiliate relationship with a lender or insurer, and no sponsored placement in any calculator or guide. No result changes depending on who is advertising." },
+        { "p": "The site installs no analytics, no tracking pixel and no behavioural profiling of its own. Advertising does involve third-party cookies, and how that works is set out on the privacy page." }
+      ]
+    },
+    {
+      "h": "Corrections and contact",
+      "blocks": [
+        { "p": "If a number looks wrong, it may well be wrong, and a report with the inputs you used is genuinely useful. Corrections to formulas and explanations are made as soon as they are confirmed. The contact page has the address, and the disclaimer page sets out the limits of what these estimates can be used for." }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": ["contact", "disclaimer", "privacy", "third-party-licenses"]
+}

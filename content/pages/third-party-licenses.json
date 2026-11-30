@@ -1,0 +1,50 @@
+{
+  "slug": "third-party-licenses",
+  "order": 6,
+  "h1": "Third-Party Licences",
+  "title": "Third-Party Licences - Open Source Used by ToolMint",
+  "description": "The open source libraries bundled with ToolMint, their versions, authors and licences, and why they are stored locally rather than loaded from a CDN.",
+  "lede": "Three open source libraries do the heavy lifting in the PDF and QR tools. All three are stored in this site's own repository at a fixed version.",
+  "sections": [
+    {
+      "h": "Libraries included",
+      "blocks": [
+        { "table": {
+          "caption": "Bundled libraries, fixed versions and licences",
+          "head": ["Library", "Version", "Author", "Licence", "Used by"],
+          "rows": [
+            ["pdf-lib", "1.17.1", "Andrew Dillon", "MIT", "Merge PDF, Split PDF"],
+            ["pdf.js (legacy build)", "3.11.174", "Mozilla Foundation", "Apache License 2.0", "PDF to Images"],
+            ["qrcode-generator", "1.4.4", "Kazuhiko Arase", "MIT", "QR Code Generator"]
+          ]
+        } },
+        { "p": "Each library is held in the assets vendor directory of this site, along with the full text of its licence. The licence files are served alongside the code so the attribution travels with the copy actually in use, which is what both the MIT and Apache terms require." },
+        { "p": "No other third-party JavaScript is used anywhere on this site. The calculators, the image tools, the text tools and the password and hash generators are written from scratch and rely only on features built into the browser, such as the canvas element and the Web Crypto API." }
+      ]
+    },
+    {
+      "h": "Why the code is stored here instead of loaded from a CDN",
+      "blocks": [
+        { "p": "Loading a library from a content delivery network is the usual shortcut, and it has three drawbacks that matter for a site like this one. A request to a third-party domain on every page view tells that third party you were here, which undermines the point of tools that process files locally. A CDN outage or a blocked domain breaks a tool that would otherwise work perfectly. And an unpinned version can change under you, turning a working tool into a broken one without any change on this side." },
+        { "p": "Serving a fixed copy from this repository removes all three. The version you load today is the version listed above, it loads from the same origin as the page, and nothing outside this site is contacted to make a tool work. Each tool page also loads only the libraries it actually needs, so opening the word counter does not download a PDF engine." },
+        { "p": "The trade-off is file size and manual updating. The PDF libraries are large, which is why they are not loaded on pages that do not use them, and keeping them current is a deliberate step rather than something a CDN does automatically." }
+      ]
+    },
+    {
+      "h": "Licence summaries",
+      "blocks": [
+        { "p": "The MIT licence, which covers pdf-lib and qrcode-generator, permits use, copying, modification and distribution provided the copyright notice and permission notice are included. Both libraries are distributed here with their notices intact and unmodified." },
+        { "p": "The Apache License 2.0, which covers pdf.js, permits the same and additionally requires that modifications be marked and that the licence and any notices be retained. The pdf.js build used here is the unmodified distributed legacy build, so there are no modifications to mark." },
+        { "p": "These summaries are a convenience and not a substitute for the licence texts. The full originals are the authoritative versions and are stored with the code." }
+      ]
+    },
+    {
+      "h": "Fonts and icons",
+      "blocks": [
+        { "p": "No web font is loaded. The site uses the system font stack, which means text is drawn in whatever your operating system already provides. That removes a download, improves first paint and avoids font licensing entirely. Any icon used on the site is inline SVG drawn for this site; no icon set is bundled and no external image is copied." }
+      ]
+    }
+  ],
+  "faq": [],
+  "related": ["pdf-merge", "pdf-to-images", "qr-code-generator", "about"]
+}
