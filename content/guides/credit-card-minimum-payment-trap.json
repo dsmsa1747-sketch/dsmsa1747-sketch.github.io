@@ -5,100 +5,237 @@
   "updated": "2026-12-01",
   "h1": "The Credit Card Minimum Payment Trap, With Real Numbers",
   "title": "Credit Card Minimum Payment Trap - Why It Takes Decades",
-  "description": "Why a percentage-based minimum payment makes a card balance decline geometrically, how small the net principal reduction is, and what a fixed payment changes.",
+  "description": "Why a percentage-based minimum payment makes a card balance decline geometrically, how small the principal reduction is, and what a fixed payment changes.",
   "lede": "A minimum payment shrinks exactly as fast as the balance does. That one design choice is what turns a modest balance into a debt measured in decades.",
   "cardLede": "Why percentage minimums take decades, with the arithmetic shown.",
   "sections": [
     {
       "h": "The mechanism in one paragraph",
       "blocks": [
-        { "p": "A card minimum is typically a percentage of the current balance, with a small fixed floor for when the percentage gets tiny. Interest is also a percentage of the current balance. Subtract one percentage from the other and what remains is the net rate at which the balance declines, and because both terms scale with the balance, that net rate stays almost constant all the way down." },
-        { "formula": "net monthly reduction rate = minimum percentage - monthly interest rate" },
-        { "p": "On a card at twenty-two per cent a year, the monthly interest rate is about 1.83 per cent. If the minimum is two per cent of the balance, the net reduction is about 0.17 per cent a month. The balance falls by about a sixth of one per cent each month, every month, which takes well over a thousand months to make a serious dent." },
-        { "p": "At a three per cent minimum the net reduction is about 1.17 per cent a month, nearly seven times faster. The minimum changed by one percentage point and the payoff time changed by a factor of several. That extreme sensitivity is the point of this article, and it is not obvious from looking at a statement." }
+        {
+          "p": "A card minimum is typically a percentage of the current balance, with a small fixed floor for when the percentage gets tiny. Interest is also a percentage of the current balance. Subtract one percentage from the other and what remains is the net rate at which the balance declines, and because both terms scale with the balance, that net rate stays almost constant all the way down."
+        },
+        {
+          "formula": "net monthly reduction rate = minimum percentage - monthly interest rate"
+        },
+        {
+          "p": "On a card at twenty-two per cent a year, the monthly interest rate is about 1.83 per cent. If the minimum is two per cent of the balance, the net reduction is about 0.17 per cent a month. The balance falls by about a sixth of one per cent each month, every month, which takes well over a thousand months to make a serious dent."
+        },
+        {
+          "p": "At a three per cent minimum the net reduction is about 1.17 per cent a month, nearly seven times faster. The minimum changed by one percentage point and the payoff time changed by a factor of several. That extreme sensitivity is the point of this article, and it is not obvious from looking at a statement."
+        }
       ]
     },
     {
       "h": "The numbers on a 6,000 balance",
       "blocks": [
-        { "p": "All figures below come from the engine behind the [credit card payoff calculator](/credit-card-payoff-calculator/). The balance, the rate and the fixed-payment alternative are identical in both cases; only the minimum payment percentage changes." },
-        { "example": {
-          "key": "guide-card-3",
-          "engine": "creditCard",
-          "input": { "balance": 6000, "apr": 22, "minPercent": 3, "minFloor": 25, "fixedPayment": 250 },
-          "caption": "6,000 at 22 per cent with a 3 per cent minimum",
-          "show": [
-            ["First minimum payment", "firstMinimumPayment", "money"],
-            ["Months paying only the minimum", "minimumMonths", "months"],
-            ["Interest paid that way", "minimumInterest", "money"],
-            ["Months at a fixed 250", "fixedMonths", "months"],
-            ["Interest paid that way", "fixedInterest", "money"],
-            ["Interest avoided", "interestSaved", "money"]
-          ]
-        } },
-        { "example": {
-          "key": "guide-card-2",
-          "engine": "creditCard",
-          "input": { "balance": 6000, "apr": 22, "minPercent": 2, "minFloor": 25, "fixedPayment": 250 },
-          "caption": "The same card with a 2 per cent minimum",
-          "show": [
-            ["First minimum payment", "firstMinimumPayment", "money"],
-            ["Minimum exceeds the 1,200 month calculation limit", "minimumCapped", "bool"],
-            ["Months at a fixed 250", "fixedMonths", "months"],
-            ["Interest paid that way", "fixedInterest", "money"]
-          ]
-        } },
-        { "p": "At three per cent the minimum path finishes, slowly and expensively. At two per cent it does not finish inside a hundred years of simulation, and the calculator says so rather than printing its own cut-off as if it were a payoff date. The first minimum payment differs by only sixty between the two cases." },
-        { "p": "That sixty is almost entirely principal. The interest charge is the same in both cases, so the whole of the difference goes against the balance, which is why it has such a disproportionate effect. The first units of payment above the interest line are worth far more than any that follow." }
+        {
+          "p": "All figures below come from the engine behind the [credit card payoff calculator](/credit-card-payoff-calculator/). The balance, the rate and the fixed-payment alternative are identical in both cases; only the minimum payment percentage changes."
+        },
+        {
+          "example": {
+            "key": "guide-card-3",
+            "engine": "creditCard",
+            "input": {
+              "balance": 6000,
+              "apr": 22,
+              "minPercent": 3,
+              "minFloor": 25,
+              "fixedPayment": 250
+            },
+            "caption": "6,000 at 22 per cent with a 3 per cent minimum",
+            "show": [
+              [
+                "First minimum payment",
+                "firstMinimumPayment",
+                "money"
+              ],
+              [
+                "Months paying only the minimum",
+                "minimumMonths",
+                "months"
+              ],
+              [
+                "Interest paid that way",
+                "minimumInterest",
+                "money"
+              ],
+              [
+                "Months at a fixed 250",
+                "fixedMonths",
+                "months"
+              ],
+              [
+                "Interest paid that way",
+                "fixedInterest",
+                "money"
+              ],
+              [
+                "Interest avoided",
+                "interestSaved",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "example": {
+            "key": "guide-card-2",
+            "engine": "creditCard",
+            "input": {
+              "balance": 6000,
+              "apr": 22,
+              "minPercent": 2,
+              "minFloor": 25,
+              "fixedPayment": 250
+            },
+            "caption": "The same card with a 2 per cent minimum",
+            "show": [
+              [
+                "First minimum payment",
+                "firstMinimumPayment",
+                "money"
+              ],
+              [
+                "Minimum exceeds the 1,200 month calculation limit",
+                "minimumCapped",
+                "bool"
+              ],
+              [
+                "Months at a fixed 250",
+                "fixedMonths",
+                "months"
+              ],
+              [
+                "Interest paid that way",
+                "fixedInterest",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "At three per cent the minimum path finishes, slowly and expensively. At two per cent it does not finish inside a hundred years of simulation, and the calculator says so rather than printing its own cut-off as if it were a payoff date. The first minimum payment differs by only sixty between the two cases."
+        },
+        {
+          "p": "That sixty is almost entirely principal. The interest charge is the same in both cases, so the whole of the difference goes against the balance, which is why it has such a disproportionate effect. The first units of payment above the interest line are worth far more than any that follow."
+        }
       ]
     },
     {
       "h": "Where each payment goes",
       "blocks": [
-        { "table": {
-          "caption": "First month on a 6,000 balance at 22 per cent",
-          "head": ["Payment approach", "Payment", "Interest portion", "Principal portion"],
-          "rows": [
-            ["2 per cent minimum", "120", "110", "10"],
-            ["3 per cent minimum", "180", "110", "70"],
-            ["Fixed 250", "250", "110", "140"],
-            ["Fixed 400", "400", "110", "290"]
-          ]
-        } },
-        { "p": "The interest column never moves, because interest depends on the balance and the rate, not on what you choose to pay. Everything above that line is principal. Going from the two per cent minimum to a fixed 250 multiplies the principal portion by fourteen while roughly doubling the payment, which is the leverage that makes fixed payments so much more effective." },
-        { "p": "It also explains why the advice to pay a little more than the minimum is better advice than it sounds. The comparison that matters is not payment against payment, it is principal portion against principal portion, and that ratio is far more extreme." }
+        {
+          "table": {
+            "caption": "First month on a 6,000 balance at 22 per cent",
+            "head": [
+              "Payment approach",
+              "Payment",
+              "Interest portion",
+              "Principal portion"
+            ],
+            "rows": [
+              [
+                "2 per cent minimum",
+                "120",
+                "110",
+                "10"
+              ],
+              [
+                "3 per cent minimum",
+                "180",
+                "110",
+                "70"
+              ],
+              [
+                "Fixed 250",
+                "250",
+                "110",
+                "140"
+              ],
+              [
+                "Fixed 400",
+                "400",
+                "110",
+                "290"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The interest column never moves, because interest depends on the balance and the rate, not on what you choose to pay. Everything above that line is principal. Going from the two per cent minimum to a fixed 250 multiplies the principal portion by fourteen while roughly doubling the payment, which is the leverage that makes fixed payments so much more effective."
+        },
+        {
+          "p": "It also explains why the advice to pay a little more than the minimum is better advice than it sounds. The comparison that matters is not payment against payment, it is principal portion against principal portion, and that ratio is far more extreme."
+        }
       ]
     },
     {
       "h": "Fixing the payment is most of the fix",
       "blocks": [
-        { "p": "The single most effective change available to someone paying the minimum is not to pay dramatically more. It is to stop letting the payment fall. Set a direct debit at today's minimum amount and leave it there: as the balance declines, the required minimum drops away beneath your fixed payment, and the gap between the two becomes principal reduction that grows every month." },
-        { "p": "That converts the geometric decline into something closer to a loan amortisation, which has an end date. It requires no increase in what you pay this month, only a decision not to reduce it later, and it is the reason the calculator on this site compares against a fixed payment rather than against a larger percentage." },
-        { "p": "The second change is to stop adding to the balance. Both paths in the calculation assume no new spending, and that assumption is doing a lot of work. A plan that fails usually fails because the card kept being used, not because the payment was miscalculated. Repayment and continued use are two taps on the same tank." }
+        {
+          "p": "The single most effective change available to someone paying the minimum is not to pay dramatically more. It is to stop letting the payment fall. Set a direct debit at today's minimum amount and leave it there: as the balance declines, the required minimum drops away beneath your fixed payment, and the gap between the two becomes principal reduction that grows every month."
+        },
+        {
+          "p": "That converts the geometric decline into something closer to a loan amortisation, which has an end date. It requires no increase in what you pay this month, only a decision not to reduce it later, and it is the reason the calculator on this site compares against a fixed payment rather than against a larger percentage."
+        },
+        {
+          "p": "The second change is to stop adding to the balance. Both paths in the calculation assume no new spending, and that assumption is doing a lot of work. A plan that fails usually fails because the card kept being used, not because the payment was miscalculated. Repayment and continued use are two taps on the same tank."
+        }
       ]
     },
     {
       "h": "Balance transfers: a deadline, not a solution",
       "blocks": [
-        { "p": "A zero or low rate transfer window changes the arithmetic completely. With no interest accruing, the entire payment reduces principal, so progress during the window is several times faster than anything described above. Used deliberately, that window is the most powerful tool available." },
-        { "p": "The failure mode is treating it as relief rather than as a clock. A transfer fee of two or three per cent is charged up front, the promotional rate ends on a fixed date, and whatever balance remains then reverts to a standard rate that is often higher than the card it came from. The useful question before transferring is what monthly payment clears the whole balance inside the window, and whether that figure is affordable." },
-        { "p": "Model it in two halves: the promotional rate for the length of the window, then the standard rate on whatever is left. The second half is where transfers go wrong, and seeing it in advance is what makes the difference." }
+        {
+          "p": "A zero or low rate transfer window changes the arithmetic completely. With no interest accruing, the entire payment reduces principal, so progress during the window is several times faster than anything described above. Used deliberately, that window is the most powerful tool available."
+        },
+        {
+          "p": "The failure mode is treating it as relief rather than as a clock. A transfer fee of two or three per cent is charged up front, the promotional rate ends on a fixed date, and whatever balance remains then reverts to a standard rate that is often higher than the card it came from. The useful question before transferring is what monthly payment clears the whole balance inside the window, and whether that figure is affordable."
+        },
+        {
+          "p": "Model it in two halves: the promotional rate for the length of the window, then the standard rate on whatever is left. The second half is where transfers go wrong, and seeing it in advance is what makes the difference."
+        }
       ]
     },
     {
       "h": "The limits of this article",
       "blocks": [
-        { "p": "The model uses one balance at one rate and assumes no new spending. Real statements often carry purchases, a promotional balance and cash advances at three different rates, with payments above the minimum allocated to the highest rate first in many jurisdictions and not in others. Minimum payment formulas also vary: some include fees and interest explicitly, some use a fixed amount plus a percentage, and a few are more generous than the examples here." },
-        { "p": "The twenty-two per cent used throughout is a round illustrative figure, not a current market rate, and the minimum percentages are examples rather than any particular issuer's terms. Check your own statement for both. Nothing in this article is debt advice; if payments are unaffordable rather than merely slow, a non-profit debt advice service is a more useful next step than a calculator." }
+        {
+          "p": "The model uses one balance at one rate and assumes no new spending. Real statements often carry purchases, a promotional balance and cash advances at three different rates, with payments above the minimum allocated to the highest rate first in many jurisdictions and not in others. Minimum payment formulas also vary: some include fees and interest explicitly, some use a fixed amount plus a percentage, and a few are more generous than the examples here."
+        },
+        {
+          "p": "The twenty-two per cent used throughout is a round illustrative figure, not a current market rate, and the minimum percentages are examples rather than any particular issuer's terms. Check your own statement for both. Nothing in this article is debt advice; if payments are unaffordable rather than merely slow, a non-profit debt advice service is a more useful next step than a calculator."
+        }
       ]
     }
   ],
   "faq": [
-    { "q": "Why would an issuer set the minimum so low?", "a": "A low minimum keeps the required payment affordable, which keeps accounts current and keeps balances outstanding. An interest-bearing balance is the product, so a minimum set just above the interest charge is a commercially rational design rather than an error. It is disclosed, and it is also the reason some regulators now require issuers to show how long minimum payments would take." },
-    { "q": "Is paying the minimum ever the right choice?", "a": "Temporarily, when cash is genuinely short and the alternative is missing a payment, since a missed payment adds fees and damages your credit record. It is a short-term measure. As a standing arrangement on a high-rate card it costs multiples of the balance in interest." },
-    { "q": "Highest rate first or smallest balance first?", "a": "Highest rate first saves the most interest, which is what the arithmetic says. Smallest balance first clears accounts sooner and some people find the visible progress keeps them going. Across a few typical cards the difference in total interest is modest, so the plan you will actually finish is the better plan." },
-    { "q": "Does the credit limit affect how fast I can repay?", "a": "Not the repayment arithmetic, which depends only on balance, rate and payment. It does affect your credit utilisation, which is the share of your limit in use, and that is a factor in credit scoring. Paying down a balance improves utilisation whether or not the limit changes." },
-    { "q": "What does the 1,200 month limit in the calculator mean?", "a": "The minimum payment path has to be simulated month by month, because the payment changes as the balance falls, and the simulation stops after 1,200 months. Hitting that limit means the payment sits so close to the interest charge that the balance would take over a century to clear. Reporting it as unknown is more honest than printing the cut-off as a date." }
+    {
+      "q": "Why would an issuer set the minimum so low?",
+      "a": "A low minimum keeps the required payment affordable, which keeps accounts current and keeps balances outstanding. An interest-bearing balance is the product, so a minimum set just above the interest charge is a commercially rational design rather than an error. It is disclosed, and it is also the reason some regulators now require issuers to show how long minimum payments would take."
+    },
+    {
+      "q": "Is paying the minimum ever the right choice?",
+      "a": "Temporarily, when cash is genuinely short and the alternative is missing a payment, since a missed payment adds fees and damages your credit record. It is a short-term measure. As a standing arrangement on a high-rate card it costs multiples of the balance in interest."
+    },
+    {
+      "q": "Highest rate first or smallest balance first?",
+      "a": "Highest rate first saves the most interest, which is what the arithmetic says. Smallest balance first clears accounts sooner and some people find the visible progress keeps them going. Across a few typical cards the difference in total interest is modest, so the plan you will actually finish is the better plan."
+    },
+    {
+      "q": "Does the credit limit affect how fast I can repay?",
+      "a": "Not the repayment arithmetic, which depends only on balance, rate and payment. It does affect your credit utilisation, which is the share of your limit in use, and that is a factor in credit scoring. Paying down a balance improves utilisation whether or not the limit changes."
+    },
+    {
+      "q": "What does the 1,200 month limit in the calculator mean?",
+      "a": "The minimum payment path has to be simulated month by month, because the payment changes as the balance falls, and the simulation stops after 1,200 months. Hitting that limit means the payment sits so close to the interest charge that the balance would take over a century to clear. Reporting it as unknown is more honest than printing the cut-off as a date."
+    }
   ],
-  "related": ["credit-card-payoff-calculator", "student-loan-payoff-calculator", "auto-loan-payoff-calculator", "mortgage-affordability-calculator"]
+  "related": [
+    "credit-card-payoff-calculator",
+    "student-loan-payoff-calculator",
+    "auto-loan-payoff-calculator",
+    "mortgage-affordability-calculator"
+  ]
 }

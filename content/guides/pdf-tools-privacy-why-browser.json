@@ -1,0 +1,170 @@
+{
+  "slug": "pdf-tools-privacy-why-browser",
+  "order": 6,
+  "date": "2026-12-01",
+  "updated": "2026-12-01",
+  "h1": "Why Browser-Based PDF Tools Are Safer Than Upload Sites",
+  "title": "Browser PDF Tools vs Upload Sites - Where Files Go",
+  "description": "What happens when you upload a document to a free conversion site, how browser-based processing differs technically, and the limits of each approach.",
+  "lede": "An upload is a copy on someone else's disk. A browser tool never makes that copy. The difference is architectural, not a promise in a privacy policy.",
+  "cardLede": "What an upload really does, and how local processing differs.",
+  "sections": [
+    {
+      "h": "What an upload actually involves",
+      "blocks": [
+        {
+          "p": "When you drop a file onto a conversion site that processes server-side, a sequence of events follows that is rarely spelled out. Your browser reads the file and transmits it over the network. It arrives at a web server, which writes it to disk or to object storage, because the processing tool needs a file path to work with. A worker process picks it up, runs the conversion and writes the output to the same storage. A link to the output is returned to you, and both files sit there until something deletes them."
+        },
+        {
+          "p": "Every step in that chain is ordinary engineering and none of it is sinister. The point is that it creates copies in places you do not control: the storage bucket, possibly a backup of that bucket, request logs that record the filename, and sometimes a cache or content delivery layer in front of the download link. Deleting the original after an hour does not necessarily remove it from a snapshot taken at minute thirty."
+        },
+        {
+          "p": "The download link is its own consideration. On many such services the output URL is a long random string with no authentication, on the reasoning that an unguessable address is private enough. It usually is, until the link is pasted into a chat, captured in a browser history that syncs, or indexed because it appeared somewhere public."
+        },
+        {
+          "p": "What you are left with is a set of promises: that retention is short, that staff do not read files, that storage is encrypted, that the deletion job runs. Reputable services keep those promises. The question is whether you want the promise or the absence of the problem."
+        }
+      ]
+    },
+    {
+      "h": "How local processing differs",
+      "blocks": [
+        {
+          "p": "A browser-based tool inverts the arrangement. The page downloads a JavaScript library once, exactly as it downloads a stylesheet, and from then on the work happens on your machine. When you pick a file, the browser hands the page a reference to it through the File API. Reading that reference gives the page the bytes in memory. The processing library parses those bytes, produces output bytes, and the browser's download mechanism writes the result wherever you choose."
+        },
+        {
+          "p": "There is no point in that sequence where the document is transmitted, because there is nothing to transmit it to. The page has no server-side component. The file exists in the tab's memory, which the browser reclaims when the tab closes, and in whatever file you saved at the end."
+        },
+        {
+          "p": "This is verifiable rather than promised, which is the substantive difference. Open your browser's developer tools, switch to the network panel, and run a conversion. If a file were being uploaded you would see a request carrying it. On a genuinely local tool the panel stays empty throughout. No trust in a privacy policy is required to establish that."
+        },
+        {
+          "table": {
+            "caption": "Where a document can end up, by architecture",
+            "head": [
+              "Location",
+              "Upload site",
+              "Browser tool"
+            ],
+            "rows": [
+              [
+                "Your device's memory",
+                "Yes",
+                "Yes"
+              ],
+              [
+                "Network transit",
+                "Yes",
+                "No"
+              ],
+              [
+                "Server disk or object storage",
+                "Yes",
+                "No"
+              ],
+              [
+                "Backups and snapshots of that storage",
+                "Possible",
+                "No"
+              ],
+              [
+                "Server request logs",
+                "Filename and size",
+                "No"
+              ],
+              [
+                "Unauthenticated download URL",
+                "Common",
+                "No"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "Why this was not always practical",
+      "blocks": [
+        {
+          "p": "Local processing is not a new idea; it was previously not feasible. Parsing a PDF, laying out text with embedded fonts and rendering vector artwork is substantial work, and a decade ago browser JavaScript was too slow and the available APIs too limited to do it on a document of any size."
+        },
+        {
+          "p": "Three things changed. JavaScript engines became dramatically faster through just-in-time compilation. The File and Blob APIs made it possible to read a local file and hand back a generated one without a server round trip. And serious open source libraries appeared: pdf.js, which Mozilla built as Firefox's own PDF viewer, and pdf-lib, which can construct and modify documents outright. Between them, the operations that used to require a server now run in a tab."
+        },
+        {
+          "p": "The remaining constraint is memory rather than speed. A server can stream a huge file through a fixed amount of memory, while a browser tool generally holds the whole document at once. That is why the tools on this site state limits: twenty files and fifty megabytes for a [merge](/pdf-merge/), ten pages at a time for [rendering to images](/pdf-to-images/). Those ceilings exist so the job finishes on a mid-range phone rather than freezing the tab."
+        }
+      ]
+    },
+    {
+      "h": "Being honest about the trade-offs",
+      "blocks": [
+        {
+          "ul": [
+            "File size is bounded by your device. A server-side tool will handle a thousand page document that a phone cannot.",
+            "Some operations genuinely need a server. Optical character recognition and high-quality office format conversion depend on large engines and font sets that are impractical to ship to a browser.",
+            "The first visit downloads the library. The PDF libraries are over a megabyte, which is a one-off cost that a server-side tool does not impose.",
+            "You still have to trust the page you loaded. Local processing means the file is not uploaded by this code; it does not prove a given site's code is honest. The network panel is how you check.",
+            "Features are narrower. Local tools tend to do a few operations well rather than offering fifty conversions."
+          ]
+        },
+        {
+          "p": "The last point is worth dwelling on, because it is the honest limit of the whole argument. Local processing removes the upload, not the need to trust whoever wrote the JavaScript. A page could load a local library and also quietly post your file somewhere. What makes the claim checkable is that such a request would appear in the network panel, so the trust required is small and the verification takes ten seconds."
+        }
+      ]
+    },
+    {
+      "h": "When it genuinely matters",
+      "blocks": [
+        {
+          "p": "For a restaurant menu or a conference programme, none of this is worth a second thought. Upload it anywhere and move on. The architecture starts to matter when the document contains something you would not email to a stranger: a contract, a payslip, a medical letter, a bank statement, an identity document, a client file, anything under a confidentiality obligation."
+        },
+        {
+          "p": "Professional obligations raise the stakes further. A lawyer, accountant, clinician or anyone handling personal data on someone else's behalf may be required to control where that data goes, and an upload to a free consumer service is a transfer to a third party whether or not anyone thinks of it that way. Several well-publicised incidents have involved exactly this: a convenient free tool used for a document that should not have left the building."
+        },
+        {
+          "p": "The practical rule is simple enough to apply without thinking about it. If you would not forward the document to someone you do not know, do not upload it to a service you do not know. Use a tool that does the work where the file already is."
+        }
+      ]
+    },
+    {
+      "h": "The limits of this article",
+      "blocks": [
+        {
+          "p": "This describes two architectures and their consequences; it does not assess any particular service. Many upload-based tools are run carefully, with short retention, encrypted storage and no human access, and are a reasonable choice for ordinary documents. Equally, a tool that claims local processing should be checked rather than believed, and the network panel is how you do that."
+        },
+        {
+          "p": "Nothing here is legal advice about data protection obligations. If you handle personal or regulated data professionally, your own rules on third-party processing govern, and they are more specific than any general guidance. The technical description above is intended to help you tell which category a tool falls into, not to tell you what your obligations are."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I check whether a tool really processes locally?",
+      "a": "Open developer tools, go to the network panel, clear it, then run the operation. If the file is being uploaded you will see a request of roughly the file's size going out. On a local tool the panel shows nothing after the page and its libraries have loaded. It takes a few seconds and it settles the question."
+    },
+    {
+      "q": "Is it safe to use an upload site for ordinary documents?",
+      "a": "For a document that would not matter if it leaked, generally yes, especially with an established service that publishes a short retention period. The risk is not that something dramatic happens; it is that a copy exists somewhere you do not control. Match the tool to the sensitivity of the document."
+    },
+    {
+      "q": "Why do browser tools have file size limits when upload sites do not?",
+      "a": "Because the whole document has to fit in your device's memory alongside the parsed structures and the output. A server can stream a large file through a fixed memory budget and has far more memory to begin with. The limits on local tools are set so the job completes on a modest phone rather than crashing the tab."
+    },
+    {
+      "q": "Does local processing work offline?",
+      "a": "Once the page and its libraries have loaded, yes. The processing itself needs no network, so an operation started after you lose connection will still finish. Reloading the page while offline will fail unless your browser has cached it."
+    },
+    {
+      "q": "What can a browser not do locally?",
+      "a": "Optical character recognition at good quality, conversion between office formats, and anything needing a large font library or a rendering engine measured in hundreds of megabytes. Those remain server-side work. The honest position is that local tools cover a useful subset of operations very well rather than replacing everything."
+    }
+  ],
+  "related": [
+    "pdf-merge",
+    "pdf-split",
+    "pdf-to-images",
+    "privacy"
+  ]
+}

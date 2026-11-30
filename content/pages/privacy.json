@@ -4,7 +4,7 @@
   "h1": "Privacy Policy",
   "title": "Privacy Policy - ToolMint",
   "description": "What ToolMint collects, what it does not, how advertising cookies work, and your choices under the GDPR, UK data protection law and US state privacy laws.",
-  "lede": "The calculators and file tools process your input on your own device. Advertising is the only part of this site that involves a third party.",
+  "lede": "The calculators and file tools process your input on your own device. Advertising is the single part of this site that involves a third party.",
   "sections": [
     {
       "h": "Last updated",
@@ -30,7 +30,7 @@
       "h": "Advertising and cookies",
       "blocks": [
         { "p": "We use Google AdSense to display ads. Third party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet. Users may opt out of personalised advertising by visiting Google Ads Settings (https://www.google.com/settings/ads). For more information, see Google's How Google uses information from sites or apps that use our services (https://policies.google.com/technologies/partner-sites)." },
-        { "p": "Advertising cookies are set by Google and its advertising partners, not by this site, and this site cannot read them. They are the only cookies involved in the operation of these pages. You can block or delete cookies in your browser at any time; the calculators and tools will continue to work normally because none of them depend on a cookie." }
+        { "p": "Advertising cookies are set by Google and its advertising partners, not by this site, and this site cannot read them. No other cookies are involved in the operation of these pages. You can block or delete cookies in your browser at any time; the calculators and tools will continue to work normally because none of them depend on a cookie." }
       ]
     },
     {
@@ -44,7 +44,7 @@
       "h": "Your choices under the GDPR and UK data protection law",
       "blocks": [
         { "p": "Visitors in the European Economic Area, the United Kingdom and Switzerland are shown a consent message, provided through Google's consent management for publishers, before personalised advertising cookies are used. You may accept or refuse personalised advertising, and you may change that choice later through the same message or through your browser and Google account settings. Refusing personalised advertising does not restrict access to anything on this site." },
-        { "p": "Where Google acts as a controller for advertising data, requests to exercise rights of access, correction, erasure, restriction, objection or portability in respect of that data are best directed to Google, because this site holds no copy of it. For anything this site does hold, which in practice means correspondence you have sent to the contact address, write to dsmsa1747+toolbox@gmail.com and the request will be actioned." }
+        { "p": "Where Google acts as a controller for advertising data, requests to exercise rights of access, correction, erasure, restriction, objection or portability in respect of that data should be directed to Google, because this site holds no copy of it. For anything this site does hold, which in practice means correspondence you have sent to the contact address, write to dsmsa1747+toolbox@gmail.com and the request will be actioned." }
       ]
     },
     {

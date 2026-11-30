@@ -278,7 +278,7 @@ def home_html(site, index, cfg, examples):
         + '<section><h2 id="free-browser-tools">Free browser tools</h2>'
         + f'<ul class="cards grid">{pick("tool", 6)}</ul>'
         + '<p><a class="more" href="/tools/">See all tools</a></p></section>'
-        + R.ad("mid", site)
+        # sections_html emits the mid slot itself, so do not add a second one here
         + sections_html(p, examples, site)
         + '<section><h2 id="guides">Guides</h2>'
         + f'<ul class="cards">{pick("guide", 3)}</ul>'

@@ -1,0 +1,319 @@
+"""Quality gate for the generated site.
+
+Run:  PYTHONUTF8=1 python scripts/check_site.py
+Exit: 0 when there are no FAIL lines, 1 otherwise. The full report is written
+to logs/check_YYYY-MM-DD.txt as well as printed.
+
+Checks word counts, near-duplicate text, internal links, required metadata and
+schema, banned marketing language, leftover placeholders, ad slot counts,
+page weight and the ads.txt contents.
+"""
+import json
+import re
+import sys
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+MIN_WORDS = {"calculator": 600, "tool": 600, "guide": 1200, "page": 300, "hub": 150, "home": 150}
+MAX_HTML_BYTES = 120 * 1024
+MAX_TITLE = 60
+MAX_DESC = 155
+SHINGLE_LIMIT = 0.35
+ADS_PER_PAGE = 3
+
+# Single words are matched on word boundaries; phrases as plain substrings.
+BANNED_WORDS = ["guaranteed", "risk-free", "riskfree", "best", "cure"]
+BANNED_PHRASES = [
+    "100%", "#1", "no.1", "get rich", "instant approval", "everyone qualifies",
+    "double your income", "medical advice", "free money", "world's best", "the only",
+]
+PLACEHOLDERS = ["TODO", "FIXME", "lorem ipsum", "XXX", "{{", "}}", "[ ]"]
+
+results = []
+
+
+def ok(msg):
+    results.append("PASS  " + msg)
+
+
+def fail(msg):
+    results.append("FAIL  " + msg)
+
+
+def info(msg):
+    results.append("      " + msg)
+
+
+# ------------------------------------------------------------------- parsing
+NOCOUNT = re.compile(r"<(\w+)[^>]*\sdata-nocount[^>]*>.*?</\1>", re.S)
+SCRIPT = re.compile(r"<(script|style)\b.*?</\1>", re.S)
+TAG = re.compile(r"<[^>]+>")
+
+
+def body_text(html):
+    """Visible prose inside <main>, excluding boilerplate marked data-nocount."""
+    if "<main" not in html:
+        return ""
+    inner = html.split("<main", 1)[1].split("</main>")[0]
+    inner = SCRIPT.sub(" ", inner)
+    inner = NOCOUNT.sub(" ", inner)
+    text = TAG.sub(" ", inner)
+    return re.sub(r"\s+", " ", text.replace("&mdash;", " ").replace("&amp;", "&")).strip()
+
+
+def words(text):
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def collect():
+    """Map every generated html file to its page kind."""
+    site = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+    hubs = json.loads((ROOT / "content" / "hubs.json").read_text(encoding="utf-8"))
+    kinds = {}
+    for folder, kind in (("calculators", "calculator"), ("tools", "tool"),
+                         ("guides", "guide"), ("pages", "page")):
+        d = ROOT / "content" / folder
+        for f in sorted(d.glob("*.json")) if d.is_dir() else []:
+            kinds[json.loads(f.read_text(encoding="utf-8"))["slug"]] = kind
+    for h in hubs["hubs"]:
+        kinds[h["slug"]] = "hub"
+    kinds[""] = "home"
+    return site, kinds
+
+
+def main():
+    site, kinds = collect()
+    pages = {}
+    for slug, kind in kinds.items():
+        path = ROOT / "index.html" if slug == "" else ROOT / slug / "index.html"
+        if not path.exists():
+            fail(f"missing generated page for /{slug}/")
+            continue
+        html = path.read_text(encoding="utf-8")
+        pages[slug] = {"kind": kind, "html": html, "text": body_text(html),
+                       "bytes": len(html.encode("utf-8")), "path": path}
+    if not pages:
+        fail("no pages found; run scripts/build.py first")
+        return report()
+
+    info(f"{len(pages)} generated pages checked")
+
+    # ---- word counts
+    short = []
+    for slug, p in pages.items():
+        n = len(words(p["text"]))
+        p["words"] = n
+        if n < MIN_WORDS[p["kind"]]:
+            short.append(f"/{slug}/ has {n} words, needs {MIN_WORDS[p['kind']]}")
+    if short:
+        for s in short:
+            fail("word count: " + s)
+    else:
+        ok(f"word counts: every page meets its minimum "
+           f"(calculators and tools {MIN_WORDS['calculator']}, guides {MIN_WORDS['guide']}, "
+           f"static {MIN_WORDS['page']})")
+
+    # ---- near-duplicate prose, 5-word shingles
+    shingles = {}
+    for slug, p in pages.items():
+        w = words(p["text"])
+        shingles[slug] = {" ".join(w[i:i + 5]) for i in range(max(0, len(w) - 4))}
+    worst, worst_pair = 0.0, ("", "")
+    slugs = sorted(shingles)
+    for i, a in enumerate(slugs):
+        for b in slugs[i + 1:]:
+            sa, sb = shingles[a], shingles[b]
+            if not sa or not sb:
+                continue
+            j = len(sa & sb) / len(sa | sb)
+            if j > worst:
+                worst, worst_pair = j, (a, b)
+    if worst >= SHINGLE_LIMIT:
+        fail(f"duplicate text: /{worst_pair[0]}/ and /{worst_pair[1]}/ overlap "
+             f"{worst:.3f}, limit {SHINGLE_LIMIT}")
+    else:
+        ok(f"duplicate text: highest pair similarity {worst:.3f} "
+           f"(/{worst_pair[0]}/ vs /{worst_pair[1]}/), limit {SHINGLE_LIMIT}")
+
+    # ---- internal links resolve, no external links in the body
+    valid = set()
+    for slug in pages:
+        valid.add("/" if slug == "" else f"/{slug}/")
+    for extra in ("/404.html", "/sitemap.xml", "/robots.txt", "/ads.txt", "/feed.xml"):
+        valid.add(extra)
+    broken, external = [], []
+    for slug, p in pages.items():
+        for href in re.findall(r'<a [^>]*href="([^"]+)"', p["html"]):
+            if href.startswith("#"):
+                continue
+            if href.startswith("http://") or href.startswith("https://"):
+                external.append(f"/{slug}/ -> {href}")
+                continue
+            target = href.split("#")[0]
+            if target and target not in valid and not target.startswith("/assets/"):
+                broken.append(f"/{slug}/ -> {href}")
+    if broken:
+        for b in broken[:20]:
+            fail("broken internal link: " + b)
+    else:
+        ok(f"internal links: all {len(valid)} link targets resolve, 0 broken")
+    if external:
+        for e in external[:20]:
+            fail("external link in page body: " + e)
+    else:
+        ok("external links: 0 in page bodies")
+
+    # ---- banned language and placeholders
+    hits = []
+    for slug, p in pages.items():
+        low = p["text"].lower()
+        for w in BANNED_WORDS:
+            if re.search(r"\b" + re.escape(w) + r"\b", low):
+                hits.append(f"/{slug}/ contains banned word '{w}'")
+        for ph in BANNED_PHRASES:
+            if ph in low:
+                hits.append(f"/{slug}/ contains banned phrase '{ph}'")
+        for ph in PLACEHOLDERS:
+            if ph.lower() in low:
+                hits.append(f"/{slug}/ contains placeholder '{ph}'")
+    if hits:
+        for h in hits[:30]:
+            fail(h)
+    else:
+        ok(f"language: 0 banned terms ({len(BANNED_WORDS) + len(BANNED_PHRASES)} checked) "
+           f"and 0 placeholders")
+
+    # ---- metadata
+    titles, descs, meta_fail = defaultdict(list), defaultdict(list), []
+    for slug, p in pages.items():
+        t = re.search(r"<title>(.*?)</title>", p["html"], re.S)
+        d = re.search(r'<meta name="description" content="(.*?)">', p["html"], re.S)
+        c = re.search(r'<link rel="canonical" href="(.*?)">', p["html"])
+        if not t:
+            meta_fail.append(f"/{slug}/ has no title")
+        elif len(t.group(1)) > MAX_TITLE:
+            meta_fail.append(f"/{slug}/ title is {len(t.group(1))} chars, limit {MAX_TITLE}")
+        if not d:
+            meta_fail.append(f"/{slug}/ has no meta description")
+        elif len(d.group(1)) > MAX_DESC:
+            meta_fail.append(f"/{slug}/ description is {len(d.group(1))} chars, limit {MAX_DESC}")
+        if not c:
+            meta_fail.append(f"/{slug}/ has no canonical")
+        if t:
+            titles[t.group(1)].append(slug)
+        if d:
+            descs[d.group(1)].append(slug)
+    for value, owners in list(titles.items()) + list(descs.items()):
+        if len(owners) > 1:
+            meta_fail.append("duplicate title or description across " + ", ".join(owners))
+    if meta_fail:
+        for m in meta_fail[:30]:
+            fail("metadata: " + m)
+    else:
+        ok(f"metadata: titles within {MAX_TITLE} chars, descriptions within {MAX_DESC}, "
+           "all unique, canonical present")
+
+    # ---- schema
+    schema_fail = []
+    for slug, p in pages.items():
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', p["html"], re.S)
+        types = set()
+        for b in blocks:
+            try:
+                types.add(json.loads(b).get("@type"))
+            except json.JSONDecodeError as e:
+                schema_fail.append(f"/{slug}/ has invalid JSON-LD: {e}")
+        need = {"calculator": {"BreadcrumbList", "WebApplication", "FAQPage"},
+                "tool": {"BreadcrumbList", "WebApplication", "FAQPage"},
+                "guide": {"BreadcrumbList", "Article", "FAQPage"},
+                "page": {"BreadcrumbList"},
+                "hub": {"BreadcrumbList"},
+                "home": {"WebSite"}}[p["kind"]]
+        missing = need - types
+        if missing:
+            schema_fail.append(f"/{slug}/ missing schema {sorted(missing)}")
+    if schema_fail:
+        for s in schema_fail[:30]:
+            fail("schema: " + s)
+    else:
+        ok("schema: every page carries its required JSON-LD types and all blocks parse")
+
+    # ---- ad slots
+    slot_fail = []
+    for slug, p in pages.items():
+        n = len(re.findall(r'class="adslot"', p["html"]))
+        if n != ADS_PER_PAGE:
+            slot_fail.append(f"/{slug}/ has {n} ad slots, expected {ADS_PER_PAGE}")
+    if slot_fail:
+        for s in slot_fail[:30]:
+            fail("ads: " + s)
+    else:
+        ok(f"ads: exactly {ADS_PER_PAGE} slots on every page")
+
+    # ---- page weight
+    heavy = [f"/{s}/ is {p['bytes'] // 1024} KB" for s, p in pages.items()
+             if p["bytes"] > MAX_HTML_BYTES]
+    if heavy:
+        for h in heavy:
+            fail("page weight: " + h)
+    else:
+        biggest = max(pages.items(), key=lambda kv: kv[1]["bytes"])
+        ok(f"page weight: largest is /{biggest[0]}/ at {biggest[1]['bytes'] // 1024} KB, "
+           f"limit {MAX_HTML_BYTES // 1024} KB")
+
+    # ---- root files
+    adstxt = (ROOT / "ads.txt").read_text(encoding="utf-8").strip()
+    if adstxt == site["adsTxt"]:
+        ok(f"ads.txt matches the publisher line exactly: {adstxt}")
+    else:
+        fail(f"ads.txt is {adstxt!r}, expected {site['adsTxt']!r}")
+
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    locs = re.findall(r"<loc>(.*?)</loc>", sm)
+    if len(locs) == len(pages):
+        ok(f"sitemap.xml lists {len(locs)} urls, matching the {len(pages)} indexable pages")
+    else:
+        fail(f"sitemap.xml lists {len(locs)} urls but {len(pages)} pages were generated")
+    if len(set(locs)) != len(locs):
+        fail("sitemap.xml contains duplicate urls")
+
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if "Allow: /" in robots and "sitemap.xml" in robots.lower() and "Disallow: /" not in robots:
+        ok("robots.txt allows crawling and points at the sitemap")
+    else:
+        fail("robots.txt does not allow crawling or is missing the sitemap line")
+
+    if (ROOT / ".nojekyll").exists():
+        ok(".nojekyll present, so GitHub Pages serves files beginning with an underscore")
+    else:
+        fail(".nojekyll is missing")
+
+    # ---- summary counts for the report
+    by_kind = defaultdict(int)
+    for p in pages.values():
+        by_kind[p["kind"]] += 1
+    info("page counts: " + ", ".join(f"{k} {v}" for k, v in sorted(by_kind.items())))
+    info("word totals: " + ", ".join(
+        f"{k} min {min(p['words'] for p in pages.values() if p['kind'] == k)}"
+        for k in sorted(by_kind)))
+    return report()
+
+
+def report():
+    fails = [r for r in results if r.startswith("FAIL")]
+    passes = [r for r in results if r.startswith("PASS")]
+    text = "\n".join(results)
+    text += f"\n\nRESULT: {len(passes)} checks passed, {len(fails)} FAIL\n"
+    out = ROOT / "logs" / f"check_{date.today().isoformat()}.txt"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+    print(text)
+    print(f"written to {out.relative_to(ROOT)}")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

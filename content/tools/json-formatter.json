@@ -2,7 +2,7 @@
   "slug": "json-formatter",
   "order": 12,
   "h1": "JSON Formatter",
-  "title": "JSON Formatter and Validator - With Error Position, No Upload",
+  "title": "JSON Formatter and Validator - With Error Positions",
   "description": "Format, minify, validate and sort JSON in your browser. Parse errors report the line and column so you can find the problem.",
   "lede": "Format or minify JSON, sort its keys, and get the line and column of any syntax error instead of a bare message.",
   "cardLede": "Format, minify, sort and validate JSON with error positions.",
@@ -11,53 +11,95 @@
     {
       "h": "How to use this tool",
       "blocks": [
-        { "ol": [
-          "Paste your JSON into the first box. It can be minified, pretty-printed or a mess of mixed indentation.",
-          "Choose an indent of two spaces, four spaces or a tab, then press Format.",
-          "Press Minify instead to strip every space and newline, which is what you want before sending JSON over a network.",
-          "Tick the sort option to order object keys alphabetically at every level, which makes two versions of the same document easy to compare.",
-          "If the JSON is invalid, read the error message: it names the problem and gives the line and column where the parser gave up."
-        ] },
-        { "note": "The input limit is 5 MB. Nothing is uploaded, so the limit is about your device's memory rather than a server quota." }
+        {
+          "ol": [
+            "Paste your JSON into the first box. It can be minified, pretty-printed or a mess of mixed indentation.",
+            "Choose an indent of two spaces, four spaces or a tab, then press Format.",
+            "Press Minify instead to strip every space and newline, which is what you want before sending JSON over a network.",
+            "Tick the sort option to order object keys alphabetically at every level, which makes two versions of the same document easy to compare.",
+            "If the JSON is invalid, read the error message: it names the problem and gives the line and column where the parser gave up."
+          ]
+        },
+        {
+          "note": "The input limit is 5 MB. Nothing is uploaded, so the limit is about your device's memory rather than a server quota."
+        }
       ]
     },
     {
       "h": "How it works",
       "blocks": [
-        { "p": "Formatting is a parse and re-serialise cycle rather than a text transformation. The input is parsed into actual values, and those values are written back out with the indentation you chose. That is why the tool can validate at the same time: text that cannot be parsed is not valid JSON, and text that parses is guaranteed to come back out well formed." },
-        { "p": "It also means the output is normalised. Escape sequences are rewritten in canonical form, numbers are printed in their standard representation, and the ordering of keys is whatever the parser produced, which for ordinary JSON means insertion order. Anything the original author did that was merely stylistic disappears." },
-        { "p": "Error positions take a small extra step. JavaScript engines report a parse failure with a character offset into the string, which is accurate but unhelpful in a hundred-line document. The tool takes that offset, counts the newlines before it and reports a line and column instead, which is the form every text editor uses." },
-        { "p": "Key sorting walks the parsed structure recursively, rebuilding every object with its keys in alphabetical order while leaving arrays in their original order, since array order is meaningful data. The statistics underneath, including the maximum nesting depth and the total key count, come from the same walk." }
+        {
+          "p": "Formatting is a parse and re-serialise cycle rather than a text transformation. The input is parsed into actual values, and those values are written back out with the indentation you chose. That is why the tool can validate at the same time: text that cannot be parsed is not valid JSON, and text that parses always comes back out well formed."
+        },
+        {
+          "p": "It also means the output is normalised. Escape sequences are rewritten in canonical form, numbers are printed in their standard representation, and the ordering of keys is whatever the parser produced, which for ordinary JSON means insertion order. Anything the original author did that was merely stylistic disappears."
+        },
+        {
+          "p": "Error positions take a small extra step. JavaScript engines report a parse failure with a character offset into the string, which is accurate but unhelpful in a hundred-line document. The tool takes that offset, counts the newlines before it and reports a line and column instead, which is the form every text editor uses."
+        },
+        {
+          "p": "Key sorting walks the parsed structure recursively, rebuilding every object with its keys in alphabetical order while leaving arrays in their original order, since array order is meaningful data. The statistics underneath, including the maximum nesting depth and the total key count, come from the same walk."
+        }
       ]
     },
     {
       "h": "What JSON does and does not allow",
       "blocks": [
-        { "p": "JSON is a much smaller language than JavaScript object syntax, and most errors come from that gap. Keys must be double-quoted strings: unquoted keys and single quotes are both invalid, even though both work in JavaScript. A trailing comma after the last element of an object or array is invalid. Comments of any kind are invalid." },
-        { "p": "Numbers must be plain decimal values. There is no hexadecimal, no leading plus sign, no leading zero before another digit, and no NaN or Infinity. That last restriction catches people out when serialising computed data, because a division that produced Infinity cannot be represented and has to be converted to null or a string first." },
-        { "p": "Strings must be double-quoted and must escape control characters, double quotes and backslashes. A literal newline inside a string is invalid; it has to be written as an escape. Unicode is fine directly or as an escape sequence, and the whole document should be UTF-8." },
-        { "p": "The relaxed variants exist precisely because these rules are strict. Formats such as JSON5 and JSONC allow comments and trailing commas, which is why configuration files often use them. They are not JSON, and a strict parser including this one will reject them." }
+        {
+          "p": "JSON is a much smaller language than JavaScript object syntax, and most errors come from that gap. Keys must be double-quoted strings: unquoted keys and single quotes are both invalid, even though both work in JavaScript. A trailing comma after the last element of an object or array is invalid. Comments of any kind are invalid."
+        },
+        {
+          "p": "Numbers must be plain decimal values. There is no hexadecimal, no leading plus sign, no leading zero before another digit, and no NaN or Infinity. That last restriction catches people out when serialising computed data, because a division that produced Infinity cannot be represented and has to be converted to null or a string first."
+        },
+        {
+          "p": "Strings must be double-quoted and must escape control characters, double quotes and backslashes. A literal newline inside a string is invalid; it has to be written as an escape. Unicode is fine directly or as an escape sequence, and the whole document should be UTF-8."
+        },
+        {
+          "p": "The relaxed variants exist precisely because these rules are strict. Formats such as JSON5 and JSONC allow comments and trailing commas, which is why configuration files often use them. They are not JSON, and a strict parser including this one will reject them."
+        }
       ]
     },
     {
       "h": "Limits and things to check",
       "blocks": [
-        { "ul": [
-          "Comments and trailing commas are rejected. If your file has them it is JSON5 or JSONC, not JSON.",
-          "Very large numbers lose precision, because JSON numbers are parsed as double precision floats. Identifiers beyond about 9 quadrillion should be strings.",
-          "Duplicate keys are not an error in JSON, and the last one wins. The tool reports the result of parsing, so a duplicate silently disappears.",
-          "Key order is not meaningful in JSON, so sorting is safe. Array order is meaningful and is never changed.",
-          "The 5 MB limit is about keeping the page responsive. Larger documents are better handled with a command line tool."
-        ] }
+        {
+          "ul": [
+            "Comments and trailing commas are rejected. If your file has them it is JSON5 or JSONC, not JSON.",
+            "Very large numbers lose precision, because JSON numbers are parsed as double precision floats. Identifiers beyond about 9 quadrillion should be strings.",
+            "Duplicate keys are not an error in JSON, and the last one wins. The tool reports the result of parsing, so a duplicate silently disappears.",
+            "Key order is not meaningful in JSON, so sorting is safe. Array order is meaningful and is never changed.",
+            "The 5 MB limit is about keeping the page responsive. Larger documents are better handled with a command line tool."
+          ]
+        }
       ]
     }
   ],
   "faq": [
-    { "q": "Why is my JSON invalid when it looks fine?", "a": "The three usual causes are single quotes instead of double quotes, a trailing comma after the last item, and unquoted keys. All three are valid JavaScript and none are valid JSON. The error message gives a line and column, so start there and work outward a few characters either way." },
-    { "q": "Is minified JSON worth the trouble?", "a": "For anything sent over a network, yes. Whitespace can be a noticeable share of a formatted document and it carries no information, so stripping it reduces transfer size for free. For files a person has to read or that live in version control, keep them formatted, since a readable diff is worth more than the bytes." },
-    { "q": "Does sorting the keys change the meaning?", "a": "No. The JSON specification defines an object as an unordered set of name-value pairs, so key order carries no meaning and reordering is safe. Sorting is genuinely useful for comparing two documents that should be equivalent, since it removes differences that are only about ordering. Arrays are left alone because their order is data." },
-    { "q": "Can it handle very large numbers?", "a": "It parses them, but precision is lost above about 9 quadrillion, because JSON numbers become double precision floats. A 19-digit identifier will come back slightly different. The usual fix is for the system producing the data to send such identifiers as strings." },
-    { "q": "Is my data sent anywhere?", "a": "No. Parsing and serialising both happen in this tab using your browser's own JSON implementation, and no request is made. That matters for the common case of inspecting an API response that contains credentials or personal data." }
+    {
+      "q": "Why is my JSON invalid when it looks fine?",
+      "a": "The three usual causes are single quotes instead of double quotes, a trailing comma after the last item, and unquoted keys. All three are valid JavaScript and none are valid JSON. The error message gives a line and column, so start there and work outward a few characters either way."
+    },
+    {
+      "q": "Is minified JSON worth the trouble?",
+      "a": "For anything sent over a network, yes. Whitespace can be a noticeable share of a formatted document and it carries no information, so stripping it reduces transfer size for free. For files a person has to read or that live in version control, keep them formatted, since a readable diff is worth more than the bytes."
+    },
+    {
+      "q": "Does sorting the keys change the meaning?",
+      "a": "No. The JSON specification defines an object as an unordered set of name-value pairs, so key order carries no meaning and reordering is safe. Sorting is genuinely useful for comparing two documents that should be equivalent, since it removes differences that are only about ordering. Arrays are left alone because their order is data."
+    },
+    {
+      "q": "Can it handle very large numbers?",
+      "a": "It parses them, but precision is lost above about 9 quadrillion, because JSON numbers become double precision floats. A 19-digit identifier will come back slightly different. The usual fix is for the system producing the data to send such identifiers as strings."
+    },
+    {
+      "q": "Is my data sent anywhere?",
+      "a": "No. Parsing and serialising both happen in this tab using your browser's own JSON implementation, and no request is made. That matters for the common case of inspecting an API response that contains credentials or personal data."
+    }
   ],
-  "related": ["word-counter", "case-converter", "hash-generator", "pdf-tools-privacy-why-browser"]
+  "related": [
+    "word-counter",
+    "case-converter",
+    "hash-generator",
+    "pdf-tools-privacy-why-browser"
+  ]
 }

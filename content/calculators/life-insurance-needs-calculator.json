@@ -76,7 +76,7 @@
     {
       "h": "What the result means",
       "blocks": [
-        { "p": "The result is a cover amount, not a premium and not a recommendation. What a policy costs depends on age, health, the type of policy and the insurer, none of which this page knows. Two people needing the same cover can face very different prices, and the only way to find out yours is to get quotes." },
+        { "p": "The result is a cover amount, not a premium and not a recommendation. What a policy costs depends on age, health, the type of policy and the insurer, none of which this page knows. Two people needing the same cover can face very different prices, and the way to find out yours is to get quotes." },
         { "p": "The method is deliberately conservative in one direction and optimistic in another. It is conservative because it ignores investment return: in reality a lump sum paid out would be invested and would earn something while being drawn down, so a slightly smaller sum might last the same number of years. It is optimistic because it ignores inflation: the cost of the household's needs rises over the replacement period, while the lump sum is fixed." },
         { "p": "Those two simplifications pull in opposite directions and partly cancel, which is why the method survives despite being crude. Treat the output as the right order of magnitude rather than a precise target, and round it to a sensible policy amount." }
       ]
