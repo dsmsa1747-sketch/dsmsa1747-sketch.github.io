@@ -448,6 +448,2755 @@
           "auto-loan-payoff-calculator"
         ]
       }
+    },
+    {
+      "status": "pending",
+      "type": "calculator",
+      "usesEngine": true,
+      "page": {
+        "slug": "etsy-fee-calculator",
+        "type": "calculator",
+        "order": 16,
+        "date": "2026-12-07",
+        "updated": "2026-12-07",
+        "h1": "Etsy Fee Calculator",
+        "title": "Etsy Fee Calculator - Payout, Profit, Break-Even",
+        "description": "Enter price, shipping and fee percentages to see listing, transaction, payment and advertising fees, your payout, your profit and the break-even price.",
+        "lede": "A marketplace order is charged in four separate places, and each one takes its cut of a slightly different number. Adding them up is how you learn what actually lands in the account.",
+        "cardLede": "Listing, transaction, payment and ad fees on one order, plus payout and break-even price.",
+        "keyword": "etsy fees calculator",
+        "ui": {
+          "engine": "etsyFee",
+          "fields": [
+            {
+              "id": "itemPrice",
+              "label": "Item price",
+              "value": 48,
+              "min": 0.01
+            },
+            {
+              "id": "quantity",
+              "label": "Units in the order",
+              "value": 1,
+              "min": 1
+            },
+            {
+              "id": "shippingCharged",
+              "label": "Shipping you charge the buyer",
+              "value": 6,
+              "min": 0,
+              "help": "Fees are usually charged on this too, not just on the item."
+            },
+            {
+              "id": "listingFee",
+              "label": "Listing fee",
+              "value": 0.2,
+              "min": 0,
+              "help": "Example value. Enter the fee your own shop pays."
+            },
+            {
+              "id": "transactionPercent",
+              "label": "Transaction fee",
+              "value": 6.5,
+              "min": 0,
+              "max": 50,
+              "suffix": "%",
+              "help": "Example value - check your current fee schedule."
+            },
+            {
+              "id": "paymentPercent",
+              "label": "Payment processing",
+              "value": 3,
+              "min": 0,
+              "max": 50,
+              "suffix": "%",
+              "help": "Varies by country. Example value."
+            },
+            {
+              "id": "paymentFixed",
+              "label": "Payment processing fixed part",
+              "value": 0.25,
+              "min": 0
+            },
+            {
+              "id": "adsPercent",
+              "label": "Advertising fee",
+              "value": 0,
+              "min": 0,
+              "max": 50,
+              "suffix": "%",
+              "help": "Set this only if the sale came through paid placement."
+            },
+            {
+              "id": "unitCost",
+              "label": "Cost per unit",
+              "value": 14,
+              "min": 0,
+              "help": "Materials, packaging and anything else per item."
+            },
+            {
+              "id": "shippingCost",
+              "label": "What shipping costs you",
+              "value": 5.4,
+              "min": 0
+            }
+          ],
+          "outputs": [
+            {
+              "key": "profit",
+              "label": "Profit on the order",
+              "fmt": "money",
+              "primary": true
+            },
+            {
+              "key": "gross",
+              "label": "Buyer pays",
+              "fmt": "money"
+            },
+            {
+              "key": "listingFee",
+              "label": "Listing fee",
+              "fmt": "money"
+            },
+            {
+              "key": "transactionFee",
+              "label": "Transaction fee",
+              "fmt": "money"
+            },
+            {
+              "key": "paymentFee",
+              "label": "Payment processing",
+              "fmt": "money"
+            },
+            {
+              "key": "advertisingFee",
+              "label": "Advertising fee",
+              "fmt": "money"
+            },
+            {
+              "key": "feeTotal",
+              "label": "All fees together",
+              "fmt": "money"
+            },
+            {
+              "key": "feePercentOfGross",
+              "label": "Fees as a share of the order",
+              "fmt": "pct"
+            },
+            {
+              "key": "payout",
+              "label": "Payout before product cost",
+              "fmt": "money"
+            },
+            {
+              "key": "productCost",
+              "label": "Your product and shipping cost",
+              "fmt": "money"
+            },
+            {
+              "key": "marginPercent",
+              "label": "Margin on the order",
+              "fmt": "pct"
+            },
+            {
+              "key": "breakEvenPrice",
+              "label": "Price at which profit reaches zero",
+              "fmt": "money"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "h": "Four fees, one order",
+            "blocks": [
+              {
+                "p": "The reason marketplace maths feels slippery is that the charges are not levied on the same base. A listing fee is a flat amount and ignores the order size entirely. A transaction fee is a percentage, and on most marketplaces it applies to the shipping you charge as well as to the item. Payment processing has a percentage part and a flat part. An advertising fee, when it applies, is another percentage of the whole order. Four charges, three different shapes."
+              },
+              {
+                "formula": "buyer pays = item price x quantity + shipping charged"
+              },
+              {
+                "formula": "fees = listing + gross x (transaction% + payment% + ads%) + payment fixed"
+              },
+              {
+                "p": "That shipping detail is where the surprises come from. Charging six for shipping on a forty-eight item does not add six to the payout; it adds six to the base that the percentage fees are calculated on, and the postage still has to be paid. Sellers who move from charging shipping to including it in the price often find the fee total barely changes, because the base is the same either way."
+              },
+              {
+                "p": "Every rate on this page is an input rather than a constant. Published fee schedules change, differ by country and differ by shop, and a calculator that hard-codes a percentage becomes quietly wrong the moment a rate moves. The defaults are example figures to show the shape of the calculation. Replace them with the rates on your own statement before you trust a result."
+              }
+            ]
+          },
+          {
+            "h": "What the fee percentage actually works out to",
+            "blocks": [
+              {
+                "p": "The output that tends to change behaviour is the fee share of the order rather than the fee total. On a small order the flat components dominate: a twenty cent listing fee and a twenty-five cent fixed payment charge are negligible against fifty, and brutal against five. The same shop selling the same product can run an effective fee rate of ten per cent on one order and twenty-five per cent on another, with no change in the published rates at all."
+              },
+              {
+                "p": "This is the arithmetic behind a pattern every marketplace seller eventually notices: small single-item orders are disproportionately expensive to fulfil. Raising the minimum order, bundling two items, or moving the cheapest product off the platform entirely are all responses to the same flat-fee problem. The calculator makes the threshold visible, because you can lower the item price until the fee share stops being tolerable and read the number off."
+              },
+              {
+                "p": "The advertising field deserves a separate thought. Setting it for every order overstates your costs, because it only applies to sales that came through paid placement. Setting it to zero everywhere understates them if a meaningful share of your orders arrive that way. The honest approach is to run the calculation twice, once with the fee and once without, and weight the two by the share of orders each represents."
+              }
+            ]
+          },
+          {
+            "h": "Break-even, and pricing backwards",
+            "blocks": [
+              {
+                "p": "The break-even output answers the question a pricing decision actually turns on: how low can the item price go before the order stops making money. Because the percentage fees scale with the price while the costs do not, the relationship is not a simple subtraction. Solving it means separating the fixed parts from the proportional ones."
+              },
+              {
+                "formula": "break-even gross = (listing + payment fixed + product cost) / (1 - total percentage)"
+              },
+              {
+                "p": "Fixed costs are divided by one minus the combined percentage rate, which inflates them. At a ten per cent combined rate, every dollar of product cost needs about a dollar and eleven cents of revenue behind it. At a thirty per cent combined rate it needs a dollar and forty-three. This is why a modest-looking rise in fees can move a break-even price a long way, and why sellers with thin margins feel a rate change far more sharply than the headline number suggests."
+              },
+              {
+                "p": "If the combined percentage ever reaches one hundred, no price breaks even and the calculator reports the figure as unavailable rather than printing a negative or infinite price. That is not a hypothetical: stacking a high transaction rate, payment processing and an aggressive advertising fee on a low-margin product can get closer to that ceiling than expected."
+              },
+              {
+                "p": "Used in reverse, the same calculation sets prices rather than checking them. Decide the margin you need, work out the product cost, and raise the price until the margin output reaches your figure. That takes about ten seconds here and is considerably more reliable than the common habit of multiplying cost by a fixed number and hoping the fees fit inside the difference."
+              }
+            ]
+          },
+          {
+            "h": "What this does not cover",
+            "blocks": [
+              {
+                "p": "The calculation covers one order and the charges attached to it. It does not cover sales tax or value added tax, which may be collected and remitted by the marketplace on your behalf and should not be treated as revenue. It does not cover currency conversion, which adds a spread when the buyer pays in a different currency from the one your account settles in. It does not cover refunds, where the product cost is often lost while some fees are not returned, nor the cost of the time spent making and packing the item."
+              },
+              {
+                "ul": [
+                  "Taxes collected by the marketplace are not your revenue and are not modelled here.",
+                  "Currency conversion adds a spread that does not appear on the fee schedule.",
+                  "Refunds can leave you with the product cost and part of the fees still gone.",
+                  "Your own labour is not a cost in this calculation; add it to the unit cost if you want it counted.",
+                  "Shop-level subscription costs are monthly and belong in a per-month calculation, not a per-order one."
+                ]
+              },
+              {
+                "p": "For the monthly view, where a platform subscription, advertising budget and fixed overhead are spread across a number of orders, a per-order figure is the wrong unit. The Shopify profit calculator handles that shape of problem, and the freelance tax calculator covers what happens to the profit once it becomes income. Treat the output here as an estimate built from the numbers you entered, and check it against a real payout statement the first time."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Why are fees charged on the shipping I collect?",
+            "a": "On most marketplaces the percentage fees apply to the order total, which includes the shipping the buyer pays. The reasoning is that shipping is part of what the buyer was charged, and splitting it out would be an easy way to move revenue out of the fee base. The practical consequence is that charging shipping separately rather than building it into the price rarely improves the payout, because the fee base ends up identical."
+          },
+          {
+            "q": "Should I enter the advertising fee on every order?",
+            "a": "No. It applies only to orders that came through paid placement, so entering it everywhere overstates your costs. Run the calculation twice, with and without, and weight the results by the share of your orders that arrive each way. If a quarter of your sales come through advertising, a quarter of your orders carry that fee and three quarters do not."
+          },
+          {
+            "q": "Why does the break-even price sometimes say it is not available?",
+            "a": "Because the combined percentage fees have reached or passed one hundred per cent of the order, at which point no price covers the fixed costs. Dividing by one minus the percentage would give a negative or infinite answer, neither of which is a price. The calculator reports the figure as unavailable instead of printing a number that cannot be used."
+          },
+          {
+            "q": "Does the result include sales tax or VAT?",
+            "a": "No. Where the marketplace collects and remits tax on your behalf, that money was never yours and including it would inflate both the revenue and the apparent fee base. Enter prices excluding tax. If you are responsible for remitting tax yourself, treat it as a separate obligation rather than folding it into this per-order calculation."
+          },
+          {
+            "q": "Why are small orders so much more expensive in fee terms?",
+            "a": "Because two of the charges are flat. A listing fee and the fixed part of payment processing cost the same on a five dollar order as on a fifty dollar one, so they consume a far larger share of the smaller order. Lower the item price in the calculator and watch the fee percentage climb; the point at which it stops being tolerable is a useful place to set a minimum order or to start bundling."
+          }
+        ],
+        "related": [
+          "shopify-profit-calculator",
+          "freelance-tax-calculator",
+          "freelance-hourly-rate-calculator",
+          "cagr-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "calculator",
+      "usesEngine": true,
+      "page": {
+        "slug": "shopify-profit-calculator",
+        "type": "calculator",
+        "order": 17,
+        "date": "2026-12-08",
+        "updated": "2026-12-08",
+        "h1": "Shopify Profit Calculator",
+        "title": "Shopify Profit Calculator - Margin and Break-Even",
+        "description": "Work out contribution per order, monthly profit, net margin and the number of orders that cover your fixed costs on an owned storefront.",
+        "lede": "An owned storefront swaps a per-sale commission for a monthly bill. That changes the question from what each order costs to how many orders a month it takes before the month pays for itself.",
+        "cardLede": "Contribution per order, monthly profit and the order count that covers fixed costs.",
+        "keyword": "shopify profit calculator",
+        "ui": {
+          "engine": "shopifyProfit",
+          "fields": [
+            {
+              "id": "price",
+              "label": "Selling price per unit",
+              "value": 59,
+              "min": 0.01
+            },
+            {
+              "id": "unitsPerOrder",
+              "label": "Units per order",
+              "value": 1,
+              "min": 1,
+              "help": "Your average, not your maximum."
+            },
+            {
+              "id": "ordersPerMonth",
+              "label": "Orders a month",
+              "value": 180,
+              "min": 1
+            },
+            {
+              "id": "unitCost",
+              "label": "Cost per unit",
+              "value": 21,
+              "min": 0
+            },
+            {
+              "id": "shippingCharged",
+              "label": "Shipping charged per order",
+              "value": 0,
+              "min": 0
+            },
+            {
+              "id": "shippingCost",
+              "label": "Shipping cost per order",
+              "value": 6.2,
+              "min": 0
+            },
+            {
+              "id": "paymentPercent",
+              "label": "Payment processing",
+              "value": 2.9,
+              "min": 0,
+              "max": 50,
+              "suffix": "%",
+              "help": "Example value. Rates differ by country and by plan."
+            },
+            {
+              "id": "paymentFixed",
+              "label": "Payment processing fixed part",
+              "value": 0.3,
+              "min": 0
+            },
+            {
+              "id": "transactionPercent",
+              "label": "Platform transaction fee",
+              "value": 0,
+              "min": 0,
+              "max": 50,
+              "suffix": "%",
+              "help": "Often zero when using the platform's own payment gateway."
+            },
+            {
+              "id": "adCostPerOrder",
+              "label": "Advertising cost per order",
+              "value": 11,
+              "min": 0,
+              "help": "Monthly ad spend divided by monthly orders."
+            },
+            {
+              "id": "monthlyFixed",
+              "label": "Fixed costs a month",
+              "value": 105,
+              "min": 0,
+              "help": "Plan, apps, domain, email tools and anything else billed monthly."
+            }
+          ],
+          "outputs": [
+            {
+              "key": "monthlyProfit",
+              "label": "Profit for the month",
+              "fmt": "money",
+              "primary": true
+            },
+            {
+              "key": "revenuePerOrder",
+              "label": "Revenue per order",
+              "fmt": "money"
+            },
+            {
+              "key": "feesPerOrder",
+              "label": "Payment and platform fees per order",
+              "fmt": "money"
+            },
+            {
+              "key": "variableCostPerOrder",
+              "label": "Variable cost per order",
+              "fmt": "money"
+            },
+            {
+              "key": "contributionPerOrder",
+              "label": "Contribution per order",
+              "fmt": "money"
+            },
+            {
+              "key": "contributionMarginPercent",
+              "label": "Contribution margin",
+              "fmt": "pct"
+            },
+            {
+              "key": "monthlyRevenue",
+              "label": "Revenue for the month",
+              "fmt": "money"
+            },
+            {
+              "key": "netMarginPercent",
+              "label": "Net margin",
+              "fmt": "pct"
+            },
+            {
+              "key": "breakEvenOrders",
+              "label": "Orders needed to cover fixed costs",
+              "fmt": "int"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "h": "Contribution before profit",
+            "blocks": [
+              {
+                "p": "Owning the storefront separates costs into two kinds that behave differently, and keeping them apart is what makes the arithmetic useful. Variable costs happen because an order happened: the product, the postage, the payment charge, the advertising that brought the buyer. Fixed costs happen because the month happened: the plan, the apps, the domain, the email tool. One scales with volume and the other does not."
+              },
+              {
+                "formula": "contribution = revenue per order - fees - variable costs"
+              },
+              {
+                "formula": "monthly profit = contribution x orders - fixed costs"
+              },
+              {
+                "p": "Contribution is what one order leaves behind to pay for the month. It is not profit, and treating it as profit is the error that makes a shop feel busy and broke at the same time. A store with a healthy twenty dollar contribution and three hundred dollars of monthly tooling needs fifteen orders before it earns anything, and every order after the fifteenth is worth the full twenty."
+              },
+              {
+                "p": "That shape is why the break-even order count is more actionable than the margin percentage. Margin tells you whether the product is priced correctly. The order count tells you whether this month worked. They move independently: adding an app with a monthly charge does not touch the margin at all and still raises the number of orders you need."
+              }
+            ]
+          },
+          {
+            "h": "Where advertising belongs",
+            "blocks": [
+              {
+                "p": "Advertising is entered per order here, not as a monthly budget, and the reason is that it belongs in the variable column. An ad that produces no order produces no revenue either, so spreading the budget across the orders it actually generated is the measure that matters. Divide last month's spend by last month's orders and enter the result."
+              },
+              {
+                "p": "The figure that comes out is often uncomfortable. A thirty-five dollar cost to acquire a customer against a twenty dollar contribution is a shop that loses money on every first order, which can be a deliberate strategy if customers return and a slow failure if they do not. This calculation deliberately does not model repeat purchases, because assuming them is how an acquisition cost gets justified before the repeat rate has been measured. If your customers genuinely buy three times, run the calculation on three orders of revenue and one order of acquisition cost and see whether the case holds."
+              },
+              {
+                "p": "Organic traffic enters as a zero in that field, which flatters the result in one specific way: the time spent producing content or managing a channel is real and does not appear. If you want it counted, value those hours and add them to the fixed costs, where effort that happens monthly regardless of order count properly belongs."
+              }
+            ]
+          },
+          {
+            "h": "Marketplace commission against a monthly bill",
+            "blocks": [
+              {
+                "p": "The structural difference between selling on a marketplace and selling on your own storefront is the shape of the cost, not its size. A marketplace charges a percentage of every sale and almost nothing when you sell nothing. An owned store charges a fixed monthly amount and a smaller percentage. At low volume the marketplace is cheaper because the fixed bill has too few orders to spread across. At high volume the storefront wins because the percentage saved on each order eventually exceeds the monthly charge."
+              },
+              {
+                "p": "The crossover is worth finding rather than guessing. Take the percentage you would pay on a marketplace, subtract the percentage you pay on your own store, and divide the monthly fixed cost by the resulting saving per order. A six per cent gap on a fifty dollar order saves three dollars; a hundred and five dollar monthly bill therefore needs thirty-five orders to justify itself on cost alone. Below that the marketplace is cheaper, above it the storefront is."
+              },
+              {
+                "p": "Cost is not the whole decision. A marketplace brings traffic you would otherwise have to buy, which is exactly the advertising line in this calculation, and an owned store brings a customer list you can contact again. Those two effects often matter more than the fee arithmetic, which is why the sensible use of this calculator is to establish what the cost difference actually is before arguing about everything else."
+              }
+            ]
+          },
+          {
+            "h": "Reading the outputs honestly",
+            "blocks": [
+              {
+                "p": "Net margin here is monthly profit over monthly revenue, which makes it sensitive to volume in a way that surprises people comparing two months. The same product at the same price can show a thin margin in a slow month and a comfortable one in a busy month, purely because the fixed costs were spread differently. Contribution margin is the volume-independent figure and is the better one to watch when judging whether a price is right."
+              },
+              {
+                "p": "When contribution per order is zero or negative, the break-even order count is reported as unavailable rather than as a very large number. There is no volume at which a loss-making order becomes profitable; selling more of it loses more. That is a pricing or cost problem, and no amount of marketing fixes it."
+              },
+              {
+                "ul": [
+                  "Enter your average units per order, not your largest basket.",
+                  "Advertising belongs per order, taken from last month's spend divided by last month's orders.",
+                  "Repeat purchases are not modelled, so a first-order loss stays a loss here.",
+                  "Returns, chargebacks and discount codes are not included and all reduce contribution.",
+                  "Taxes collected on behalf of an authority are not revenue and should be excluded from the price."
+                ]
+              },
+              {
+                "p": "Two things are worth doing with the result. Change one input at a time and note which one moves the profit most, because that is where your attention belongs. Then check the output against a real month of statements before trusting it, since an estimate built from remembered numbers inherits every optimistic memory that went into it."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "What is the difference between contribution and profit?",
+            "a": "Contribution is what one order leaves after the costs that order caused: product, postage, payment fees and advertising. Profit is what the month leaves after contribution has also covered the fixed costs that would have been charged whether you sold anything or not. A store can have a strong contribution per order and no profit, which is simply a volume problem rather than a pricing one."
+          },
+          {
+            "q": "Should advertising be a monthly budget or a per-order cost?",
+            "a": "Per order, because it is a variable cost. Take last month's total spend and divide by last month's orders. Entering it as a fixed monthly figure would make the break-even order count wrong, since an extra order brings an extra acquisition cost with it. If some of your traffic is organic, the average across all orders is still the right figure to use."
+          },
+          {
+            "q": "Why does the break-even order count sometimes show as not available?",
+            "a": "Because contribution per order is zero or below. Dividing fixed costs by zero or by a negative number produces an infinity or a negative order count, neither of which is a volume. When each order loses money, selling more makes the month worse, so there is no break-even point to report. The fix is in the price or the costs, not in the volume."
+          },
+          {
+            "q": "Does this include repeat purchases or customer lifetime value?",
+            "a": "No, deliberately. Lifetime value is the usual justification for an acquisition cost that exceeds the first-order contribution, and assuming it before measuring the repeat rate is how stores talk themselves into unprofitable advertising. If you have measured a genuine repeat rate, model it by entering the combined revenue of the repeat orders against a single acquisition cost."
+          },
+          {
+            "q": "How do I compare this against selling on a marketplace?",
+            "a": "Find the percentage difference between the two fee structures, apply it to your average order value to get a saving per order, then divide your monthly fixed costs by that saving. The result is the number of orders a month at which the owned storefront becomes cheaper. Below it the marketplace costs less; above it the monthly bill is outweighed by the commission you no longer pay."
+          }
+        ],
+        "related": [
+          "etsy-fee-calculator",
+          "freelance-tax-calculator",
+          "cagr-calculator",
+          "freelance-hourly-rate-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "how-to-calculate-compound-interest-monthly",
+        "type": "guide",
+        "order": 12,
+        "date": "2026-12-09",
+        "updated": "2026-12-09",
+        "h1": "How Compound Interest Is Calculated Monthly",
+        "title": "Compound Interest Monthly - How It Is Calculated",
+        "description": "The monthly compounding formula worked through step by step, why twelve periods beats one, and how a contribution changes the calculation entirely.",
+        "lede": "Monthly compounding is one formula with four inputs, and almost every mistake people make with it comes from putting the wrong input in the exponent.",
+        "cardLede": "The monthly compounding formula, worked step by step, including contributions.",
+        "sections": [
+          {
+            "h": "The formula, and where each input goes",
+            "blocks": [
+              {
+                "p": "Compounding monthly means the interest is calculated and added twelve times a year, and each calculation includes the interest already added. The expression that describes it has four slots and the whole difficulty lies in filling them consistently."
+              },
+              {
+                "formula": "balance = principal x (1 + annual rate / periods) ^ (periods x years)"
+              },
+              {
+                "p": "With an annual rate of six per cent compounded monthly, the rate per period is six divided by twelve, which is nought point five per cent, or 0.005 as a decimal. The exponent is twelve multiplied by the number of years. Ten thousand over five years therefore becomes ten thousand multiplied by 1.005 raised to the sixtieth power, which is thirteen thousand four hundred and eighty-eight and a half."
+              },
+              {
+                "p": "Two errors account for most wrong answers. The first is dividing the rate by twelve but leaving the exponent as the number of years, which compounds the monthly rate annually and badly understates the result. The second is leaving the rate annual while multiplying the exponent by twelve, which compounds a six per cent charge every month and produces a figure roughly double what it should be. The rule that prevents both is simple: whatever you divide the rate by, multiply the exponent by the same thing."
+              },
+              {
+                "p": "It helps to see the first few steps without the exponent. Month one adds 0.005 multiplied by ten thousand, which is fifty, giving ten thousand and fifty. Month two adds 0.005 multiplied by ten thousand and fifty, which is fifty dollars and twenty-five cents. That extra twenty-five cents is the entire mechanism. It looks trivial at month two and it is the whole difference by year thirty."
+              }
+            ]
+          },
+          {
+            "h": "Why the number of periods matters less than people expect",
+            "blocks": [
+              {
+                "p": "Compounding more often does raise the result, but the gain shrinks quickly and has a hard ceiling. Moving from annual to monthly compounding at a given nominal rate adds a modest amount. Moving from monthly to daily adds very little on top of that. Pushing to continuous compounding, the mathematical limit, adds almost nothing beyond daily."
+              },
+              {
+                "example": {
+                  "key": "cim-annual",
+                  "engine": "compound",
+                  "input": {
+                    "principal": 10000,
+                    "annualRate": 6,
+                    "perYear": 1,
+                    "years": 10,
+                    "monthlyContribution": 0
+                  },
+                  "lead": "Ten thousand at six per cent for ten years, compounded once a year:",
+                  "caption": "Annual compounding",
+                  "show": [
+                    [
+                      "Balance after ten years",
+                      "balance",
+                      "money"
+                    ],
+                    [
+                      "Growth",
+                      "interest",
+                      "money"
+                    ],
+                    [
+                      "Effective annual rate",
+                      "effectiveAnnualRate",
+                      "pct"
+                    ]
+                  ]
+                }
+              },
+              {
+                "example": {
+                  "key": "cim-monthly",
+                  "engine": "compound",
+                  "input": {
+                    "principal": 10000,
+                    "annualRate": 6,
+                    "perYear": 12,
+                    "years": 10,
+                    "monthlyContribution": 0
+                  },
+                  "lead": "The same money and the same nominal rate, compounded twelve times a year:",
+                  "caption": "Monthly compounding",
+                  "show": [
+                    [
+                      "Balance after ten years",
+                      "balance",
+                      "money"
+                    ],
+                    [
+                      "Growth",
+                      "interest",
+                      "money"
+                    ],
+                    [
+                      "Effective annual rate",
+                      "effectiveAnnualRate",
+                      "pct"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "The effective annual rate is the honest way to compare two offers quoted at different frequencies. It converts a nominal rate and a compounding frequency into the single annual rate that would produce the same outcome, which makes two products directly comparable regardless of how each one is advertised."
+              },
+              {
+                "formula": "effective annual rate = (1 + nominal / periods) ^ periods - 1"
+              },
+              {
+                "p": "Six per cent compounded monthly has an effective rate of about six point one seven per cent. That gap of seventeen basis points is what the extra eleven compounding events are worth over a year. It is real and it is small, which is why a difference in the quoted rate almost always matters more than a difference in the frequency. Choosing a product paying six and a quarter annually over one paying six monthly is the better arithmetic, even though the second sounds more sophisticated."
+              }
+            ]
+          },
+          {
+            "h": "Adding a monthly contribution changes the shape",
+            "blocks": [
+              {
+                "p": "The formula above handles a single lump sum. A regular contribution needs a second term, because each payment compounds for a different length of time: the first for the whole period, the last for barely any. Summing a series like that gives the future value of an annuity."
+              },
+              {
+                "formula": "contributions grow to payment x ((1 + i) ^ n - 1) / i"
+              },
+              {
+                "p": "Here i is the monthly rate and n the number of months. The total balance is the lump sum term plus this one. What matters practically is how differently the two behave. The lump sum term grows with the exponent and does its most dramatic work late. The contribution term grows closer to linearly at first, because early payments have had little time to compound, and only curves upward once there is a meaningful balance for growth to act on."
+              },
+              {
+                "example": {
+                  "key": "cim-contrib",
+                  "engine": "compound",
+                  "input": {
+                    "principal": 10000,
+                    "annualRate": 6,
+                    "perYear": 12,
+                    "years": 10,
+                    "monthlyContribution": 300
+                  },
+                  "lead": "The same starting amount with three hundred a month added:",
+                  "caption": "Monthly compounding with a 300 monthly contribution",
+                  "show": [
+                    [
+                      "Balance after ten years",
+                      "balance",
+                      "money"
+                    ],
+                    [
+                      "Grown from the starting amount",
+                      "fromPrincipal",
+                      "money"
+                    ],
+                    [
+                      "Grown from the contributions",
+                      "fromContributions",
+                      "money"
+                    ],
+                    [
+                      "Total put in",
+                      "deposited",
+                      "money"
+                    ],
+                    [
+                      "Growth on top",
+                      "interest",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Splitting the result into what came from the opening balance and what came from the contributions is the most useful view of the whole calculation. Over a short horizon the contributions dominate and the growth is a rounding error. Over a long one the proportions invert. Anyone deciding whether to save harder or to wait for a better rate can read the answer directly off that split: early on, saving harder wins by a wide margin."
+              },
+              {
+                "p": "One detail routinely causes small discrepancies between two calculators given identical inputs. A contribution can be treated as arriving at the start of each month or at the end, and the start-of-month convention earns one extra month of growth on every payment. Over thirty years the two conventions can differ by a noticeable sum, so a gap of a per cent or two between tools is usually this and not an error in either."
+              }
+            ]
+          },
+          {
+            "h": "Checking a result before you rely on it",
+            "blocks": [
+              {
+                "p": "Three quick sanity checks catch most mistakes without recomputing anything. First, the growth should be less than the balance and more than zero for any positive rate; a growth figure larger than the deposits over a short horizon is a sign the rate or the exponent is wrong. Second, doubling time should be roughly seventy divided by the percentage rate, so six per cent should take somewhere near twelve years to double. Third, deposits should equal the opening balance plus the contribution multiplied by the number of months, exactly, with no growth in it."
+              },
+              {
+                "ul": [
+                  "Divide the rate and multiply the exponent by the same number of periods.",
+                  "Compare offers using the effective annual rate, not the nominal one.",
+                  "Expect doubling in roughly seventy divided by the rate, in years.",
+                  "A one or two per cent gap between calculators is usually a start-of-month versus end-of-month convention.",
+                  "Fees come out of the rate before you enter it, not afterwards."
+                ]
+              },
+              {
+                "p": "The last point is the one most often skipped. A fund returning seven per cent with a one per cent annual charge compounds at six, and entering seven then subtracting the fees at the end understates their cost substantially, because the fee is charged on the growing balance every year rather than once at the finish. Subtract the charge from the rate first and the arithmetic takes care of the rest."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "What is the difference between nominal and effective rates?",
+            "a": "A nominal rate is the headline annual figure before compounding frequency is taken into account. The effective rate is what that nominal rate plus its frequency actually delivers over a year. Six per cent compounded monthly has an effective rate near six point one seven per cent. Comparing two products by their nominal rates when they compound at different frequencies is comparing two things that are not the same unit."
+          },
+          {
+            "q": "Does compounding daily instead of monthly make a meaningful difference?",
+            "a": "Barely. The gain from more frequent compounding has a ceiling at continuous compounding, and most of the distance to that ceiling is covered by the move from annual to monthly. Going from monthly to daily at six per cent adds a couple of basis points over a year. A product paying a tenth of a per cent more in the headline rate will beat a change in frequency almost every time."
+          },
+          {
+            "q": "Why do two calculators give slightly different answers for the same inputs?",
+            "a": "Most often because of when the contribution is assumed to arrive. Treating a payment as made at the start of the month gives it one extra month of growth, and across hundreds of payments that accumulates. Rounding at each step rather than at the end is a second cause. Differences of a per cent or two from these conventions are normal; differences of tens of per cent mean an input is in the wrong place."
+          },
+          {
+            "q": "How should I handle fees in the calculation?",
+            "a": "Subtract them from the rate before you enter it. An annual charge is levied on the balance every year, so it compounds against you in exactly the way the return compounds for you. Entering the gross return and deducting the total fees at the end treats a recurring charge as a one-off and understates its cost, sometimes by a large margin over long horizons."
+          },
+          {
+            "q": "Can I use this formula for a loan as well as savings?",
+            "a": "The compounding part is identical, but a loan with level repayments needs the payment formula rather than this one, because each payment splits between interest and principal and the split changes every month. The arithmetic of how the balance accrues interest is the same; what differs is that money is leaving rather than arriving on a fixed schedule."
+          }
+        ],
+        "related": [
+          "compound-interest-calculator",
+          "cagr-calculator",
+          "apr-vs-interest-rate",
+          "sip-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "fire-number-by-age",
+        "type": "guide",
+        "order": 13,
+        "date": "2026-12-10",
+        "updated": "2026-12-10",
+        "h1": "FIRE Number by Age: Worked Examples",
+        "title": "FIRE Number by Age - Worked Examples",
+        "description": "Five worked examples at ages 25, 32, 40, 48 and 55 showing how the same target changes the monthly saving required, and what each age can still choose.",
+        "lede": "The target portfolio does not change with age. What changes is how many months are left to build it, and that single difference reorders every decision around it.",
+        "cardLede": "Worked examples at five ages showing how the timeline reshapes the monthly saving needed.",
+        "sections": [
+          {
+            "h": "Same target, different arithmetic",
+            "blocks": [
+              {
+                "p": "A target portfolio comes from spending and a withdrawal rate, and neither of those has anything to do with how old you are. Someone spending forty thousand a year needs the same figure at twenty-five as at fifty-five. The guide on the four per cent rule covers where that withdrawal figure came from and what the original research tested; this page takes the target as given and looks only at what age does to the path."
+              },
+              {
+                "p": "What age changes is the exponent. A twenty-five year old aiming at sixty has four hundred and twenty months of compounding available; a fifty year old has a hundred and twenty. Because growth enters the calculation as a power rather than a multiplier, losing three quarters of the months does far more than quadruple the monthly saving required. This is the single most useful thing to understand about the whole exercise, and it is why the examples below are so lopsided."
+              },
+              {
+                "p": "Each example uses the same target of one million, a five per cent real return, and asks what monthly contribution gets there by sixty from a realistic starting balance. The figures are illustrations of the arithmetic, not advice about what anyone should save, and they deliberately ignore pay rises, career breaks, inheritances and later pension income, all of which move the answer."
+              }
+            ]
+          },
+          {
+            "h": "Twenty-five and thirty-two: time doing the work",
+            "blocks": [
+              {
+                "example": {
+                  "key": "fna-25",
+                  "engine": "fire",
+                  "input": {
+                    "annualSpend": 40000,
+                    "withdrawalRate": 4,
+                    "currentSavings": 10000,
+                    "monthlyContribution": 520,
+                    "realReturn": 5,
+                    "yearsToTarget": 35
+                  },
+                  "lead": "At twenty-five with ten thousand saved and thirty-five years to sixty:",
+                  "caption": "Target 1,000,000, 5 per cent real, 520 a month",
+                  "show": [
+                    [
+                      "Target portfolio",
+                      "fireNumber",
+                      "money"
+                    ],
+                    [
+                      "Projected balance at sixty",
+                      "projectedAtTarget",
+                      "money"
+                    ],
+                    [
+                      "Coast balance needed today",
+                      "coastFireNumber",
+                      "money"
+                    ],
+                    [
+                      "Months of saving to reach the target",
+                      "monthsToFI",
+                      "months"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Five hundred and twenty a month gets a twenty-five year old to roughly the target by sixty. That is the arithmetic of a long exponent: total contributions across thirty-five years come to a little over two hundred thousand, and growth supplies the rest. Roughly four fifths of the final balance was never saved by anyone. No later age can reproduce that ratio, because the ratio is a function of time rather than of effort."
+              },
+              {
+                "example": {
+                  "key": "fna-32",
+                  "engine": "fire",
+                  "input": {
+                    "annualSpend": 40000,
+                    "withdrawalRate": 4,
+                    "currentSavings": 45000,
+                    "monthlyContribution": 780,
+                    "realReturn": 5,
+                    "yearsToTarget": 28
+                  },
+                  "lead": "At thirty-two with forty-five thousand saved and twenty-eight years left:",
+                  "caption": "Target 1,000,000, 5 per cent real, 780 a month",
+                  "show": [
+                    [
+                      "Projected balance at sixty",
+                      "projectedAtTarget",
+                      "money"
+                    ],
+                    [
+                      "Coast balance needed today",
+                      "coastFireNumber",
+                      "money"
+                    ],
+                    [
+                      "Share of the target already saved",
+                      "progressPercent",
+                      "pct"
+                    ],
+                    [
+                      "Months of saving to reach the target",
+                      "monthsToFI",
+                      "months"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Seven years later, with a larger balance already in place, the monthly figure has risen by half. The coast balance is the more interesting output at this age. It says what would have to be invested now for compounding alone to finish the job, and at twenty-eight years out it sits around a quarter of the target. Reaching that point early buys the option to stop contributing without abandoning the goal, which in practice is the option people most want."
+              }
+            ]
+          },
+          {
+            "h": "Forty and forty-eight: contributions taking over",
+            "blocks": [
+              {
+                "example": {
+                  "key": "fna-40",
+                  "engine": "fire",
+                  "input": {
+                    "annualSpend": 40000,
+                    "withdrawalRate": 4,
+                    "currentSavings": 140000,
+                    "monthlyContribution": 1250,
+                    "realReturn": 5,
+                    "yearsToTarget": 20
+                  },
+                  "lead": "At forty with a hundred and forty thousand saved and twenty years left:",
+                  "caption": "Target 1,000,000, 5 per cent real, 1,250 a month",
+                  "show": [
+                    [
+                      "Projected balance at sixty",
+                      "projectedAtTarget",
+                      "money"
+                    ],
+                    [
+                      "Coast balance needed today",
+                      "coastFireNumber",
+                      "money"
+                    ],
+                    [
+                      "Shortfall at sixty",
+                      "shortfallAtTarget",
+                      "money"
+                    ],
+                    [
+                      "Share of the target already saved",
+                      "progressPercent",
+                      "pct"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "At forty the balance between the two engines has shifted. Twenty years of compounding roughly two and a half times the opening balance, so the existing hundred and forty thousand does real work, but it cannot carry the whole target and the contribution has to supply the difference. Total contributions over twenty years come to three hundred thousand, which is a far larger share of the finish than the twenty-five year old needed."
+              },
+              {
+                "example": {
+                  "key": "fna-48",
+                  "engine": "fire",
+                  "input": {
+                    "annualSpend": 40000,
+                    "withdrawalRate": 4,
+                    "currentSavings": 300000,
+                    "monthlyContribution": 1950,
+                    "realReturn": 5,
+                    "yearsToTarget": 12
+                  },
+                  "lead": "At forty-eight with three hundred thousand saved and twelve years left:",
+                  "caption": "Target 1,000,000, 5 per cent real, 1,950 a month",
+                  "show": [
+                    [
+                      "Projected balance at sixty",
+                      "projectedAtTarget",
+                      "money"
+                    ],
+                    [
+                      "Coast balance needed today",
+                      "coastFireNumber",
+                      "money"
+                    ],
+                    [
+                      "Shortfall at sixty",
+                      "shortfallAtTarget",
+                      "money"
+                    ],
+                    [
+                      "Share of the target already saved",
+                      "progressPercent",
+                      "pct"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "By forty-eight the monthly figure has reached nearly two thousand, and the coast balance has climbed above half the target, because twelve years of compounding simply cannot multiply a balance very far. The useful move at this age is often not to save harder but to change one of the other inputs. Lowering the spending the portfolio must cover reduces the target directly and proportionally: five thousand less a year removes a hundred and twenty-five thousand from the target at a four per cent rate, which is worth more than several years of extra contributions."
+              }
+            ]
+          },
+          {
+            "h": "Fifty-five, and what the examples leave out",
+            "blocks": [
+              {
+                "example": {
+                  "key": "fna-55",
+                  "engine": "fire",
+                  "input": {
+                    "annualSpend": 40000,
+                    "withdrawalRate": 4,
+                    "currentSavings": 520000,
+                    "monthlyContribution": 2900,
+                    "realReturn": 5,
+                    "yearsToTarget": 5
+                  },
+                  "lead": "At fifty-five with five hundred and twenty thousand saved and five years left:",
+                  "caption": "Target 1,000,000, 5 per cent real, 2,900 a month",
+                  "show": [
+                    [
+                      "Projected balance at sixty",
+                      "projectedAtTarget",
+                      "money"
+                    ],
+                    [
+                      "Shortfall at sixty",
+                      "shortfallAtTarget",
+                      "money"
+                    ],
+                    [
+                      "Share of the target already saved",
+                      "progressPercent",
+                      "pct"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "At five years out compounding has almost no leverage left and the contribution dominates completely. Nearly three thousand a month builds under two hundred thousand of the remaining gap, with growth supplying the rest from the existing balance. This is the age at which the levers reverse priority: the date and the spending figure move the outcome far more than the saving rate does, and working two years longer typically beats saving a third more."
+              },
+              {
+                "p": "Three omissions run through every example above and all of them favour the later ages. Later income is absent: a state pension or social insurance payment arriving partway through retirement reduces the portfolio the early years must carry, sometimes by a third. Pay growth is absent, so the contributions are level when real careers usually make them rise. And a mortgage reaching its end is absent, which for many households is the largest single drop in spending they will ever experience and therefore the largest single cut to the target."
+              },
+              {
+                "ul": [
+                  "The target comes from spending and a withdrawal rate, not from age.",
+                  "Losing months costs more than it appears, because growth is a power and not a multiplier.",
+                  "Before about forty, saving more is the strongest lever available.",
+                  "After about fifty, the retirement date and the spending figure move the result more than the saving rate.",
+                  "Later pension income, pay growth and a cleared mortgage all lower the real requirement and none appear above."
+                ]
+              },
+              {
+                "p": "What the examples establish is a shape, not a plan. Run your own numbers with your own balance and spending, change one input at a time, and note which one moves the shortfall furthest. At every age one lever dominates the others, and knowing which one it is matters considerably more than the precision of the arithmetic."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Why does the target not change with age?",
+            "a": "Because it is spending divided by a withdrawal rate, and neither input refers to age. A forty thousand annual spend at a four per cent rate needs a million whether you are twenty-five or fifty-five. Age changes how many months of compounding are available to build it, which changes the monthly contribution required, not the destination."
+          },
+          {
+            "q": "Is it realistic to use a single return figure for thirty-five years?",
+            "a": "It is arithmetically convenient and genuinely incomplete. A constant real return hides sequence risk entirely: a portfolio averaging five per cent that delivers its poor years first supports a different withdrawal than one that delivers them last. Use the result as the arithmetic of a plan rather than a forecast, and favour a conservative rate over an optimistic one in the input."
+          },
+          {
+            "q": "What should someone starting at fifty do differently?",
+            "a": "Change the inputs that still respond. With ten years left, compounding has little leverage, so the saving rate is the weakest of the available levers. Lowering the spending the portfolio must cover reduces the target proportionally, and moving the date adds months of both contribution and growth. Working two years longer commonly outperforms saving a third more at that stage."
+          },
+          {
+            "q": "How does a state pension change these figures?",
+            "a": "It lowers the portfolio required, often substantially, because the portfolio no longer has to fund every year of spending on its own. The clean way to model it is to reduce the annual spending figure by the expected payment for the years it covers, which reduces the target directly. None of the examples above include it, so they overstate the requirement for most people."
+          },
+          {
+            "q": "What is the coast balance used for in these examples?",
+            "a": "It is the amount that, invested today with no further contributions, would reach the target by the chosen date through growth alone. It gives a nearer milestone than the full target and a concrete one: reaching it means the portfolio no longer needs new money to arrive on schedule, which is usually the point at which reducing hours or changing careers becomes financially possible."
+          }
+        ],
+        "related": [
+          "fire-calculator",
+          "retirement-savings-calculator",
+          "four-percent-rule-examined",
+          "compound-interest-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "cost-of-ai-per-employee",
+        "type": "guide",
+        "order": 14,
+        "date": "2026-12-11",
+        "updated": "2026-12-11",
+        "h1": "What AI Actually Costs per Employee",
+        "title": "Cost of AI per Employee - The Full Figure",
+        "description": "The subscription is the smallest line. Implementation, rework, review time, risk and the licences nobody uses make up the rest of the real per-seat cost.",
+        "lede": "Per-seat pricing makes the cost of a tool look like one number on an invoice. The figure that belongs in a budget is usually several times larger and almost none of it is the subscription.",
+        "cardLede": "Why per-seat pricing understates the real cost, and the five lines that make up the rest.",
+        "sections": [
+          {
+            "h": "The invoice is the easy part",
+            "blocks": [
+              {
+                "p": "Ask what a tool costs per employee and the answer arrives as a monthly subscription multiplied by a headcount. That figure is accurate and it is not the cost. Five genuine lines sit behind it, and in most rollouts the subscription is the smallest of them. Naming all five is what separates a budget that holds from one that gets revised in the second quarter."
+              },
+              {
+                "ol": [
+                  "The subscription, per seat, per month, which is usually the single line anyone quotes.",
+                  "Implementation: evaluation, setup, integration, documentation and training, charged once.",
+                  "Rework: output that has to be checked or corrected, which cancels part of the time saved.",
+                  "Review and governance: whoever signs off on what goes out, and the policy work behind it.",
+                  "Unused licences: seats bought and not adopted, which cost the same as seats in daily use."
+                ]
+              },
+              {
+                "p": "The last of those is the quietest and often the largest. A rollout sized for a department of forty and actually used by twelve carries three times the per-user cost of the headline price, and nothing on the invoice indicates it. Measuring active use rather than licences issued converts a flattering number into a real one, and it is the cheapest piece of analysis available."
+              },
+              {
+                "p": "The honest way to express the result is cost per active user per month, with the one-off implementation spread over the period you expect the tool to stay in place. A two thousand setup across twelve months and twelve active users adds nearly fourteen a month per person on top of the subscription, which on a thirty dollar plan is a forty-six per cent increase nobody budgeted."
+              }
+            ]
+          },
+          {
+            "h": "Rework is a cost, not a caveat",
+            "blocks": [
+              {
+                "p": "Time saved and time spent correcting are the same currency, and only the net matters. If a drafting task that took an hour now takes twenty minutes of generation and fifteen of correction, the saving is twenty-five minutes rather than forty. Expressed as a share, that is a rework rate of about thirty-eight per cent, and it belongs in the arithmetic rather than in a footnote."
+              },
+              {
+                "p": "Measured rates cluster by how exposed the output is. Internal summaries and first drafts that a human was going to rewrite anyway sit low, often ten to fifteen per cent. Anything that reaches a customer, a contract or a regulator sits high, because every line has to be verified by someone qualified to verify it, and verification does not get faster with practice in the way that drafting does."
+              },
+              {
+                "example": {
+                  "key": "coa-base",
+                  "engine": "aiRoi",
+                  "input": {
+                    "seats": 12,
+                    "hoursSavedPerWeek": 2.5,
+                    "hourlyCost": 45,
+                    "monthlyToolCost": 30,
+                    "implementationCost": 6000,
+                    "reworkRate": 25,
+                    "incidentProbability": 4,
+                    "incidentCost": 40000
+                  },
+                  "lead": "Twelve active seats, two and a half hours saved each week, twenty-five per cent rework:",
+                  "caption": "12 seats, 2.5 hours, 45 an hour, 30 a seat a month, 6,000 implementation",
+                  "show": [
+                    [
+                      "Time saved, valued",
+                      "grossSaving",
+                      "money"
+                    ],
+                    [
+                      "After rework is deducted",
+                      "reworkAdjustedSaving",
+                      "money"
+                    ],
+                    [
+                      "Subscriptions for a year",
+                      "toolCost",
+                      "money"
+                    ],
+                    [
+                      "Expected cost of data risk",
+                      "expectedIncidentCost",
+                      "money"
+                    ],
+                    [
+                      "Annual net benefit",
+                      "annualNetBenefit",
+                      "money"
+                    ],
+                    [
+                      "Payback period in months",
+                      "paybackMonths",
+                      "num"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "There is a threshold worth watching for. When checking the output takes as long as producing it from scratch, the saving is not reduced, it is gone, and the correct entry is a rework rate near one hundred. That sounds like an edge case until you consider tasks where a single error is expensive enough that every line must be read by a specialist. The arithmetic then says plainly what the team already suspected, which is that the tool belongs at a different step in the process."
+              }
+            ]
+          },
+          {
+            "h": "The hourly rate that quietly triples everything",
+            "blocks": [
+              {
+                "p": "Every time-saving calculation multiplies hours by a rate, and the choice of rate moves the answer more than any other single input. A loaded internal cost is salary plus employer taxes plus benefits, divided by productive hours. A billable client rate is typically two to three times that, because it carries profit margin and overhead recovery that no hour of saved internal work generates."
+              },
+              {
+                "formula": "loaded hourly cost = (salary + employer costs + benefits) / productive hours a year"
+              },
+              {
+                "p": "Using the billable rate inflates the benefit by the same multiple, which is how a rollout that genuinely saves forty thousand gets presented as saving a hundred and twenty. The exception is narrow and real: if the freed hours are actually sold to clients and the sales exist to absorb them, a billable rate is defensible. That is a claim about pipeline rather than about tooling, and it needs the pipeline to back it."
+              },
+              {
+                "p": "The denominator matters too. Dividing an annual salary by two thousand and eighty hours assumes every paid hour is productive, which no year contains. Holiday, sickness, training, internal meetings and administration all come out first, and a realistic productive-hours figure is commonly fifteen to twenty per cent lower. A smaller denominator raises the hourly cost, which raises the value of a saved hour, so this correction cuts in favour of the rollout rather than against it."
+              },
+              {
+                "example": {
+                  "key": "coa-billable",
+                  "engine": "aiRoi",
+                  "input": {
+                    "seats": 12,
+                    "hoursSavedPerWeek": 2.5,
+                    "hourlyCost": 135,
+                    "monthlyToolCost": 30,
+                    "implementationCost": 6000,
+                    "reworkRate": 25,
+                    "incidentProbability": 4,
+                    "incidentCost": 40000
+                  },
+                  "lead": "The identical rollout valued at a billable rate of a hundred and thirty-five instead:",
+                  "caption": "Same inputs, hourly rate raised from 45 to 135",
+                  "show": [
+                    [
+                      "Time saved, valued",
+                      "grossSaving",
+                      "money"
+                    ],
+                    [
+                      "Annual net benefit",
+                      "annualNetBenefit",
+                      "money"
+                    ],
+                    [
+                      "First-year return",
+                      "roiPercent",
+                      "pct"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "h": "Risk, and a per-seat figure you can defend",
+            "blocks": [
+              {
+                "p": "The fifth line is the one most budgets omit entirely. Sending work to an external service carries a probability of an incident with a cost attached, and probability multiplied by consequence is a blunt but usable way to put it in the same table as everything else. The consequence is rarely just a penalty: investigation time, notifying affected parties, remediation, contract exposure and the internal work that stops while all of it happens typically exceed the direct fine."
+              },
+              {
+                "p": "Three structural choices move that probability more than any contract clause. Whether data leaves your own environment at all is the largest. Whether inputs are redacted before they go narrows what an incident could expose. Whether retention is short limits how much history sits in someone else's logs. Each is a lower probability you can justify rather than one you assumed, and keeping processing local removes most of the exposure outright."
+              },
+              {
+                "p": "Putting the five lines together gives a figure worth presenting. Take the annual subscription for active seats, add the implementation spread across the expected life, add the review and governance time valued at a loaded rate, add the expected incident cost, and divide by active users. Against that, set the time saved net of rework. The result is a per-seat cost and a per-seat benefit measured the same way, which is the comparison a decision actually needs."
+              },
+              {
+                "ul": [
+                  "Count active users, not licences issued; unused seats cost full price.",
+                  "Spread implementation over the expected life of the tool, not over one month.",
+                  "Deduct rework from the hours saved before valuing them.",
+                  "Use a loaded internal cost unless the freed hours are genuinely resold.",
+                  "Price the data risk explicitly rather than leaving it out of the table."
+                ]
+              },
+              {
+                "p": "None of this argues against the tooling. It argues for a number that survives scrutiny, because the rollouts that get cancelled in year two are usually the ones justified with the gross saving in year one."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Why not just use the subscription price per employee?",
+            "a": "Because it omits the four largest lines in most rollouts. Implementation is charged once but real, rework cancels part of the time saved, review and governance consume qualified hours, and unused licences cost the same as used ones. A department paying thirty a seat can easily carry a true cost of eighty or more per active user once those are included."
+          },
+          {
+            "q": "How do I measure the rework rate rather than guess it?",
+            "a": "Time one specific task with and without the tool for two weeks, and count the checking and correcting as part of the assisted time. The difference between the two timings is the real saving, and expressing the correction time as a share of the generation time gives the rate. An estimate produced in a meeting tends to match whatever the meeting had already decided."
+          },
+          {
+            "q": "Should unused licences really count as cost?",
+            "a": "Yes, because they are paid for. The point of counting them is not to apportion blame but to get the denominator right: a cost per active user is the figure that lets you compare one rollout against another. A tool with a high per-seat price and ninety per cent adoption can easily be cheaper per active user than a cheap tool with a third of the team using it."
+          },
+          {
+            "q": "Is probability times consequence a sound way to price data risk?",
+            "a": "It is a rough expected value with a known weakness: it treats a small chance of a severe loss as equivalent to a certainty of a small one, which is not how a business experiences the two. Use it to make the trade-off visible rather than to settle it. If the consequence could threaten the business, the decision belongs with whoever carries that risk."
+          },
+          {
+            "q": "What is the single most common error in these calculations?",
+            "a": "Valuing saved hours at a billable client rate instead of a loaded internal cost. The multiple is usually two to three, so it inflates the entire benefit by that factor in one step. The second most common is counting licences rather than active users, which understates the per-person cost by whatever the adoption gap happens to be."
+          }
+        ],
+        "related": [
+          "ai-roi-calculator",
+          "freelance-hourly-rate-calculator",
+          "pdf-tools-privacy-why-browser",
+          "cagr-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "quarterly-estimated-taxes-freelancers",
+        "type": "guide",
+        "order": 15,
+        "date": "2026-12-12",
+        "updated": "2026-12-12",
+        "h1": "Quarterly Estimated Taxes for Freelancers",
+        "title": "Quarterly Estimated Taxes for Freelancers",
+        "description": "How the quarterly set-aside is worked out, why the quarters are not equal lengths, and the safe harbour rule that removes most of the guesswork.",
+        "lede": "An employer withholds tax from every payment without being asked. Working for yourself replaces that with four deadlines and an estimate you have to produce, and the estimate is the part people get wrong.",
+        "cardLede": "Working out the quarterly set-aside, the uneven quarters, and the safe harbour rule.",
+        "sections": [
+          {
+            "h": "Why the obligation exists at all",
+            "blocks": [
+              {
+                "p": "Tax systems generally collect as income is earned rather than in one annual settlement. For an employee that happens invisibly through withholding. Remove the employer and the mechanism has to be replaced, which is what estimated payments are: a schedule of instalments that approximates what withholding would have taken. The obligation is not an extra tax, it is the same tax paid on a different rhythm."
+              },
+              {
+                "p": "Two components make up the amount for someone self-employed, and they behave differently. Self-employment tax covers both halves of the payroll contribution that an employer would otherwise share, charged on an adjusted base rather than on profit. Income tax sits on top at whatever rate the brackets and deductions produce. The first is relatively predictable from profit alone; the second depends on filing status, other household income, credits and deductions, which is why no single percentage captures it."
+              },
+              {
+                "formula": "quarterly set-aside = (self-employment tax + income tax) / 4"
+              },
+              {
+                "example": {
+                  "key": "qet-80k",
+                  "engine": "freelanceTax",
+                  "input": {
+                    "netEarnings": 80000,
+                    "ssWageBase": 168600,
+                    "incomeTaxRate": 12,
+                    "billableHours": 1200
+                  },
+                  "lead": "Eighty thousand of net earnings with a twelve per cent income tax rate entered:",
+                  "caption": "US federal estimate only. Not tax advice. Wage base shown is an example figure",
+                  "show": [
+                    [
+                      "Self-employment tax",
+                      "seTaxTotal",
+                      "money"
+                    ],
+                    [
+                      "Income tax at the rate entered",
+                      "incomeTaxEntered",
+                      "money"
+                    ],
+                    [
+                      "Set aside each quarter",
+                      "quarterlySetAside",
+                      "money"
+                    ],
+                    [
+                      "Left after both taxes",
+                      "takeHome",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "That division by four is an approximation and a useful one, but it is not the filing rule. The real schedule depends on when the income actually arrived, on the previous year's liability and on safe harbour provisions, all of which are covered below. As a cash discipline, moving the quarterly figure into a separate account on a fixed day is the single habit that prevents the most common freelance cash crisis."
+              }
+            ]
+          },
+          {
+            "h": "The quarters are not quarters",
+            "blocks": [
+              {
+                "p": "The word quarterly is misleading in a way that catches people in their first year. The four periods are not three months each. In the United States federal system the first covers January through March, the second covers April and May, the third covers June through August, and the fourth covers September through December. Two months, three months, three months and four months, with payment deadlines in April, June, September and January."
+              },
+              {
+                "p": "The practical consequence is that the second deadline arrives roughly two months after the first rather than three, which is exactly the point at which a new freelancer has just paid the first instalment and assumes there is a quarter of breathing room. There is not. The compressed second period is where the first missed payment usually happens, and it happens from a calendar misunderstanding rather than from a shortage of money."
+              },
+              {
+                "p": "Income that arrives unevenly complicates matters further. A consultant who earns most of the year's revenue in the autumn has a genuine mismatch between the schedule and the cash, and paying a flat quarter of an annual estimate in April means paying tax on income that has not been earned. There is a method for matching payments to actual income as it arrives, generally called annualisation, and it is more paperwork in exchange for better cash flow. Whether that trade is worth making depends on how lumpy the income really is."
+              }
+            ]
+          },
+          {
+            "h": "Safe harbour: the rule that removes the guesswork",
+            "blocks": [
+              {
+                "p": "Estimating a tax on income that has not happened yet is an obvious problem, and the systems that require estimated payments generally provide a way out of it. A safe harbour sets a payment level that avoids an underpayment penalty regardless of how the year actually turns out. The common form bases it on the prior year's liability rather than on a forecast of the current one."
+              },
+              {
+                "p": "The attraction is that last year's number is a fact. Paying instalments that add up to the previous year's total liability in equal amounts across the four deadlines removes the forecasting problem entirely, and any additional tax owed because this year was better is simply settled at filing without penalty. For a growing freelance business that is usually both the cheapest and the least stressful approach, because it holds cash during the year rather than sending it early against income that may not materialise."
+              },
+              {
+                "p": "Two cautions apply. A safe harbour prevents a penalty; it does not prevent the bill. Paying last year's liability on a year that doubled leaves a substantial balance due at filing, and that balance has to be waiting somewhere. The second caution is that thresholds, percentages and the treatment of higher incomes differ by jurisdiction and change over time, so the rule should be read in its current published form rather than from memory or from an article."
+              },
+              {
+                "p": "A middle path works well in practice. Use the safe harbour to set the floor so the penalty risk is handled, then set aside additional cash against the growth rather than paying it early. The money stays available for the business during the year and is there when the return is filed, which is the same outcome as overpaying without the interest-free loan to the revenue authority."
+              }
+            ]
+          },
+          {
+            "h": "A system that survives a busy month",
+            "blocks": [
+              {
+                "p": "Every freelancer who has filed a few returns ends up with some version of the same four habits, because the alternative is a January that hurts. None of them require software."
+              },
+              {
+                "ol": [
+                  "Separate the money on receipt. A fixed share of every payment moves to a second account the day it lands, not at the end of the quarter.",
+                  "Set the share from last year's effective rate rather than from a guess. The combined figure is commonly between a quarter and a third of profit, but your own return is a better source than anyone's rule of thumb.",
+                  "Diarise the four deadlines with their real dates, noting the compressed second period explicitly.",
+                  "Recalculate once mid-year. A single check in July catches both a year running far ahead of plan and one running far behind."
+                ]
+              },
+              {
+                "p": "Deductions deserve a mention because they change the figure that everything else is based on. Estimated payments are calculated on net earnings after business expenses, so equipment, software, professional fees, a proportion of home costs where that applies, travel and subcontractor payments all reduce the base before any rate touches it. Freelancers who estimate from gross invoices routinely over-reserve by thousands, which is a kinder error than the reverse but still a real cost in cash they could have used."
+              },
+              {
+                "p": "The half-deduction is the other commonly missed item. Half of the self-employment tax reduces the income on which income tax is calculated, which means the two components are not simply additive. The calculator linked below reports that figure separately so it can be carried into the income tax side rather than forgotten."
+              },
+              {
+                "p": "None of this is a substitute for a return or for advice on a specific situation. It is the arithmetic and the calendar, which between them account for most of what goes wrong in the first two years of working for yourself."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "How much of each payment should I set aside?",
+            "a": "Start from last year's effective rate on profit, which your return already contains, rather than from a general rule. For many freelancers the combined self-employment and federal income tax lands somewhere between a quarter and a third of net earnings, but state tax, filing status and deductions move that considerably. Setting aside on receipt rather than at quarter end is what makes the number work in practice."
+          },
+          {
+            "q": "Why are the four payment periods different lengths?",
+            "a": "They are defined by statute rather than by the calendar, and in the United States federal system they run three, two, three and four months with deadlines in April, June, September and January. The compressed second period is where a first missed payment most often happens, because it arrives about two months after the first rather than three."
+          },
+          {
+            "q": "What does a safe harbour actually protect against?",
+            "a": "An underpayment penalty, not the tax itself. Paying instalments that total the prior year's liability generally avoids the penalty whatever the current year does, which removes the forecasting problem. The additional tax on a better year is still due at filing, so the cash has to be set aside even though the instalments were calculated on the smaller figure."
+          },
+          {
+            "q": "Do I estimate on gross invoices or on profit?",
+            "a": "On net earnings after deductible business expenses. Using gross invoices overstates the base and therefore the payments, sometimes by a wide margin for anyone with equipment, software, travel or subcontractor costs. Over-reserving is less damaging than under-reserving, but it still ties up cash the business could be using."
+          },
+          {
+            "q": "What happens if my income is heavily seasonal?",
+            "a": "Paying a flat quarter of an annual estimate means paying tax on income that has not arrived, which is a genuine cash problem rather than a complaint. There is a method for matching instalments to income as it is actually earned, usually called annualisation, which trades additional paperwork for better cash flow. Whether it is worth the effort depends on how uneven the income really is."
+          }
+        ],
+        "related": [
+          "freelance-tax-calculator",
+          "freelance-hourly-rate-calculator",
+          "debt-to-income-ratio-explained",
+          "cagr-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "etsy-vs-shopify-fees",
+        "type": "guide",
+        "order": 16,
+        "date": "2026-12-13",
+        "updated": "2026-12-13",
+        "h1": "Etsy vs Shopify Fees: Real Take-Home",
+        "title": "Etsy vs Shopify Fees - Real Take-Home",
+        "description": "A per-sale commission and a monthly bill are different shapes of cost. Here is how to find the order volume where one overtakes the other.",
+        "lede": "One model charges you when you sell. The other charges you when the month ends. Comparing the headline percentages tells you almost nothing until you know your volume.",
+        "cardLede": "Commission against a monthly bill, and how to find the crossover volume.",
+        "sections": [
+          {
+            "h": "Two cost shapes, not two cost levels",
+            "blocks": [
+              {
+                "p": "A marketplace takes a percentage of every order and charges close to nothing in a month with no sales. An owned storefront charges a fixed monthly amount for the platform, apps and domain, plus a smaller percentage for payment processing. Those are different shapes, and a shape cannot be compared to a shape without a volume to evaluate both at."
+              },
+              {
+                "p": "The marketplace cost per order is roughly a listing fee plus the combined percentage applied to the order total, shipping included. The storefront cost per order is the payment percentage and its fixed part, with the monthly bill divided across however many orders arrived. The second term is the entire story: at ten orders a month a hundred dollar bill costs ten per order, and at five hundred orders it costs twenty cents."
+              },
+              {
+                "formula": "storefront cost per order = payment fees + monthly bill / orders"
+              },
+              {
+                "p": "This is why the two models feel so different to people at different stages. A seller doing fifteen orders a month genuinely does pay less on a marketplace, and is not being naive. A seller doing six hundred genuinely does pay less on their own site. Both can be looking at the same fee schedules and reaching opposite and correct conclusions."
+              }
+            ]
+          },
+          {
+            "h": "Finding your own crossover",
+            "blocks": [
+              {
+                "p": "The crossover is the order volume at which the percentage saved per order finally covers the monthly bill. It takes three numbers: the combined marketplace percentage, the combined storefront percentage, and your average order value."
+              },
+              {
+                "formula": "crossover orders = monthly fixed cost / (average order x percentage difference)"
+              },
+              {
+                "p": "Suppose a marketplace takes nine and a half per cent all in and a storefront takes three per cent all in, a gap of six and a half points. On a fifty dollar average order that is three dollars and twenty-five cents saved per order. A monthly bill of a hundred and five dollars therefore needs about thirty-three orders a month to break even on cost alone. Below that the marketplace is cheaper; above it the storefront is, and the advantage widens with every additional order."
+              },
+              {
+                "p": "Average order value moves the crossover as much as the fee gap does, and in the opposite direction from what people expect. A higher average order value means more saving per order, so the crossover arrives at fewer orders. A shop selling two hundred dollar items crosses over at a quarter of the volume of a shop selling fifty dollar items with identical fee structures. High-value, low-volume sellers reach the storefront advantage far earlier than the order count alone suggests."
+              },
+              {
+                "example": {
+                  "key": "evs-store",
+                  "engine": "shopifyProfit",
+                  "input": {
+                    "price": 50,
+                    "unitsPerOrder": 1,
+                    "ordersPerMonth": 33,
+                    "unitCost": 18,
+                    "shippingCharged": 0,
+                    "shippingCost": 5.5,
+                    "paymentPercent": 2.9,
+                    "paymentFixed": 0.3,
+                    "transactionPercent": 0,
+                    "adCostPerOrder": 0,
+                    "monthlyFixed": 105
+                  },
+                  "lead": "The storefront side of that comparison at exactly thirty-three orders:",
+                  "caption": "50 order, 2.9 per cent plus 30 cents, 105 monthly fixed, no advertising",
+                  "show": [
+                    [
+                      "Contribution per order",
+                      "contributionPerOrder",
+                      "money"
+                    ],
+                    [
+                      "Fees per order",
+                      "feesPerOrder",
+                      "money"
+                    ],
+                    [
+                      "Profit for the month",
+                      "monthlyProfit",
+                      "money"
+                    ],
+                    [
+                      "Orders needed to cover fixed costs",
+                      "breakEvenOrders",
+                      "int"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "h": "The costs that are not on either fee schedule",
+            "blocks": [
+              {
+                "p": "Comparing published rates misses the two largest asymmetries, and both favour the marketplace in ways the schedule does not show. The first is traffic. A marketplace brings buyers who were already searching, and an owned storefront does not. Whatever you spend to replace that traffic is a real cost of the storefront model and belongs in the comparison, even though it appears on an advertising invoice rather than a platform one."
+              },
+              {
+                "p": "Add twelve dollars of acquisition cost per order to the storefront side and the crossover calculated above moves dramatically, often far enough to reverse the conclusion. The honest version of the comparison includes it. The version that gets used to justify leaving a marketplace usually does not, which is why the move sometimes disappoints."
+              },
+              {
+                "p": "The second asymmetry runs the other way. An owned storefront produces a customer list you can contact again, and a marketplace generally does not. If a meaningful share of buyers return, the second and third orders from the same customer carry no acquisition cost at all, and the storefront economics improve in a way no per-order fee comparison captures. That effect is real and it is also the one most often assumed before it has been measured."
+              },
+              {
+                "ul": [
+                  "Traffic you no longer receive free is a cost of the storefront model; put it in the comparison.",
+                  "A customer list you can contact again is a benefit of the storefront model; measure the repeat rate before counting it.",
+                  "Marketplace percentages usually apply to the shipping you charge as well as the item.",
+                  "Apps and add-ons are part of the monthly bill and tend to grow quietly.",
+                  "Taxes collected on your behalf are not revenue on either platform."
+                ]
+              }
+            ]
+          },
+          {
+            "h": "Why most sellers end up on both",
+            "blocks": [
+              {
+                "p": "Framed as a choice the question has no general answer, which is why the common outcome is not a choice at all. Running both lets each model do what it is structurally good at: the marketplace supplies discovery for new customers, and the storefront captures the repeat purchases where the fee saving actually compounds. The fixed monthly cost is justified by the orders that would have paid a commission, and the commission is justified by the customers who would otherwise never have found the shop."
+              },
+              {
+                "p": "The cost of running both is real: two listings to maintain, two inventory counts to reconcile, and the risk of overselling the same stock twice. For a small catalogue that overhead is modest. For a large one it argues for keeping the marketplace presence narrow, listing a handful of products that work as discovery items rather than mirroring the whole range."
+              },
+              {
+                "p": "Whichever structure you end up with, the arithmetic above should be rerun when anything material changes: a fee schedule revision, a shift in average order value, or a new app on the monthly bill. All three happen more often than sellers recheck them, and a crossover calculated eighteen months ago at a different average order value is not a crossover any more."
+              },
+              {
+                "p": "Both calculators linked below take the same inputs from different angles, one per order and one per month, and the figures they produce are estimates built from what you enter rather than forecasts. Check them against a real payout statement and a real monthly bill before acting on the comparison."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Which is cheaper overall?",
+            "a": "Neither in general; it depends entirely on volume and average order value. A commission costs little when you sell little, and a monthly bill costs little per order when you sell a lot. The crossover is your monthly fixed cost divided by the per-order saving, where the saving is the fee percentage difference applied to your average order value."
+          },
+          {
+            "q": "Does average order value really change the answer that much?",
+            "a": "Yes, and in the direction people find counter-intuitive. A larger average order means more absolute saving per order from a lower percentage, so the monthly bill is covered at a lower order count. Two shops with identical fee structures can have crossovers four times apart purely because one sells two hundred dollar items and the other sells fifty dollar items."
+          },
+          {
+            "q": "Should advertising be counted against the storefront?",
+            "a": "Yes, if you are buying traffic you previously received from marketplace search. Replacing free discovery with paid acquisition is a genuine cost of the model change, and leaving it out is the most common reason a move to an owned storefront underperforms the spreadsheet that justified it. Divide last month's ad spend by last month's orders and add it per order."
+          },
+          {
+            "q": "What about the customer list?",
+            "a": "It is a real advantage of owning the storefront, because repeat orders from a known customer carry no new acquisition cost. The caution is that it is usually assumed rather than measured. Wait until you have an actual repeat rate before using it to justify an acquisition cost that exceeds the first-order contribution."
+          },
+          {
+            "q": "Is running both platforms worth the extra work?",
+            "a": "For most small catalogues, yes, because the two models are complementary rather than competing: one supplies discovery and the other captures repeat purchases cheaply. The overhead is two listings to maintain and the real risk of selling the same unit twice, which argues for keeping the marketplace range narrow rather than mirroring everything."
+          }
+        ],
+        "related": [
+          "etsy-fee-calculator",
+          "shopify-profit-calculator",
+          "cagr-calculator",
+          "freelance-tax-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "data-breach-cost-small-business",
+        "type": "guide",
+        "order": 17,
+        "date": "2026-12-14",
+        "updated": "2026-12-14",
+        "h1": "Data Breach Cost for a Small Business",
+        "title": "Data Breach Cost for a Small Business",
+        "description": "The cost lines a small firm actually pays after a breach, why the penalty is rarely the largest, and how to put a defensible number in a budget.",
+        "lede": "Published breach averages are dominated by large organisations and translate badly to a firm of nine people. The line items still apply; the magnitudes do not.",
+        "cardLede": "The real cost lines after a breach, and how to price the risk defensibly.",
+        "sections": [
+          {
+            "h": "Why the published averages mislead a small firm",
+            "blocks": [
+              {
+                "p": "Industry studies report breach costs as an average across organisations of wildly different sizes, and often as a cost per record. Both framings distort the picture for a small business. An average pulled upward by incidents at firms with thousands of staff describes a situation a nine-person consultancy will never be in. A cost per record multiplied by a small database produces a figure that looks reassuringly small and ignores every fixed cost of responding at all."
+              },
+              {
+                "p": "The fixed costs are the point. Determining what happened, deciding who must be told, telling them, and fixing the underlying weakness cost roughly the same whether two hundred records or two thousand were exposed. For a small firm those fixed costs dominate completely, which means the cost curve is nearly flat at the small end and a per-record estimate is the wrong model entirely."
+              },
+              {
+                "p": "The useful approach is to build the figure from the lines you would actually pay, using your own rates and your own headcount, and then treat that as the consequence in a risk calculation. It will not match any published average and it does not need to. It needs to be defensible to whoever signs it off."
+              }
+            ]
+          },
+          {
+            "h": "The lines a small firm actually pays",
+            "blocks": [
+              {
+                "p": "Six categories cover most of what a small business encounters, ordered roughly by how often they turn out to be the largest."
+              },
+              {
+                "ol": [
+                  "Investigation. Working out what was accessed, by whom and for how long. Usually external, usually billed by the day, and usually the first invoice to arrive.",
+                  "Internal time. Senior people stop doing their jobs for days or weeks. This is the line that is almost never counted and frequently the biggest.",
+                  "Notification. Identifying and contacting affected people, and handling the questions that come back.",
+                  "Remediation. Closing the weakness, rotating credentials, and often bringing forward work that was already planned.",
+                  "Contract exposure. Customers whose data was involved may have notification requirements, audit rights or termination clauses you agreed to.",
+                  "Regulatory penalty. Real, often slower to arrive than expected, and rarely the largest item for a small firm acting in good faith."
+                ]
+              },
+              {
+                "p": "Internal time deserves emphasis because it is systematically invisible. A founder and two senior staff absorbed for three weeks at a loaded cost of sixty an hour is roughly twenty thousand of real cost that appears on no invoice and in no budget line. The work those three people were going to do does not happen, and for a small firm that displacement is often more damaging than the direct spend."
+              },
+              {
+                "p": "Contract exposure is the line that surprises firms with enterprise customers. A single business customer with a data processing agreement can impose notification timelines, audit rights and liability terms that cost more to comply with than anything a regulator does. The agreements are usually signed years before anyone reads them again, which is an argument for reading them before an incident rather than during one."
+              }
+            ]
+          },
+          {
+            "h": "Turning a consequence into a budget figure",
+            "blocks": [
+              {
+                "p": "Once the consequence is estimated, a probability turns it into an annual cost that can sit beside other costs in the same table. Multiplying the two is a blunt instrument and it is considerably better than the usual alternative, which is leaving the risk out of the table entirely."
+              },
+              {
+                "formula": "expected annual cost = probability x consequence"
+              },
+              {
+                "p": "A four per cent annual probability against a forty thousand consequence is sixteen hundred a year of expected cost. That figure is immediately comparable to a subscription, an insurance premium or an engineering project, which is the whole purpose of calculating it. It is not a prediction that you will lose sixteen hundred; it is a way of making the trade-off visible."
+              },
+              {
+                "example": {
+                  "key": "dbc-risk",
+                  "engine": "aiRoi",
+                  "input": {
+                    "seats": 9,
+                    "hoursSavedPerWeek": 2,
+                    "hourlyCost": 55,
+                    "monthlyToolCost": 25,
+                    "implementationCost": 3000,
+                    "reworkRate": 20,
+                    "incidentProbability": 4,
+                    "incidentCost": 40000
+                  },
+                  "lead": "The same risk sitting inside a tooling decision for a nine-person firm:",
+                  "caption": "9 seats, 4 per cent annual probability, 40,000 consequence",
+                  "show": [
+                    [
+                      "Expected cost of data risk",
+                      "expectedIncidentCost",
+                      "money"
+                    ],
+                    [
+                      "Subscriptions for a year",
+                      "toolCost",
+                      "money"
+                    ],
+                    [
+                      "Annual net benefit after risk",
+                      "annualNetBenefit",
+                      "money"
+                    ],
+                    [
+                      "First-year return",
+                      "roiPercent",
+                      "pct"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "The weakness of expected value is worth stating plainly. It treats a four per cent chance of forty thousand as equivalent to a certain sixteen hundred, and a small business does not experience those two the same way at all. One is an annoyance and one may be existential. Where the consequence is large enough to threaten the business, the decision belongs with whoever carries that risk rather than with the arithmetic, and the arithmetic should be presented alongside the raw consequence rather than instead of it."
+              }
+            ]
+          },
+          {
+            "h": "Reducing the probability rather than estimating it better",
+            "blocks": [
+              {
+                "p": "The probability input is the hardest to justify and the easiest to lower. Rather than reasoning from industry base rates, which describe other people's control environments, reason from your own exposure. Four structural questions do most of the work, and each has an answer you can change."
+              },
+              {
+                "ul": [
+                  "Does the data leave your own environment at all? Processing locally removes most third-party exposure outright.",
+                  "Is what you send redacted? A document with identifiers stripped is a smaller incident if it is exposed.",
+                  "How long is it retained? A short retention window limits how much history sits in someone else's logs.",
+                  "Can you tell what was sent? Without a record, the investigation line becomes far more expensive.",
+                  "Who can access it internally? Most small-firm incidents involve ordinary credentials rather than sophisticated attacks."
+                ]
+              },
+              {
+                "p": "The first question has the largest effect and is often the cheapest to act on. Work that can be done in the browser on the person's own machine never produces a copy on a third-party server, which means there is no third-party server to be breached. That reasoning is why the file tools on this site are built to run locally, and the related guide explains the mechanics of how that is achieved and verified."
+              },
+              {
+                "p": "Two practical items complete the picture. Cyber insurance moves part of the consequence off your balance sheet, and its premium is directly comparable to the expected annual cost you calculated, which makes the decision unusually clean for once. And a written response plan, even a single page naming who decides, who calls the lawyer and where the contracts are filed, is the cheapest reduction available to the internal-time line, because most of the first week's cost is people working out what to do."
+              },
+              {
+                "p": "None of this is legal advice and obligations differ considerably by jurisdiction and by contract. Treat the figures as a planning estimate built from your own inputs, and get the notification requirements confirmed by someone qualified before you need them rather than after."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Why not use the published average breach cost?",
+            "a": "Because those averages are dominated by large organisations and translate badly to a small firm. A cost per record also misleads at small scale, since investigation, notification and remediation cost roughly the same whether two hundred or two thousand records were exposed. Build the figure from the lines you would actually pay at your own rates instead."
+          },
+          {
+            "q": "Which cost line is usually the largest for a small business?",
+            "a": "Internal time, and it is the one least often counted. Senior people absorbed for weeks appear on no invoice, but the work they were going to do does not happen. A founder and two senior staff tied up for three weeks at a loaded sixty an hour is around twenty thousand of real cost before any external bill arrives."
+          },
+          {
+            "q": "Is multiplying probability by consequence good enough?",
+            "a": "It is adequate for putting the risk in the same table as other costs, which is its purpose. Its weakness is that it treats a small chance of a severe loss as equal to a certainty of a small one, and a small business does not experience those identically. Present the raw consequence alongside the expected value rather than replacing it."
+          },
+          {
+            "q": "How should I estimate the probability?",
+            "a": "From your own controls rather than from industry base rates. Whether data leaves your environment, whether it is redacted, how long it is retained and whether you have a record of what was sent are four questions with answers you can change. Each improvement gives you a lower probability you can justify, which is better than a lower probability you assumed."
+          },
+          {
+            "q": "Does cyber insurance make the calculation unnecessary?",
+            "a": "The opposite: it makes it useful. A premium is directly comparable to the expected annual cost, so having the number lets you judge whether the cover is priced sensibly for your exposure. Insurance also rarely covers the internal time line, which tends to be the largest, so the calculation still matters after the policy is bought."
+          }
+        ],
+        "related": [
+          "ai-roi-calculator",
+          "pdf-tools-privacy-why-browser",
+          "cost-of-ai-per-employee",
+          "hash-generator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "gumroad-vs-payhip-fees",
+        "type": "guide",
+        "order": 18,
+        "date": "2026-12-15",
+        "updated": "2026-12-15",
+        "h1": "Gumroad vs Payhip Fees for Digital Sellers",
+        "title": "Gumroad vs Payhip Fees for Digital Sellers",
+        "description": "How to compare a flat commission against a monthly plan with a lower rate, where VAT handling matters more than the percentage, and what to check first.",
+        "lede": "Digital goods have no unit cost, which makes the fee structure almost the whole of the margin question. It also makes the comparison between two platforms unusually sensitive to volume.",
+        "cardLede": "Flat commission against a monthly plan, plus the VAT and payout details that matter more.",
+        "sections": [
+          {
+            "h": "No unit cost changes the whole calculation",
+            "blocks": [
+              {
+                "p": "Selling a physical product means the fee percentage competes with materials, packaging and postage for space in the margin. Selling a file means there is almost no variable cost at all: the second copy costs what the bandwidth costs. The consequence is that the platform fee is close to the entire difference between the price and the profit, and a few percentage points matter far more here than they would on a physical good with a forty per cent cost of goods."
+              },
+              {
+                "p": "That also makes volume unusually decisive. A platform charging a flat percentage with no monthly fee costs nothing in a quiet month. A platform charging a monthly subscription for a reduced percentage costs the subscription whether you sell one copy or four hundred. Which is cheaper is a question about how many copies you sell and at what price, not a question about which schedule looks better."
+              },
+              {
+                "formula": "fee per sale on a plan = price x lower rate + monthly plan / sales per month"
+              },
+              {
+                "p": "Both platforms publish their current rates and both change them, so the figures below are deliberately expressed as structures rather than as numbers. Look up the current schedule for each before running your own comparison, and note that payment processing may be bundled into the headline rate on one and charged separately on the other, which makes a naive side-by-side comparison of two percentages meaningless."
+              }
+            ]
+          },
+          {
+            "h": "Finding the volume where a plan pays for itself",
+            "blocks": [
+              {
+                "p": "The arithmetic is the same shape as any fixed-versus-variable comparison. Work out the percentage difference between the flat option and the plan option, apply it to your average sale price to get the saving per sale, then divide the monthly plan cost by that figure."
+              },
+              {
+                "formula": "sales needed = monthly plan cost / (average price x rate difference)"
+              },
+              {
+                "p": "A five point gap on a twenty-nine dollar product saves one dollar forty-five per sale. A thirty dollar monthly plan therefore needs about twenty-one sales a month before it is worth having. At nineteen sales the flat option is cheaper; at thirty the plan is clearly better and the advantage grows from there. Twenty-one is the number that matters, and it is specific to that price and that gap."
+              },
+              {
+                "p": "Price moves this threshold sharply. The same five point gap on a ninety-nine dollar product saves four dollars ninety-five per sale, so the plan pays for itself at about six sales a month. Sellers of higher-priced products reach the subscription advantage far sooner, which is the opposite of the intuition that a monthly fee is something you graduate to after reaching volume."
+              },
+              {
+                "p": "One caution about seasonality. A plan billed monthly is paid in slow months as well as busy ones, so a seller averaging twenty-five sales a month across a year with half of them in two months is paying the plan for ten thin months. Compare the annual total rather than the average month if your sales are lumpy, and remember that the flat option costs nothing in a month with no sales at all."
+              }
+            ]
+          },
+          {
+            "h": "The details that outweigh the percentage",
+            "blocks": [
+              {
+                "p": "Three structural differences routinely matter more than the fee gap, and none of them appears as a percentage on a pricing page."
+              },
+              {
+                "p": "The first is tax handling on cross-border digital sales. Selling a file to a consumer in another jurisdiction can create an obligation to charge and remit local value added tax from the first sale, with no threshold. A platform that acts as the merchant of record handles that for you; one that does not leaves it with you. For a seller with customers in several countries, that difference is worth considerably more than a few points of commission, because the alternative is either registrations in multiple jurisdictions or an unmanaged compliance exposure."
+              },
+              {
+                "p": "The second is payout mechanics: how often money is released, what the minimum threshold is, whether a currency conversion happens on the way, and what spread that conversion carries. A conversion spread of two per cent is invisible on the fee schedule and identical in effect to two points of commission. Sellers earning in one currency and banking in another should price the conversion before comparing the headline rates at all."
+              },
+              {
+                "p": "The third is what the platform does beyond processing the sale. Hosted checkout, licence keys, affiliate tools, discount codes, EU invoice generation, email delivery and failed-payment retries each either exist or have to be replaced with something. Replacing one of them with a separate subscription converts a saving on commission into a monthly cost somewhere else, which is a familiar way for a platform migration to end up cost-neutral and more complicated."
+              }
+            ]
+          },
+          {
+            "h": "What to check before moving",
+            "blocks": [
+              {
+                "p": "Migrating a digital catalogue is cheaper than migrating a physical one, but it is not free, and a short checklist prevents most of the regret."
+              },
+              {
+                "ol": [
+                  "Compute the crossover volume with your own average price and your own last three months of sales, not an estimate of next year's.",
+                  "Confirm which party is the merchant of record for cross-border tax, and what that leaves you responsible for.",
+                  "Price the payout path end to end, including any currency conversion spread.",
+                  "List the features you currently rely on and check each exists or has a replacement with a cost attached.",
+                  "Check what happens to existing customers, licence keys and update delivery for files already sold."
+                ]
+              },
+              {
+                "p": "The last item is the one that catches people. Buyers who purchased through one platform often expect updates to arrive the same way, and a migration can orphan them unless the files are re-delivered deliberately. Planning that communication before the move costs an hour; discovering it afterwards costs a week of support correspondence."
+              },
+              {
+                "p": "A reasonable default for someone starting out is the option with no monthly fee, because a thin month costs nothing and the crossover volume has not been reached yet. Revisit it once sales are steady, since the arithmetic above flips at a volume most sellers reach earlier than they expect, especially at higher price points. Neither platform link is included here because rates change; look up the current schedules directly."
+              },
+              {
+                "p": "If the product is a file, the margin question really is mostly the fee question, which makes this one of the few comparisons where a few percentage points genuinely deserve the attention they get."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I compare a flat commission against a monthly plan?",
+            "a": "Find the percentage difference between the two rates, multiply it by your average sale price to get a saving per sale, then divide the monthly plan cost by that saving. The result is the number of sales a month at which the plan pays for itself. Below it the flat option is cheaper; above it the plan wins and keeps widening."
+          },
+          {
+            "q": "Why does my product price change which option is better?",
+            "a": "Because the saving per sale is a percentage of the price. The same five point gap saves far more on a ninety-nine dollar product than on a nineteen dollar one, so the monthly plan is covered at a much lower sales volume. Higher-priced products reach the subscription advantage early, which runs against the usual assumption that a plan is something you graduate to."
+          },
+          {
+            "q": "What matters more than the fee percentage?",
+            "a": "Usually cross-border tax handling. Selling a digital file to a consumer in another jurisdiction can create an obligation to charge and remit local value added tax from the first sale. A platform acting as merchant of record absorbs that; one that does not leaves it with you, and the compliance cost of handling it yourself dwarfs a few points of commission."
+          },
+          {
+            "q": "Does a currency conversion really count as a fee?",
+            "a": "In effect, yes. A two per cent conversion spread on the way to your bank account reduces your take-home by the same amount as two points of commission, and it does not appear on any fee schedule. If you earn in one currency and bank in another, price the whole payout path before comparing headline rates."
+          },
+          {
+            "q": "Is it worth moving platforms to save a few points?",
+            "a": "Only after checking what you would lose. Hosted checkout, licence keys, affiliate tools, discount codes, invoicing and failed-payment retries each either exist on the new platform or need replacing with something that costs money. A migration that saves three points on commission and adds two subscriptions elsewhere has achieved nothing but complexity."
+          }
+        ],
+        "related": [
+          "etsy-fee-calculator",
+          "shopify-profit-calculator",
+          "cagr-calculator",
+          "freelance-tax-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": false,
+      "page": {
+        "slug": "adsense-approval-checklist",
+        "type": "guide",
+        "order": 19,
+        "date": "2026-12-16",
+        "updated": "2026-12-16",
+        "h1": "AdSense Approval Checklist for New Sites",
+        "title": "AdSense Approval Checklist for New Sites",
+        "description": "What a review looks for on a new site: substantive pages, the required policy pages, working navigation, and the thin-content patterns that get declined.",
+        "lede": "Most declines come down to one judgement: whether a visitor arriving from a search result finds something worth their time. Everything on this list is a way of making that judgement easy.",
+        "cardLede": "What a review looks for on a new site, and the thin-content patterns that get declined.",
+        "sections": [
+          {
+            "h": "The question behind every criterion",
+            "blocks": [
+              {
+                "p": "A review of a new site is trying to establish whether the pages exist for readers or for the ad slots. Every published requirement is a proxy for that one question, which is why a site can satisfy each item on a checklist literally and still be declined. Reading the list as a set of boxes produces a site that passes nothing; reading it as evidence of usefulness produces one that generally passes."
+              },
+              {
+                "p": "That framing explains the single most common failure, which is scaled near-duplicate content. Twenty pages generated from one template with a word swapped are twenty pages that answer the same question once. They look like coverage and read like padding, and the similarity is trivially measurable. A site with eight genuinely distinct pages is in a stronger position than one with eighty variants, and the eight are also far easier to maintain."
+              },
+              {
+                "p": "The second most common failure is a site that is clearly unfinished. Navigation links that lead nowhere, a contact page with no way to make contact, placeholder text left in a footer, a theme's demo copy still on the home page. None of these is about content quality; all of them say the site is not ready to be read, and a reviewer has no reason to look further."
+              }
+            ]
+          },
+          {
+            "h": "Content: depth before breadth",
+            "blocks": [
+              {
+                "ul": [
+                  "Enough substantive pages that the site has a subject rather than a sample. Fifteen to twenty-five real pages is a common working range for a new site.",
+                  "Each page long enough to answer its own question properly. Short pages are not disqualifying, but a site made entirely of them is.",
+                  "Original text. Rewritten descriptions, scraped specifications and syndicated articles do not establish that the site has anything of its own.",
+                  "Low similarity between your own pages. If two pages share most of their sentences, one of them should not exist.",
+                  "A clear topic. A site covering finance, recipes and phone reviews looks like inventory rather than a publication."
+                ]
+              },
+              {
+                "p": "For a site built around tools or calculators there is a specific trap. A page containing a working calculator and forty words of text is a utility, not a page, and it reads as thin regardless of how useful the tool is. The fix is to explain the calculation: the formula, where each input comes from, a worked example, the boundary cases where the answer is unavailable, and what the model does not cover. That material is genuinely useful to someone who wants to trust the output, which is exactly why it also satisfies the review."
+              },
+              {
+                "p": "Worked examples computed by the same engine the page uses are worth the effort twice over. They demonstrate that the tool works, they give a reader something concrete to check their own understanding against, and they cannot be produced by a template because the numbers have to be real."
+              }
+            ]
+          },
+          {
+            "h": "The pages a site needs before review",
+            "blocks": [
+              {
+                "p": "Four pages are expected and their absence is an easy decline. They take an afternoon and there is no reason to submit without them."
+              },
+              {
+                "ol": [
+                  "Privacy policy. What data is collected, by whom, including third-party advertising cookies, and how a visitor can opt out. If your tools process files locally without uploading them, say so explicitly, because it is both true and reassuring.",
+                  "Terms of use. What the site is, what it is not, and the limits of what a visitor may rely on.",
+                  "Contact. A real route for a reader or a reviewer to reach someone. A form that works or an address that receives mail.",
+                  "About. Who publishes this and why they are in a position to. Two honest paragraphs beat a page of invented credentials."
+                ]
+              },
+              {
+                "p": "A disclaimer belongs alongside those four for any site touching money, health or law. A single clear statement that the output is an estimate and not professional advice is both accurate and protective, and it should appear on the pages themselves rather than only on a separate page nobody visits."
+              },
+              {
+                "p": "All five should be reachable from every page, normally in the footer. A policy page that exists but is only linked from the home page is weaker evidence than one linked everywhere, because the point is that a visitor on any page can find it."
+              }
+            ]
+          },
+          {
+            "h": "Technical basics, and what to do while waiting",
+            "blocks": [
+              {
+                "p": "The technical requirements are modest and mostly about not looking broken. Every internal link resolves. The site works on a phone, where most visitors will arrive. Pages load without a long wait. A sitemap exists and lists the pages that should be indexed. The robots file permits crawling rather than accidentally blocking it, which happens more often than people expect after a staging site goes live with its blocking rules intact."
+              },
+              {
+                "ul": [
+                  "No broken internal links anywhere, including in footers and related-content blocks.",
+                  "Readable on a narrow screen without horizontal scrolling.",
+                  "A sitemap listing the real pages, and a robots file that allows crawling.",
+                  "No placeholder text, demo content or empty sections left anywhere.",
+                  "The required verification file or snippet in place, served correctly rather than returning a not-found."
+                ]
+              },
+              {
+                "p": "Waiting is the hard part, and the productive use of it is to keep publishing. A site that adds a substantive page every few days during review is demonstrating exactly what the review is looking for. A site frozen at the moment of submission is demonstrating nothing. Publishing from a queue of pages written in advance makes that cadence sustainable, which matters because the alternative is padding the queue with variants and reintroducing the thin-content problem the queue was meant to avoid."
+              },
+              {
+                "p": "If a decline arrives, treat the stated reason as a category rather than a verdict on a specific page. Thin content means the depth is not there yet, not that one article was short. The sensible response is to add genuinely new pages and improve the weakest existing ones, wait a reasonable interval, and reapply. Resubmitting an unchanged site is the one approach with no chance of a different outcome."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "How many pages does a new site need?",
+            "a": "There is no published number, and fifteen to twenty-five substantive pages is a common working range. Depth matters more than count: eight pages that each answer a real question properly put a site in a stronger position than eighty template variants, which are easy to detect and are the most common reason a new site is declined."
+          },
+          {
+            "q": "Why is a calculator page often judged thin?",
+            "a": "Because the tool is not text and the review assesses the page a visitor reads. A working calculator with forty words around it offers nothing to someone trying to decide whether to trust the output. Explaining the formula, the inputs, a worked example and the boundary cases fixes the judgement and genuinely helps the reader at the same time."
+          },
+          {
+            "q": "Which policy pages are required?",
+            "a": "A privacy policy that covers third-party advertising cookies, terms of use, a working contact route and an about page. A disclaimer is effectively necessary for anything touching money, health or law. All of them should be linked from every page, usually in the footer, rather than only from the home page."
+          },
+          {
+            "q": "Should I keep publishing while the review is pending?",
+            "a": "Yes. A site that adds substantive pages during the review demonstrates the activity the review is assessing, while a frozen site demonstrates nothing. Publishing from a queue of pages written in advance makes a steady cadence possible without resorting to template variants, which would undo the benefit."
+          },
+          {
+            "q": "What should I do after a decline for thin content?",
+            "a": "Read it as a statement about the site's overall depth rather than about one page. Add genuinely new pages on distinct questions, strengthen the weakest existing ones, remove near-duplicates, then wait a reasonable interval before reapplying. Resubmitting the same site unchanged is the one response that cannot produce a different result."
+          }
+        ],
+        "related": [
+          "pdf-tools-privacy-why-browser",
+          "word-counter",
+          "cagr-calculator",
+          "etsy-fee-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "pricing-digital-products-first-100-customers",
+        "type": "guide",
+        "order": 20,
+        "date": "2026-12-17",
+        "updated": "2026-12-17",
+        "h1": "Pricing Digital Products for Your First 100 Customers",
+        "title": "Pricing Digital Products - First 100 Customers",
+        "description": "Why a low launch price is harder to recover from than a high one, how tiers change the average order, and what a hundred sales can and cannot tell you.",
+        "lede": "The first price is a guess. What matters is whether it is a guess you can move, and prices are far easier to raise from a considered starting point than from a number chosen out of nervousness.",
+        "cardLede": "Setting a first price you can move, tier design, and what 100 sales actually prove.",
+        "sections": [
+          {
+            "h": "Zero marginal cost removes the usual anchor",
+            "blocks": [
+              {
+                "p": "Pricing a physical product has a floor built into it. The materials cost something, the postage costs something, and no sensible price sits below their sum. A file has effectively no marginal cost, which removes that floor entirely and leaves nothing to anchor against. The result is that first prices for digital products are set by the seller's nerve rather than by arithmetic, and nerve systematically produces a number that is too low."
+              },
+              {
+                "p": "What replaces the cost floor is the value of the problem solved and the cost of the alternative. If a template saves a buyer four hours of work they would otherwise do themselves, the comparison is four hours of their time, not the five minutes it took to copy the file. If a spreadsheet replaces a monthly subscription, the comparison is a year of that subscription. Those are the anchors a buyer actually uses, and they sit far above the production cost."
+              },
+              {
+                "p": "There is a practical asymmetry that should govern the first decision. Raising a price annoys the people who have not bought yet and nobody else. Lowering a price annoys everyone who already paid, and the available remedies are to grandfather them or to refund the difference, both of which cost money and attention. Start higher than feels comfortable, because that is the direction with the cheaper mistake."
+              }
+            ]
+          },
+          {
+            "h": "Tiers change the average more than the price does",
+            "blocks": [
+              {
+                "p": "A single price forces every buyer into the same decision. Three tiers let buyers sort themselves by how much of the problem they want solved, and the arithmetic of what that does to revenue is more interesting than the headline price."
+              },
+              {
+                "p": "Take a product priced at twenty-four with a hundred sales: twenty-four hundred in revenue. Now offer fourteen, twenty-four and thirty-four, with the middle tier adding a working spreadsheet and the top tier adding a second product. A common distribution is roughly a quarter at the low tier, half at the middle and a quarter at the top. Across a hundred sales that is three hundred and fifty, twelve hundred and eight hundred and fifty, which is twenty-four hundred as well."
+              },
+              {
+                "p": "The identical total is the useful part of the example, because it shows where the gain actually comes from. Tiers do not raise revenue by shifting the mix; they raise it by converting buyers who would not have paid twenty-four at all, and by letting the ones who would happily have paid more do so. The lower tier buys volume and the upper tier buys average order value, and whether either effect appears depends on your audience rather than on the structure."
+              },
+              {
+                "p": "Designing the tiers badly removes the effect entirely. Each tier has to contain something a buyer can see the shape of, and the gaps have to be legible. A middle tier that adds a vaguely described bonus will not pull anyone upward. A middle tier that adds the input spreadsheet the main product tells you to build yourself will, because the buyer can see exactly what the extra ten dollars removes from their afternoon."
+              },
+              {
+                "example": {
+                  "key": "pdp-fee",
+                  "engine": "etsyFee",
+                  "input": {
+                    "itemPrice": 24,
+                    "quantity": 1,
+                    "shippingCharged": 0,
+                    "listingFee": 0,
+                    "transactionPercent": 10,
+                    "paymentPercent": 2.9,
+                    "paymentFixed": 0.3,
+                    "adsPercent": 0,
+                    "unitCost": 0,
+                    "shippingCost": 0
+                  },
+                  "lead": "What a twenty-four dollar digital sale leaves after a ten per cent commission and payment processing:",
+                  "caption": "24 price, 10 per cent platform fee, 2.9 per cent plus 30 cents processing, no unit cost",
+                  "show": [
+                    [
+                      "Buyer pays",
+                      "gross",
+                      "money"
+                    ],
+                    [
+                      "All fees together",
+                      "feeTotal",
+                      "money"
+                    ],
+                    [
+                      "Fees as a share of the order",
+                      "feePercentOfGross",
+                      "pct"
+                    ],
+                    [
+                      "Profit on the order",
+                      "profit",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "That example makes a point worth absorbing before setting any price: the fixed component of payment processing is a far larger share of a nine dollar sale than of a ninety dollar one. Very low prices are disproportionately expensive to collect, which is an argument against the instinct to launch at the lowest number that feels defensible."
+              }
+            ]
+          },
+          {
+            "h": "What a hundred sales actually tells you",
+            "blocks": [
+              {
+                "p": "A hundred sales is enough to learn some things and nowhere near enough to learn others, and conflating the two is how sellers draw confident conclusions from noise."
+              },
+              {
+                "ul": [
+                  "Learnable at a hundred: whether anyone will pay at all, which tier they choose, what they ask before buying, and what they complain about after.",
+                  "Learnable at a hundred: the refund rate, roughly, provided it is not a rate near zero where the sample says little.",
+                  "Not learnable at a hundred: whether twenty-four converts better than twenty-nine. The difference is smaller than the noise at that volume.",
+                  "Not learnable at a hundred: seasonality, repeat purchase behaviour, or the effect of a channel you only used once.",
+                  "Not learnable at a hundred: whether a price rise reduces volume, unless the rise is large."
+                ]
+              },
+              {
+                "p": "The questions buyers ask before purchasing are worth more than the sales figures at this stage. Every pre-sale question is a gap in the page, and the same question arriving five times is a page that needs rewriting rather than a product that needs changing. Refund reasons work the same way: a refund because the buyer expected something the page implied is a description problem, and fixing it raises revenue without touching the price."
+              },
+              {
+                "p": "The one experiment that does work at low volume is a large price change, because the effect is bigger than the noise. Moving from nineteen to thirty-nine produces a signal you can read after thirty sales. Moving from nineteen to twenty-four does not, and running that test at a hundred sales will produce a number that looks like an answer and is not one."
+              }
+            ]
+          },
+          {
+            "h": "A sequence that works",
+            "blocks": [
+              {
+                "ol": [
+                  "Set the first price from the value of the alternative, not from the production cost, and set it higher than feels comfortable.",
+                  "Launch with three tiers whose differences a buyer can see at a glance.",
+                  "Keep every pre-sale question and every refund reason. These are the data worth having.",
+                  "Fix the page before touching the price. Most early conversion problems are description problems.",
+                  "After a hundred sales, raise the price if demand held, and grandfather existing buyers rather than discounting."
+                ]
+              },
+              {
+                "p": "Two things are worth avoiding entirely in the first hundred sales. Permanent discount codes train an audience to wait, and once a product has a standing twenty per cent off, the real price is the discounted one and the headline is decoration. And a launch price advertised as temporary has to actually end, because a temporary price that never rises teaches buyers that nothing you say about pricing is load-bearing."
+              },
+              {
+                "p": "The last point is about where the margin goes. With no unit cost, almost the entire difference between the price and the profit is the platform fee and payment processing, so the fee structure deserves as much attention as the price itself. The calculators linked below handle the per-sale and per-month views of that, and both produce estimates from the figures you enter rather than forecasts."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I set a first price with no production cost to anchor on?",
+            "a": "Anchor on the alternative instead. What would the buyer otherwise spend in time, in subscription fees, or in hiring someone? A template that saves four hours is competing with four hours of their time, not with the cost of hosting a file. That comparison almost always supports a higher price than the seller's instinct does."
+          },
+          {
+            "q": "Is it better to start low and raise later?",
+            "a": "Starting low is the more expensive mistake. Raising a price only affects people who have not bought yet, while lowering one affects everybody who already paid and leaves you grandfathering or refunding. Since the downside is asymmetric, the sensible bias is to start above the number that feels comfortable."
+          },
+          {
+            "q": "Do three tiers actually increase revenue?",
+            "a": "Sometimes, and not through the mechanism people expect. The gain comes from converting buyers who would not have paid the single price and from letting willing buyers pay more, not from shifting the mix. It only works if each tier contains something visible: a vague bonus tier pulls nobody upward, while a tier adding the spreadsheet the main product tells you to build yourself does."
+          },
+          {
+            "q": "Can I A/B test price at a hundred sales?",
+            "a": "Only with a large difference. Nineteen against thirty-nine produces a signal you can read fairly quickly because the effect exceeds the noise. Nineteen against twenty-four does not at that volume, and the result will look like an answer while being indistinguishable from chance. Test big gaps or wait for volume."
+          },
+          {
+            "q": "Should I use launch discounts?",
+            "a": "Sparingly and with a real end date. A permanent discount code makes the discounted figure the actual price and the headline decoration, and an audience that learns to wait for a sale will wait. A temporary launch price is fine provided it genuinely rises, because a temporary price that never ends teaches buyers to discount everything else you say."
+          }
+        ],
+        "related": [
+          "etsy-fee-calculator",
+          "shopify-profit-calculator",
+          "freelance-hourly-rate-calculator",
+          "cagr-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "emergency-fund-vs-investing",
+        "type": "guide",
+        "order": 21,
+        "date": "2026-12-18",
+        "updated": "2026-12-18",
+        "h1": "Emergency Fund vs Investing: The Order That Works",
+        "title": "Emergency Fund vs Investing - The Right Order",
+        "description": "Why a cash buffer comes before investing even though it earns less, how large it needs to be, and where high-interest debt fits into the sequence.",
+        "lede": "Cash earns less than a diversified portfolio over any long period. It still goes first, and the reason has nothing to do with returns.",
+        "cardLede": "Why cash goes first despite earning less, how much to hold, and where debt fits.",
+        "sections": [
+          {
+            "h": "The buffer is not an investment decision",
+            "blocks": [
+              {
+                "p": "Comparing a savings account against a portfolio looks like a return comparison and is not one. The buffer exists so that an unexpected cost can be paid without selling anything, and the value of that is not measured in interest. It is measured in what the forced sale would have cost."
+              },
+              {
+                "p": "Consider the mechanics of not having one. A boiler fails, there is no cash, and the money has to come from the portfolio. If the sale happens during a market decline, shares are sold at a reduced price and those shares do not come back when the market recovers. The permanent loss is the difference between what they were sold for and what they would have been worth, compounded across every year that remains. A two thousand pound withdrawal taken at the wrong moment in a thirty-year horizon can cost several times its face value."
+              },
+              {
+                "p": "Three further costs tend to accompany the forced sale. Selling may crystallise a tax liability in a year you did not choose. Settlement takes days, which does not help an urgent problem. And the alternative to selling, which is a credit card, charges a rate that comfortably exceeds any plausible portfolio return. The buffer avoids all four outcomes, and avoiding them is worth considerably more than the two or three percentage points of return it gives up."
+              },
+              {
+                "p": "That is why the sequencing question answers itself. The buffer is not competing with the portfolio for returns; it is protecting the portfolio from being interrupted. Cash yielding little that prevents one badly timed sale has already justified several years of its own opportunity cost."
+              }
+            ]
+          },
+          {
+            "h": "Sizing it from your own expenses",
+            "blocks": [
+              {
+                "p": "The standard advice is three to six months of expenses, which is a reasonable starting point and a poor stopping point, because the right figure depends on how quickly your income could be replaced and how variable it is. Two inputs set it: essential monthly spending, and the number of months of exposure you actually face."
+              },
+              {
+                "formula": "buffer = essential monthly spending x months of exposure"
+              },
+              {
+                "p": "Essential spending is not total spending. It is rent or mortgage, utilities, food, transport, insurance and minimum debt payments: what continues if the income stops. Holidays, subscriptions and discretionary purchases do not belong in the figure, and including them inflates the target by a third or more for no benefit. Most households find the essential figure is meaningfully below what they actually spend, which makes the target less daunting than it first appears."
+              },
+              {
+                "p": "Months of exposure is where individual circumstances dominate. A salaried employee in a field with steady demand and a working partner on a separate income has little exposure and three months is defensible. A sole trader with a concentrated client base, or a single-income household, or someone in a specialised role where a comparable job takes nine months to find, has considerably more. Freelancers also have the separate problem that income is lumpy even when it is healthy, so the buffer absorbs normal variation as well as genuine emergencies, and six to twelve months is a common conclusion rather than a cautious one."
+              },
+              {
+                "example": {
+                  "key": "efi-cash",
+                  "engine": "compound",
+                  "input": {
+                    "principal": 15000,
+                    "annualRate": 2,
+                    "perYear": 12,
+                    "years": 10,
+                    "monthlyContribution": 0
+                  },
+                  "lead": "Fifteen thousand held as cash at two per cent for ten years:",
+                  "caption": "The opportunity cost side of the trade, held in cash",
+                  "show": [
+                    [
+                      "Balance after ten years",
+                      "balance",
+                      "money"
+                    ],
+                    [
+                      "Growth",
+                      "interest",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "example": {
+                  "key": "efi-invested",
+                  "engine": "compound",
+                  "input": {
+                    "principal": 15000,
+                    "annualRate": 6,
+                    "perYear": 12,
+                    "years": 10,
+                    "monthlyContribution": 0
+                  },
+                  "lead": "The same amount invested at six per cent over the same period:",
+                  "caption": "The same money invested, for comparison",
+                  "show": [
+                    [
+                      "Balance after ten years",
+                      "balance",
+                      "money"
+                    ],
+                    [
+                      "Growth",
+                      "interest",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "The gap between those two figures is the honest price of holding a buffer, and it is not trivial. It is also the correct price to pay, because the alternative is a portfolio exposed to forced withdrawals at whatever moment the emergency chooses."
+              }
+            ]
+          },
+          {
+            "h": "Where high-interest debt interrupts the sequence",
+            "blocks": [
+              {
+                "p": "The ordering becomes less obvious once expensive debt is involved, because a card charging twenty per cent is a certain return on repayment that no portfolio can promise. Paying it down is arithmetically superior to investing in almost every case, and the open question is how it interacts with building the buffer."
+              },
+              {
+                "p": "Doing them strictly in sequence fails in a specific way. Clearing the card completely before saving any cash leaves no buffer, so the next unexpected expense goes straight back onto the card and the progress is undone. A small buffer first, enough to absorb a routine problem rather than a catastrophe, breaks that loop. One month of essential expenses is usually sufficient for the purpose."
+              },
+              {
+                "ol": [
+                  "Build a small buffer, roughly one month of essential expenses, so an ordinary surprise does not reach the credit card.",
+                  "Clear high-interest debt aggressively. The rate avoided is the return earned and it is not uncertain.",
+                  "Extend the buffer to your full months of exposure.",
+                  "Invest the surplus, having removed the main reason you would have to sell at a bad moment."
+                ]
+              },
+              {
+                "p": "An employer pension match is the standard and justified exception to step two. Matched contributions are an immediate uplift on the money contributed, which exceeds the cost of almost any consumer debt, so contributing enough to capture the full match belongs alongside step one rather than after step three. Beyond the match, the debt rate usually wins."
+              }
+            ]
+          },
+          {
+            "h": "Keeping the buffer usable",
+            "blocks": [
+              {
+                "p": "A buffer that cannot be reached quickly is not a buffer. Instant or same-day access matters more than the interest rate, because the entire function is to be available on the day the problem arrives. A notice account paying slightly more defeats the purpose if the notice period is thirty days and the boiler failed today."
+              },
+              {
+                "ul": [
+                  "Hold it in cash with instant or same-day access, in a separate account from day-to-day spending.",
+                  "Size it on essential expenses, not total spending.",
+                  "Set months of exposure from your own income security, not from a general rule.",
+                  "Keep a small buffer even while clearing expensive debt, or the debt returns.",
+                  "Capture a full employer pension match before paying down debt beyond the minimum."
+                ]
+              },
+              {
+                "p": "Separation from the current account is a practical detail with a real effect. Money sitting in the account that pays for groceries is spent on groceries, slowly and without a decision being made. A separate account with a name on it is not a psychological trick so much as a reduction in friction for the behaviour you want and an increase for the behaviour you do not."
+              },
+              {
+                "p": "Once the buffer is at its target it should be left alone and reviewed when circumstances change rather than when markets do. A pay rise, a new mortgage, a child or a move to self-employment all change the essential spending figure or the months of exposure. A market decline changes neither, and moving the buffer into a portfolio because cash is earning little is exactly the decision the buffer exists to prevent."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Why hold cash when a portfolio returns more?",
+            "a": "Because the comparison is not about returns. The buffer prevents a forced sale at a moment you did not choose, and shares sold during a decline are a permanent loss compounded across every remaining year. Preventing one badly timed withdrawal typically outweighs several years of the interest the cash gave up."
+          },
+          {
+            "q": "How many months should the buffer cover?",
+            "a": "Three to six is the common starting point, but set it from your own income security. A salaried worker in steady demand with a second household income has little exposure; a sole trader with concentrated clients or a single-income household has a lot. Freelancers often conclude six to twelve months, which absorbs normal income variation as well as genuine emergencies."
+          },
+          {
+            "q": "Should I pay off debt before building the buffer?",
+            "a": "Build a small buffer first, around one month of essential expenses, then attack the debt. Clearing a card to zero with no cash behind it means the next surprise goes straight back on the card, which undoes the progress. Once the expensive debt is gone, extend the buffer to its full size before investing the surplus."
+          },
+          {
+            "q": "Does a pension match change the order?",
+            "a": "Yes, and it is the main exception. Matched employer contributions are an immediate uplift on the money you put in, which exceeds the cost of almost any consumer debt. Contribute enough to capture the full match alongside building the first small buffer, then return to the normal sequence for anything beyond the match."
+          },
+          {
+            "q": "Should the buffer be in a high-interest notice account?",
+            "a": "Only if the notice period is short enough to be useful. Access matters more than the rate, because the whole function of the money is to be available on the day the problem appears. A slightly better rate behind a thirty-day notice period is not an emergency fund; it is a savings product that happens to be labelled as one."
+          }
+        ],
+        "related": [
+          "compound-interest-calculator",
+          "credit-card-payoff-calculator",
+          "credit-card-minimum-payment-trap",
+          "fire-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "freelance-rate-vs-salary",
+        "type": "guide",
+        "order": 22,
+        "date": "2026-12-19",
+        "updated": "2026-12-19",
+        "h1": "Freelance Rate vs Salary: What You Must Charge",
+        "title": "Freelance Rate vs Salary - What to Charge",
+        "description": "Converting a salary into an hourly rate means adding back benefits, paid leave, employer taxes and unbillable time. The multiple is usually far above two.",
+        "lede": "Dividing a salary by two thousand hours and adding a margin produces a rate that looks generous and leaves the freelancer worse off than the job they left.",
+        "cardLede": "Converting a salary to an hourly rate, and why the multiple is bigger than it looks.",
+        "sections": [
+          {
+            "h": "What the salary was actually worth",
+            "blocks": [
+              {
+                "p": "A salary is the visible part of a package. Replacing it as a freelancer means replacing the invisible parts too, and each one is a cost that moves from the employer to you."
+              },
+              {
+                "ul": [
+                  "Employer payroll contributions, which an employer paid alongside your salary and which you now pay in full.",
+                  "Paid leave: holiday and public holidays, which are weeks of income that arrived without invoices.",
+                  "Sick pay, which is income during time you could not work.",
+                  "Pension contributions made by the employer, which were deferred pay rather than a benefit.",
+                  "Equipment, software, training, insurance and a workspace, all previously provided."
+                ]
+              },
+              {
+                "p": "Those five lines commonly total between thirty and fifty per cent on top of the salary itself, which is why a sixty thousand salary is not a sixty thousand problem to solve. Before a single hour of unbillable time is considered, the revenue target is closer to eighty or ninety thousand. The exact figure depends on the jurisdiction and the generosity of the package, and the method matters more than any general multiple."
+              }
+            ]
+          },
+          {
+            "h": "Billable hours are the bigger correction",
+            "blocks": [
+              {
+                "p": "The second correction is larger than the first and more often ignored. An employee is paid for hours that are not productive output: internal meetings, administration, training, the hour lost to a system outage. A freelancer invoices only the hours a client agreed to pay for, and everything else is overhead carried personally."
+              },
+              {
+                "p": "Start from a working year. Fifty-two weeks less five weeks of holiday and public holidays leaves forty-seven. At five days that is two hundred and thirty-five working days, and at eight hours a day, eighteen hundred and eighty hours. Now remove the unbillable portion: finding work, proposals and pitches, invoicing and chasing payment, bookkeeping, your own training, and the revisions nobody pays for. A billable share of sixty to seventy per cent of a working year is normal rather than pessimistic, which means eleven hundred to thirteen hundred billable hours."
+              },
+              {
+                "formula": "required rate = (target income + expenses) / (1 - tax rate) / billable hours"
+              },
+              {
+                "example": {
+                  "key": "frs-rate",
+                  "engine": "freelanceRate",
+                  "input": {
+                    "targetIncome": 60000,
+                    "businessExpenses": 9000,
+                    "taxRate": 26,
+                    "workDays": 235,
+                    "hoursPerDay": 8,
+                    "utilization": 65
+                  },
+                  "lead": "Replacing a sixty thousand take-home with nine thousand of business expenses, at sixty-five per cent billable:",
+                  "caption": "Target 60,000 take-home, 9,000 expenses, 26 per cent tax, 235 days, 65 per cent billable",
+                  "show": [
+                    [
+                      "Required hourly rate",
+                      "hourlyRate",
+                      "money"
+                    ],
+                    [
+                      "Revenue needed",
+                      "requiredRevenue",
+                      "money"
+                    ],
+                    [
+                      "Billable hours a year",
+                      "billableHours",
+                      "num"
+                    ],
+                    [
+                      "Day rate at that figure",
+                      "dayRate",
+                      "money"
+                    ],
+                    [
+                      "Effective billable hours a week",
+                      "effectiveHoursPerWeek",
+                      "num"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "The required rate that comes out of that is typically two to three times a naive salary-divided-by-two-thousand figure. That multiple is not a premium for freelancing; it is the arithmetic of carrying costs the employer used to carry while invoicing fewer hours than you work. A rate at the low end of that range is not competitive pricing, it is a pay cut dressed as one."
+              }
+            ]
+          },
+          {
+            "h": "Tax, and checking the rate from the other end",
+            "blocks": [
+              {
+                "p": "The third correction is that self-employment generally carries both halves of the payroll contribution an employer previously shared. Charged on an adjusted base rather than on profit, it is predictable from profit alone, which is more than can be said for income tax, where brackets, filing status and deductions interact in ways no single percentage captures."
+              },
+              {
+                "example": {
+                  "key": "frs-tax",
+                  "engine": "freelanceTax",
+                  "input": {
+                    "netEarnings": 95000,
+                    "ssWageBase": 168600,
+                    "incomeTaxRate": 14,
+                    "billableHours": 1222
+                  },
+                  "lead": "Working backwards from ninety-five thousand of net earnings at that billable count:",
+                  "caption": "US federal estimate only. Not tax advice. Wage base shown is an example figure",
+                  "show": [
+                    [
+                      "Self-employment tax",
+                      "seTaxTotal",
+                      "money"
+                    ],
+                    [
+                      "Income tax at the rate entered",
+                      "incomeTaxEntered",
+                      "money"
+                    ],
+                    [
+                      "Left after both taxes",
+                      "takeHome",
+                      "money"
+                    ],
+                    [
+                      "Effective hourly rate after tax",
+                      "effectiveHourly",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Running the calculation in both directions is the check worth doing. Forward, from a target take-home to a required rate, tells you what to quote. Backward, from a rate and an hour count to an after-tax hourly figure, tells you whether the quote you already gave was adequate. Freelancers who only ever do it forwards discover the shortfall at the end of the year; doing it backwards once a quarter catches it while there is still time to raise the rate."
+              },
+              {
+                "p": "One structural asymmetry is worth naming. An employee's pay continues during a week with no work. A freelancer's does not, and the rate has to carry the gaps as well as the overhead. That is the real argument for the upper end of the range rather than the lower: the rate is not only buying your time, it is buying the weeks when nobody bought it."
+              }
+            ]
+          },
+          {
+            "h": "What the arithmetic cannot settle",
+            "blocks": [
+              {
+                "p": "Three things sit outside the calculation and all of them matter to the decision. Market rates set a ceiling: a required rate above what clients in your field pay means the plan needs different inputs, whether that is lower expenses, a higher billable share, or a different service. Client concentration sets a risk level that no hourly figure reflects, since one client supplying eighty per cent of revenue is closer to employment with none of the protections. And the value of autonomy is real, personal, and not convertible into a number."
+              },
+              {
+                "ol": [
+                  "Compute the required rate from your own target, expenses, tax rate and billable hours.",
+                  "Compare it against the market rate for the work, not against your old salary divided by hours.",
+                  "Check it backwards: at that rate and that hour count, what does the after-tax hourly figure become?",
+                  "Repeat the check quarterly, because the billable share is the input that drifts most.",
+                  "Treat the result as a floor to quote from rather than a target to negotiate down to."
+                ]
+              },
+              {
+                "p": "The billable share is the figure to watch over time, because it moves without anyone deciding that it should. A quarter spent on proposals that did not convert, or on a client who needed three rounds of unpaid revisions, lowers it materially, and a rate calculated at seventy per cent billable does not cover a year delivered at fifty-five. Measuring it from actual invoices rather than from memory is the cheapest correction available, and it is usually the one that explains why a year that felt busy did not pay."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "What multiple of my salary should my hourly rate be?",
+            "a": "Commonly two to three times a naive salary divided by two thousand hours, but the multiple is a result rather than an input. Compute it: add employer contributions, paid leave, pension and equipment to the salary, divide by your realistic billable hours, and gross up for tax. The multiple falls out of those figures and differs considerably by jurisdiction and by how much unbillable time your work requires."
+          },
+          {
+            "q": "What billable share should I assume?",
+            "a": "Sixty to seventy per cent of a working year is normal for most freelance work once selling, proposals, invoicing, bookkeeping, training and unpaid revisions are removed. Higher than seventy is achievable with a steady retainer and little business development; lower than sixty is common in the first year or in fields with long sales cycles. Measure it from invoices after two quarters rather than assuming it."
+          },
+          {
+            "q": "Should I include holiday in the calculation?",
+            "a": "Yes, by removing those weeks from the working year rather than by adding a line to the costs. Taking five weeks off leaves forty-seven working weeks to earn a full year's income, which raises the rate required from every remaining hour. Freelancers who plan a year at fifty-two weeks and then take holiday are quietly funding it from the income they needed."
+          },
+          {
+            "q": "How do I handle the tax part if I do not know my rate?",
+            "a": "The self-employment portion is predictable from profit, so it can be calculated directly. For income tax, take your effective rate from last year's return rather than guessing a bracket, since brackets, filing status, deductions and credits interact in ways a single percentage does not capture. Treat the combined figure as an estimate for planning and keep the set-aside slightly above it."
+          },
+          {
+            "q": "What if the rate I need is above the market rate?",
+            "a": "Then the inputs need changing, not the conclusion. The available levers are lower business expenses, a higher billable share, a different service with better pricing, or a lower target income. Quoting below the required rate because the market appears to demand it is a decision to earn less than the salary you left, which is worth making deliberately rather than by default."
+          }
+        ],
+        "related": [
+          "freelance-hourly-rate-calculator",
+          "freelance-tax-calculator",
+          "quarterly-estimated-taxes-freelancers",
+          "fire-calculator"
+        ]
+      }
+    },
+    {
+      "status": "pending",
+      "type": "guide",
+      "usesEngine": true,
+      "page": {
+        "slug": "amazon-fba-vs-dropshipping-costs",
+        "type": "guide",
+        "order": 23,
+        "date": "2026-12-20",
+        "updated": "2026-12-20",
+        "h1": "Amazon FBA vs Dropshipping Costs",
+        "title": "Amazon FBA vs Dropshipping Costs Compared",
+        "description": "Capital tied up in stock against thinner margins and slower shipping. The cost lines that differ, and the ones both models share and sellers forget.",
+        "lede": "One model buys inventory and pays storage. The other buys nothing and pays for it in margin. The comparison is less about fees than about which risk you can carry.",
+        "cardLede": "Inventory capital against thinner margins, and the cost lines both models hide.",
+        "sections": [
+          {
+            "h": "Two different things being bought",
+            "blocks": [
+              {
+                "p": "Fulfilment by a marketplace warehouse means buying stock up front, shipping it in, and paying for storage and handling until it sells. Dropshipping means a supplier ships each order when it is placed, so no capital is committed and no storage is paid. Described as cost structures the two look comparable. Described as risks they are not comparable at all: one converts cash into inventory that may not sell, and the other converts margin into flexibility."
+              },
+              {
+                "p": "The capital commitment is the first real difference. Five hundred units at nine each is four and a half thousand of cash converted into boxes, plus inbound freight, plus any customs charge. That money is unavailable until the units sell, and if they do not sell it is unavailable permanently. Dropshipping commits nothing, which is genuinely the main attraction and should not be dismissed as a beginner's preference."
+              },
+              {
+                "p": "What that flexibility costs is margin. A supplier shipping single units charges close to retail, because they are doing the picking, packing and posting that a warehouse would otherwise do in bulk. The per-unit cost is typically well above the landed cost of buying a case, and the difference is the price of not holding stock. Both models can work; they are priced for different balance sheets."
+              }
+            ]
+          },
+          {
+            "h": "Where the cost lines actually differ",
+            "blocks": [
+              {
+                "p": "Six lines differ between the two models, and they do not all point the same way."
+              },
+              {
+                "ul": [
+                  "Unit cost: lower when bought in volume, higher when bought one at a time.",
+                  "Inbound freight and customs: real for warehouse fulfilment, absent for dropshipping.",
+                  "Storage: charged per unit per month, and usually higher in the final quarter of the year.",
+                  "Fulfilment handling: a per-unit fee at a warehouse, folded into the supplier price when dropshipping.",
+                  "Delivery time: fast from a local warehouse, often slow and sometimes cross-border when dropshipped.",
+                  "Returns: handled by the warehouse at a cost, handled by you at a larger one when the supplier is overseas."
+                ]
+              },
+              {
+                "p": "Delivery time is a cost even though it never appears as one. Slow shipping reduces conversion before the sale and produces more pre-purchase questions, more chasing afterwards and worse reviews. None of that is on a fee schedule and all of it shows up in the numbers eventually, as a lower conversion rate and a higher support load. Sellers comparing the two models on fees alone systematically overvalue the dropshipping side for this reason."
+              },
+              {
+                "p": "Returns is the line that surprises people most. A warehouse processing a return charges for it, which is annoying and predictable. A dropshipped return from an overseas supplier often costs more to ship back than the item is worth, so the practical options are to refund without recovering the unit or to dispute it with the customer. The first is a cost and the second is a review, and either way the loss is larger than the warehouse equivalent."
+              }
+            ]
+          },
+          {
+            "h": "Comparing them per order",
+            "blocks": [
+              {
+                "p": "Both models reduce to the same arithmetic once the lines are filled in: revenue per order, minus the fees, minus the variable costs, leaves a contribution that has to cover whatever is fixed. Running the same product through both shapes is how the difference becomes visible."
+              },
+              {
+                "example": {
+                  "key": "afd-fba",
+                  "engine": "shopifyProfit",
+                  "input": {
+                    "price": 34,
+                    "unitsPerOrder": 1,
+                    "ordersPerMonth": 220,
+                    "unitCost": 9.8,
+                    "shippingCharged": 0,
+                    "shippingCost": 4.6,
+                    "paymentPercent": 0,
+                    "paymentFixed": 0,
+                    "transactionPercent": 15,
+                    "adCostPerOrder": 5,
+                    "monthlyFixed": 340
+                  },
+                  "lead": "Warehouse fulfilment: unit bought in volume, a per-unit handling fee, and storage in the fixed line:",
+                  "caption": "34 price, 9.80 landed unit cost, 4.60 handling, 15 per cent commission, 340 monthly storage and tools",
+                  "show": [
+                    [
+                      "Revenue per order",
+                      "revenuePerOrder",
+                      "money"
+                    ],
+                    [
+                      "Variable cost per order",
+                      "variableCostPerOrder",
+                      "money"
+                    ],
+                    [
+                      "Contribution per order",
+                      "contributionPerOrder",
+                      "money"
+                    ],
+                    [
+                      "Contribution margin",
+                      "contributionMarginPercent",
+                      "pct"
+                    ],
+                    [
+                      "Profit for the month",
+                      "monthlyProfit",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "example": {
+                  "key": "afd-drop",
+                  "engine": "shopifyProfit",
+                  "input": {
+                    "price": 34,
+                    "unitsPerOrder": 1,
+                    "ordersPerMonth": 220,
+                    "unitCost": 17.5,
+                    "shippingCharged": 0,
+                    "shippingCost": 3.2,
+                    "paymentPercent": 2.9,
+                    "paymentFixed": 0.3,
+                    "transactionPercent": 0,
+                    "adCostPerOrder": 5,
+                    "monthlyFixed": 105
+                  },
+                  "lead": "The same product dropshipped: no stock, no storage, a much higher unit cost:",
+                  "caption": "34 price, 17.50 supplier price, 3.20 shipping, 2.9 per cent plus 30 cents, 105 monthly tools",
+                  "show": [
+                    [
+                      "Revenue per order",
+                      "revenuePerOrder",
+                      "money"
+                    ],
+                    [
+                      "Variable cost per order",
+                      "variableCostPerOrder",
+                      "money"
+                    ],
+                    [
+                      "Contribution per order",
+                      "contributionPerOrder",
+                      "money"
+                    ],
+                    [
+                      "Contribution margin",
+                      "contributionMarginPercent",
+                      "pct"
+                    ],
+                    [
+                      "Profit for the month",
+                      "monthlyProfit",
+                      "money"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Two things stand out in that pair. The warehouse model has the higher contribution per order and the higher fixed cost, so it needs volume to justify the storage and tooling. The dropshipped model has thinner contribution and almost no fixed cost, so it earns something at low volume and scales less impressively. Change the order count and the ranking changes with it, which is the point of running both rather than arguing about either."
+              },
+              {
+                "p": "What neither example captures is the capital. The warehouse version required four and a half thousand of stock to exist at all, and a contribution figure says nothing about whether that money comes back. A return on the inventory, rather than a margin on the order, is the measure that matters when cash is the constraint."
+              }
+            ]
+          },
+          {
+            "h": "The costs both models hide",
+            "blocks": [
+              {
+                "p": "Four lines are routinely missing from comparisons of either model, and all four are large enough to change a conclusion."
+              },
+              {
+                "ol": [
+                  "Advertising. Without it most new listings receive very little traffic, and it belongs per order rather than as a monthly budget. Divide last month's spend by last month's orders.",
+                  "Dead stock. A share of inventory does not sell at full price. Clearing it at a discount, or writing it off, is a real cost that belongs spread across the units that did sell.",
+                  "Your own time. Sourcing, listing, customer messages and supplier chasing are hours. Dropshipping is often more time per order, not less, because each order has a supplier to coordinate.",
+                  "Refunds and chargebacks. The product cost is frequently lost while some fees are not returned, which makes a refund worse than a sale that never happened."
+                ]
+              },
+              {
+                "p": "Dead stock deserves the arithmetic rather than the hand-wave. If ninety per cent of a batch sells at full price and the remainder is cleared at cost, the effective unit cost across the units that actually produced revenue is higher than the landed cost by roughly the discount on the remainder. Ignoring it makes the warehouse model look better than it is, in the same way that ignoring delivery time makes dropshipping look better than it is."
+              },
+              {
+                "p": "A reasonable way through the decision is to let the constraint decide. If cash is the binding limit, the model that commits none of it wins almost regardless of margin. If cash is available and the product is proven, buying in volume converts that cash into a structurally better margin and faster delivery. Testing a product by dropshipping it and then moving the proven winners into volume purchasing is a common sequence precisely because it uses each model where it is strong."
+              },
+              {
+                "p": "Both calculators linked below take these inputs and produce estimates from what you enter rather than forecasts. Fill them in with figures from real invoices rather than from supplier marketing, and run both models on the same product before concluding anything about either."
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "q": "Which model has better margins?",
+            "a": "Buying in volume almost always produces a higher contribution per order, because the supplier is not picking and packing single units and the unit cost reflects that. It also carries storage, inbound freight and the risk of stock that does not sell. Dropshipping trades that margin for committing no capital, which is a reasonable trade when cash is the constraint."
+          },
+          {
+            "q": "Is dropshipping really less work?",
+            "a": "Usually not, per order. Each order has a supplier to coordinate, a tracking number to retrieve and a longer delivery window to explain to the customer. Warehouse fulfilment concentrates the work into sourcing and shipping stock in, after which orders are handled without you. Count your own hours in both models before describing either as passive."
+          },
+          {
+            "q": "How should I account for stock that does not sell?",
+            "a": "Spread it across the units that did sell. If a tenth of a batch is eventually cleared at cost, the effective unit cost on the units that produced revenue is higher than the landed cost by roughly that discount. Leaving dead stock out of the calculation is the most common way the volume-purchasing model is made to look better than it performs."
+          },
+          {
+            "q": "Does slow shipping actually cost money?",
+            "a": "Yes, it just does not arrive as an invoice. Long delivery windows reduce conversion before the sale and generate more pre-purchase questions, more chasing afterwards and worse reviews, all of which reduce revenue or increase support cost. Comparing the two models on fee schedules alone systematically overstates the dropshipping case for this reason."
+          },
+          {
+            "q": "Can I use both models together?",
+            "a": "That is the common sequence and a sensible one. Test demand by dropshipping, where a product that fails costs nothing but the advertising, then move the proven winners into volume purchasing where the better margin and faster delivery justify the capital. Each model is used where its structure is an advantage rather than treated as a permanent choice."
+          }
+        ],
+        "related": [
+          "shopify-profit-calculator",
+          "etsy-fee-calculator",
+          "etsy-vs-shopify-fees",
+          "cagr-calculator"
+        ]
+      }
     }
   ]
 }
