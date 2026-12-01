@@ -80,6 +80,55 @@ CASES = [
     ("sip", {"monthly": 0, "annualRate": 9, "years": 10}),
     ("creditCard", {"balance": 8000, "apr": 22.9, "minPercent": 0.1, "minFloor": 25, "fixedPayment": 300}),
     ("notAnEngine", {"x": 1}),
+    # ---- 2026-12-01 additions: FIRE, AI ROI, self-employment tax, marketplace fees
+    ("fire", {"annualSpend": 40000, "withdrawalRate": 4, "currentSavings": 200000,
+              "monthlyContribution": 1500, "realReturn": 5, "yearsToTarget": 15}),
+    ("fire", {"annualSpend": 0, "withdrawalRate": 4, "currentSavings": 0,
+              "monthlyContribution": 500, "realReturn": 5, "yearsToTarget": 10}),
+    ("fire", {"annualSpend": 40000, "withdrawalRate": 0, "currentSavings": 0,
+              "monthlyContribution": 500, "realReturn": 5, "yearsToTarget": 10}),
+    ("fire", {"annualSpend": 40000, "withdrawalRate": 4, "currentSavings": 0,
+              "monthlyContribution": 0, "realReturn": 0, "yearsToTarget": 10}),
+    ("aiRoi", {"seats": 5, "hoursSavedPerWeek": 3, "hourlyCost": 40, "monthlyToolCost": 30,
+               "implementationCost": 2000, "reworkRate": 10,
+               "incidentProbability": 5, "incidentCost": 20000}),
+    ("aiRoi", {"seats": 5, "hoursSavedPerWeek": 0, "hourlyCost": 40, "monthlyToolCost": 0,
+               "implementationCost": 2000, "reworkRate": 0,
+               "incidentProbability": 0, "incidentCost": 0}),
+    ("freelanceTax", {"netEarnings": 80000, "ssWageBase": 168600, "incomeTaxRate": 12,
+                      "billableHours": 1200}),
+    ("freelanceTax", {"netEarnings": 400000, "ssWageBase": 168600, "incomeTaxRate": 24,
+                      "billableHours": 1500}),
+    ("freelanceTax", {"netEarnings": 80000, "ssWageBase": 0, "incomeTaxRate": 12,
+                      "billableHours": 1200}),
+    ("etsyFee", {"itemPrice": 48, "quantity": 1, "shippingCharged": 6, "listingFee": 0.2,
+                 "transactionPercent": 6.5, "paymentPercent": 3, "paymentFixed": 0.25,
+                 "adsPercent": 0, "unitCost": 14, "shippingCost": 5.4}),
+    ("etsyFee", {"itemPrice": 48, "quantity": 1, "shippingCharged": 6, "listingFee": 0.2,
+                 "transactionPercent": 50, "paymentPercent": 50, "paymentFixed": 0.25,
+                 "adsPercent": 10, "unitCost": 14, "shippingCost": 5.4}),
+    ("shopifyProfit", {"price": 59, "unitsPerOrder": 1, "ordersPerMonth": 180, "unitCost": 21,
+                       "shippingCharged": 0, "shippingCost": 6.2, "paymentPercent": 2.9,
+                       "paymentFixed": 0.3, "transactionPercent": 0, "adCostPerOrder": 11,
+                       "monthlyFixed": 105}),
+    ("shopifyProfit", {"price": 10, "unitsPerOrder": 1, "ordersPerMonth": 100, "unitCost": 9,
+                       "shippingCharged": 0, "shippingCost": 5, "paymentPercent": 2.9,
+                       "paymentFixed": 0.3, "transactionPercent": 0, "adCostPerOrder": 4,
+                       "monthlyFixed": 500}),
+    ("fire", {"annualSpend": "", "withdrawalRate": 4, "currentSavings": 0,
+              "monthlyContribution": 500, "realReturn": 5, "yearsToTarget": 10}),
+    ("aiRoi", {"seats": "many", "hoursSavedPerWeek": 3, "hourlyCost": 40, "monthlyToolCost": 30,
+               "implementationCost": 2000, "reworkRate": 10,
+               "incidentProbability": 5, "incidentCost": 20000}),
+    ("freelanceTax", {"netEarnings": 80000, "ssWageBase": 168600, "incomeTaxRate": 12,
+                      "billableHours": 0}),
+    ("etsyFee", {"itemPrice": 0, "quantity": 1, "shippingCharged": 6, "listingFee": 0.2,
+                 "transactionPercent": 6.5, "paymentPercent": 3, "paymentFixed": 0.25,
+                 "adsPercent": 0, "unitCost": 14, "shippingCost": 5.4}),
+    ("shopifyProfit", {"price": 59, "unitsPerOrder": 1, "ordersPerMonth": 0, "unitCost": 21,
+                       "shippingCharged": 0, "shippingCost": 6.2, "paymentPercent": 2.9,
+                       "paymentFixed": 0.3, "transactionPercent": 0, "adCostPerOrder": 11,
+                       "monthlyFixed": 105}),
 ]
 
 try:
@@ -146,6 +195,58 @@ check("Life insurance need floors at zero", r[20].get("need") == 0)
 check("Life insurance all zeros gives zero need", r[21].get("need") == 0)
 check("Thousands separators parse", near(r[22].get("payment"), 214929, 1))
 
+print("SPEC anchors added 2026-12-01")
+check("FIRE number 40,000 at 4% = 1,000,000", near(r[42].get("fireNumber"), 1000000, 1), str(r[42]))
+check("FIRE months to target 214 +/-1", near(r[42].get("monthsToFI"), 214, 1), str(r[42]))
+check("FIRE years to target 17.8", near(r[42].get("yearsToFI"), 17.8, 0.1))
+check("FIRE coast number 481,017.10", near(r[42].get("coastFireNumber"), 481017.10, 0.5))
+check("FIRE progress 20%", near(r[42].get("progressPercent"), 20, 0.1))
+check("FIRE zero spending gives a zero target", r[43].get("fireNumber") == 0)
+check("FIRE zero spending reports no timeline", r[43].get("monthsToFI") is None)
+check("FIRE zero withdrawal rate is rejected",
+      r[44].get("ok") is False and bool(r[44].get("error")))
+check("FIRE unreachable plan reports no timeline", r[45].get("monthsToFI") is None)
+check("FIRE unreachable plan still gives the target", near(r[45].get("fireNumber"), 1000000, 1))
+check("AI ROI gross saving 31,200", near(r[46].get("grossSaving"), 31200, 0.01), str(r[46]))
+check("AI ROI rework adjusted 28,080", near(r[46].get("reworkAdjustedSaving"), 28080, 0.01))
+check("AI ROI tool cost 1,800", near(r[46].get("toolCost"), 1800, 0.01))
+check("AI ROI expected incident 1,000", near(r[46].get("expectedIncidentCost"), 1000, 0.01))
+check("AI ROI annual net benefit 25,280", near(r[46].get("annualNetBenefit"), 25280, 0.01))
+check("AI ROI one year return 612.6%", near(r[46].get("roiPercent"), 612.6, 0.1))
+check("AI ROI payback 0.9 months", near(r[46].get("paybackMonths"), 0.9, 0.05))
+check("AI ROI zero saving gives zero benefit", r[47].get("annualNetBenefit") == 0)
+check("AI ROI zero saving returns -100%", near(r[47].get("roiPercent"), -100, 0.01))
+check("AI ROI zero saving reports no payback", r[47].get("paybackMonths") is None)
+check("SE base 80,000 x 0.9235 = 73,880", near(r[48].get("seBase"), 73880, 0.01), str(r[48]))
+check("SE Social Security 9,161.12", near(r[48].get("socialSecurity"), 9161.12, 0.01))
+check("SE Medicare 2,142.52", near(r[48].get("medicare"), 2142.52, 0.01))
+check("SE tax total 11,303.64", near(r[48].get("seTaxTotal"), 11303.64, 0.01))
+check("SE half deduction 5,651.82", near(r[48].get("halfDeduction"), 5651.82, 0.01))
+check("SE wage base not reached at 80,000", r[48].get("wageBaseReached") is False)
+check("SE wage base caps Social Security at 20,906.40",
+      near(r[49].get("socialSecurity"), 20906.40, 0.01), str(r[49]))
+check("SE wage base reached at 400,000", r[49].get("wageBaseReached") is True)
+check("SE wage base below one is rejected", r[50].get("ok") is False)
+check("Etsy gross 54.00", near(r[51].get("gross"), 54, 0.01), str(r[51]))
+check("Etsy fee total 5.58", near(r[51].get("feeTotal"), 5.58, 0.01))
+check("Etsy payout 48.42", near(r[51].get("payout"), 48.42, 0.01))
+check("Etsy profit 29.02", near(r[51].get("profit"), 29.02, 0.01))
+check("Etsy break-even price 15.93", near(r[51].get("breakEvenPrice"), 15.93, 0.01))
+check("Etsy fees over 100% report no break-even", r[52].get("breakEvenPrice") is None, str(r[52]))
+check("Shopify contribution 18.79", near(r[53].get("contributionPerOrder"), 18.79, 0.01), str(r[53]))
+check("Shopify monthly profit 3,277.02", near(r[53].get("monthlyProfit"), 3277.02, 0.01))
+check("Shopify break-even 6 orders", r[53].get("breakEvenOrders") == 6)
+check("Shopify loss-making order reports no break-even", r[54].get("breakEvenOrders") is None)
+check("Shopify loss-making order is flagged", r[54].get("profitable") is False)
+
+print("no NaN or Infinity anywhere in the results")
+_bad = []
+for _idx, _res in r.items():
+    for _k, _v in (_res or {}).items():
+        if isinstance(_v, float) and (_v != _v or _v in (float("inf"), float("-inf"))):
+            _bad.append(f"case {_idx} field {_k}")
+check("every numeric output is finite", not _bad, ", ".join(_bad))
+
 print("rejected inputs")
 REJECT = {
     23: "blank loan amount", 24: "text loan amount", 25: "negative rate",
@@ -155,6 +256,8 @@ REJECT = {
     35: "zero billable share", 36: "tax rate above limit", 37: "zero withdrawal rate",
     38: "zero years compounding", 39: "zero monthly investment",
     40: "minimum percentage below limit", 41: "unknown engine",
+    55: "blank annual spending", 56: "text seat count", 57: "zero billable hours",
+    58: "zero item price", 59: "zero orders a month",
 }
 for idx, label in REJECT.items():
     res = r[idx]

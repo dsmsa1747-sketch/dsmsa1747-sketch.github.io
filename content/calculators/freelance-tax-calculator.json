@@ -1,0 +1,105 @@
+{
+  "slug": "freelance-tax-calculator",
+  "order": 15,
+  "h1": "Freelance Tax Calculator",
+  "title": "Freelance Tax Calculator - US Self-Employment Tax",
+  "description": "Estimate US self-employment tax on net earnings, the deductible half, a quarterly set-aside and what your effective hourly rate becomes after tax.",
+  "lede": "An employee sees half of one payroll tax. Someone self-employed pays both halves, on a base that is not the same as their profit, and the gap between the two usually arrives as a surprise in the first filing year.",
+  "cardLede": "US self-employment tax on net earnings, the deductible half and your after-tax hourly rate.",
+  "keyword": "freelance tax calculator",
+  "ui": {
+    "engine": "freelanceTax",
+    "fields": [
+      {"id": "netEarnings", "label": "Net self-employment earnings", "value": 80000, "min": 0, "help": "Business income after business expenses, not gross invoices."},
+      {"id": "ssWageBase", "label": "Social Security wage base", "value": 168600, "min": 1, "help": "Example value - check the current limit, it changes every year."},
+      {"id": "incomeTaxRate", "label": "Your own income tax rate", "value": 12, "min": 0, "max": 90, "suffix": "%", "help": "Your figure. This calculator does not assume a bracket for you."},
+      {"id": "billableHours", "label": "Billable hours a year", "value": 1200, "min": 1, "help": "Hours you actually invoice, not hours worked."}
+    ],
+    "outputs": [
+      {"key": "seTaxTotal", "label": "Self-employment tax", "fmt": "money", "primary": true},
+      {"key": "seBase", "label": "Base it is charged on", "fmt": "money"},
+      {"key": "socialSecurity", "label": "Social Security portion", "fmt": "money"},
+      {"key": "medicare", "label": "Medicare portion", "fmt": "money"},
+      {"key": "halfDeduction", "label": "Deductible half", "fmt": "money"},
+      {"key": "incomeTaxEntered", "label": "Income tax at the rate you entered", "fmt": "money"},
+      {"key": "quarterlySetAside", "label": "Set aside each quarter", "fmt": "money"},
+      {"key": "takeHome", "label": "Left after both taxes", "fmt": "money"},
+      {"key": "effectiveHourly", "label": "Effective hourly rate after tax", "fmt": "money"},
+      {"key": "wageBaseReached", "label": "Wage base reached", "fmt": "bool"}
+    ]
+  },
+  "sections": [
+    {
+      "h": "Why the base is not your profit",
+      "blocks": [
+        {"p": "US federal estimate only. Not tax advice. The first thing that trips people up is that self-employment tax is not charged on net profit. It is charged on a slightly smaller figure, because the deductible half of the tax is notionally removed before the tax is applied. Rather than solving that circularity each time, the rules fix the adjustment at a constant."},
+        {"formula": "base = net earnings x 0.9235"},
+        {"p": "Eighty thousand of net earnings therefore produces a base of seventy-three thousand eight hundred and eighty. Everything downstream is calculated on that number, not on the eighty thousand, which is why a quick mental estimate of fifteen point three per cent of profit always lands slightly high. The effective rate on profit works out closer to fourteen point one per cent while earnings stay under the Social Security ceiling."},
+        {"p": "The tax then splits into two components with different behaviour. The Social Security portion runs at twelve point four per cent but stops once the base reaches an annual wage ceiling. The Medicare portion runs at two point nine per cent and does not stop at all. Both halves are the employee and employer share combined, which is the part that surprises people arriving from a salaried job: the employer share did not disappear when the employer did."},
+        {"formula": "tax = min(base, wage base) x 0.124 + base x 0.029"},
+        {"example": {
+          "key": "setax-80k",
+          "engine": "freelanceTax",
+          "input": {"netEarnings": 80000, "ssWageBase": 168600, "incomeTaxRate": 12, "billableHours": 1200},
+          "lead": "Eighty thousand of net earnings, with the wage base above it:",
+          "caption": "Net earnings 80,000, wage base 168,600 as an example figure",
+          "show": [
+            ["Base the tax is charged on", "seBase", "money"],
+            ["Social Security portion", "socialSecurity", "money"],
+            ["Medicare portion", "medicare", "money"],
+            ["Self-employment tax", "seTaxTotal", "money"],
+            ["Deductible half", "halfDeduction", "money"]
+          ]
+        }}
+      ]
+    },
+    {
+      "h": "The ceiling, and what happens above it",
+      "blocks": [
+        {"p": "The wage base is an input here rather than a constant, for a reason worth stating plainly: it is adjusted annually, and a calculator that hard-codes last year's figure quietly produces a wrong answer forever. The default on this page is an example. Check the current limit before relying on the output, and note that the comparison is made against the adjusted base, not against your net earnings, so the ceiling bites a little later than it first appears."},
+        {"p": "Above the ceiling the marginal picture changes sharply. Each additional dollar of profit still carries the Medicare component, but no longer carries the Social Security component, so the marginal self-employment rate falls from roughly fifteen point three per cent to two point nine per cent. For someone close to the limit this makes a late invoice meaningfully cheaper in tax terms than an early one, and it is one of the few places where the timing of income has a clean, predictable effect."},
+        {"example": {
+          "key": "setax-400k",
+          "engine": "freelanceTax",
+          "input": {"netEarnings": 400000, "ssWageBase": 168600, "incomeTaxRate": 24, "billableHours": 1500},
+          "lead": "The same calculation at four hundred thousand, well above the ceiling:",
+          "caption": "Net earnings 400,000 with the Social Security portion capped",
+          "show": [
+            ["Base the tax is charged on", "seBase", "money"],
+            ["Social Security portion, capped", "socialSecurity", "money"],
+            ["Medicare portion, uncapped", "medicare", "money"],
+            ["Self-employment tax", "seTaxTotal", "money"],
+            ["Wage base reached", "wageBaseReached", "bool"]
+          ]
+        }},
+        {"p": "Notice what the Medicare line does between the two examples. It rises in direct proportion to earnings while the Social Security line flattens, so the two components swap importance as income grows. At the lower figure Social Security is more than four times the Medicare charge; at the higher one it is less than double. Any planning that treats the combined rate as a single constant will misprice both ends of that range."},
+        {"p": "What this page does not attempt is your income tax. The rate is an input, deliberately, because brackets, filing status, the qualified business income deduction, state tax and credits interact in ways that no single percentage captures. Entering your own effective rate from last year's return is usually the most accurate thing available without doing the full computation, and it keeps the output honest about what it is: an estimate assembled from figures you supplied."}
+      ]
+    },
+    {
+      "h": "Quarterly set-aside and the effective hourly rate",
+      "blocks": [
+        {"p": "Two outputs turn the tax figure into something operationally useful. The quarterly set-aside adds the self-employment tax to the income tax at your entered rate and divides by four, which approximates the rhythm of estimated payments. It is an approximation rather than a filing figure, because the real schedule depends on prior-year liability, uneven income across the year and safe-harbour rules. As a cash discipline it works well: moving that amount into a separate account on a fixed day each quarter removes the single most common cause of a freelancer's cash crisis."},
+        {"formula": "effective hourly = (net earnings - self-employment tax - income tax) / billable hours"},
+        {"p": "The effective hourly rate is the figure that changes behaviour. Someone invoicing at a comfortable headline rate often finds that the after-tax number, divided by hours actually invoiced rather than hours worked, lands well below what they imagined and sometimes below what employment paid. The denominator matters as much as the tax: administration, selling, invoicing and unpaid revisions are real hours that no client pays for, and a billable share of sixty to seventy per cent of a working year is common rather than pessimistic."},
+        {"p": "Running the comparison in the other direction is more useful than it looks. If you know the after-tax hourly figure you need, the arithmetic above can be inverted to find the headline rate that produces it, which is the calculation the freelance hourly rate page performs directly. Doing it before quoting rather than after filing is the difference between a rate you chose and a rate you discovered."},
+        {"ul": [
+          "Enter net earnings after business expenses, not gross invoices, or the tax will be overstated.",
+          "The wage base changes annually and is an input here for that reason.",
+          "The income tax rate is yours to supply; no bracket is assumed for you.",
+          "Half of the self-employment tax is deductible against income tax, which the deductible half output shows.",
+          "State and local tax, credits and the qualified business income deduction are not modelled."
+        ]},
+        {"p": "Treated as a planning estimate rather than a return, the figures here do the job they are meant to do: they show how much of a quoted rate is actually yours, and how much has to be set aside before you count it."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Why is the tax calculated on 92.35 per cent of my profit?", "a": "Because half of the self-employment tax is itself deductible, the base would otherwise depend on the tax and the tax on the base. The rules break that loop by fixing the adjustment at 92.35 per cent of net earnings. The practical effect is that the combined 15.3 per cent rate applies to a smaller figure than your profit, so the effective rate on profit is nearer 14.1 per cent while you are below the Social Security ceiling."},
+    {"q": "What is the Social Security wage base and why do I have to enter it?", "a": "It is the annual ceiling above which the Social Security component stops being charged. It is adjusted every year, so a calculator that hard-codes a figure becomes wrong and stays wrong without telling anyone. Leaving it as an input makes the assumption visible and lets you use the correct current limit. Check it against the published figure for the tax year you are estimating."},
+    {"q": "Does this include federal income tax?", "a": "Only at the rate you enter. Income tax depends on filing status, brackets, the qualified business income deduction, state tax and credits, and no single percentage represents all of that reliably. The honest approach is to take your effective rate from last year's return, or to treat the output as the self-employment portion alone and handle income tax separately."},
+    {"q": "Should I use gross invoices or profit as the earnings figure?", "a": "Profit, meaning business income after deductible business expenses. Entering gross invoices overstates the tax, sometimes by a wide margin for anyone with equipment, software, travel or subcontractor costs. If your expenses are twenty thousand on a hundred thousand of invoices, the figure that belongs in the first field is eighty thousand."},
+    {"q": "Why is my effective hourly rate so much lower than my quoted rate?", "a": "Two reasons compound. Tax removes a share of the earnings, and the hours you can invoice are fewer than the hours you work. Selling, administration, invoicing and unpaid revision time are real but unbillable, and a billable share of sixty to seventy per cent of a working year is normal. Enter the hours you actually invoice rather than the hours you spend, and the figure that comes out is the one worth comparing against a salary."}
+  ],
+  "related": ["freelance-hourly-rate-calculator", "fire-calculator", "cagr-calculator", "debt-to-income-ratio-explained"]
+}

@@ -384,8 +384,222 @@
     };
   }
 
+  /* --------------------------------------------------------------- 13. FIRE */
+  /* The target portfolio: spending divided by the rate you plan to withdraw. */
+  function fireNumber(annualSpend, swr) {
+    if (!(swr > 0)) return null;
+    return annualSpend / (swr / 100);
+  }
+
+  /* Months of monthly compounding to get from current to target. Returns null
+     when no finite number of months reaches it, rather than Infinity or NaN. */
+  function yearsToFI(current, monthly, realReturn, target) {
+    if (!(target > 0) || current >= target) return 0;
+    var i = realReturn / 100 / 12;
+    if (i === 0) return monthly > 0 ? (target - current) / monthly : null;
+    var top = target * i + monthly, bottom = current * i + monthly;
+    if (!(top > 0) || !(bottom > 0)) return null;
+    var n = Math.log(top / bottom) / Math.log(1 + i);
+    return isFinite(n) && n >= 0 ? n : null;
+  }
+
+  function fire(inp) {
+    var f = fields(inp, [
+      { k: 'annualSpend', name: 'Annual spending in retirement', min: 0, max: 1e11 },
+      { k: 'withdrawalRate', name: 'Withdrawal rate', min: 0, max: 20 },
+      { k: 'currentSavings', name: 'Current invested savings', min: 0, max: 1e13 },
+      { k: 'monthlyContribution', name: 'Monthly contribution', min: 0, max: 1e11 },
+      { k: 'realReturn', name: 'Real return after inflation', min: 0, max: 30 },
+      { k: 'yearsToTarget', name: 'Years to your target date', min: 0, max: 70 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    if (v.withdrawalRate === 0) {
+      return err('A withdrawal rate of zero has no target: spending divided by zero is undefined. Enter the rate you plan to withdraw, for example 4.');
+    }
+    var target = fireNumber(v.annualSpend, v.withdrawalRate);
+    /* Spending of zero gives a target of zero, which is a degenerate plan
+       rather than an instantly finished one, so the timeline is not reported. */
+    var n = v.annualSpend === 0
+      ? null
+      : yearsToFI(v.currentSavings, v.monthlyContribution, v.realReturn, target);
+    var r = v.realReturn / 100;
+    var coast = target / Math.pow(1 + r, v.yearsToTarget);
+    var i = r / 12, N = Math.round(v.yearsToTarget * 12), g = Math.pow(1 + i, N);
+    var projected = v.currentSavings * g +
+      (i === 0 ? v.monthlyContribution * N : v.monthlyContribution * (g - 1) / i);
+    return {
+      ok: true,
+      fireNumber: round(target),
+      monthsToFI: n === null ? null : Math.ceil(n),
+      yearsToFI: n === null ? null : round(n / 12, 1),
+      coastFireNumber: round(coast),
+      coastReached: v.currentSavings >= coast,
+      projectedAtTarget: round(projected),
+      shortfallAtTarget: round(Math.max(target - projected, 0)),
+      progressPercent: target > 0 ? round(v.currentSavings / target * 100, 1) : 0
+    };
+  }
+
+  /* ------------------------------------------------------------ 14. AI ROI */
+  function aiRoi(inp) {
+    var f = fields(inp, [
+      { k: 'seats', name: 'Seats', min: 0, max: 1e6 },
+      { k: 'hoursSavedPerWeek', name: 'Hours saved per seat each week', min: 0, max: 80 },
+      { k: 'hourlyCost', name: 'Loaded hourly cost', min: 0, max: 1e5 },
+      { k: 'monthlyToolCost', name: 'Subscription cost per seat each month', min: 0, max: 1e5 },
+      { k: 'implementationCost', name: 'One-off implementation cost', min: 0, max: 1e9 },
+      { k: 'reworkRate', name: 'Share of output needing rework', min: 0, max: 100 },
+      { k: 'incidentProbability', name: 'Annual probability of a data incident', min: 0, max: 100 },
+      { k: 'incidentCost', name: 'Cost of one incident', min: 0, max: 1e10 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var grossSaving = v.seats * v.hoursSavedPerWeek * 52 * v.hourlyCost;
+    var netSaving = grossSaving * (1 - v.reworkRate / 100);
+    var toolCost = v.seats * v.monthlyToolCost * 12;
+    var expectedIncident = (v.incidentProbability / 100) * v.incidentCost;
+    var annualNet = netSaving - toolCost - expectedIncident;
+    var denom = v.implementationCost + toolCost;
+    var roi = denom > 0 ? (annualNet - v.implementationCost) / denom * 100 : null;
+    var payback = annualNet > 0 ? v.implementationCost / (annualNet / 12) : null;
+    return {
+      ok: true,
+      grossSaving: round(grossSaving),
+      reworkAdjustedSaving: round(netSaving),
+      toolCost: round(toolCost),
+      expectedIncidentCost: round(expectedIncident),
+      annualNetBenefit: round(annualNet),
+      roiPercent: roi === null ? null : round(roi, 1),
+      paybackMonths: payback === null ? null : round(payback, 1),
+      hoursSavedPerYear: round(v.seats * v.hoursSavedPerWeek * 52, 1),
+      worthwhile: annualNet > 0
+    };
+  }
+
+  /* -------------------------------------------- 15. Self-employment tax (US) */
+  /* Social Security stops at the wage base; Medicare does not. The wage base
+     is supplied by the caller because it changes every year. */
+  function seTax(netEarnings, ssWageBase) {
+    var base = netEarnings * 0.9235;
+    var ss = Math.min(base, ssWageBase) * 0.124;
+    var medicare = base * 0.029;
+    return { base: base, socialSecurity: ss, medicare: medicare, total: ss + medicare };
+  }
+
+  function freelanceTax(inp) {
+    var f = fields(inp, [
+      { k: 'netEarnings', name: 'Net self-employment earnings', min: 0, max: 1e10 },
+      { k: 'ssWageBase', name: 'Social Security wage base', min: 1, max: 1e9 },
+      { k: 'incomeTaxRate', name: 'Your own income tax rate', min: 0, max: 90 },
+      { k: 'billableHours', name: 'Billable hours a year', min: 1, max: 8760 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var t = seTax(v.netEarnings, v.ssWageBase);
+    var incomeTax = v.netEarnings * (v.incomeTaxRate / 100);
+    var takeHome = v.netEarnings - t.total - incomeTax;
+    return {
+      ok: true,
+      seBase: round(t.base),
+      socialSecurity: round(t.socialSecurity),
+      medicare: round(t.medicare),
+      seTaxTotal: round(t.total),
+      halfDeduction: round(t.total / 2),
+      incomeTaxEntered: round(incomeTax),
+      quarterlySetAside: round((t.total + incomeTax) / 4),
+      takeHome: round(takeHome),
+      effectiveHourly: round(takeHome / v.billableHours),
+      wageBaseReached: t.base > v.ssWageBase
+    };
+  }
+
+  /* ------------------------------------------------- 16. Marketplace fees */
+  /* Every rate is an input: published fee schedules change and differ by
+     country, shop and plan, so none of them is hard coded here. */
+  function etsyFee(inp) {
+    var f = fields(inp, [
+      { k: 'itemPrice', name: 'Item price', min: 0.01, max: 1e7 },
+      { k: 'quantity', name: 'Units in the order', min: 1, max: 10000 },
+      { k: 'shippingCharged', name: 'Shipping you charge', min: 0, max: 1e6 },
+      { k: 'listingFee', name: 'Listing fee', min: 0, max: 1000 },
+      { k: 'transactionPercent', name: 'Transaction fee percentage', min: 0, max: 50 },
+      { k: 'paymentPercent', name: 'Payment processing percentage', min: 0, max: 50 },
+      { k: 'paymentFixed', name: 'Payment processing fixed fee', min: 0, max: 1000 },
+      { k: 'adsPercent', name: 'Advertising fee percentage', min: 0, max: 50 },
+      { k: 'unitCost', name: 'Cost per unit', min: 0, max: 1e7 },
+      { k: 'shippingCost', name: 'What the shipping costs you', min: 0, max: 1e6 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var gross = v.itemPrice * v.quantity + v.shippingCharged;
+    var pctSum = (v.transactionPercent + v.paymentPercent + v.adsPercent) / 100;
+    var transaction = gross * v.transactionPercent / 100;
+    var payment = gross * v.paymentPercent / 100 + v.paymentFixed;
+    var ads = gross * v.adsPercent / 100;
+    var feeTotal = v.listingFee + transaction + payment + ads;
+    var cost = v.unitCost * v.quantity + v.shippingCost;
+    var profit = gross - feeTotal - cost;
+    var fixedPart = v.listingFee + v.paymentFixed + cost;
+    var breakEvenGross = pctSum >= 1 ? null : fixedPart / (1 - pctSum);
+    return {
+      ok: true,
+      gross: round(gross),
+      listingFee: round(v.listingFee),
+      transactionFee: round(transaction),
+      paymentFee: round(payment),
+      advertisingFee: round(ads),
+      feeTotal: round(feeTotal),
+      feePercentOfGross: round(feeTotal / gross * 100, 2),
+      payout: round(gross - feeTotal),
+      productCost: round(cost),
+      profit: round(profit),
+      marginPercent: round(profit / gross * 100, 2),
+      breakEvenPrice: breakEvenGross === null
+        ? null : round(Math.max(breakEvenGross - v.shippingCharged, 0) / v.quantity)
+    };
+  }
+
+  function shopifyProfit(inp) {
+    var f = fields(inp, [
+      { k: 'price', name: 'Selling price per unit', min: 0.01, max: 1e7 },
+      { k: 'unitsPerOrder', name: 'Units per order', min: 1, max: 1000 },
+      { k: 'ordersPerMonth', name: 'Orders a month', min: 1, max: 1e6 },
+      { k: 'unitCost', name: 'Cost per unit', min: 0, max: 1e7 },
+      { k: 'shippingCharged', name: 'Shipping charged per order', min: 0, max: 1e6 },
+      { k: 'shippingCost', name: 'Shipping cost per order', min: 0, max: 1e6 },
+      { k: 'paymentPercent', name: 'Payment processing percentage', min: 0, max: 50 },
+      { k: 'paymentFixed', name: 'Payment processing fixed fee', min: 0, max: 1000 },
+      { k: 'transactionPercent', name: 'Platform transaction percentage', min: 0, max: 50 },
+      { k: 'adCostPerOrder', name: 'Advertising cost per order', min: 0, max: 1e6 },
+      { k: 'monthlyFixed', name: 'Fixed costs a month', min: 0, max: 1e7 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var revenue = v.price * v.unitsPerOrder + v.shippingCharged;
+    var fees = revenue * (v.paymentPercent + v.transactionPercent) / 100 + v.paymentFixed;
+    var variable = v.unitCost * v.unitsPerOrder + v.shippingCost + v.adCostPerOrder;
+    var contribution = revenue - fees - variable;
+    var monthlyRevenue = revenue * v.ordersPerMonth;
+    var monthlyProfit = contribution * v.ordersPerMonth - v.monthlyFixed;
+    return {
+      ok: true,
+      revenuePerOrder: round(revenue),
+      feesPerOrder: round(fees),
+      variableCostPerOrder: round(variable),
+      contributionPerOrder: round(contribution),
+      contributionMarginPercent: round(contribution / revenue * 100, 2),
+      monthlyRevenue: round(monthlyRevenue),
+      monthlyProfit: round(monthlyProfit),
+      netMarginPercent: round(monthlyProfit / monthlyRevenue * 100, 2),
+      breakEvenOrders: contribution > 0 ? Math.ceil(v.monthlyFixed / contribution) : null,
+      profitable: monthlyProfit > 0
+    };
+  }
+
   return {
     _helpers: { pmt: pmt, months: months, round: round, num: num },
+    _fire: { fireNumber: fireNumber, yearsToFI: yearsToFI, seTax: seTax },
     emi: emi,
     affordability: affordability,
     leaseVsBuy: leaseVsBuy,
@@ -398,6 +612,11 @@
     creditCard: creditCard,
     retirement: retirement,
     cagr: cagr,
-    freelanceRate: freelanceRate
+    freelanceRate: freelanceRate,
+    fire: fire,
+    aiRoi: aiRoi,
+    freelanceTax: freelanceTax,
+    etsyFee: etsyFee,
+    shopifyProfit: shopifyProfit
   };
 });

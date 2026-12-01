@@ -1,19 +1,19 @@
-      43 generated pages checked
+      46 generated pages checked
 PASS  word counts: every page meets its minimum (calculators and tools 600, guides 1200, static 300)
-PASS  duplicate text: highest pair similarity 0.135 (// vs /calculators/), limit 0.35
-PASS  internal links: all 48 link targets resolve, 0 broken
+PASS  duplicate text: highest pair similarity 0.125 (// vs /calculators/), limit 0.35
+PASS  internal links: all 51 link targets resolve, 0 broken
 PASS  external links: 0 in page bodies
 PASS  language: 0 banned terms (16 checked) and 0 placeholders
 PASS  metadata: titles within 60 chars, descriptions within 155, all unique, canonical present
 PASS  schema: every page carries its required JSON-LD types and all blocks parse
 PASS  ads: exactly 3 slots on every page
 PASS  assets: every referenced asset exists; calculator configs parse and tool pages load their widget
-PASS  page weight: largest is /car-lease-vs-buy-calculator/ at 21 KB, limit 120 KB
+PASS  page weight: largest is /ai-roi-calculator/ at 24 KB, limit 120 KB
 PASS  ads.txt matches the publisher line exactly: google.com, pub-8593643365115736, DIRECT, f08c47fec0942fa0
-PASS  sitemap.xml lists 43 urls, matching the 43 indexable pages
+PASS  sitemap.xml lists 46 urls, matching the 46 indexable pages
 PASS  robots.txt allows crawling and points at the sitemap
 PASS  .nojekyll present, so GitHub Pages serves files beginning with an underscore
-      page counts: calculator 12, guide 9, home 1, hub 3, page 6, tool 12
+      page counts: calculator 15, guide 9, home 1, hub 3, page 6, tool 12
       word totals: calculator min 961, guide min 1295, home min 511, hub min 261, page min 458, tool min 890
 
 RESULT: 14 checks passed, 0 FAIL

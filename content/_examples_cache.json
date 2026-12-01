@@ -1,4 +1,28 @@
 {
+ "airoi-base": {
+  "ok": true,
+  "grossSaving": 31200,
+  "reworkAdjustedSaving": 28080,
+  "toolCost": 1800,
+  "expectedIncidentCost": 1000,
+  "annualNetBenefit": 25280,
+  "roiPercent": 612.6,
+  "paybackMonths": 0.9,
+  "hoursSavedPerYear": 780,
+  "worthwhile": true
+ },
+ "airoi-rework": {
+  "ok": true,
+  "grossSaving": 31200,
+  "reworkAdjustedSaving": 18720,
+  "toolCost": 1800,
+  "expectedIncidentCost": 1000,
+  "annualNetBenefit": 15920,
+  "roiPercent": 366.3,
+  "paybackMonths": 1.5,
+  "hoursSavedPerYear": 780,
+  "worthwhile": true
+ },
  "auto-100": {
   "ok": true,
   "neverPaysOff": false,
@@ -103,6 +127,17 @@
   "interestSaved": 49687.51,
   "firstMinimumPayment": 120
  },
+ "fire-base": {
+  "ok": true,
+  "fireNumber": 1000000,
+  "monthsToFI": 214,
+  "yearsToFI": 17.8,
+  "coastFireNumber": 481017.1,
+  "coastReached": false,
+  "projectedAtTarget": 823674.2,
+  "shortfallAtTarget": 176325.8,
+  "progressPercent": 20
+ },
  "free-65": {
   "ok": true,
   "hourlyRate": 92.9,
@@ -120,6 +155,32 @@
   "taxAmount": 31111.11,
   "dayRate": 568.34,
   "effectiveHoursPerWeek": 30.1
+ },
+ "setax-80k": {
+  "ok": true,
+  "seBase": 73880,
+  "socialSecurity": 9161.12,
+  "medicare": 2142.52,
+  "seTaxTotal": 11303.64,
+  "halfDeduction": 5651.82,
+  "incomeTaxEntered": 9600,
+  "quarterlySetAside": 5225.91,
+  "takeHome": 59096.36,
+  "effectiveHourly": 49.25,
+  "wageBaseReached": false
+ },
+ "setax-400k": {
+  "ok": true,
+  "seBase": 369400,
+  "socialSecurity": 20906.4,
+  "medicare": 10712.6,
+  "seTaxTotal": 31619,
+  "halfDeduction": 15809.5,
+  "incomeTaxEntered": 96000,
+  "quarterlySetAside": 31904.75,
+  "takeHome": 272381,
+  "effectiveHourly": 181.59,
+  "wageBaseReached": true
  },
  "emi-25y": {
   "ok": true,

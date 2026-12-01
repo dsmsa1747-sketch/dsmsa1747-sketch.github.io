@@ -1,0 +1,97 @@
+{
+  "slug": "fire-calculator",
+  "order": 13,
+  "h1": "FIRE Calculator",
+  "title": "FIRE Calculator - Target, Coast FIRE and Timeline",
+  "description": "Work out the portfolio that supports your spending, how long monthly saving takes to reach it, and the Coast FIRE balance for a chosen target date.",
+  "lede": "Three questions sit behind financial independence: how large a portfolio your spending needs, how long your current saving takes to build it, and how much you would need today to stop saving and still arrive on time.",
+  "cardLede": "Target portfolio, timeline in months, and the Coast FIRE balance for a date you pick.",
+  "keyword": "fire calculator",
+  "ui": {
+    "engine": "fire",
+    "fields": [
+      {"id": "annualSpend", "label": "Annual spending you want to cover", "value": 40000, "min": 0, "help": "Spending, not income. Taxes on withdrawals belong in this figure."},
+      {"id": "withdrawalRate", "label": "Withdrawal rate", "value": 4, "min": 0, "max": 20, "suffix": "%", "help": "Example value. A lower rate means a larger portfolio and more room for a bad decade."},
+      {"id": "currentSavings", "label": "Invested savings today", "value": 200000, "min": 0, "help": "Only money that is invested and earning the return below."},
+      {"id": "monthlyContribution", "label": "Monthly contribution", "value": 1500, "min": 0},
+      {"id": "realReturn", "label": "Real return after inflation", "value": 5, "min": 0, "max": 30, "suffix": "%", "help": "Use a real return so the target can stay in today's money."},
+      {"id": "yearsToTarget", "label": "Years to your target date", "value": 15, "min": 0, "max": 70, "help": "Used for the Coast FIRE figure and the projection."}
+    ],
+    "outputs": [
+      {"key": "fireNumber", "label": "Portfolio your spending needs", "fmt": "money", "primary": true},
+      {"key": "monthsToFI", "label": "Months of saving to reach it", "fmt": "months"},
+      {"key": "yearsToFI", "label": "The same figure in years", "fmt": "num"},
+      {"key": "coastFireNumber", "label": "Coast FIRE balance for your target date", "fmt": "money"},
+      {"key": "projectedAtTarget", "label": "Projected balance on your target date", "fmt": "money"},
+      {"key": "shortfallAtTarget", "label": "Shortfall on that date", "fmt": "money"},
+      {"key": "progressPercent", "label": "Share of the target already saved", "fmt": "pct"}
+    ]
+  },
+  "sections": [
+    {
+      "h": "What the target number means",
+      "blocks": [
+        {"p": "Financial independence is usually written as a single figure, and that figure comes from one division: the spending you want the portfolio to cover, divided by the share of it you plan to withdraw each year. Nothing else enters the calculation. Your salary does not appear, your job title does not appear, and the size of your mortgage only matters insofar as it changes what you spend."},
+        {"formula": "target portfolio = annual spending / withdrawal rate"},
+        {"p": "At forty thousand a year and a four per cent rate the target is one million. The arithmetic is trivial, which is exactly why the interesting work is in the two inputs. Spending is the one people get wrong most often, because they reach for take-home pay and subtract savings rather than adding up what actually leaves the account. Irregular costs are the usual omission: a car replaced every eight years, a roof, dental work, the insurance premium that arrives annually. Spread across a year those items routinely add several thousand, and every thousand of annual spending adds twenty-five thousand to the target at a four per cent rate."},
+        {"p": "The withdrawal rate is a choice about how much variability you are willing to live with, not a fact about markets. A lower rate buys a larger portfolio and a longer runway through a bad sequence of early returns. The calculator treats it as an input with an example value rather than a recommendation, because the right figure depends on how long the money has to last, how flexible your spending is, and whether other income arrives later."},
+        {"p": "One habit keeps the whole calculation coherent: pick a single kind of money and stay in it. If the target is expressed in today's spending, the return has to be a real return with inflation already removed. Mixing a nominal return with present-day spending is the most common way one of these projections comes out roughly twice as optimistic as it should be."}
+      ]
+    },
+    {
+      "h": "The timeline, and why it is not linear",
+      "blocks": [
+        {"p": "The second output is the number of months of contributions needed to get from the balance you have to the target. It compounds the current balance forward while adding the monthly contribution, and solves for the month the two meet. Written out, it is the standard future value relationship rearranged for time rather than for balance."},
+        {"formula": "months = ln((target x i + contribution) / (balance x i + contribution)) / ln(1 + i)"},
+        {"p": "Here i is the monthly rate, the real annual return divided by twelve. The shape of that expression explains something people find counter-intuitive the first time they see it. Early on, almost all progress comes from contributions, so the timeline responds strongly to saving more. Later, growth on the existing balance dominates, and the same extra hundred a month barely moves the finishing date. The first quarter of the journey and the last quarter are not symmetrical, and plans built on a straight-line projection of the first few years tend to overestimate how long the rest will take."},
+        {"example": {
+          "key": "fire-base",
+          "engine": "fire",
+          "input": {"annualSpend": 40000, "withdrawalRate": 4, "currentSavings": 200000, "monthlyContribution": 1500, "realReturn": 5, "yearsToTarget": 15},
+          "lead": "The default inputs, run through the engine on this page:",
+          "caption": "Spending 40,000 at a 4 per cent rate, 200,000 invested, 1,500 a month, 5 per cent real",
+          "show": [
+            ["Portfolio the spending needs", "fireNumber", "money"],
+            ["Months of saving to reach it", "monthsToFI", "months"],
+            ["Coast FIRE balance for 15 years out", "coastFireNumber", "money"],
+            ["Share of the target already saved", "progressPercent", "pct"]
+          ],
+          "inputsShown": {"spending": "40,000", "rate": "4%", "balance": "200,000", "monthly": "1,500", "real return": "5%"}
+        }},
+        {"p": "Two boundary cases are worth knowing about because they are where a careless calculator prints nonsense. If the return is zero and the contribution is zero, no finite number of months reaches a positive target, so the timeline is reported as unavailable rather than as infinity. If spending is entered as zero the target is zero, which is a degenerate plan rather than an instantly finished one, and again no timeline is shown."}
+      ]
+    },
+    {
+      "h": "Coast FIRE: the balance that lets you stop adding",
+      "blocks": [
+        {"p": "Coast FIRE is the quieter and often more useful figure. It asks a different question: how much would have to be invested today so that, with no further contributions at all, compounding alone carried it to the target by a date you choose. It is the present value of the target, discounted at the real return over the years remaining."},
+        {"formula": "coast balance = target / (1 + real return) ^ years to target"},
+        {"p": "At a one million target, a five per cent real return and fifteen years to go, the coast balance is a little over four hundred and eighty thousand. Someone holding that amount can stop contributing entirely and still expect to arrive, provided the return holds. That matters because it converts a distant binary goal into a nearer one with an immediate payoff. Reaching the coast point does not end work, but it does end the obligation to keep funnelling money into the portfolio, which is often the constraint that makes a career change or a drop in hours feel impossible."},
+        {"p": "The projection beside it answers the complementary question. Rather than asking what balance would suffice, it takes the balance and contributions you actually have and compounds them to the target date, then reports the gap. A positive shortfall is information, not a verdict: it can be closed by saving more, by moving the date, or by lowering the spending the portfolio has to cover. All three levers appear as inputs above, so the quickest way to understand your own situation is to change one at a time and watch which output moves most."},
+        {"p": "What none of this models is sequence. A portfolio that averages five per cent real but delivers its poor years first supports a different withdrawal than one that delivers them last, even with identical averages. Treat the figures here as the arithmetic of a plan rather than a forecast of one, and revisit them when your spending changes rather than when the market does."}
+      ]
+    },
+    {
+      "h": "Where this calculator stops",
+      "blocks": [
+        {"p": "The model is deliberately thin, and the omissions are worth naming. There is no tax engine: withdrawals from different account types are taxed differently, and the honest way to handle that here is to fold expected tax into the spending figure rather than to guess at a code that varies by country and by year. There is no state pension or social insurance income, which for many people arrives partway through retirement and materially reduces the portfolio the early years have to carry. There is no mortgage payoff date, no inheritance, and no variable spending by decade."},
+        {"ul": [
+          "Returns are a single constant real rate, not a sequence, so a bad first decade is invisible here.",
+          "Contributions are level. Pay rises, bonuses and career breaks all change the timeline.",
+          "Taxes on withdrawals should be included in the spending figure you enter.",
+          "Later income such as a pension is not modelled and would lower the target in practice.",
+          "Fees reduce the real return; subtract them from the rate before entering it."
+        ]},
+        {"p": "Used with those limits in mind the calculation still earns its keep, because it isolates the few variables that dominate. Spending sets the size of the problem. The withdrawal rate sets the multiplier. The real return and the contribution set the pace. If you want to see the compounding itself laid out year by year, the compound interest calculator shows the same mathematics with the balance as the output, and the guide on the four per cent rule examines where the withdrawal figure came from and what the original research actually tested."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Should I use a real return or a nominal one?", "a": "Use a real return, with inflation already subtracted, and express your spending in today's money. Both sides of the calculation are then in the same units. If you prefer a nominal return you would have to inflate the spending figure to the money of the year you retire, which is harder to reason about and easy to do inconsistently. Mixing the two is the single most common error in long projections and it typically makes the result look about twice as good as it is."},
+    {"q": "What withdrawal rate should I enter?", "a": "The four per cent in the default is an example, not a recommendation. It comes from research on a thirty year horizon and a specific portfolio mix, so a longer retirement, a different asset allocation or higher fees all argue for a lower figure. A rate of three and a half per cent raises the target by roughly fourteen per cent; three per cent raises it by a third. Enter the rate you are actually willing to live with and look at what it does to the target."},
+    {"q": "What is the difference between Coast FIRE and the main target?", "a": "The main target is the portfolio that supports your spending indefinitely. The coast balance is what you would need today for compounding alone, with no further contributions, to reach that target by a date you choose. Reaching the coast point does not mean you can stop working; it means the portfolio no longer needs new money to get where it is going, which is a useful intermediate milestone."},
+    {"q": "Why does the timeline sometimes say the figure is not available?", "a": "Two situations produce no finite answer. If the real return and the monthly contribution are both zero, the balance never grows, so no number of months reaches a positive target. If annual spending is zero, the target is zero and the plan is degenerate rather than complete. In both cases the calculator reports the timeline as unavailable instead of printing a zero, an infinity or an error value that could be mistaken for a result."},
+    {"q": "Does the calculation account for a market crash early in retirement?", "a": "No. It uses one constant real return, so the order of returns is invisible. In practice a poor first decade is the main risk to a withdrawal plan, because withdrawals taken from a shrunken portfolio remove shares that are not there to recover. That is an argument for a lower withdrawal rate, flexible spending, or a cash buffer, none of which this arithmetic can show you."}
+  ],
+  "related": ["compound-interest-calculator", "retirement-savings-calculator", "four-percent-rule-examined", "cagr-calculator"]
+}

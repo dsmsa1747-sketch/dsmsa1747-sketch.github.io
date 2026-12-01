@@ -1,0 +1,109 @@
+{
+  "slug": "ai-roi-calculator",
+  "order": 14,
+  "h1": "AI ROI Calculator",
+  "title": "AI ROI Calculator - Net Benefit, Return, Payback",
+  "description": "Turn seats, hours saved, subscription cost, rework and incident risk into an annual net benefit, a first-year return and a payback period in months.",
+  "lede": "A subscription is easy to price and hard to justify. This works the justification in the other direction: hours saved, minus the rework those hours create, minus what the tool and the risk cost you.",
+  "cardLede": "Annual net benefit, first-year return and payback in months for an AI rollout.",
+  "keyword": "ai roi calculator",
+  "ui": {
+    "engine": "aiRoi",
+    "fields": [
+      {"id": "seats", "label": "Seats", "value": 5, "min": 0, "help": "People actually using it, not licences bought."},
+      {"id": "hoursSavedPerWeek", "label": "Hours saved per seat each week", "value": 3, "min": 0, "max": 80, "help": "Measure this for two weeks before trusting a number."},
+      {"id": "hourlyCost", "label": "Loaded hourly cost", "value": 40, "min": 0, "suffix": "per hour", "help": "Salary plus employer costs divided by working hours."},
+      {"id": "monthlyToolCost", "label": "Subscription per seat each month", "value": 30, "min": 0},
+      {"id": "implementationCost", "label": "One-off implementation cost", "value": 2000, "min": 0, "help": "Setup, integration, training and the time spent choosing."},
+      {"id": "reworkRate", "label": "Share of output needing rework", "value": 10, "min": 0, "max": 100, "suffix": "%", "help": "Output that has to be checked or redone cancels part of the saving."},
+      {"id": "incidentProbability", "label": "Annual chance of a data incident", "value": 5, "min": 0, "max": 100, "suffix": "%"},
+      {"id": "incidentCost", "label": "Cost if one happens", "value": 20000, "min": 0, "help": "Investigation, notification, remediation and lost time."}
+    ],
+    "outputs": [
+      {"key": "annualNetBenefit", "label": "Annual net benefit", "fmt": "money", "primary": true},
+      {"key": "roiPercent", "label": "First-year return", "fmt": "pct"},
+      {"key": "paybackMonths", "label": "Payback period", "fmt": "num"},
+      {"key": "grossSaving", "label": "Time saved, valued at the hourly cost", "fmt": "money"},
+      {"key": "reworkAdjustedSaving", "label": "After rework is deducted", "fmt": "money"},
+      {"key": "toolCost", "label": "Subscriptions for a year", "fmt": "money"},
+      {"key": "expectedIncidentCost", "label": "Expected cost of data risk", "fmt": "money"},
+      {"key": "hoursSavedPerYear", "label": "Hours saved across the team", "fmt": "num"}
+    ]
+  },
+  "sections": [
+    {
+      "h": "The four terms that decide it",
+      "blocks": [
+        {"p": "Most spreadsheets that justify a software rollout contain one term: seats multiplied by hours saved multiplied by an hourly rate. That number is always large and almost always wrong, because three other terms sit against it. Rework cancels part of the saving. The subscription is a recurring cost rather than a one-off. And handing work to an external service carries a probability of an incident with a cost attached. This calculator keeps all four visible."},
+        {"formula": "gross saving = seats x hours per week x 52 x hourly cost"},
+        {"formula": "net benefit = gross saving x (1 - rework) - subscriptions - probability x incident cost"},
+        {"p": "Five seats saving three hours a week at forty an hour produces thirty-one thousand two hundred a year of time. Deduct ten per cent rework and twenty-eight thousand and eighty is left. Subscriptions at thirty a seat each month take eighteen hundred. A five per cent chance of a twenty thousand incident is worth a thousand a year in expectation. The annual net benefit is twenty-five thousand two hundred and eighty, not thirty-one thousand two hundred, and the difference between those two figures is the entire argument for doing this properly."},
+        {"example": {
+          "key": "airoi-base",
+          "engine": "aiRoi",
+          "input": {"seats": 5, "hoursSavedPerWeek": 3, "hourlyCost": 40, "monthlyToolCost": 30, "implementationCost": 2000, "reworkRate": 10, "incidentProbability": 5, "incidentCost": 20000},
+          "lead": "The default inputs, computed by the engine behind this page:",
+          "caption": "5 seats, 3 hours a week, 40 an hour, 30 a seat a month, 2,000 to implement",
+          "show": [
+            ["Time saved, valued", "grossSaving", "money"],
+            ["After 10 per cent rework", "reworkAdjustedSaving", "money"],
+            ["Subscriptions for a year", "toolCost", "money"],
+            ["Expected cost of data risk", "expectedIncidentCost", "money"],
+            ["Annual net benefit", "annualNetBenefit", "money"],
+            ["First-year return", "roiPercent", "pct"],
+            ["Payback period in months", "paybackMonths", "num"]
+          ]
+        }}
+      ]
+    },
+    {
+      "h": "Return and payback are different questions",
+      "blocks": [
+        {"p": "The first-year return compares what you get in year one against everything you spend in year one, which includes the one-off implementation as well as the subscriptions."},
+        {"formula": "first-year return = (net benefit - implementation) / (implementation + subscriptions)"},
+        {"formula": "payback months = implementation / (net benefit / 12)"},
+        {"p": "Payback asks something narrower: how long until the one-off cost is recovered by the monthly run rate of benefit. With a net benefit of twenty-five thousand two hundred and eighty a year, the monthly rate is a little over two thousand one hundred, so a two thousand implementation is recovered in under a month. A short payback and a high return usually travel together, but they can diverge. A cheap pilot with a thin benefit pays back quickly and still returns little. An expensive integration with a large benefit can take a year to pay back and return several hundred per cent over three."},
+        {"p": "When the benefit is zero or negative, payback is reported as unavailable rather than as a very large number, because there is no month at which the cost is recovered. The return in that case falls to minus one hundred per cent if an implementation cost was entered, which is the honest reading: the money is spent and nothing came back."},
+        {"p": "Both figures are sensitive to the hourly cost in a way that deserves a warning. Using a billable rate rather than a loaded cost inflates every result, sometimes by a factor of three, because a billable rate includes profit and overhead recovery that no hour of saved internal work actually generates. Salary plus employer taxes plus benefits, divided by productive hours, is the figure that belongs here. If the saved hours are genuinely resold to clients then a billable rate is defensible, but that is a different claim and it needs the sales to back it."}
+      ]
+    },
+    {
+      "h": "Rework and the hours you did not really save",
+      "blocks": [
+        {"p": "The rework input is where honest estimates go to die, and it is also where this calculation earns its place. Generated output that has to be read, checked, corrected or regenerated has not saved the full hour it appeared to save. Teams that measure carefully usually land somewhere between ten and forty per cent depending on the task: summarising an internal document sits at the low end, drafting anything that goes to a customer or into a contract sits at the high end."},
+        {"p": "There is a sharper version of the same problem. If checking the output takes as long as doing the work, the saving is not reduced, it is gone, and a rework share near one hundred per cent is the correct entry. That sounds extreme until you consider a task where the cost of a mistake is high enough that every line has to be verified by someone qualified. The arithmetic then says what intuition already suspects, which is that the tool belongs somewhere else in the workflow."},
+        {"p": "Measurement beats estimation here by a wide margin. Two weeks of timing a specific task, with and without the tool, produces a figure you can defend. An estimate produced in a meeting produces a figure that matches whatever the meeting already wanted to conclude. If you have no measurement yet, enter a deliberately pessimistic rework share and see whether the case still holds; a rollout that survives a forty per cent assumption is a rollout you can approve without hedging."},
+        {"example": {
+          "key": "airoi-rework",
+          "engine": "aiRoi",
+          "input": {"seats": 5, "hoursSavedPerWeek": 3, "hourlyCost": 40, "monthlyToolCost": 30, "implementationCost": 2000, "reworkRate": 40, "incidentProbability": 5, "incidentCost": 20000},
+          "lead": "The same rollout with rework at forty per cent instead of ten:",
+          "caption": "Identical inputs, rework raised to 40 per cent",
+          "show": [
+            ["After rework is deducted", "reworkAdjustedSaving", "money"],
+            ["Annual net benefit", "annualNetBenefit", "money"],
+            ["First-year return", "roiPercent", "pct"],
+            ["Payback period in months", "paybackMonths", "num"]
+          ]
+        }}
+      ]
+    },
+    {
+      "h": "Pricing the data risk instead of ignoring it",
+      "blocks": [
+        {"p": "The last two inputs multiply to an expected annual cost. Probability times consequence is a blunt instrument, and it is still better than leaving the risk out of the spreadsheet entirely, which is the usual alternative. The point is not to predict an incident. It is to make the trade-off visible, so that a tool which saves thirty thousand a year and carries a five per cent chance of a two hundred thousand event is recognised as the marginal proposition it is."},
+        {"p": "What goes into the consequence figure is more than a fine. Investigation time, notifying the people affected, remediation, contract exposure with customers whose data was involved, and the internal work that stops while all of that happens. Teams that have been through one report that the direct penalty was rarely the largest line. The probability is harder, and a defensible approach is to reason from controls rather than from industry averages: whether data leaves your tenancy, whether it is retained, whether it trains a shared model, and whether anyone can audit what was sent."},
+        {"p": "Three structural choices move that probability more than any contract clause. Keeping the processing local so that nothing leaves the machine removes most of the exposure outright, which is the reasoning behind the browser-based tools on this site. Sending redacted inputs rather than whole records narrows what an incident could expose. And a short retention window limits how much history is sitting in someone else's logs. Each of those is a lower probability you can justify, rather than a lower probability you assumed."},
+        {"p": "Set both risk inputs to zero and the calculation still works; it simply becomes the straightforward time-and-cost comparison that most spreadsheets already contain. The figures that come out of it are estimates built on your inputs, not a forecast, and they should be revisited once the measurements replace the guesses."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "What hourly cost should I enter?", "a": "Use a loaded internal cost: salary plus employer taxes plus benefits, divided by productive hours in a year. A billable client rate is usually two to three times that figure because it carries profit and overhead recovery, and saved internal hours do not generate either unless you resell them. Entering a billable rate is the fastest way to produce a return that looks excellent and does not survive contact with the accounts."},
+    {"q": "How do I estimate the rework share honestly?", "a": "Time the same task with and without the tool for two weeks and compare. Count the checking and correcting as part of the assisted time, because that is what makes it rework rather than saving. If you have no measurement, enter a pessimistic figure such as forty per cent and see whether the case still holds. A rollout that survives a pessimistic assumption does not need the optimistic one."},
+    {"q": "Why is the payback period sometimes shown as not available?", "a": "Because there is no month at which the one-off cost is recovered. When the annual net benefit is zero or negative, dividing the implementation cost by it would produce an infinity or a negative duration, neither of which means anything. The calculator reports the figure as unavailable instead. The return in that case shows minus one hundred per cent when an implementation cost was entered, which is the accurate reading."},
+    {"q": "Is multiplying probability by consequence a sound way to price risk?", "a": "It is a rough expected value, and it has a known weakness: it treats a five per cent chance of a two hundred thousand loss as identical to a certain ten thousand loss, which is not how a small business experiences the two. Use it to make the trade-off visible rather than to settle it. If the consequence figure is large enough to threaten the business, the decision belongs with whoever carries that risk, not with the arithmetic."},
+    {"q": "Does the calculation include the time spent choosing and rolling out the tool?", "a": "Yes, if you put it in the implementation cost. That field is meant to hold everything that happens once: evaluation, setup, integration work, training, documentation and the meetings. Teams routinely leave the internal time out and count only the invoice, which understates the one-off cost and shortens the payback period. Value the internal hours at the same loaded cost you used above."}
+  ],
+  "related": ["freelance-hourly-rate-calculator", "cagr-calculator", "pdf-tools-privacy-why-browser", "compound-interest-calculator"]
+}
