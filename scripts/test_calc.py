@@ -129,6 +129,37 @@ CASES = [
                        "shippingCharged": 0, "shippingCost": 6.2, "paymentPercent": 2.9,
                        "paymentFixed": 0.3, "transactionPercent": 0, "adCostPerOrder": 11,
                        "monthlyFixed": 105}),
+    # ---- 2026-12-01 additions: SaaS MRR, YouTube and Shorts revenue
+    ("saasMrr", {"arpu": 49, "customers": 120, "newPerMonth": 25, "churnPercent": 4,
+                 "grossMarginPercent": 80, "cac": 180, "arrMultipleLow": 3, "arrMultipleHigh": 5}),
+    ("saasMrr", {"arpu": 49, "customers": 120, "newPerMonth": 25, "churnPercent": 2,
+                 "grossMarginPercent": 80, "cac": 180, "arrMultipleLow": 3, "arrMultipleHigh": 5}),
+    # churn 0: nobody leaves, so the base grows by the full intake and the
+    # lifetime is unbounded rather than a very large number.
+    ("saasMrr", {"arpu": 50, "customers": 100, "newPerMonth": 10, "churnPercent": 0,
+                 "grossMarginPercent": 80, "cac": 100, "arrMultipleLow": 3, "arrMultipleHigh": 3}),
+    # churn 100 with no intake empties the base in the first month.
+    ("saasMrr", {"arpu": 50, "customers": 100, "newPerMonth": 0, "churnPercent": 100,
+                 "grossMarginPercent": 80, "cac": 100, "arrMultipleLow": 3, "arrMultipleHigh": 5}),
+    ("youtubeRpm", {"longformViews": 250000, "shortsViews": 1500000, "monetisedPercent": 60,
+                    "country": "us", "category": "finance"}),
+    ("youtubeRpm", {"longformViews": 250000, "shortsViews": 1500000, "monetisedPercent": 60,
+                    "country": "us", "category": "entertainment"}),
+    ("youtubeRpm", {"longformViews": 0, "shortsViews": 3000000, "monetisedPercent": 60,
+                    "country": "global", "category": "entertainment"}),
+    ("youtubeRpm", {"longformViews": 100000, "shortsViews": 0, "monetisedPercent": 0,
+                    "country": "us", "category": "finance"}),
+    # ---- rejected: multiples inverted, unknown category, unknown region, text arpu
+    ("saasMrr", {"arpu": 49, "customers": 120, "newPerMonth": 25, "churnPercent": 4,
+                 "grossMarginPercent": 80, "cac": 180, "arrMultipleLow": 6, "arrMultipleHigh": 3}),
+    ("saasMrr", {"arpu": "lots", "customers": 120, "newPerMonth": 25, "churnPercent": 4,
+                 "grossMarginPercent": 80, "cac": 180, "arrMultipleLow": 3, "arrMultipleHigh": 5}),
+    ("youtubeRpm", {"longformViews": 250000, "shortsViews": 0, "monetisedPercent": 60,
+                    "country": "us", "category": "cooking"}),
+    ("youtubeRpm", {"longformViews": 250000, "shortsViews": 0, "monetisedPercent": 60,
+                    "country": "mars", "category": "finance"}),
+    ("youtubeRpm", {"longformViews": "", "shortsViews": 0, "monetisedPercent": 60,
+                    "country": "us", "category": "finance"}),
 ]
 
 try:
@@ -239,6 +270,49 @@ check("Shopify break-even 6 orders", r[53].get("breakEvenOrders") == 6)
 check("Shopify loss-making order reports no break-even", r[54].get("breakEvenOrders") is None)
 check("Shopify loss-making order is flagged", r[54].get("profitable") is False)
 
+print("SaaS MRR and YouTube revenue, added 2026-12-01")
+check("MRR now 120 x 49 = 5,880", near(r[60].get("mrrNow"), 5880, 0.01), str(r[60]))
+check("MRR month twelve 15,463.50", near(r[60].get("mrrMonth12"), 15463.50, 0.01))
+check("MRR customers month twelve 315.6", near(r[60].get("customersMonth12"), 315.6, 0.1))
+check("MRR churned revenue next month 235.20", near(r[60].get("churnedMrrFirstMonth"), 235.20, 0.01))
+check("MRR net new revenue next month 989.80", near(r[60].get("netNewMrrFirstMonth"), 989.80, 0.01))
+check("MRR lifetime 25 months at 4 per cent churn", near(r[60].get("lifetimeMonths"), 25, 0.05))
+check("MRR lifetime value 49 x 0.8 / 0.04 = 980", near(r[60].get("ltv"), 980, 0.01))
+check("MRR lifetime value against CAC 5.44", near(r[60].get("ltvToCac"), 5.44, 0.01))
+check("MRR acquisition payback 4.6 months", near(r[60].get("cacPaybackMonths"), 4.6, 0.05))
+check("MRR valuation at 3x ARR 556,685.89", near(r[60].get("valuationLow"), 556685.89, 0.5))
+check("MRR valuation at 5x ARR 927,809.82", near(r[60].get("valuationHigh"), 927809.82, 0.5))
+check("MRR curve has 12 months", len(r[60].get("curve") or []) == 12)
+check("MRR curve is monotonic while intake beats churn",
+      all(c["mrr"] >= p["mrr"] for p, c in zip(r[60]["curve"], r[60]["curve"][1:])))
+check("MRR halving churn raises month twelve to 17,800.24",
+      near(r[61].get("mrrMonth12"), 17800.24, 0.01), str(r[61]))
+check("MRR halving churn doubles the lifetime to 50 months",
+      near(r[61].get("lifetimeMonths"), 50, 0.05))
+check("MRR zero churn reports no finite lifetime", r[62].get("lifetimeMonths") is None, str(r[62]))
+check("MRR zero churn reports no lifetime value", r[62].get("ltv") is None)
+check("MRR zero churn grows by the full intake", near(r[62].get("customersMonth12"), 220, 0.05))
+check("MRR total churn empties the base", r[63].get("mrrMonth12") == 0, str(r[63]))
+check("MRR total churn is not growing", r[63].get("growing") is False)
+check("MRR total churn reports -100 per cent", near(r[63].get("growthPercent"), -100, 0.01))
+check("YouTube finance low end 1,290", near(r[64].get("monthlyLow"), 1290, 0.01), str(r[64]))
+check("YouTube finance high end 4,665", near(r[64].get("monthlyHigh"), 4665, 0.01))
+check("YouTube long-form high end 4,350", near(r[64].get("longformHigh"), 4350, 0.01))
+check("YouTube Shorts high end 315", near(r[64].get("shortsHigh"), 315, 0.01))
+check("YouTube annual middle 35,730", near(r[64].get("annualMid"), 35730, 0.01))
+check("YouTube monetised views 1,050,000", near(r[64].get("monetisedViews"), 1050000, 1))
+check("YouTube blended RPM 1.70", near(r[64].get("blendedRpm"), 1.70, 0.01))
+check("YouTube Shorts earn far less per view than long-form",
+      r[64]["shortsRpmHigh"] * 30 < r[64]["longformRpmHigh"])
+check("YouTube entertainment middle 630", near(r[65].get("monthlyMid"), 630, 0.01), str(r[65]))
+check("YouTube category change cuts the estimate by more than half",
+      r[65]["monthlyMid"] * 2 < r[64]["monthlyMid"])
+check("YouTube Shorts only, global, middle 40.50", near(r[66].get("monthlyMid"), 40.50, 0.01), str(r[66]))
+check("YouTube Shorts only earns nothing from long-form", r[66].get("longformHigh") == 0)
+check("YouTube zero monetised share earns nothing", r[67].get("monthlyHigh") == 0, str(r[67]))
+check("YouTube zero monetised share still reports the RPM used",
+      near(r[67].get("longformRpmHigh"), 29, 0.01))
+
 print("no NaN or Infinity anywhere in the results")
 _bad = []
 for _idx, _res in r.items():
@@ -258,6 +332,9 @@ REJECT = {
     40: "minimum percentage below limit", 41: "unknown engine",
     55: "blank annual spending", 56: "text seat count", 57: "zero billable hours",
     58: "zero item price", 59: "zero orders a month",
+    68: "an upper ARR multiple below the lower one", 69: "text customer revenue",
+    70: "an unlisted content category", 71: "an unlisted audience region",
+    72: "blank long-form views",
 }
 for idx, label in REJECT.items():
     res = r[idx]

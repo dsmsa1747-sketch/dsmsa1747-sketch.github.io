@@ -1,0 +1,135 @@
+{
+  "slug": "youtube-rpm-calculator",
+  "order": 17,
+  "h1": "YouTube and Shorts Revenue Estimator",
+  "title": "YouTube RPM Calculator - Shorts and Long-form",
+  "description": "Estimate monthly and yearly advertising revenue from long-form and Shorts views, using RPM ranges that vary by audience region and content category.",
+  "lede": "Long-form and Shorts are paid in different ways, and the gap between them is wider than most channel owners expect. This separates the two and gives a range rather than a single number.",
+  "cardLede": "Monthly and annual ad revenue ranges from long-form and Shorts views, by region and category.",
+  "keyword": "youtube rpm calculator",
+  "ui": {
+    "engine": "youtubeRpm",
+    "fields": [
+      {"id": "longformViews", "label": "Long-form views a month", "value": 250000, "min": 0, "help": "Videos over a minute, played in the normal watch page."},
+      {"id": "shortsViews", "label": "Shorts views a month", "value": 1500000, "min": 0},
+      {"id": "monetisedPercent", "label": "Share of views that carry ads", "value": 60, "min": 0, "max": 100, "suffix": "%", "help": "Ad blockers, under-18 viewers and unsuitable content all reduce this."},
+      {"id": "country", "label": "Where most of the audience is", "value": "us", "options": [
+        {"value": "us", "label": "United States, Canada, Australia, western Europe"},
+        {"value": "kr", "label": "Korea, Japan, eastern Europe, Gulf states"},
+        {"value": "global", "label": "Mixed or mostly lower-rate regions"}
+      ]},
+      {"id": "category", "label": "Content category", "value": "finance", "options": [
+        {"value": "finance", "label": "Finance, insurance, legal, software"},
+        {"value": "tech", "label": "Technology and product reviews"},
+        {"value": "education", "label": "Education and how-to"},
+        {"value": "entertainment", "label": "Entertainment, vlogs, gaming"},
+        {"value": "other", "label": "Something else"}
+      ]}
+    ],
+    "outputs": [
+      {"key": "monthlyMid", "label": "Monthly revenue, middle of the range", "fmt": "money", "primary": true},
+      {"key": "monthlyLow", "label": "Monthly revenue, low end", "fmt": "money"},
+      {"key": "monthlyHigh", "label": "Monthly revenue, high end", "fmt": "money"},
+      {"key": "annualMid", "label": "Annual revenue, middle of the range", "fmt": "money"},
+      {"key": "annualLow", "label": "Annual revenue, low end", "fmt": "money"},
+      {"key": "annualHigh", "label": "Annual revenue, high end", "fmt": "money"},
+      {"key": "longformLow", "label": "From long-form, low end", "fmt": "money"},
+      {"key": "longformHigh", "label": "From long-form, high end", "fmt": "money"},
+      {"key": "shortsLow", "label": "From Shorts, low end", "fmt": "money"},
+      {"key": "shortsHigh", "label": "From Shorts, high end", "fmt": "money"},
+      {"key": "longformRpmLow", "label": "Long-form RPM used, low end", "fmt": "num"},
+      {"key": "longformRpmHigh", "label": "Long-form RPM used, high end", "fmt": "num"},
+      {"key": "shortsRpmLow", "label": "Shorts RPM used, low end", "fmt": "num"},
+      {"key": "shortsRpmHigh", "label": "Shorts RPM used, high end", "fmt": "num"},
+      {"key": "blendedRpm", "label": "Blended RPM across all views", "fmt": "num"},
+      {"key": "monetisedViews", "label": "Views carrying ads", "fmt": "int"}
+    ]
+  },
+  "sections": [
+    {
+      "h": "RPM, CPM and which one you are paid",
+      "blocks": [
+        {"p": "Two numbers get confused constantly, and the confusion is worth money. CPM is what an advertiser pays for a thousand ad impressions, before the platform takes its share and before any of your unmonetised views are counted. RPM is what reaches you, divided across every thousand views you got. RPM is therefore always the smaller figure, often by more than half, and it is the figure that belongs in a revenue estimate."},
+        {"formula": "monthly revenue = monetised views / 1000 x RPM"},
+        {"formula": "monetised views = total views x share carrying ads"},
+        {"p": "This page works entirely in RPM, so the ranges it applies are already net of the platform's cut. The share of views carrying ads handles the rest of the gap: viewers running ad blockers, audiences marked as made for children, videos limited for advertiser suitability and the ordinary case of a short session where no ad was served. Sixty per cent is a reasonable default for an established channel and some channels sit well below it."},
+        {"example": {
+          "key": "yt-finance",
+          "engine": "youtubeRpm",
+          "input": {"longformViews": 250000, "shortsViews": 1500000, "monetisedPercent": 60, "country": "us", "category": "finance"},
+          "lead": "The default inputs, computed by the engine behind this page:",
+          "caption": "250,000 long-form and 1,500,000 Shorts views a month, finance, mostly United States",
+          "show": [
+            ["Monthly revenue, low end", "monthlyLow", "money"],
+            ["Monthly revenue, high end", "monthlyHigh", "money"],
+            ["From long-form, high end", "longformHigh", "money"],
+            ["From Shorts, high end", "shortsHigh", "money"],
+            ["Blended RPM across all views", "blendedRpm", "num"],
+            ["Annual revenue, middle of the range", "annualMid", "money"]
+          ]
+        }}
+      ]
+    },
+    {
+      "h": "Shorts and long-form are not the same business",
+      "blocks": [
+        {"p": "The single most useful output on this page is the split between the two formats, because the ratio is rarely what channel owners assume. Long-form advertising is sold against a watch session, so a viewer who stays eight minutes can be served several ads. Shorts revenue comes from a pool: advertising across the whole Shorts feed is collected, the music licensing is paid out of it, and what remains is divided between creators according to their share of views. One viewer scrolling past forty Shorts generates a fraction of what one viewer watching a single long video does."},
+        {"p": "In the worked example above, six times as many Shorts views as long-form views produce roughly a fourteenth of the long-form revenue. That is the entire argument for treating Shorts as a discovery channel rather than a revenue line. The views are real, the subscribers they bring are real, and the money follows only if those subscribers go on to watch something longer."},
+        {"p": "The practical reading is a question rather than a conclusion. If Shorts are feeding a long-form catalogue, the low RPM is the cost of distribution and it is cheap. If the channel is Shorts alone, the estimate here is close to the whole picture, and a serious income from it needs either volume at a scale very few channels reach or revenue from somewhere other than advertising: sponsorship, affiliate links, a product of your own."},
+        {"example": {
+          "key": "yt-shorts-only",
+          "engine": "youtubeRpm",
+          "input": {"longformViews": 0, "shortsViews": 3000000, "monetisedPercent": 60, "country": "global", "category": "entertainment"},
+          "lead": "Three million Shorts views a month, entertainment, mixed international audience:",
+          "caption": "Shorts only, no long-form, lower-rate regions",
+          "show": [
+            ["Monthly revenue, low end", "monthlyLow", "money"],
+            ["Monthly revenue, high end", "monthlyHigh", "money"],
+            ["Annual revenue, middle of the range", "annualMid", "money"],
+            ["Blended RPM across all views", "blendedRpm", "num"],
+            ["Views carrying ads", "monetisedViews", "int"]
+          ]
+        }}
+      ]
+    },
+    {
+      "h": "Why category and country move the number so much",
+      "blocks": [
+        {"p": "Advertisers bid differently for different viewers, and the two things that move their bids most are what the viewer is watching and where they live. A finance audience is close to a product with a high customer value, so banks, brokers and insurers pay heavily to reach it. An entertainment audience is harder to connect to any particular purchase, so the bids are a fraction of the size even when the view counts are far larger."},
+        {"p": "Region multiplies on top of that. The same video watched in the United States and in a lower-rate market earns very different amounts, because advertiser spending per head differs by something close to an order of magnitude. This page applies a regional factor to the category range rather than pretending to list every country, which keeps the arithmetic transparent: the RPM figures it used are shown in the results so you can see exactly what produced the estimate."},
+        {"p": "The effect of switching category alone is large enough to be worth seeing directly. Keeping every view count and the region identical and moving from finance to entertainment cuts the estimate to roughly a fifth, which is the clearest illustration available of why two channels with the same audience size report wildly different earnings and both are telling the truth."},
+        {"example": {
+          "key": "yt-entertainment",
+          "engine": "youtubeRpm",
+          "input": {"longformViews": 250000, "shortsViews": 1500000, "monetisedPercent": 60, "country": "us", "category": "entertainment"},
+          "lead": "The same view counts and the same region, category changed to entertainment:",
+          "caption": "Identical traffic, entertainment instead of finance",
+          "show": [
+            ["Monthly revenue, low end", "monthlyLow", "money"],
+            ["Monthly revenue, high end", "monthlyHigh", "money"],
+            ["Long-form RPM used, high end", "longformRpmHigh", "num"],
+            ["Annual revenue, middle of the range", "annualMid", "money"]
+          ]
+        }}
+      ]
+    },
+    {
+      "h": "What this estimate leaves out",
+      "blocks": [
+        {"p": "This is advertising revenue only, and advertising is usually the smaller half of a working channel's income. Sponsorship is negotiated directly and is priced per video rather than per thousand views, so a channel with a modest audience in a commercially useful category can earn more from one sponsor than from a year of ad revenue. Affiliate links, memberships, merchandise and a product of your own all sit outside this calculation entirely."},
+        {"p": "Several timing effects also make any single month a poor guide. Advertiser spending rises through the final quarter of the year and falls sharply in January, so the same views can earn half as much in the new year as they did in December. Rates differ between a video watched on a television and the same video on a phone. A copyright claim can redirect the revenue from one video to a rights holder without changing a single view count."},
+        {"p": "Treat the output as a bracket for planning rather than a forecast. If your channel is already monetised, the honest version of this exercise is to read your own RPM from the analytics page and compare it against the range shown here; your figure beats any estimate because it reflects your actual audience. The value of a calculator like this one is for the case where you do not have that number yet, either because the channel is new or because you are deciding whether a particular niche is worth the work."},
+        {"p": "Nothing you type here is sent anywhere. The arithmetic runs in your browser, so you can use your real view counts without them leaving the device."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Where do these RPM ranges come from?", "a": "They are brackets assembled from publicly reported figures by category and region, not from any private data source. They are deliberately wide because the real spread within a single category is wide: two finance channels can differ by a factor of three based on audience age, video length and how many ads they allow. Use the range as a sanity check and replace it with your own analytics figure as soon as you have one."},
+    {"q": "Why is my actual RPM lower than this estimate?", "a": "The most common reasons are a younger audience, shorter videos that fit only one ad, a high share of views from lower-rate regions, or a monetised share well under the sixty per cent default. Content flagged as limited for advertiser suitability also drops sharply. Lower the monetised share until the output matches your reported figure and you will usually find the gap sits there."},
+    {"q": "Is RPM the same as what I see in YouTube Studio?", "a": "Studio reports both a playback-based CPM and an RPM, and the RPM shown there is the comparable figure: your revenue divided by your total views, in thousands, after the platform's share. If you compare this page's output against the CPM instead, it will look far too low, because CPM is measured before the revenue split and only across views that carried an ad."},
+    {"q": "Do Shorts really pay that much less per view?", "a": "Yes, and the structure explains it. Long-form advertising is sold against a watch session that can carry several ads. Shorts revenue is pooled across the whole feed, music licensing is paid from that pool first, and the remainder is shared by view count. The gap is routinely a factor of thirty or more per view, which is why a Shorts-heavy channel and a long-form channel with the same view total report very different earnings."},
+    {"q": "Should I build a channel in a high-RPM category instead of one I know?", "a": "Category RPM is only one term. A finance channel with no audience earns nothing, and audience growth depends far more on whether you can make something people want to watch repeatedly. The useful way to read the category effect is as a cost of choosing: an entertainment channel needs roughly five times the views to reach the same ad revenue, so it needs either a much larger audience or income from sponsorship and products rather than advertising."},
+    {"q": "Does the estimate include the months when rates collapse?", "a": "No. It applies one steady range across all twelve months, while real advertiser spending peaks in the final quarter and drops hard in January. Annual figures from this page are therefore smoother than reality. If you are budgeting month by month, expect the final quarter to run above the estimate and the first quarter to run below it."}
+  ],
+  "related": ["ai-roi-calculator", "saas-mrr-calculator", "freelance-hourly-rate-calculator", "cagr-calculator"]
+}

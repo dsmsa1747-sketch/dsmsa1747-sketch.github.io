@@ -70,24 +70,39 @@ def calc_ui(p):
     rows = []
     for f in ui["fields"]:
         fid = f["id"]
-        attrs = [f'id="{fid}"', f'name="{fid}"', 'type="text"', 'inputmode="decimal"',
-                 f'value="{R.esc(f.get("value", ""))}"']
-        if f.get("min") is not None:
-            attrs.append(f'data-min="{f["min"]}"')
-        if f.get("max") is not None:
-            attrs.append(f'data-max="{f["max"]}"')
         help_id = f"{fid}-help"
         help_html = ""
+        described = []
         if f.get("help"):
-            attrs.append(f'aria-describedby="{help_id}"')
+            described.append(help_id)
             help_html = f'<span class="help" id="{help_id}">{R.inline(f["help"])}</span>'
-        suffix = f'<span class="unit">{R.esc(f["suffix"])}</span>' if f.get("suffix") else ""
+        desc = f' aria-describedby="{help_id}"' if described else ""
+        if f.get("options"):
+            # A fixed choice rather than a number; ui.js reads .value either way.
+            opts = "".join(
+                f'<option value="{R.esc(o["value"])}"'
+                f'{" selected" if o["value"] == f.get("value") else ""}>'
+                f'{R.esc(o["label"])}</option>'
+                for o in f["options"]
+            )
+            control = f'<select id="{fid}" name="{fid}"{desc}>{opts}</select>'
+            suffix = ""
+        else:
+            attrs = [f'id="{fid}"', f'name="{fid}"', 'type="text"', 'inputmode="decimal"',
+                     f'value="{R.esc(f.get("value", ""))}"']
+            if f.get("min") is not None:
+                attrs.append(f'data-min="{f["min"]}"')
+            if f.get("max") is not None:
+                attrs.append(f'data-max="{f["max"]}"')
+            control = f'<input {" ".join(attrs)}{desc}>'
+            suffix = f'<span class="unit">{R.esc(f["suffix"])}</span>' if f.get("suffix") else ""
         rows.append(
             f'<div class="field"><label for="{fid}">{R.esc(f["label"])}</label>'
-            f'<div class="inputrow"><input {" ".join(attrs)}>{suffix}</div>{help_html}</div>'
+            f'<div class="inputrow">{control}{suffix}</div>{help_html}</div>'
         )
     cfg = {"engine": ui["engine"], "fields": ui["fields"], "outputs": ui["outputs"],
-           "fixed": ui.get("fixed", {}), "schedule": ui.get("schedule")}
+           "fixed": ui.get("fixed", {}), "schedule": ui.get("schedule"),
+           "chart": ui.get("chart")}
     return f"""<section class="tool" aria-labelledby="tool-h">
   <h2 id="tool-h">Calculator</h2>
   <form id="calc" novalidate>

@@ -22,18 +22,50 @@
     return data;
   }
 
+  /* The loan pages predate the columns option, so their layout is the default. */
+  var LOAN_COLS = [
+    { key: 'year', label: 'Year', fmt: 'int' },
+    { key: 'interest', label: 'Interest paid', fmt: 'money' },
+    { key: 'principal', label: 'Principal paid', fmt: 'money' },
+    { key: 'balance', label: 'Balance left', fmt: 'money' }
+  ];
+
+  /* A plain SVG line drawn from the same rows the table shows. No library and
+     no canvas; the viewBox does the scaling. */
+  function chartSvg(rows, chart) {
+    var vals = rows.map(function (r) { return Number(r[chart.y]) || 0; });
+    var max = Math.max.apply(null, vals);
+    var min = Math.min.apply(null, [0].concat(vals));
+    var span = max - min || 1;
+    var w = 600, h = 180, pad = 6;
+    var pts = vals.map(function (v, i) {
+      var x = vals.length > 1 ? (i / (vals.length - 1)) * (w - pad * 2) + pad : w / 2;
+      var y = h - pad - ((v - min) / span) * (h - pad * 2);
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    return '<figure class="chart" data-nocount>' +
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" preserveAspectRatio="none" ' +
+      'aria-label="' + chart.alt + '">' +
+      '<polyline points="' + pts + '" fill="none" stroke="currentColor" ' +
+      'stroke-width="3" stroke-linejoin="round"></polyline></svg>' +
+      '<figcaption>' + chart.caption + '</figcaption></figure>';
+  }
+
   function renderSchedule(rows) {
     if (!schedBox) return;
     if (!cfg.schedule || !rows || !rows.length) { schedBox.innerHTML = ''; return; }
-    var head = '<tr><th scope="col">Year</th><th scope="col">Interest paid</th>' +
-      '<th scope="col">Principal paid</th><th scope="col">Balance left</th></tr>';
-    var body = rows.map(function (r) {
-      return '<tr><td>' + r.year + '</td><td>' + Site.fmt(r.interest, 'money') +
-        '</td><td>' + Site.fmt(r.principal, 'money') + '</td><td>' +
-        Site.fmt(r.balance, 'money') + '</td></tr>';
+    var cols = cfg.schedule.columns || LOAN_COLS;
+    var head = cols.map(function (c) {
+      return '<th scope="col">' + c.label + '</th>';
     }).join('');
-    schedBox.innerHTML = '<table><caption>' + cfg.schedule.caption +
-      '</caption><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
+    var body = rows.map(function (r) {
+      return '<tr>' + cols.map(function (c) {
+        return '<td>' + Site.fmt(r[c.key], c.fmt) + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    var chart = (cfg.chart && rows.length > 1) ? chartSvg(rows, cfg.chart) : '';
+    schedBox.innerHTML = chart + '<table><caption>' + cfg.schedule.caption +
+      '</caption><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>';
   }
 
   function render(res) {

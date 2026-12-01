@@ -588,6 +588,164 @@
   "requiredMonthlyTotal": 1771.31,
   "months": 300
  },
+ "mrr-base": {
+  "ok": true,
+  "mrrNow": 5880,
+  "mrrMonth12": 15463.5,
+  "arrMonth12": 185561.96,
+  "customersMonth12": 315.6,
+  "growthPercent": 163,
+  "churnedMrrFirstMonth": 235.2,
+  "netNewMrrFirstMonth": 989.8,
+  "ltv": 980,
+  "lifetimeMonths": 25,
+  "ltvToCac": 5.44,
+  "cacPaybackMonths": 4.6,
+  "valuationLow": 556685.89,
+  "valuationHigh": 927809.82,
+  "growing": true,
+  "curve": [
+   {
+    "month": 1,
+    "customers": 140.2,
+    "mrr": 6869.8
+   },
+   {
+    "month": 2,
+    "customers": 159.6,
+    "mrr": 7820.01
+   },
+   {
+    "month": 3,
+    "customers": 178.2,
+    "mrr": 8732.21
+   },
+   {
+    "month": 4,
+    "customers": 196.1,
+    "mrr": 9607.92
+   },
+   {
+    "month": 5,
+    "customers": 213.2,
+    "mrr": 10448.6
+   },
+   {
+    "month": 6,
+    "customers": 229.7,
+    "mrr": 11255.66
+   },
+   {
+    "month": 7,
+    "customers": 245.5,
+    "mrr": 12030.43
+   },
+   {
+    "month": 8,
+    "customers": 260.7,
+    "mrr": 12774.21
+   },
+   {
+    "month": 9,
+    "customers": 275.3,
+    "mrr": 13488.25
+   },
+   {
+    "month": 10,
+    "customers": 289.3,
+    "mrr": 14173.72
+   },
+   {
+    "month": 11,
+    "customers": 302.7,
+    "mrr": 14831.77
+   },
+   {
+    "month": 12,
+    "customers": 315.6,
+    "mrr": 15463.5
+   }
+  ]
+ },
+ "mrr-churn": {
+  "ok": true,
+  "mrrNow": 5880,
+  "mrrMonth12": 17800.24,
+  "arrMonth12": 213602.82,
+  "customersMonth12": 363.3,
+  "growthPercent": 202.7,
+  "churnedMrrFirstMonth": 117.6,
+  "netNewMrrFirstMonth": 1107.4,
+  "ltv": 1960,
+  "lifetimeMonths": 50,
+  "ltvToCac": 10.89,
+  "cacPaybackMonths": 4.6,
+  "valuationLow": 640808.46,
+  "valuationHigh": 1068014.1,
+  "growing": true,
+  "curve": [
+   {
+    "month": 1,
+    "customers": 142.6,
+    "mrr": 6987.4
+   },
+   {
+    "month": 2,
+    "customers": 164.7,
+    "mrr": 8072.65
+   },
+   {
+    "month": 3,
+    "customers": 186.5,
+    "mrr": 9136.2
+   },
+   {
+    "month": 4,
+    "customers": 207.7,
+    "mrr": 10178.47
+   },
+   {
+    "month": 5,
+    "customers": 228.6,
+    "mrr": 11199.91
+   },
+   {
+    "month": 6,
+    "customers": 249,
+    "mrr": 12200.91
+   },
+   {
+    "month": 7,
+    "customers": 269,
+    "mrr": 13181.89
+   },
+   {
+    "month": 8,
+    "customers": 288.6,
+    "mrr": 14143.25
+   },
+   {
+    "month": 9,
+    "customers": 307.9,
+    "mrr": 15085.39
+   },
+   {
+    "month": 10,
+    "customers": 326.7,
+    "mrr": 16008.68
+   },
+   {
+    "month": 11,
+    "customers": 345.2,
+    "mrr": 16913.51
+   },
+   {
+    "month": 12,
+    "customers": 363.3,
+    "mrr": 17800.24
+   }
+  ]
+ },
  "sip-10": {
   "ok": true,
   "futureValue": 208962.13,
@@ -625,6 +783,63 @@
   "interestWithExtra": 9835.23,
   "interestSaved": 0,
   "monthlyInterest": 160.42
+ },
+ "yt-finance": {
+  "ok": true,
+  "monthlyLow": 1290,
+  "monthlyHigh": 4665,
+  "monthlyMid": 2977.5,
+  "annualLow": 15480,
+  "annualHigh": 55980,
+  "annualMid": 35730,
+  "longformLow": 1200,
+  "longformHigh": 4350,
+  "shortsLow": 90,
+  "shortsHigh": 315,
+  "longformRpmLow": 8,
+  "longformRpmHigh": 29,
+  "shortsRpmLow": 0.1,
+  "shortsRpmHigh": 0.35,
+  "blendedRpm": 1.7,
+  "monetisedViews": 1050000
+ },
+ "yt-shorts-only": {
+  "ok": true,
+  "monthlyLow": 16.2,
+  "monthlyHigh": 64.8,
+  "monthlyMid": 40.5,
+  "annualLow": 194.4,
+  "annualHigh": 777.6,
+  "annualMid": 486,
+  "longformLow": 0,
+  "longformHigh": 0,
+  "shortsLow": 16.2,
+  "shortsHigh": 64.8,
+  "longformRpmLow": 0.45,
+  "longformRpmHigh": 1.8,
+  "shortsRpmLow": 0.009,
+  "shortsRpmHigh": 0.036,
+  "blendedRpm": 0.01,
+  "monetisedViews": 1800000
+ },
+ "yt-entertainment": {
+  "ok": true,
+  "monthlyLow": 252,
+  "monthlyHigh": 1008,
+  "monthlyMid": 630,
+  "annualLow": 3024,
+  "annualHigh": 12096,
+  "annualMid": 7560,
+  "longformLow": 225,
+  "longformHigh": 900,
+  "shortsLow": 27,
+  "shortsHigh": 108,
+  "longformRpmLow": 1.5,
+  "longformRpmHigh": 6,
+  "shortsRpmLow": 0.03,
+  "shortsRpmHigh": 0.12,
+  "blendedRpm": 0.36,
+  "monetisedViews": 1050000
  },
  "q3-apr-lowrate": {
   "ok": true,

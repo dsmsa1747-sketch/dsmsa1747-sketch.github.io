@@ -1,0 +1,55 @@
+{
+  "slug": "invoice-generator",
+  "order": 13,
+  "h1": "Freelancer and Small Business Invoice Generator",
+  "title": "Free Invoice Generator - Print or Save as PDF",
+  "description": "Build an invoice with line items, tax and payment terms, then print it or save it as a PDF. Your client details never leave your browser.",
+  "lede": "Fill in the fields, watch the invoice build underneath, then print it or save it as a PDF from your browser's own print dialog.",
+  "cardLede": "Line items, tax and totals, printed or saved as PDF without an upload.",
+  "widget": "invoice-generator",
+  "sections": [
+    {
+      "h": "What this produces",
+      "blocks": [
+        {"p": "The form builds an ordinary commercial invoice: who is billing, who is being billed, a numbered reference, an issue date, a due date, the lines of work with quantities and unit prices, a tax line and a total due. Totals recalculate as you type, so the document you see below the form is the document that will print."},
+        {"p": "Printing is the export. The print dialog in every current browser offers a save-as-PDF destination, and that is how the file is produced here: the page hides everything except the invoice, hands the result to the browser, and the browser writes the PDF locally. There is no generation step on a server, which is why there is no queue, no watermark and no limit on how many invoices you make."},
+        {"p": "Nothing you enter is transmitted. Your client's name, their address and the amounts you are charging stay in the page until you close the tab, which also means nothing is saved between visits. If you need the same details next month, keep the PDF you printed and work from it, or keep a plain text note of the standing fields on your own machine."}
+      ]
+    },
+    {
+      "h": "Fields that decide whether you get paid",
+      "blocks": [
+        {"p": "An invoice is a request for payment, and the parts of it that matter are the parts a finance department needs in order to act. A unique invoice number comes first, because an accounts payable system files by reference and a duplicate number stalls in a queue until somebody asks a question. Sequential numbering is enough; INV-0001 onwards works, and so does a year prefix such as 2026-014 if you prefer the year to be visible."},
+        {"p": "The due date is the second thing to get right, and it is where small suppliers quietly lose weeks. Net fourteen or net thirty are the usual terms, and the clock only starts when the invoice reaches the person who can approve it, not when you wrote it. State the date explicitly rather than writing terms in prose: a dated line is actionable and a sentence has to be interpreted. The terms field underneath is the place for the payment method, bank details and anything else the payer needs."},
+        {"p": "Both addresses need to be the legal entities rather than the people you deal with. Your own block should carry your registered name, your address and whatever tax registration number applies where you operate; an invoice from a sole trader with no registration number is still valid, but one that omits the trading name can be refused. The client block should match the entity on your contract, because a group that pays through a central company will reject an invoice addressed to a subsidiary."},
+        {"p": "Line items repay the effort of being specific. One line reading consultancy invites a question; three lines naming the deliverable, the quantity and the unit price can be checked against a purchase order without anybody writing to you. If the client issued a purchase order number, put it in the terms field. Approvals move faster when nobody has to leave their desk to understand the charge."}
+      ]
+    },
+    {
+      "h": "Tax, currency and the limits of a generator",
+      "blocks": [
+        {"p": "The tax field applies one rate to the whole subtotal, which covers the common cases: a single VAT or GST rate, a sales tax rate for one jurisdiction, or zero for a supplier who is not registered. Set it to zero and the line still prints at zero, which is useful, because a tax line showing nothing is clearer to a payer than no tax line at all."},
+        {"p": "What it does not do is handle several rates on one document, reverse charge wording for cross-border supplies inside a tax union, or withholding deducted at source. Those are real situations with specific legal wording attached, and a generator that guessed at them would be worse than one that stays out of the way. If your invoice needs any of that, use this to lay out the figures and add the required sentence in the terms field, or ask whoever files your returns what the wording has to say."},
+        {"p": "Currency is a label here rather than a conversion. Type the code or the symbol you are billing in and it prints beside every figure. If you are invoicing across a border, name the currency in the terms field as well and say who carries the transfer fee, because an unstated assumption there is the most common reason a payment lands short and a follow-up email becomes necessary."},
+        {"p": "Keep a copy of every invoice you issue. Tax authorities generally expect records to be retained for several years, and the printed PDF is the record. A generator that holds nothing cannot produce it again for you, which is a deliberate trade: the same property that keeps your client list private also means the archive is yours to keep."}
+      ]
+    },
+    {
+      "h": "How the printing works",
+      "blocks": [
+        {"p": "The print rules on this page hide the header, the form, the navigation and the advertising, then place the invoice at the top of the sheet. That is why the preview on screen and the printed page differ in layout but not in content. Use the print dialog's own margin and scale settings if your letterhead needs particular spacing, and choose save as PDF rather than a printer to get a file."},
+        {"p": "Long invoices split across sheets the way any document does, and browsers break between table rows rather than through them. If a page break lands somewhere awkward, reducing the scale in the print dialog by a few per cent usually moves it. The page is deliberately plain so there is nothing in the layout that fights a page break."},
+        {"p": "The whole tool is one small script running in your browser, which has a practical consequence worth stating: it works offline. Once the page has loaded, you can disconnect and keep producing invoices, because there is nothing left to fetch and nowhere for the data to go."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Is the invoice legally valid?", "a": "A valid invoice is one that carries the information your jurisdiction requires, and the fields here cover the usual set: both parties identified, a unique reference, dates, a description of what was supplied, amounts, tax and the total due. Requirements differ by country and by whether you are tax registered, so check the specific list for where you operate. This is a layout tool rather than tax advice, and it does not know your registration status."},
+    {"q": "Where is my client data stored?", "a": "Nowhere. The fields live in the page while the tab is open and are gone when you close it. Nothing is sent to a server, which is why there is no account to create and no history to browse. The printed PDF is your single copy, so save it somewhere you will still have it in a few years."},
+    {"q": "Can I add my logo?", "a": "Not in this version. The invoice prints as clean typography with your business block at the top, which is acceptable to any payer and avoids the image handling that a logo upload would need. If a logo matters to you, print to PDF here and place the image in a PDF editor, or paste the figures into your own letterhead template."},
+    {"q": "How do I charge more than one tax rate?", "a": "You cannot do it in the tax field, which applies a single rate to the subtotal. The workaround that keeps the arithmetic correct is to issue separate invoices for the differently rated supplies, which is what many accounting systems do internally anyway. If separate documents are impractical, use this for the figures and add the breakdown in the terms field."},
+    {"q": "Why does the PDF come from the print dialog rather than a download button?", "a": "Because the browser already contains a capable PDF writer and using it keeps your data on the device. A download button would mean either shipping a PDF library into the page or sending your invoice to a server to be rendered. The print route avoids both, and it gives you the dialog's own controls over paper size, margins and scale."},
+    {"q": "Does it work on a phone?", "a": "Yes, though a phone is a poor place to lay out a document. The form and the preview both reflow to a narrow screen, and mobile browsers offer a print or share route that can produce a PDF. For anything you are sending to a client, a larger screen is worth the wait."}
+  ],
+  "related": ["freelance-hourly-rate-calculator", "freelance-tax-calculator", "pdf-merge", "pdf-tools-privacy-why-browser"]
+}

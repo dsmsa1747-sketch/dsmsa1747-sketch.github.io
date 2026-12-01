@@ -144,6 +144,36 @@ footer.site { border-top: 1px solid var(--line); margin-top: 48px; padding: 26px
 footer.site p { color: var(--mute); font-size: 14px; }
 footer.site a { color: var(--mute); }
 
+/* chart: a bare svg line above the table that carries the same figures */
+.chart { margin: 0 0 16px; color: var(--accent); }
+.chart svg { display: block; width: 100%; height: 170px; }
+.chart figcaption { color: var(--mute); font-size: 14px; margin-top: 6px; }
+
+/* invoice: on screen it is one more results block, on paper it is the page */
+.invoice { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: #fff; }
+.invoice-head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+.invoice-head h3 { margin: 0 0 4px; }
+.invoice address { font-style: normal; color: var(--mute); font-size: 15px; white-space: pre-line; }
+.invoice .totals { margin-left: auto; max-width: 320px; }
+.invoice .totals td:last-child { text-align: right; }
+.invoice .totals tr.due td { font-weight: 700; font-size: 17px; }
+.lineitems { display: grid; gap: 8px; }
+.lineitem { display: grid; grid-template-columns: 2fr 0.7fr 0.9fr auto; gap: 8px; align-items: end; }
+@media (max-width: 560px) { .lineitem { grid-template-columns: 1fr 1fr; } }
+
+/* Printing hides the whole page and shows only the invoice, so the browser's
+   own print dialog doubles as the PDF export. Nothing is sent anywhere. */
+@media print {
+  body { visibility: hidden; background: #fff; }
+  .invoice, .invoice * { visibility: visible; }
+  .invoice {
+    position: absolute; left: 0; top: 0; width: 100%;
+    border: 0; padding: 0; margin: 0; font-size: 11pt;
+  }
+  .invoice .noprint { display: none !important; }
+  @page { margin: 16mm; }
+}
+
 @media (max-width: 420px) {
   h1 { font-size: 25px; }
   section.tool { padding: 14px; }

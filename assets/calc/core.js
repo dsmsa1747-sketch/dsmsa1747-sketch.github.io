@@ -597,9 +597,123 @@
     };
   }
 
+  /* ------------------------------------------- 18. SaaS MRR, churn, valuation */
+  /* Each month keeps the opening customers less churn, then adds the new ones.
+     Churn is applied to the opening count, so a month that wins and loses the
+     same number of customers comes out flat rather than growing. */
+  function saasMrr(inp) {
+    var f = fields(inp, [
+      { k: 'arpu', name: 'Average revenue per customer each month', min: 0.01, max: 1e6 },
+      { k: 'customers', name: 'Customers today', min: 0, max: 1e7 },
+      { k: 'newPerMonth', name: 'New customers a month', min: 0, max: 1e6 },
+      { k: 'churnPercent', name: 'Monthly churn', min: 0, max: 100 },
+      { k: 'grossMarginPercent', name: 'Gross margin', min: 0, max: 100 },
+      { k: 'cac', name: 'Cost to acquire one customer', min: 0, max: 1e7 },
+      { k: 'arrMultipleLow', name: 'Lower ARR multiple', min: 0, max: 100 },
+      { k: 'arrMultipleHigh', name: 'Upper ARR multiple', min: 0, max: 100 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    if (v.arrMultipleHigh < v.arrMultipleLow) {
+      return err('The upper ARR multiple cannot be below the lower one.');
+    }
+    var churn = v.churnPercent / 100;
+    var margin = v.grossMarginPercent / 100;
+    var curve = [];
+    var c = v.customers;
+    for (var m = 1; m <= 12; m++) {
+      c = c - c * churn + v.newPerMonth;
+      if (c < 0) c = 0;
+      curve.push({ month: m, customers: round(c, 1), mrr: round(c * v.arpu) });
+    }
+    var mrrNow = v.customers * v.arpu;
+    var mrr12 = c * v.arpu;
+    /* Lifetime value takes the margin on the revenue rather than the revenue
+       itself; 1/churn is the expected number of months a customer stays. */
+    var ltv = churn > 0 ? v.arpu * margin / churn : null;
+    return {
+      ok: true,
+      mrrNow: round(mrrNow),
+      mrrMonth12: round(mrr12),
+      arrMonth12: round(mrr12 * 12),
+      customersMonth12: round(c, 1),
+      growthPercent: mrrNow > 0 ? round((mrr12 / mrrNow - 1) * 100, 1) : null,
+      churnedMrrFirstMonth: round(v.customers * churn * v.arpu),
+      netNewMrrFirstMonth: round(curve[0].mrr - mrrNow),
+      ltv: ltv === null ? null : round(ltv),
+      lifetimeMonths: churn > 0 ? round(1 / churn, 1) : null,
+      ltvToCac: (ltv !== null && v.cac > 0) ? round(ltv / v.cac, 2) : null,
+      cacPaybackMonths: (v.arpu * margin) > 0 ? round(v.cac / (v.arpu * margin), 1) : null,
+      valuationLow: round(mrr12 * 12 * v.arrMultipleLow),
+      valuationHigh: round(mrr12 * 12 * v.arrMultipleHigh),
+      growing: mrr12 > mrrNow,
+      curve: curve
+    };
+  }
+
+  /* ---------------------------------------- 19. YouTube and Shorts ad revenue */
+  /* RPM is revenue per thousand monetised views after the platform has taken
+     its share, so these ranges are already net to the channel. Shorts are paid
+     from a pool and land an order of magnitude below long-form. */
+  var RPM = {
+    longform: {
+      finance: [8, 29], tech: [4, 14], education: [3, 11],
+      entertainment: [1.5, 6], other: [2, 8]
+    },
+    shorts: {
+      finance: [0.1, 0.35], tech: [0.06, 0.2], education: [0.05, 0.18],
+      entertainment: [0.03, 0.12], other: [0.04, 0.15]
+    }
+  };
+  var GEO = { us: 1, kr: 0.45, global: 0.3 };
+
+  function youtubeRpm(inp) {
+    var f = fields(inp, [
+      { k: 'longformViews', name: 'Long-form views a month', min: 0, max: 1e10 },
+      { k: 'shortsViews', name: 'Shorts views a month', min: 0, max: 1e10 },
+      { k: 'monetisedPercent', name: 'Share of views that can be monetised', min: 0, max: 100 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var cat = String(inp.category === undefined ? 'other' : inp.category).toLowerCase();
+    var geoKey = String(inp.country === undefined ? 'global' : inp.country).toLowerCase();
+    if (!RPM.longform[cat]) return err('Pick one of the listed content categories.');
+    if (!GEO[geoKey]) return err('Pick one of the listed audience regions.');
+    var geo = GEO[geoKey];
+    var share = v.monetisedPercent / 100;
+    var lk = v.longformViews * share / 1000;
+    var sk = v.shortsViews * share / 1000;
+    var lRpmLow = RPM.longform[cat][0] * geo, lRpmHigh = RPM.longform[cat][1] * geo;
+    var sRpmLow = RPM.shorts[cat][0] * geo, sRpmHigh = RPM.shorts[cat][1] * geo;
+    var low = lk * lRpmLow + sk * sRpmLow;
+    var high = lk * lRpmHigh + sk * sRpmHigh;
+    var mid = (low + high) / 2;
+    var totalViews = v.longformViews + v.shortsViews;
+    return {
+      ok: true,
+      monthlyLow: round(low),
+      monthlyHigh: round(high),
+      monthlyMid: round(mid),
+      annualLow: round(low * 12),
+      annualHigh: round(high * 12),
+      annualMid: round(mid * 12),
+      longformLow: round(lk * lRpmLow),
+      longformHigh: round(lk * lRpmHigh),
+      shortsLow: round(sk * sRpmLow),
+      shortsHigh: round(sk * sRpmHigh),
+      longformRpmLow: round(lRpmLow, 2),
+      longformRpmHigh: round(lRpmHigh, 2),
+      shortsRpmLow: round(sRpmLow, 3),
+      shortsRpmHigh: round(sRpmHigh, 3),
+      blendedRpm: totalViews > 0 ? round(mid / (totalViews / 1000), 2) : null,
+      monetisedViews: round(totalViews * share, 0)
+    };
+  }
+
   return {
     _helpers: { pmt: pmt, months: months, round: round, num: num },
     _fire: { fireNumber: fireNumber, yearsToFI: yearsToFI, seTax: seTax },
+    _rpm: { table: RPM, geo: GEO },
     emi: emi,
     affordability: affordability,
     leaseVsBuy: leaseVsBuy,
@@ -617,6 +731,8 @@
     aiRoi: aiRoi,
     freelanceTax: freelanceTax,
     etsyFee: etsyFee,
-    shopifyProfit: shopifyProfit
+    shopifyProfit: shopifyProfit,
+    saasMrr: saasMrr,
+    youtubeRpm: youtubeRpm
   };
 });
