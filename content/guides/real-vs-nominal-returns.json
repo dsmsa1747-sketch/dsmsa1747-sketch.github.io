@@ -1,0 +1,212 @@
+{
+  "slug": "real-vs-nominal-returns",
+  "type": "guide",
+  "order": 10,
+  "date": "2026-12-05",
+  "updated": "2026-12-05",
+  "h1": "Real vs Nominal Returns: The Mistake That Doubles a Projection",
+  "title": "Real vs Nominal Returns - Keeping a Projection Honest",
+  "description": "Why mixing a nominal return with spending in today's money inflates a long projection, and how to keep both sides of a calculation in the same units.",
+  "lede": "A projection is only meaningful if the return and the spending are measured in the same money. Mixing the two is the most common way a plan ends up wildly optimistic.",
+  "cardLede": "Nominal and real returns, and why mixing units breaks a projection.",
+  "sections": [
+    {
+      "h": "Two kinds of money",
+      "blocks": [
+        {
+          "p": "A nominal return is what an account or a portfolio reports: the percentage by which the balance grew. A real return subtracts inflation from that, leaving the growth in purchasing power. If a portfolio gained seven per cent in a year when prices rose three per cent, the nominal return was seven and the real return was close to four. Both numbers are correct and they answer different questions."
+        },
+        {
+          "p": "The approximation of subtracting one from the other is good enough for most planning. The exact relationship divides rather than subtracts, because inflation compounds against the return instead of being deducted from it:"
+        },
+        {
+          "formula": "real = (1 + nominal) / (1 + inflation) - 1"
+        },
+        {
+          "p": "At seven per cent nominal and three per cent inflation the exact real return is about 3.88 rather than 4.00 per cent. Over one year that difference is invisible; over thirty it is worth noticing, which is why long projections should use the division rather than the subtraction when precision matters."
+        },
+        {
+          "p": "The reason any of this matters is that the two kinds of money cannot be mixed in one calculation. A balance grown at a nominal rate is expressed in future money, and comparing it against spending expressed in today's money compares two different currencies that happen to share a symbol."
+        }
+      ]
+    },
+    {
+      "h": "What the mistake costs",
+      "blocks": [
+        {
+          "p": "The two runs below come from the engine behind the [compound interest calculator](/compound-interest-calculator/). The contributions, the starting amount and the period are identical. Only the rate changes, from a nominal seven per cent to a real four."
+        },
+        {
+          "example": {
+            "key": "q4-nominal",
+            "engine": "compound",
+            "input": {
+              "principal": 50000,
+              "annualRate": 7,
+              "perYear": 12,
+              "years": 30,
+              "monthlyContribution": 600
+            },
+            "caption": "At a 7 per cent nominal return over 30 years",
+            "show": [
+              [
+                "Balance at the end",
+                "balance",
+                "money"
+              ],
+              [
+                "Total you put in",
+                "deposited",
+                "money"
+              ],
+              [
+                "Growth on top",
+                "interest",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "example": {
+            "key": "q4-real",
+            "engine": "compound",
+            "input": {
+              "principal": 50000,
+              "annualRate": 4,
+              "perYear": 12,
+              "years": 30,
+              "monthlyContribution": 600
+            },
+            "caption": "The same plan at a 4 per cent real return",
+            "show": [
+              [
+                "Balance at the end",
+                "balance",
+                "money"
+              ],
+              [
+                "Total you put in",
+                "deposited",
+                "money"
+              ],
+              [
+                "Growth on top",
+                "interest",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The nominal figure is roughly double the real one. Both describe the same plan. The first says how many units of currency will be in the account; the second says what those units will buy in today's terms. Quoting the first and then planning to spend it at today's prices overstates what the plan achieves by about a factor of two, which is not a rounding error."
+        },
+        {
+          "p": "This is the most common flaw in long-horizon projections, and it is easy to make because the inputs come from different places. Return assumptions are published nominally, because that is what accounts report. Spending estimates are made in today's money, because that is the money anyone actually has intuition for. Combining them without converting one is the default behaviour rather than an unusual slip."
+        }
+      ]
+    },
+    {
+      "h": "Two consistent ways to do it",
+      "blocks": [
+        {
+          "p": "Either convert the spending forward or convert the return back, and never both. The first approach keeps everything in future money: inflate the spending figure to the target date, then project with a nominal return. The second keeps everything in today's money: leave the spending as it is and project with a real return. The second is usually easier to interpret, because the answer arrives in units you already understand."
+        },
+        {
+          "table": {
+            "caption": "Pairing inputs correctly",
+            "head": [
+              "Spending figure",
+              "Return to use",
+              "How to read the answer"
+            ],
+            "rows": [
+              [
+                "Today's prices",
+                "Real, after inflation",
+                "Directly, as today's purchasing power"
+              ],
+              [
+                "Inflated to the target date",
+                "Nominal",
+                "As future currency, needs deflating to interpret"
+              ],
+              [
+                "Today's prices",
+                "Nominal",
+                "Overstated, do not use"
+              ],
+              [
+                "Inflated to the target date",
+                "Real",
+                "Understated, do not use"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The [retirement calculator](/retirement-savings-calculator/) on this site takes the third row seriously enough to say so on the page, because the error is so easy to make there. Its field for expected return carries a note recommending a real figure, precisely so that the spending number you type can stay in today's money."
+        },
+        {
+          "p": "Fees belong in the same adjustment. A platform and fund charge of one and a quarter per cent comes out of the nominal return before inflation is considered, so the honest sequence is to subtract fees from the nominal figure first and convert to real afterwards. Doing it the other way round understates the damage slightly."
+        }
+      ]
+    },
+    {
+      "h": "Where real returns are harder to use",
+      "blocks": [
+        {
+          "ul": [
+            "Debt is nominal. A fixed loan payment does not rise with inflation, so a mortgage becomes easier to service over time in real terms. Projecting a loan with a real rate misrepresents it.",
+            "Tax thresholds are usually nominal and often lag inflation, which quietly raises effective tax rates over a long horizon in a way a real projection does not show.",
+            "Index-linked instruments quote a real yield already, so subtracting inflation again double counts.",
+            "Short horizons do not need the adjustment. Over three years inflation moves the answer less than the uncertainty in the return does.",
+            "Historic comparisons need care: a return quoted for a decade of high inflation looks far better nominally than it was."
+          ]
+        },
+        {
+          "p": "The general rule that survives all of these is to decide which money you are working in before you start, write it down, and check every input against that choice. Most projection errors are not errors of arithmetic but of unit, and units are cheap to check."
+        }
+      ]
+    },
+    {
+      "h": "The limits of this article",
+      "blocks": [
+        {
+          "p": "No inflation rate is used anywhere on this site, and none is assumed here. The three and four per cent figures above are illustrations chosen to make the arithmetic legible. Future inflation is not knowable, which is itself an argument for working in real terms: doing so moves the uncertainty into one assumption you have stated rather than spreading it invisibly through the result."
+        },
+        {
+          "p": "Nothing in this article is investment advice. It is a note about units, and its only claim is that a projection whose inputs are measured in different money tells you nothing useful, however carefully the rest of it was computed."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Should I always use real returns?",
+      "a": "Use them whenever your spending or target is expressed in today's money, which covers most retirement and savings planning. Use nominal returns when you are modelling something that is itself fixed in nominal terms, such as a loan payment, or when you have already inflated the target figure to the future date."
+    },
+    {
+      "q": "What real return is reasonable to assume?",
+      "a": "That is a judgement this site deliberately does not make for you. Whatever figure you choose should be defensible for the assets you actually hold, net of your actual charges, and the plan should still work a point or so lower. If it only works at the optimistic end of the range, the plan is the fragile part rather than the assumption."
+    },
+    {
+      "q": "Why divide rather than subtract?",
+      "a": "Because inflation compounds against the return rather than being deducted from it. Dividing by one plus inflation is the exact relationship; subtracting is a close approximation that drifts as both numbers get larger. For a one year figure the difference is negligible, for a thirty year projection it is worth using the exact form."
+    },
+    {
+      "q": "Does this affect the SIP and growth calculators too?",
+      "a": "Yes, in the same way. Any rate you enter determines whether the answer is in future or present money. A growth rate computed from two nominal values is itself nominal, so comparing it against a target expressed in today's money mixes units exactly as described above."
+    },
+    {
+      "q": "How do fees fit in?",
+      "a": "Subtract them from the nominal return first, then convert what remains to real. Fees are charged on the balance in nominal terms, so they belong on that side of the conversion. The order matters only slightly, but doing it this way avoids understating their effect over a long period."
+    }
+  ],
+  "related": [
+    "compound-interest-calculator",
+    "retirement-savings-calculator",
+    "sip-calculator",
+    "cagr-calculator"
+  ]
+}

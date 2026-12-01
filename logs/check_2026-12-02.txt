@@ -1,0 +1,19 @@
+      50 generated pages checked
+PASS  word counts: every page meets its minimum (calculators and tools 600, guides 1200, static 300)
+PASS  duplicate text: highest pair similarity 0.119 (// vs /calculators/), limit 0.35
+PASS  internal links: all 55 link targets resolve, 0 broken
+PASS  external links: 0 in page bodies
+PASS  language: 0 banned terms (16 checked) and 0 placeholders
+PASS  metadata: titles within 60 chars, descriptions within 155, all unique, canonical present
+PASS  schema: every page carries its required JSON-LD types and all blocks parse
+PASS  ads: exactly 3 slots on every page
+PASS  assets: every referenced asset exists; calculator configs parse and tool pages load their widget
+PASS  page weight: largest is /saas-mrr-calculator/ at 25 KB, limit 120 KB
+PASS  ads.txt matches the publisher line exactly: google.com, pub-8593643365115736, DIRECT, f08c47fec0942fa0
+PASS  sitemap.xml lists 50 urls, matching the 50 indexable pages
+PASS  robots.txt allows crawling and points at the sitemap
+PASS  .nojekyll present, so GitHub Pages serves files beginning with an underscore
+      page counts: calculator 17, guide 10, home 1, hub 3, page 6, tool 13
+      word totals: calculator min 961, guide min 1206, home min 511, hub min 282, page min 458, tool min 890
+
+RESULT: 14 checks passed, 0 FAIL

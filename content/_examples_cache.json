@@ -1854,6 +1854,24 @@
   "difference": 3491.18,
   "monthlyDifference": 58.19
  },
+ "q4-nominal": {
+  "ok": true,
+  "balance": 1137807.47,
+  "fromPrincipal": 405824.87,
+  "fromContributions": 731982.6,
+  "deposited": 266000,
+  "interest": 871807.47,
+  "effectiveAnnualRate": 7.229
+ },
+ "q4-real": {
+  "ok": true,
+  "balance": 582104.54,
+  "fromPrincipal": 165674.9,
+  "fromContributions": 416429.64,
+  "deposited": 266000,
+  "interest": 316104.54,
+  "effectiveAnnualRate": 4.074
+ },
  "guide-sip-monthly": {
   "ok": true,
   "futureValue": 184165.68,
