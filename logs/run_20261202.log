@@ -1,1 +1,13 @@
 ﻿=== 2026-12-02 05:10:00 start ===
+[ok      ] queue  next page /real-vs-nominal-returns/ (guide), 15 left after this
+[ok      ] write content  content\guides\real-vs-nominal-returns.json
+[ok      ] build  examples: 55 computed by the engine |   pages: 17 calculators, 13 tools, 10 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 50
+[ok      ] test_calc  151 passed, 0 failed, 151 cases
+[ok      ] check_site  RESULT: 14 checks passed, 0 FAIL
+[ok      ] commit  90db56c content: add real-vs-nominal-returns (2026-12-02)
+[ok      ] push  origin main
+[ok      ] live  https://dsmsa1747-sketch.github.io/real-vs-nominal-returns/ -> 200
+[ok      ] drive log  G:\???쒕씪?대툕\AI_?묒뾽\?먮룞?섏씡_?댁궗?댄듃\?쇱씪濡쒓렇\2026-12-02.md
+
+STATUS: deployed
+=== 2026-12-02 05:11:06 end exit=0 ===

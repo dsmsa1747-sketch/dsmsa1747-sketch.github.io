@@ -237,12 +237,33 @@
     }
     var deposits = v.principal + v.monthlyContribution * N;
     var balance = lump + contrib;
+    /* Year by year from the same two formulas evaluated at t = y, so the final
+       row equals the headline balance instead of drifting away from it. A part
+       year at the end keeps its own row rather than being rounded up. */
+    var at = function (t) {
+      var n = Math.round(t * 12);
+      var l = v.principal * Math.pow(1 + r / k, k * t);
+      var c = 0;
+      if (v.monthlyContribution > 0) {
+        c = i === 0 ? v.monthlyContribution * n
+          : v.monthlyContribution * (Math.pow(1 + i, n) - 1) / i;
+      }
+      var paid = v.principal + v.monthlyContribution * n;
+      return {
+        year: round(t, 2), deposited: round(paid),
+        interest: round(l + c - paid), balance: round(l + c)
+      };
+    };
+    var yearly = [], y;
+    for (y = 1; y <= Math.floor(v.years); y++) yearly.push(at(y));
+    if (v.years - Math.floor(v.years) > 0.004) yearly.push(at(v.years));
     return {
       ok: true,
       balance: round(balance), fromPrincipal: round(lump),
       fromContributions: round(contrib), deposited: round(deposits),
       interest: round(balance - deposits),
-      effectiveAnnualRate: round((Math.pow(1 + r / k, k) - 1) * 100, 3)
+      effectiveAnnualRate: round((Math.pow(1 + r / k, k) - 1) * 100, 3),
+      yearly: yearly
     };
   }
 
@@ -823,6 +844,61 @@
       targetGap: v.targetAnnual > 0 ? round(v.targetAnnual - annual) : null,
       meetsTarget: v.targetAnnual > 0 ? annual >= v.targetAnnual : null,
       breakdown: breakdown
+    };
+  }
+
+  /* ------------------------------------- 22. Margin, markup and break-even */
+  /* Margin is profit over the selling price, markup is profit over the cost.
+     They are different numbers from the same trade and mixing them is how a
+     listing ends up priced below cost: a 40 per cent markup is a 28.6 per cent
+     margin, so pricing "at 40 per cent" means two very different things. */
+  function marginMarkup(inp) {
+    var f = fields(inp, [
+      { k: 'unitCost', name: 'Cost of one unit', min: 0.01, max: 1e9 },
+      { k: 'shippingCost', name: 'Shipping and packing you pay', min: 0, max: 1e9 },
+      { k: 'sellPrice', name: 'Selling price', min: 0.01, max: 1e9 },
+      { k: 'feePercent', name: 'Fees as a share of the price', min: 0, max: 99 },
+      { k: 'feeFixed', name: 'Fixed fee per order', min: 0, max: 1e7 },
+      { k: 'targetMarginPercent', name: 'Margin you are aiming at', min: 0, max: 95 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var fee = v.feePercent / 100;
+    var landed = v.unitCost + v.shippingCost;
+    var feesTotal = v.sellPrice * fee + v.feeFixed;
+    var profit = v.sellPrice - feesTotal - landed;
+    /* Break-even solves price - price*fee - feeFixed - landed = 0 for price. */
+    var breakEven = (landed + v.feeFixed) / (1 - fee);
+    var head = 1 - fee - v.targetMarginPercent / 100;
+    var targetPrice = head > 0.0001 ? (landed + v.feeFixed) / head : null;
+    var margin = round(profit / v.sellPrice * 100, 2);
+    var ladder = [];
+    [10, 15, 20, 25, 30, 35, 40].forEach(function (m) {
+      var h = 1 - fee - m / 100;
+      if (h <= 0.0001) return;
+      var p = (landed + v.feeFixed) / h;
+      ladder.push({
+        margin: m, price: round(p), markup: round((p * (1 - fee) - v.feeFixed) / landed * 100 - 100, 1),
+        profit: round(p - (p * fee + v.feeFixed) - landed)
+      });
+    });
+    return {
+      ok: true,
+      profitPerUnit: round(profit),
+      marginPercent: margin,
+      markupPercent: round(profit / landed * 100, 2),
+      landedCost: round(landed),
+      feesTotal: round(feesTotal),
+      breakEvenPrice: round(breakEven),
+      headroom: round(v.sellPrice - breakEven),
+      targetPrice: targetPrice === null ? null : round(targetPrice),
+      targetGap: targetPrice === null ? null : round(targetPrice - v.sellPrice),
+      marginOfTargetMarkup: round(v.targetMarginPercent / (100 + v.targetMarginPercent) * 100, 2),
+      profitable: profit > 0,
+      note: profit > 0
+        ? 'Every unit covers its cost and its fees at this price.'
+        : 'At this price each unit loses money once fees and shipping are counted.',
+      ladder: ladder
     };
   }
 

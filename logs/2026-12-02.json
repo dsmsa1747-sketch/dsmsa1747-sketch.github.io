@@ -1,0 +1,47 @@
+{
+  "startedAt": "2026-12-01T20:10:00+00:00",
+  "steps": [
+    {
+      "step": "queue",
+      "status": "ok",
+      "detail": "next page /real-vs-nominal-returns/ (guide), 15 left after this"
+    },
+    {
+      "step": "write content",
+      "status": "ok",
+      "detail": "content\\guides\\real-vs-nominal-returns.json"
+    },
+    {
+      "step": "build",
+      "status": "ok",
+      "detail": "examples: 55 computed by the engine |   pages: 17 calculators, 13 tools, 10 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 50"
+    },
+    {
+      "step": "test_calc",
+      "status": "ok",
+      "detail": "151 passed, 0 failed, 151 cases"
+    },
+    {
+      "step": "check_site",
+      "status": "ok",
+      "detail": "RESULT: 14 checks passed, 0 FAIL"
+    },
+    {
+      "step": "commit",
+      "status": "ok",
+      "detail": "90db56c content: add real-vs-nominal-returns (2026-12-02)"
+    },
+    {
+      "step": "push",
+      "status": "ok",
+      "detail": "origin main"
+    },
+    {
+      "step": "live",
+      "status": "ok",
+      "detail": "https://dsmsa1747-sketch.github.io/real-vs-nominal-returns/ -> 200"
+    }
+  ],
+  "finishedAt": "2026-12-01T20:11:06+00:00",
+  "status": "deployed"
+}

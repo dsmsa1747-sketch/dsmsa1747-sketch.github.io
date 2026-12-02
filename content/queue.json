@@ -22,7 +22,7 @@
       ]
     },
     {
-      "status": "pending",
+      "status": "done",
       "usesEngine": true,
       "page": {
         "slug": "real-vs-nominal-returns",
@@ -235,7 +235,9 @@
           "sip-calculator",
           "cagr-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-02",
+      "commit": "90db56c"
     },
     {
       "status": "pending",

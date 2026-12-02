@@ -88,7 +88,129 @@
   "fromContributions": 0,
   "deposited": 10000,
   "interest": 23102.04,
-  "effectiveAnnualRate": 6.168
+  "effectiveAnnualRate": 6.168,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 10000,
+    "interest": 616.78,
+    "balance": 10616.78
+   },
+   {
+    "year": 2,
+    "deposited": 10000,
+    "interest": 1271.6,
+    "balance": 11271.6
+   },
+   {
+    "year": 3,
+    "deposited": 10000,
+    "interest": 1966.81,
+    "balance": 11966.81
+   },
+   {
+    "year": 4,
+    "deposited": 10000,
+    "interest": 2704.89,
+    "balance": 12704.89
+   },
+   {
+    "year": 5,
+    "deposited": 10000,
+    "interest": 3488.5,
+    "balance": 13488.5
+   },
+   {
+    "year": 6,
+    "deposited": 10000,
+    "interest": 4320.44,
+    "balance": 14320.44
+   },
+   {
+    "year": 7,
+    "deposited": 10000,
+    "interest": 5203.7,
+    "balance": 15203.7
+   },
+   {
+    "year": 8,
+    "deposited": 10000,
+    "interest": 6141.43,
+    "balance": 16141.43
+   },
+   {
+    "year": 9,
+    "deposited": 10000,
+    "interest": 7136.99,
+    "balance": 17136.99
+   },
+   {
+    "year": 10,
+    "deposited": 10000,
+    "interest": 8193.97,
+    "balance": 18193.97
+   },
+   {
+    "year": 11,
+    "deposited": 10000,
+    "interest": 9316.13,
+    "balance": 19316.13
+   },
+   {
+    "year": 12,
+    "deposited": 10000,
+    "interest": 10507.51,
+    "balance": 20507.51
+   },
+   {
+    "year": 13,
+    "deposited": 10000,
+    "interest": 11772.37,
+    "balance": 21772.37
+   },
+   {
+    "year": 14,
+    "deposited": 10000,
+    "interest": 13115.24,
+    "balance": 23115.24
+   },
+   {
+    "year": 15,
+    "deposited": 10000,
+    "interest": 14540.94,
+    "balance": 24540.94
+   },
+   {
+    "year": 16,
+    "deposited": 10000,
+    "interest": 16054.57,
+    "balance": 26054.57
+   },
+   {
+    "year": 17,
+    "deposited": 10000,
+    "interest": 17661.56,
+    "balance": 27661.56
+   },
+   {
+    "year": 18,
+    "deposited": 10000,
+    "interest": 19367.66,
+    "balance": 29367.66
+   },
+   {
+    "year": 19,
+    "deposited": 10000,
+    "interest": 21178.99,
+    "balance": 31178.99
+   },
+   {
+    "year": 20,
+    "deposited": 10000,
+    "interest": 23102.04,
+    "balance": 33102.04
+   }
+  ]
  },
  "comp-contrib": {
   "ok": true,
@@ -97,7 +219,129 @@
   "fromContributions": 92408.18,
   "deposited": 58000,
   "interest": 67510.22,
-  "effectiveAnnualRate": 6.168
+  "effectiveAnnualRate": 6.168,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 12400,
+    "interest": 683.89,
+    "balance": 13083.89
+   },
+   {
+    "year": 2,
+    "deposited": 14800,
+    "interest": 1557.99,
+    "balance": 16357.99
+   },
+   {
+    "year": 3,
+    "deposited": 17200,
+    "interest": 2634.03,
+    "balance": 19834.03
+   },
+   {
+    "year": 4,
+    "deposited": 19600,
+    "interest": 3924.46,
+    "balance": 23524.46
+   },
+   {
+    "year": 5,
+    "deposited": 22000,
+    "interest": 5442.51,
+    "balance": 27442.51
+   },
+   {
+    "year": 6,
+    "deposited": 24400,
+    "interest": 7202.21,
+    "balance": 31602.21
+   },
+   {
+    "year": 7,
+    "deposited": 26800,
+    "interest": 9218.48,
+    "balance": 36018.48
+   },
+   {
+    "year": 8,
+    "deposited": 29200,
+    "interest": 11507.14,
+    "balance": 40707.14
+   },
+   {
+    "year": 9,
+    "deposited": 31600,
+    "interest": 14084.97,
+    "balance": 45684.97
+   },
+   {
+    "year": 10,
+    "deposited": 34000,
+    "interest": 16969.84,
+    "balance": 50969.84
+   },
+   {
+    "year": 11,
+    "deposited": 36400,
+    "interest": 20180.66,
+    "balance": 56580.66
+   },
+   {
+    "year": 12,
+    "deposited": 38800,
+    "interest": 23737.54,
+    "balance": 62537.54
+   },
+   {
+    "year": 13,
+    "deposited": 41200,
+    "interest": 27661.83,
+    "balance": 68861.83
+   },
+   {
+    "year": 14,
+    "deposited": 43600,
+    "interest": 31976.19,
+    "balance": 75576.19
+   },
+   {
+    "year": 15,
+    "deposited": 46000,
+    "interest": 36704.68,
+    "balance": 82704.68
+   },
+   {
+    "year": 16,
+    "deposited": 48400,
+    "interest": 41872.83,
+    "balance": 90272.83
+   },
+   {
+    "year": 17,
+    "deposited": 50800,
+    "interest": 47507.78,
+    "balance": 98307.78
+   },
+   {
+    "year": 18,
+    "deposited": 53200,
+    "interest": 53638.3,
+    "balance": 106838.3
+   },
+   {
+    "year": 19,
+    "deposited": 55600,
+    "interest": 60294.96,
+    "balance": 115894.96
+   },
+   {
+    "year": 20,
+    "deposited": 58000,
+    "interest": 67510.22,
+    "balance": 125510.22
+   }
+  ]
  },
  "card-250": {
   "ok": true,
@@ -2056,7 +2300,189 @@
   "fromContributions": 731982.6,
   "deposited": 266000,
   "interest": 871807.47,
-  "effectiveAnnualRate": 7.229
+  "effectiveAnnualRate": 7.229,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 57200,
+    "interest": 3850.06,
+    "balance": 61050.06
+   },
+   {
+    "year": 2,
+    "deposited": 64400,
+    "interest": 8498.92,
+    "balance": 72898.92
+   },
+   {
+    "year": 3,
+    "deposited": 71600,
+    "interest": 14004.34,
+    "balance": 85604.34
+   },
+   {
+    "year": 4,
+    "deposited": 78800,
+    "interest": 20428.24,
+    "balance": 99228.24
+   },
+   {
+    "year": 5,
+    "deposited": 86000,
+    "interest": 27837,
+    "balance": 113837
+   },
+   {
+    "year": 6,
+    "deposited": 93200,
+    "interest": 36301.84,
+    "balance": 129501.84
+   },
+   {
+    "year": 7,
+    "deposited": 100400,
+    "interest": 45899.09,
+    "balance": 146299.09
+   },
+   {
+    "year": 8,
+    "deposited": 107600,
+    "interest": 56710.62,
+    "balance": 164310.62
+   },
+   {
+    "year": 9,
+    "deposited": 114800,
+    "interest": 68824.19,
+    "balance": 183624.19
+   },
+   {
+    "year": 10,
+    "deposited": 122000,
+    "interest": 82333.95,
+    "balance": 204333.95
+   },
+   {
+    "year": 11,
+    "deposited": 129200,
+    "interest": 97340.82,
+    "balance": 226540.82
+   },
+   {
+    "year": 12,
+    "deposited": 136400,
+    "interest": 113953.03,
+    "balance": 250353.03
+   },
+   {
+    "year": 13,
+    "deposited": 143600,
+    "interest": 132286.62,
+    "balance": 275886.62
+   },
+   {
+    "year": 14,
+    "deposited": 150800,
+    "interest": 152466.04,
+    "balance": 303266.04
+   },
+   {
+    "year": 15,
+    "deposited": 158000,
+    "interest": 174624.71,
+    "balance": 332624.71
+   },
+   {
+    "year": 16,
+    "deposited": 165200,
+    "interest": 198905.73,
+    "balance": 364105.73
+   },
+   {
+    "year": 17,
+    "deposited": 172400,
+    "interest": 225462.52,
+    "balance": 397862.52
+   },
+   {
+    "year": 18,
+    "deposited": 179600,
+    "interest": 254459.58,
+    "balance": 434059.58
+   },
+   {
+    "year": 19,
+    "deposited": 186800,
+    "interest": 286073.34,
+    "balance": 472873.34
+   },
+   {
+    "year": 20,
+    "deposited": 194000,
+    "interest": 320492.94,
+    "balance": 514492.94
+   },
+   {
+    "year": 21,
+    "deposited": 201200,
+    "interest": 357921.23,
+    "balance": 559121.23
+   },
+   {
+    "year": 22,
+    "deposited": 208400,
+    "interest": 398575.7,
+    "balance": 606975.7
+   },
+   {
+    "year": 23,
+    "deposited": 215600,
+    "interest": 442689.57,
+    "balance": 658289.57
+   },
+   {
+    "year": 24,
+    "deposited": 222800,
+    "interest": 490512.93,
+    "balance": 713312.93
+   },
+   {
+    "year": 25,
+    "deposited": 230000,
+    "interest": 542313.93,
+    "balance": 772313.93
+   },
+   {
+    "year": 26,
+    "deposited": 237200,
+    "interest": 598380.11,
+    "balance": 835580.11
+   },
+   {
+    "year": 27,
+    "deposited": 244400,
+    "interest": 659019.82,
+    "balance": 903419.82
+   },
+   {
+    "year": 28,
+    "deposited": 251600,
+    "interest": 724563.66,
+    "balance": 976163.66
+   },
+   {
+    "year": 29,
+    "deposited": 258800,
+    "interest": 795366.16,
+    "balance": 1054166.16
+   },
+   {
+    "year": 30,
+    "deposited": 266000,
+    "interest": 871807.47,
+    "balance": 1137807.47
+   }
+  ]
  },
  "q4-real": {
   "ok": true,
@@ -2065,7 +2491,189 @@
   "fromContributions": 416429.64,
   "deposited": 266000,
   "interest": 316104.54,
-  "effectiveAnnualRate": 4.074
+  "effectiveAnnualRate": 4.074,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 57200,
+    "interest": 2170.55,
+    "balance": 59370.55
+   },
+   {
+    "year": 2,
+    "deposited": 64400,
+    "interest": 4722.88,
+    "balance": 69122.88
+   },
+   {
+    "year": 3,
+    "deposited": 71600,
+    "interest": 7672.53,
+    "balance": 79272.53
+   },
+   {
+    "year": 4,
+    "deposited": 78800,
+    "interest": 11035.69,
+    "balance": 89835.69
+   },
+   {
+    "year": 5,
+    "deposited": 86000,
+    "interest": 14829.22,
+    "balance": 100829.22
+   },
+   {
+    "year": 6,
+    "deposited": 93200,
+    "interest": 19070.63,
+    "balance": 112270.63
+   },
+   {
+    "year": 7,
+    "deposited": 100400,
+    "interest": 23778.19,
+    "balance": 124178.19
+   },
+   {
+    "year": 8,
+    "deposited": 107600,
+    "interest": 28970.88,
+    "balance": 136570.88
+   },
+   {
+    "year": 9,
+    "deposited": 114800,
+    "interest": 34668.46,
+    "balance": 149468.46
+   },
+   {
+    "year": 10,
+    "deposited": 122000,
+    "interest": 40891.52,
+    "balance": 162891.52
+   },
+   {
+    "year": 11,
+    "deposited": 129200,
+    "interest": 47661.45,
+    "balance": 176861.45
+   },
+   {
+    "year": 12,
+    "deposited": 136400,
+    "interest": 55000.53,
+    "balance": 191400.53
+   },
+   {
+    "year": 13,
+    "deposited": 143600,
+    "interest": 62931.96,
+    "balance": 206531.96
+   },
+   {
+    "year": 14,
+    "deposited": 150800,
+    "interest": 71479.87,
+    "balance": 222279.87
+   },
+   {
+    "year": 15,
+    "deposited": 158000,
+    "interest": 80669.37,
+    "balance": 238669.37
+   },
+   {
+    "year": 16,
+    "deposited": 165200,
+    "interest": 90526.61,
+    "balance": 255726.61
+   },
+   {
+    "year": 17,
+    "deposited": 172400,
+    "interest": 101078.78,
+    "balance": 273478.78
+   },
+   {
+    "year": 18,
+    "deposited": 179600,
+    "interest": 112354.21,
+    "balance": 291954.21
+   },
+   {
+    "year": 19,
+    "deposited": 186800,
+    "interest": 124382.35,
+    "balance": 311182.35
+   },
+   {
+    "year": 20,
+    "deposited": 194000,
+    "interest": 137193.88,
+    "balance": 331193.88
+   },
+   {
+    "year": 21,
+    "deposited": 201200,
+    "interest": 150820.71,
+    "balance": 352020.71
+   },
+   {
+    "year": 22,
+    "deposited": 208400,
+    "interest": 165296.05,
+    "balance": 373696.05
+   },
+   {
+    "year": 23,
+    "deposited": 215600,
+    "interest": 180654.48,
+    "balance": 396254.48
+   },
+   {
+    "year": 24,
+    "deposited": 222800,
+    "interest": 196931.98,
+    "balance": 419731.98
+   },
+   {
+    "year": 25,
+    "deposited": 230000,
+    "interest": 214165.99,
+    "balance": 444165.99
+   },
+   {
+    "year": 26,
+    "deposited": 237200,
+    "interest": 232395.47,
+    "balance": 469595.47
+   },
+   {
+    "year": 27,
+    "deposited": 244400,
+    "interest": 251660.99,
+    "balance": 496060.99
+   },
+   {
+    "year": 28,
+    "deposited": 251600,
+    "interest": 272004.76,
+    "balance": 523604.76
+   },
+   {
+    "year": 29,
+    "deposited": 258800,
+    "interest": 293470.71,
+    "balance": 552270.71
+   },
+   {
+    "year": 30,
+    "deposited": 266000,
+    "interest": 316104.54,
+    "balance": 582104.54
+   }
+  ]
  },
  "guide-sip-monthly": {
   "ok": true,
@@ -2082,6 +2690,444 @@
   "fromContributions": 0,
   "deposited": 120000,
   "interest": 146356.83,
-  "effectiveAnnualRate": 8.3
+  "effectiveAnnualRate": 8.3,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 120000,
+    "interest": 9959.94,
+    "balance": 129959.94
+   },
+   {
+    "year": 2,
+    "deposited": 120000,
+    "interest": 20746.55,
+    "balance": 140746.55
+   },
+   {
+    "year": 3,
+    "deposited": 120000,
+    "interest": 32428.45,
+    "balance": 152428.45
+   },
+   {
+    "year": 4,
+    "deposited": 120000,
+    "interest": 45079.93,
+    "balance": 165079.93
+   },
+   {
+    "year": 5,
+    "deposited": 120000,
+    "interest": 58781.48,
+    "balance": 178781.48
+   },
+   {
+    "year": 6,
+    "deposited": 120000,
+    "interest": 73620.26,
+    "balance": 193620.26
+   },
+   {
+    "year": 7,
+    "deposited": 120000,
+    "interest": 89690.65,
+    "balance": 209690.65
+   },
+   {
+    "year": 8,
+    "deposited": 120000,
+    "interest": 107094.87,
+    "balance": 227094.87
+   },
+   {
+    "year": 9,
+    "deposited": 120000,
+    "interest": 125943.63,
+    "balance": 245943.63
+   },
+   {
+    "year": 10,
+    "deposited": 120000,
+    "interest": 146356.83,
+    "balance": 266356.83
+   }
+  ]
+ },
+ "q5-conv": {
+  "ok": true,
+  "payment": 1798.65,
+  "totalPaid": 647514,
+  "totalInterest": 347514,
+  "schedule": [
+   {
+    "year": 1,
+    "interest": 17899.78,
+    "principal": 3684.04,
+    "balance": 296315.96
+   },
+   {
+    "year": 2,
+    "interest": 17672.56,
+    "principal": 3911.26,
+    "balance": 292404.71
+   },
+   {
+    "year": 3,
+    "interest": 17431.32,
+    "principal": 4152.5,
+    "balance": 288252.21
+   },
+   {
+    "year": 4,
+    "interest": 17175.21,
+    "principal": 4408.61,
+    "balance": 283843.6
+   },
+   {
+    "year": 5,
+    "interest": 16903.29,
+    "principal": 4680.53,
+    "balance": 279163.07
+   },
+   {
+    "year": 6,
+    "interest": 16614.61,
+    "principal": 4969.21,
+    "balance": 274193.86
+   },
+   {
+    "year": 7,
+    "interest": 16308.12,
+    "principal": 5275.7,
+    "balance": 268918.16
+   },
+   {
+    "year": 8,
+    "interest": 15982.72,
+    "principal": 5601.1,
+    "balance": 263317.06
+   },
+   {
+    "year": 9,
+    "interest": 15637.26,
+    "principal": 5946.56,
+    "balance": 257370.5
+   },
+   {
+    "year": 10,
+    "interest": 15270.49,
+    "principal": 6313.33,
+    "balance": 251057.17
+   },
+   {
+    "year": 11,
+    "interest": 14881.1,
+    "principal": 6702.72,
+    "balance": 244354.45
+   },
+   {
+    "year": 12,
+    "interest": 14467.69,
+    "principal": 7116.13,
+    "balance": 237238.32
+   },
+   {
+    "year": 13,
+    "interest": 14028.78,
+    "principal": 7555.04,
+    "balance": 229683.28
+   },
+   {
+    "year": 14,
+    "interest": 13562.8,
+    "principal": 8021.02,
+    "balance": 221662.27
+   },
+   {
+    "year": 15,
+    "interest": 13068.08,
+    "principal": 8515.74,
+    "balance": 213146.53
+   },
+   {
+    "year": 16,
+    "interest": 12542.85,
+    "principal": 9040.97,
+    "balance": 204105.57
+   },
+   {
+    "year": 17,
+    "interest": 11985.22,
+    "principal": 9598.59,
+    "balance": 194506.97
+   },
+   {
+    "year": 18,
+    "interest": 11393.2,
+    "principal": 10190.61,
+    "balance": 184316.36
+   },
+   {
+    "year": 19,
+    "interest": 10764.67,
+    "principal": 10819.15,
+    "balance": 173497.21
+   },
+   {
+    "year": 20,
+    "interest": 10097.37,
+    "principal": 11486.45,
+    "balance": 162010.76
+   },
+   {
+    "year": 21,
+    "interest": 9388.91,
+    "principal": 12194.91,
+    "balance": 149815.85
+   },
+   {
+    "year": 22,
+    "interest": 8636.75,
+    "principal": 12947.06,
+    "balance": 136868.78
+   },
+   {
+    "year": 23,
+    "interest": 7838.21,
+    "principal": 13745.61,
+    "balance": 123123.17
+   },
+   {
+    "year": 24,
+    "interest": 6990.41,
+    "principal": 14593.41,
+    "balance": 108529.76
+   },
+   {
+    "year": 25,
+    "interest": 6090.32,
+    "principal": 15493.5,
+    "balance": 93036.26
+   },
+   {
+    "year": 26,
+    "interest": 5134.71,
+    "principal": 16449.11,
+    "balance": 76587.16
+   },
+   {
+    "year": 27,
+    "interest": 4120.17,
+    "principal": 17463.65,
+    "balance": 59123.51
+   },
+   {
+    "year": 28,
+    "interest": 3043.05,
+    "principal": 18540.77,
+    "balance": 40582.73
+   },
+   {
+    "year": 29,
+    "interest": 1899.49,
+    "principal": 19684.32,
+    "balance": 20898.41
+   },
+   {
+    "year": 30,
+    "interest": 685.41,
+    "principal": 20898.41,
+    "balance": 0
+   }
+  ]
+ },
+ "q5-exact": {
+  "ok": true,
+  "payment": 1768.12,
+  "totalPaid": 636523.2,
+  "totalInterest": 336523.2,
+  "schedule": [
+   {
+    "year": 1,
+    "interest": 17422.78,
+    "principal": 3794.65,
+    "balance": 296205.35
+   },
+   {
+    "year": 2,
+    "interest": 17195.1,
+    "principal": 4022.33,
+    "balance": 292183.03
+   },
+   {
+    "year": 3,
+    "interest": 16953.76,
+    "principal": 4263.67,
+    "balance": 287919.36
+   },
+   {
+    "year": 4,
+    "interest": 16697.94,
+    "principal": 4519.49,
+    "balance": 283399.87
+   },
+   {
+    "year": 5,
+    "interest": 16426.77,
+    "principal": 4790.66,
+    "balance": 278609.21
+   },
+   {
+    "year": 6,
+    "interest": 16139.32,
+    "principal": 5078.1,
+    "balance": 273531.11
+   },
+   {
+    "year": 7,
+    "interest": 15834.64,
+    "principal": 5382.79,
+    "balance": 268148.32
+   },
+   {
+    "year": 8,
+    "interest": 15511.67,
+    "principal": 5705.76,
+    "balance": 262442.56
+   },
+   {
+    "year": 9,
+    "interest": 15169.32,
+    "principal": 6048.11,
+    "balance": 256394.45
+   },
+   {
+    "year": 10,
+    "interest": 14806.43,
+    "principal": 6411,
+    "balance": 249983.46
+   },
+   {
+    "year": 11,
+    "interest": 14421.77,
+    "principal": 6795.66,
+    "balance": 243187.8
+   },
+   {
+    "year": 12,
+    "interest": 14014.02,
+    "principal": 7203.4,
+    "balance": 235984.39
+   },
+   {
+    "year": 13,
+    "interest": 13581.82,
+    "principal": 7635.61,
+    "balance": 228348.79
+   },
+   {
+    "year": 14,
+    "interest": 13123.68,
+    "principal": 8093.75,
+    "balance": 220255.04
+   },
+   {
+    "year": 15,
+    "interest": 12638.05,
+    "principal": 8579.38,
+    "balance": 211675.66
+   },
+   {
+    "year": 16,
+    "interest": 12123.28,
+    "principal": 9094.14,
+    "balance": 202581.52
+   },
+   {
+    "year": 17,
+    "interest": 11577.63,
+    "principal": 9639.8,
+    "balance": 192941.72
+   },
+   {
+    "year": 18,
+    "interest": 10999.24,
+    "principal": 10218.19,
+    "balance": 182723.54
+   },
+   {
+    "year": 19,
+    "interest": 10386.14,
+    "principal": 10831.28,
+    "balance": 171892.25
+   },
+   {
+    "year": 20,
+    "interest": 9736.26,
+    "principal": 11481.16,
+    "balance": 160411.09
+   },
+   {
+    "year": 21,
+    "interest": 9047.39,
+    "principal": 12170.04,
+    "balance": 148241.05
+   },
+   {
+    "year": 22,
+    "interest": 8317.18,
+    "principal": 12900.25,
+    "balance": 135340.81
+   },
+   {
+    "year": 23,
+    "interest": 7543.16,
+    "principal": 13674.27,
+    "balance": 121666.54
+   },
+   {
+    "year": 24,
+    "interest": 6722.7,
+    "principal": 14494.73,
+    "balance": 107171.81
+   },
+   {
+    "year": 25,
+    "interest": 5853.01,
+    "principal": 15364.42,
+    "balance": 91807.4
+   },
+   {
+    "year": 26,
+    "interest": 4931.14,
+    "principal": 16286.29,
+    "balance": 75521.11
+   },
+   {
+    "year": 27,
+    "interest": 3953.95,
+    "principal": 17263.47,
+    "balance": 58257.64
+   },
+   {
+    "year": 28,
+    "interest": 2918.14,
+    "principal": 18299.29,
+    "balance": 39958.35
+   },
+   {
+    "year": 29,
+    "interest": 1820.17,
+    "principal": 19397.25,
+    "balance": 20561.1
+   },
+   {
+    "year": 30,
+    "interest": 656.33,
+    "principal": 20561.1,
+    "balance": 0
+   }
+  ]
  }
 }
