@@ -710,6 +710,122 @@
     };
   }
 
+  /* ------------------------------------------- 20. Card processing fees */
+  /* Every rate is an input. Published card schedules differ by country, by
+     account and by month, so nothing is hard coded: the page ships the common
+     figures as defaults and the arithmetic stays correct when they change.
+     The extra percentages are additive on the same charge amount, which is how
+     the large processors state them. */
+  function paymentFee(inp) {
+    var f = fields(inp, [
+      { k: 'amount', name: 'Charge amount', min: 0.01, max: 1e7 },
+      { k: 'percentFee', name: 'Percentage fee', min: 0, max: 50 },
+      { k: 'fixedFee', name: 'Fixed fee per charge', min: 0, max: 1000 },
+      { k: 'intlPercent', name: 'International card surcharge', min: 0, max: 50 },
+      { k: 'conversionPercent', name: 'Currency conversion fee', min: 0, max: 50 },
+      { k: 'transactionsPerMonth', name: 'Charges a month', min: 1, max: 1e6 },
+      { k: 'targetNet', name: 'Amount you want to keep', min: 0, max: 1e7 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var card = String(inp.cardType === undefined ? 'domestic' : inp.cardType).toLowerCase();
+    var conv = String(inp.currencyConvert === undefined ? 'no' : inp.currencyConvert).toLowerCase();
+    if (card !== 'domestic' && card !== 'international') {
+      return err('Pick either a domestic or an international card.');
+    }
+    if (conv !== 'yes' && conv !== 'no') {
+      return err('Say yes or no to currency conversion.');
+    }
+    var pct = v.percentFee
+      + (card === 'international' ? v.intlPercent : 0)
+      + (conv === 'yes' ? v.conversionPercent : 0);
+    var percentPart = v.amount * pct / 100;
+    var feeTotal = percentPart + v.fixedFee;
+    var net = v.amount - feeTotal;
+    /* Grossing up: to keep T after a percentage and a fixed cut, charge
+       (T + fixed) / (1 - percentage). Impossible once the percentage reaches
+       100, because no charge is large enough. */
+    var gross = null;
+    if (v.targetNet > 0 && pct < 100) gross = (v.targetNet + v.fixedFee) / (1 - pct / 100);
+    return {
+      ok: true,
+      effectivePercent: round(pct, 3),
+      percentFeeAmount: round(percentPart),
+      fixedFeeAmount: round(v.fixedFee),
+      feeTotal: round(feeTotal),
+      net: round(net),
+      feePercentOfCharge: round(feeTotal / v.amount * 100, 2),
+      loses: net < 0,
+      monthlyVolume: round(v.amount * v.transactionsPerMonth),
+      monthlyFees: round(feeTotal * v.transactionsPerMonth),
+      monthlyNet: round(net * v.transactionsPerMonth),
+      annualFees: round(feeTotal * v.transactionsPerMonth * 12),
+      grossToCharge: gross === null ? null : round(gross),
+      feeOnGrossedCharge: gross === null ? null : round(gross - v.targetNet),
+      markupPercent: (gross === null || v.targetNet === 0)
+        ? null : round((gross / v.targetNet - 1) * 100, 2)
+    };
+  }
+
+  /* ------------------------------- 21. Hourly, daily, monthly and annual pay */
+  /* Unpaid days off are the part people leave out. An hourly worker is paid for
+     the hours worked, so every unpaid day removes a day of pay from the year
+     while the headline rate stays the same. */
+  function hourlyToSalary(inp) {
+    var f = fields(inp, [
+      { k: 'hourlyRate', name: 'Hourly rate', min: 0.01, max: 1e6 },
+      { k: 'hoursPerWeek', name: 'Hours a week', min: 0.1, max: 168 },
+      { k: 'daysPerWeek', name: 'Days a week', min: 0.1, max: 7 },
+      { k: 'weeksPerYear', name: 'Weeks a year', min: 1, max: 53 },
+      { k: 'unpaidDaysOff', name: 'Unpaid days off a year', min: 0, max: 365 },
+      { k: 'taxPercent', name: 'Tax and deductions', min: 0, max: 90 },
+      { k: 'targetAnnual', name: 'Annual pay you are aiming at', min: 0, max: 1e9 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var hoursPerDay = v.hoursPerWeek / v.daysPerWeek;
+    if (hoursPerDay > 24) return err('Hours a week divided by days a week cannot exceed 24.');
+    var paidWeeks = v.weeksPerYear - v.unpaidDaysOff / v.daysPerWeek;
+    if (paidWeeks <= 0) return err('Unpaid days off remove the whole working year.');
+    var paidHours = v.hoursPerWeek * paidWeeks;
+    var keep = 1 - v.taxPercent / 100;
+    var annual = v.hourlyRate * paidHours;
+    var weekly = v.hourlyRate * v.hoursPerWeek;
+    var daily = v.hourlyRate * hoursPerDay;
+    var scheduledHours = v.hoursPerWeek * v.weeksPerYear;
+    var breakdown = [
+      { period: 'Hour', gross: round(v.hourlyRate), net: round(v.hourlyRate * keep) },
+      { period: 'Day', gross: round(daily), net: round(daily * keep) },
+      { period: 'Week', gross: round(weekly), net: round(weekly * keep) },
+      { period: 'Month', gross: round(annual / 12), net: round(annual / 12 * keep) },
+      { period: 'Year', gross: round(annual), net: round(annual * keep) }
+    ];
+    return {
+      ok: true,
+      annualGross: round(annual),
+      annualNet: round(annual * keep),
+      monthlyGross: round(annual / 12),
+      monthlyNet: round(annual / 12 * keep),
+      weeklyGross: round(weekly),
+      weeklyNet: round(weekly * keep),
+      dailyGross: round(daily),
+      dailyNet: round(daily * keep),
+      hoursPerDay: round(hoursPerDay, 2),
+      paidWeeks: round(paidWeeks, 2),
+      paidHours: round(paidHours, 1),
+      taxAmount: round(annual - annual * keep),
+      netHourly: round(v.hourlyRate * keep),
+      /* What an employer quoting a salary is really paying per scheduled hour
+         once the unpaid days are counted back in. */
+      effectiveHourlyOverYear: round(annual / scheduledHours, 2),
+      unpaidDaysCost: round(v.unpaidDaysOff * daily),
+      requiredHourly: v.targetAnnual > 0 ? round(v.targetAnnual / paidHours) : null,
+      targetGap: v.targetAnnual > 0 ? round(v.targetAnnual - annual) : null,
+      meetsTarget: v.targetAnnual > 0 ? annual >= v.targetAnnual : null,
+      breakdown: breakdown
+    };
+  }
+
   return {
     _helpers: { pmt: pmt, months: months, round: round, num: num },
     _fire: { fireNumber: fireNumber, yearsToFI: yearsToFI, seTax: seTax },
@@ -733,6 +849,8 @@
     etsyFee: etsyFee,
     shopifyProfit: shopifyProfit,
     saasMrr: saasMrr,
-    youtubeRpm: youtubeRpm
+    youtubeRpm: youtubeRpm,
+    paymentFee: paymentFee,
+    hourlyToSalary: hourlyToSalary
   };
 });

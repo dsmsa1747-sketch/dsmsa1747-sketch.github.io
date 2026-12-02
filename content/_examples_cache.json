@@ -528,6 +528,150 @@
    }
   ]
  },
+ "pay-base": {
+  "ok": true,
+  "annualGross": 70000,
+  "annualNet": 54600,
+  "monthlyGross": 5833.33,
+  "monthlyNet": 4550,
+  "weeklyGross": 1400,
+  "weeklyNet": 1092,
+  "dailyGross": 280,
+  "dailyNet": 218.4,
+  "hoursPerDay": 8,
+  "paidWeeks": 50,
+  "paidHours": 2000,
+  "taxAmount": 15400,
+  "netHourly": 27.3,
+  "effectiveHourlyOverYear": 33.65,
+  "unpaidDaysCost": 2800,
+  "requiredHourly": 40,
+  "targetGap": 10000,
+  "meetsTarget": false,
+  "breakdown": [
+   {
+    "period": "Hour",
+    "gross": 35,
+    "net": 27.3
+   },
+   {
+    "period": "Day",
+    "gross": 280,
+    "net": 218.4
+   },
+   {
+    "period": "Week",
+    "gross": 1400,
+    "net": 1092
+   },
+   {
+    "period": "Month",
+    "gross": 5833.33,
+    "net": 4550
+   },
+   {
+    "period": "Year",
+    "gross": 70000,
+    "net": 54600
+   }
+  ]
+ },
+ "pay-full-year": {
+  "ok": true,
+  "annualGross": 72800,
+  "annualNet": 56784,
+  "monthlyGross": 6066.67,
+  "monthlyNet": 4732,
+  "weeklyGross": 1400,
+  "weeklyNet": 1092,
+  "dailyGross": 280,
+  "dailyNet": 218.4,
+  "hoursPerDay": 8,
+  "paidWeeks": 52,
+  "paidHours": 2080,
+  "taxAmount": 16016,
+  "netHourly": 27.3,
+  "effectiveHourlyOverYear": 35,
+  "unpaidDaysCost": 0,
+  "requiredHourly": null,
+  "targetGap": null,
+  "meetsTarget": null,
+  "breakdown": [
+   {
+    "period": "Hour",
+    "gross": 35,
+    "net": 27.3
+   },
+   {
+    "period": "Day",
+    "gross": 280,
+    "net": 218.4
+   },
+   {
+    "period": "Week",
+    "gross": 1400,
+    "net": 1092
+   },
+   {
+    "period": "Month",
+    "gross": 6066.67,
+    "net": 4732
+   },
+   {
+    "period": "Year",
+    "gross": 72800,
+    "net": 56784
+   }
+  ]
+ },
+ "pay-target": {
+  "ok": true,
+  "annualGross": 67200,
+  "annualNet": 52416,
+  "monthlyGross": 5600,
+  "monthlyNet": 4368,
+  "weeklyGross": 1400,
+  "weeklyNet": 1092,
+  "dailyGross": 280,
+  "dailyNet": 218.4,
+  "hoursPerDay": 8,
+  "paidWeeks": 48,
+  "paidHours": 1920,
+  "taxAmount": 14784,
+  "netHourly": 27.3,
+  "effectiveHourlyOverYear": 32.31,
+  "unpaidDaysCost": 5600,
+  "requiredHourly": 41.67,
+  "targetGap": 12800,
+  "meetsTarget": false,
+  "breakdown": [
+   {
+    "period": "Hour",
+    "gross": 35,
+    "net": 27.3
+   },
+   {
+    "period": "Day",
+    "gross": 280,
+    "net": 218.4
+   },
+   {
+    "period": "Week",
+    "gross": 1400,
+    "net": 1092
+   },
+   {
+    "period": "Month",
+    "gross": 5600,
+    "net": 4368
+   },
+   {
+    "period": "Year",
+    "gross": 67200,
+    "net": 52416
+   }
+  ]
+ },
  "life-base": {
   "ok": true,
   "debts": 20000,
@@ -761,6 +905,57 @@
   "gain": 69405.62,
   "multiple": 1.77,
   "months": 180
+ },
+ "fee-base": {
+  "ok": true,
+  "effectivePercent": 2.9,
+  "percentFeeAmount": 2.9,
+  "fixedFeeAmount": 0.3,
+  "feeTotal": 3.2,
+  "net": 96.8,
+  "feePercentOfCharge": 3.2,
+  "loses": false,
+  "monthlyVolume": 12000,
+  "monthlyFees": 384,
+  "monthlyNet": 11616,
+  "annualFees": 4608,
+  "grossToCharge": 103.3,
+  "feeOnGrossedCharge": 3.3,
+  "markupPercent": 3.3
+ },
+ "fee-small": {
+  "ok": true,
+  "effectivePercent": 2.9,
+  "percentFeeAmount": 0.14,
+  "fixedFeeAmount": 0.3,
+  "feeTotal": 0.44,
+  "net": 4.56,
+  "feePercentOfCharge": 8.9,
+  "loses": false,
+  "monthlyVolume": 2000,
+  "monthlyFees": 178,
+  "monthlyNet": 1822,
+  "annualFees": 2136,
+  "grossToCharge": null,
+  "feeOnGrossedCharge": null,
+  "markupPercent": null
+ },
+ "fee-gross": {
+  "ok": true,
+  "effectivePercent": 6.4,
+  "percentFeeAmount": 6.4,
+  "fixedFeeAmount": 0.3,
+  "feeTotal": 6.7,
+  "net": 93.3,
+  "feePercentOfCharge": 6.7,
+  "loses": false,
+  "monthlyVolume": 12000,
+  "monthlyFees": 804,
+  "monthlyNet": 11196,
+  "annualFees": 9648,
+  "grossToCharge": 267.41,
+  "feeOnGrossedCharge": 17.41,
+  "markupPercent": 6.97
  },
  "student-75": {
   "ok": true,

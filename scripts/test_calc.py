@@ -160,7 +160,48 @@ CASES = [
                     "country": "mars", "category": "finance"}),
     ("youtubeRpm", {"longformViews": "", "shortsViews": 0, "monetisedPercent": 60,
                     "country": "us", "category": "finance"}),
+    # ---- 2026-12-02 additions: card processing fees, hourly to salary.
+    # Indices from here are offset by FEE_BASE so the block can move as a unit.
+    ("paymentFee", {"amount": 100, "percentFee": 2.9, "fixedFee": 0.3, "intlPercent": 1.5,
+                    "conversionPercent": 2, "transactionsPerMonth": 120, "targetNet": 100,
+                    "cardType": "domestic", "currencyConvert": "no"}),
+    ("paymentFee", {"amount": 100, "percentFee": 2.9, "fixedFee": 0.3, "intlPercent": 1.5,
+                    "conversionPercent": 2, "transactionsPerMonth": 120, "targetNet": 100,
+                    "cardType": "international", "currencyConvert": "yes"}),
+    # A small charge: the fixed fee, not the percentage, is what hurts.
+    ("paymentFee", {"amount": 5, "percentFee": 2.9, "fixedFee": 0.3, "intlPercent": 0,
+                    "conversionPercent": 0, "transactionsPerMonth": 1, "targetNet": 0,
+                    "cardType": "domestic", "currencyConvert": "no"}),
+    # Percentages summing to 100: no charge is large enough to clear the target.
+    ("paymentFee", {"amount": 100, "percentFee": 50, "fixedFee": 0.3, "intlPercent": 50,
+                    "conversionPercent": 0, "transactionsPerMonth": 1, "targetNet": 100,
+                    "cardType": "international", "currencyConvert": "no"}),
+    ("hourlyToSalary", {"hourlyRate": 35, "hoursPerWeek": 40, "daysPerWeek": 5,
+                        "weeksPerYear": 52, "unpaidDaysOff": 10, "taxPercent": 22,
+                        "targetAnnual": 80000}),
+    ("hourlyToSalary", {"hourlyRate": 35, "hoursPerWeek": 40, "daysPerWeek": 5,
+                        "weeksPerYear": 52, "unpaidDaysOff": 0, "taxPercent": 0,
+                        "targetAnnual": 0}),
+    # ---- rejected: unknown card type, blank amount, a year of unpaid leave,
+    #      a day longer than 24 hours, text hourly rate
+    ("paymentFee", {"amount": 100, "percentFee": 2.9, "fixedFee": 0.3, "intlPercent": 0,
+                    "conversionPercent": 0, "transactionsPerMonth": 1, "targetNet": 0,
+                    "cardType": "amex-ish", "currencyConvert": "no"}),
+    ("paymentFee", {"amount": "", "percentFee": 2.9, "fixedFee": 0.3, "intlPercent": 0,
+                    "conversionPercent": 0, "transactionsPerMonth": 1, "targetNet": 0,
+                    "cardType": "domestic", "currencyConvert": "no"}),
+    ("hourlyToSalary", {"hourlyRate": 35, "hoursPerWeek": 40, "daysPerWeek": 5,
+                        "weeksPerYear": 52, "unpaidDaysOff": 365, "taxPercent": 22,
+                        "targetAnnual": 0}),
+    ("hourlyToSalary", {"hourlyRate": 35, "hoursPerWeek": 168, "daysPerWeek": 1,
+                        "weeksPerYear": 52, "unpaidDaysOff": 0, "taxPercent": 0,
+                        "targetAnnual": 0}),
+    ("hourlyToSalary", {"hourlyRate": "forty", "hoursPerWeek": 40, "daysPerWeek": 5,
+                        "weeksPerYear": 52, "unpaidDaysOff": 0, "taxPercent": 0,
+                        "targetAnnual": 0}),
 ]
+# First index of the 2026-12-02 block above.
+FEE_BASE = len(CASES) - 11
 
 try:
     R = engine.run([{"engine": e, "input": i} for e, i in CASES])
@@ -313,6 +354,47 @@ check("YouTube zero monetised share earns nothing", r[67].get("monthlyHigh") == 
 check("YouTube zero monetised share still reports the RPM used",
       near(r[67].get("longformRpmHigh"), 29, 0.01))
 
+print("card fees and hourly pay, added 2026-12-02")
+_f = FEE_BASE
+check("Fee 2.9% + 0.30 on 100 = 3.20", near(r[_f].get("feeTotal"), 3.20, 0.01), str(r[_f]))
+check("Fee leaves 96.80", near(r[_f].get("net"), 96.80, 0.01))
+check("Fee is 3.20% of the charge", near(r[_f].get("feePercentOfCharge"), 3.20, 0.01))
+check("Fee 120 charges a month costs 384", near(r[_f].get("monthlyFees"), 384, 0.01))
+check("Fee annual cost 4,608", near(r[_f].get("annualFees"), 4608, 0.01))
+check("Fee charge 103.30 to keep 100", near(r[_f].get("grossToCharge"), 103.30, 0.01))
+check("Fee grossing up adds 3.30%", near(r[_f].get("markupPercent"), 3.30, 0.01))
+check("Fee international plus conversion is 6.4%",
+      near(r[_f + 1].get("effectivePercent"), 6.4, 0.001), str(r[_f + 1]))
+check("Fee international plus conversion takes 6.70", near(r[_f + 1].get("feeTotal"), 6.70, 0.01))
+check("Fee international charge 107.16 to keep 100",
+      near(r[_f + 1].get("grossToCharge"), 107.16, 0.01))
+check("Fee on a 5 charge is 8.90% of it",
+      near(r[_f + 2].get("feePercentOfCharge"), 8.90, 0.01), str(r[_f + 2]))
+check("Fee small charge keeps 4.56", near(r[_f + 2].get("net"), 4.56, 0.01))
+check("Fee no target reports no grossed charge", r[_f + 2].get("grossToCharge") is None)
+check("Fee at 100% leaves the charge short", r[_f + 3].get("loses") is True, str(r[_f + 3]))
+check("Fee at 100% cannot be grossed up", r[_f + 3].get("grossToCharge") is None)
+check("Pay 35 x 2,000 paid hours = 70,000", near(r[_f + 4].get("annualGross"), 70000, 0.01),
+      str(r[_f + 4]))
+check("Pay 10 unpaid days leave 50 paid weeks", near(r[_f + 4].get("paidWeeks"), 50, 0.01))
+check("Pay 2,000 paid hours", near(r[_f + 4].get("paidHours"), 2000, 0.01))
+check("Pay after 22% tax 54,600", near(r[_f + 4].get("annualNet"), 54600, 0.01))
+check("Pay monthly gross 5,833.33", near(r[_f + 4].get("monthlyGross"), 5833.33, 0.01))
+check("Pay daily gross 280", near(r[_f + 4].get("dailyGross"), 280, 0.01))
+check("Pay effective rate over the whole year 33.65",
+      near(r[_f + 4].get("effectiveHourlyOverYear"), 33.65, 0.01))
+check("Pay 10 unpaid days cost 2,800", near(r[_f + 4].get("unpaidDaysCost"), 2800, 0.01))
+check("Pay 80,000 target needs 40 an hour", near(r[_f + 4].get("requiredHourly"), 40, 0.01))
+check("Pay target gap 10,000", near(r[_f + 4].get("targetGap"), 10000, 0.01))
+check("Pay target not met at 35 an hour", r[_f + 4].get("meetsTarget") is False)
+check("Pay breakdown has five periods", len(r[_f + 4].get("breakdown") or []) == 5)
+check("Pay no unpaid days gives 2,080 hours",
+      near(r[_f + 5].get("paidHours"), 2080, 0.01), str(r[_f + 5]))
+check("Pay no unpaid days gives 72,800", near(r[_f + 5].get("annualGross"), 72800, 0.01))
+check("Pay zero tax leaves gross and net equal",
+      r[_f + 5].get("annualGross") == r[_f + 5].get("annualNet"))
+check("Pay no target reports no required rate", r[_f + 5].get("requiredHourly") is None)
+
 print("no NaN or Infinity anywhere in the results")
 _bad = []
 for _idx, _res in r.items():
@@ -335,6 +417,11 @@ REJECT = {
     68: "an upper ARR multiple below the lower one", 69: "text customer revenue",
     70: "an unlisted content category", 71: "an unlisted audience region",
     72: "blank long-form views",
+    FEE_BASE + 6: "an unlisted card type",
+    FEE_BASE + 7: "a blank charge amount",
+    FEE_BASE + 8: "a year of unpaid leave",
+    FEE_BASE + 9: "a working day longer than 24 hours",
+    FEE_BASE + 10: "a text hourly rate",
 }
 for idx, label in REJECT.items():
     res = r[idx]
