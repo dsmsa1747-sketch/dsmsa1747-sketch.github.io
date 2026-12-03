@@ -1,1 +1,13 @@
 ﻿=== 2026-12-03 05:10:01 start ===
+[ok      ] queue  next page /why-two-calculators-disagree/ (guide), 14 left after this
+[ok      ] write content  content\guides\why-two-calculators-disagree.json
+[ok      ] build  examples: 63 computed by the engine |   pages: 19 calculators, 13 tools, 11 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 53
+[ok      ] test_calc  187 passed, 0 failed, 187 cases
+[ok      ] check_site  RESULT: 14 checks passed, 0 FAIL
+[ok      ] commit  5de97f9 content: add why-two-calculators-disagree (2026-12-03)
+[ok      ] push  origin main
+[ok      ] live  https://dsmsa1747-sketch.github.io/why-two-calculators-disagree/ -> 200
+[ok      ] drive log  G:\???쒕씪?대툕\AI_?묒뾽\?먮룞?섏씡_?댁궗?댄듃\?쇱씪濡쒓렇\2026-12-03.md
+
+STATUS: deployed
+=== 2026-12-03 05:11:07 end exit=0 ===

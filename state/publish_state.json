@@ -1,9 +1,9 @@
 {
-  "lastRunDate": "2026-12-02",
-  "lastSlug": "real-vs-nominal-returns",
+  "lastRunDate": "2026-12-03",
+  "lastSlug": "why-two-calculators-disagree",
   "failures": 0,
   "failing": false,
-  "lastCommit": "90db56c",
+  "lastCommit": "5de97f9",
   "queueEmpty": false,
   "lastLive": "deployed"
 }

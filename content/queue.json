@@ -240,7 +240,7 @@
       "commit": "90db56c"
     },
     {
-      "status": "pending",
+      "status": "done",
       "usesEngine": true,
       "page": {
         "slug": "why-two-calculators-disagree",
@@ -449,10 +449,12 @@
           "apr-vs-interest-rate",
           "auto-loan-payoff-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-03",
+      "commit": "5de97f9"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "calculator",
       "usesEngine": true,
       "page": {
@@ -711,7 +713,8 @@
           "freelance-hourly-rate-calculator",
           "cagr-calculator"
         ]
-      }
+      },
+      "note": "retired by dedupe: page already published"
     },
     {
       "status": "pending",

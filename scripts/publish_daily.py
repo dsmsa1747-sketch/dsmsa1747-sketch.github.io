@@ -61,6 +61,18 @@ def python_script(name, *args):
                env={**__import__("os").environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
 
 
+def already_live(slug, kind):
+    """True when the site already carries this slug. Two independent signals:
+    the content JSON the build reads, and sitemap.xml, which is what actually
+    went out. Either one means publishing it again would be a duplicate."""
+    if (CONTENT / FOLDER[kind] / f"{slug}.json").exists():
+        return True
+    sitemap = ROOT / "sitemap.xml"
+    if sitemap.exists() and f"/{slug}/</loc>" in sitemap.read_text(encoding="utf-8"):
+        return True
+    return False
+
+
 def live_ok(url):
     deadline = time.time() + LIVE_POLL_SECONDS
     last = ""
@@ -119,6 +131,14 @@ def main():
         step("daily guard", "skipped", f"already published on {today}")
         return finish(state, "skipped", 0)
 
+    # ---- sync first: a page pushed from another machine or an earlier manual
+    # commit must be visible here, or this run republishes it as a duplicate.
+    r = run(["git", "-c", "rebase.autoStash=true", "pull", "--rebase", "origin", "main"])
+    if r.returncode != 0:
+        step("sync", "fail", (r.stdout + r.stderr).strip()[-300:])
+        return finish(state, "sync_failed", 1)
+    step("sync", "ok", r.stdout.strip().splitlines()[-1] if r.stdout.strip() else "up to date")
+
     # ---- queue
     queue = load(QUEUE, {"items": []})
     pending = [i for i in queue["items"] if i.get("status") == "pending"]
@@ -126,19 +146,32 @@ def main():
         step("queue", "empty", "no pending items; refill content/queue.json before the next run")
         state["queueEmpty"] = True
         return finish(state, "queue_empty", 0)
-    item = pending[0]
+
+    # Already-live slugs are retired silently and the run moves to the next item,
+    # rather than spending the day's publish on a page the site already carries.
+    item = None
+    for cand in pending:
+        slug = cand["page"]["slug"]
+        if already_live(slug, cand["page"].get("type", "guide")):
+            step("dedupe", "ok", f"/{slug}/ already on the site; queue item marked done")
+            cand["status"] = "done"
+            cand.setdefault("note", "retired by dedupe: page already published")
+            continue
+        item = cand
+        break
+    save(QUEUE, queue)
+    if item is None:
+        step("queue", "empty", "every pending item is already live; refill content/queue.json")
+        state["queueEmpty"] = True
+        return finish(state, "queue_empty", 0)
+
     page = item["page"]
     slug = page["slug"]
     kind = page.get("type", "guide")
-    step("queue", "ok", f"next page /{slug}/ ({kind}), {len(pending) - 1} left after this")
+    left = sum(1 for i in queue["items"] if i.get("status") == "pending") - 1
+    step("queue", "ok", f"next page /{slug}/ ({kind}), {left} left after this")
 
     target = CONTENT / FOLDER[kind] / f"{slug}.json"
-    if target.exists():
-        step("queue", "skipped", f"{target.relative_to(ROOT)} already exists")
-        item["status"] = "done"
-        save(QUEUE, queue)
-        return finish(state, "already_present", 0)
-
     save(target, page)
     step("write content", "ok", str(target.relative_to(ROOT)))
 

@@ -1,0 +1,47 @@
+{
+  "startedAt": "2026-12-03T05:08:09+00:00",
+  "steps": [
+    {
+      "step": "sync",
+      "status": "ok",
+      "detail": "Already up to date."
+    },
+    {
+      "step": "dedupe",
+      "status": "ok",
+      "detail": "/etsy-fee-calculator/ already on the site; queue item marked done"
+    },
+    {
+      "step": "queue",
+      "status": "ok",
+      "detail": "next page /shopify-profit-calculator/ (calculator), 12 left after this"
+    },
+    {
+      "step": "write content",
+      "status": "ok",
+      "detail": "content\\calculators\\shopify-profit-calculator.json"
+    },
+    {
+      "step": "build",
+      "status": "ok",
+      "detail": "examples: 69 computed by the engine |   pages: 23 calculators, 14 tools, 11 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 58"
+    },
+    {
+      "step": "test_calc",
+      "status": "ok",
+      "detail": "273 passed, 0 failed, 273 cases"
+    },
+    {
+      "step": "check_site",
+      "status": "ok",
+      "detail": "RESULT: 14 checks passed, 0 FAIL"
+    },
+    {
+      "step": "commit",
+      "status": "skipped",
+      "detail": "--dry; generated page removed and site rebuilt"
+    }
+  ],
+  "finishedAt": "2026-12-03T05:08:12+00:00",
+  "status": "dry_run"
+}
