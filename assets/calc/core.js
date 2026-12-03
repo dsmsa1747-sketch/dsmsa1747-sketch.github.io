@@ -927,6 +927,7 @@
     saasMrr: saasMrr,
     youtubeRpm: youtubeRpm,
     paymentFee: paymentFee,
-    hourlyToSalary: hourlyToSalary
+    hourlyToSalary: hourlyToSalary,
+    marginMarkup: marginMarkup
   };
 });

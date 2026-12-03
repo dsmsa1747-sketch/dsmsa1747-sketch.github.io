@@ -1,5 +1,6 @@
 {
   "home": {
+    "cta": "seller",
     "h1": "Free calculators and browser tools",
     "title": "ToolMint - Free Online Calculators and Browser Tools",
     "description": "Free loan, insurance and investment calculators plus PDF, image and text tools that run entirely in your browser. No sign-up, no uploads.",
@@ -53,6 +54,7 @@
     {
       "kind": "guide",
       "slug": "blog",
+      "cta": "seller",
       "h1": "Guides",
       "title": "Guides - How the Calculations Actually Work",
       "description": "Longer explanations of the formulas behind the calculators: EMI, lease versus buy, insurance cover, investing and minimum card payments.",

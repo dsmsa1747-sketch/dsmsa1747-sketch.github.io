@@ -7,5 +7,13 @@
   "contactEmail": "dsmsa1747+toolbox@gmail.com",
   "adSlots": { "top": "auto", "mid": "auto", "bottom": "auto" },
   "adsTxt": "google.com, pub-8593643365115736, DIRECT, f08c47fec0942fa0",
+  "store": {
+    "url": "https://litt.ly/seller_ai",
+    "bookkeepingUrl": "https://litt.ly/seller_ai/sale/Vla1Anv",
+    "heading": "Ready-made templates for sellers and solo operators",
+    "body": "The calculators and tools here are free and stay free. If you would rather start from a finished system than build one in a spreadsheet, the same person keeps a small shop with three packs: thirty prompts for writing marketplace listings and customer replies, a twelve-sheet seller operating workbook, and a five-workbook bookkeeping set for a small business.",
+    "linkLabel": "See the template packs",
+    "note": "The packs and their walkthroughs are written in Korean, and the shop is separate from this site."
+  },
   "gaId": ""
 }

@@ -940,6 +940,124 @@
   "alreadyCovered": false,
   "suggestedTermYears": 8
  },
+ "margin-base": {
+  "ok": true,
+  "profitPerUnit": 12.13,
+  "marginPercent": 24.76,
+  "markupPercent": 40.43,
+  "landedCost": 30,
+  "feesTotal": 6.87,
+  "breakEvenPrice": 35.06,
+  "headroom": 13.94,
+  "targetPrice": 64.89,
+  "targetGap": 15.89,
+  "marginOfTargetMarkup": 28.57,
+  "profitable": true,
+  "note": "Every unit covers its cost and its fees at this price.",
+  "ladder": [
+   {
+    "margin": 10,
+    "price": 39.61,
+    "markup": 13.2,
+    "profit": 3.96
+   },
+   {
+    "margin": 15,
+    "price": 42.36,
+    "markup": 21.2,
+    "profit": 6.35
+   },
+   {
+    "margin": 20,
+    "price": 45.52,
+    "markup": 30.3,
+    "profit": 9.1
+   },
+   {
+    "margin": 25,
+    "price": 49.19,
+    "markup": 41,
+    "profit": 12.3
+   },
+   {
+    "margin": 30,
+    "price": 53.51,
+    "markup": 53.5,
+    "profit": 16.05
+   },
+   {
+    "margin": 35,
+    "price": 58.65,
+    "markup": 68.4,
+    "profit": 20.53
+   },
+   {
+    "margin": 40,
+    "price": 64.89,
+    "markup": 86.5,
+    "profit": 25.96
+   }
+  ]
+ },
+ "margin-target": {
+  "ok": true,
+  "profitPerUnit": 12.13,
+  "marginPercent": 24.76,
+  "markupPercent": 40.43,
+  "landedCost": 30,
+  "feesTotal": 6.87,
+  "breakEvenPrice": 35.06,
+  "headroom": 13.94,
+  "targetPrice": 64.89,
+  "targetGap": 15.89,
+  "marginOfTargetMarkup": 28.57,
+  "profitable": true,
+  "note": "Every unit covers its cost and its fees at this price.",
+  "ladder": [
+   {
+    "margin": 10,
+    "price": 39.61,
+    "markup": 13.2,
+    "profit": 3.96
+   },
+   {
+    "margin": 15,
+    "price": 42.36,
+    "markup": 21.2,
+    "profit": 6.35
+   },
+   {
+    "margin": 20,
+    "price": 45.52,
+    "markup": 30.3,
+    "profit": 9.1
+   },
+   {
+    "margin": 25,
+    "price": 49.19,
+    "markup": 41,
+    "profit": 12.3
+   },
+   {
+    "margin": 30,
+    "price": 53.51,
+    "markup": 53.5,
+    "profit": 16.05
+   },
+   {
+    "margin": 35,
+    "price": 58.65,
+    "markup": 68.4,
+    "profit": 20.53
+   },
+   {
+    "margin": 40,
+    "price": 64.89,
+    "markup": 86.5,
+    "profit": 25.96
+   }
+  ]
+ },
  "afford-base": {
   "ok": true,
   "monthlyBudget": 2100,

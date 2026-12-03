@@ -1,5 +1,6 @@
 {
   "slug": "stripe-fee-calculator",
+  "cta": "seller",
   "order": 18,
   "h1": "Stripe and PayPal Payment Fee Calculator",
   "title": "Stripe and PayPal Fee Calculator - Net Payout",

@@ -176,6 +176,8 @@ def page_html(p, site, index, examples):
             "name": p["h1"], "url": canonical, "description": p["description"],
             "applicationCategory": "FinanceApplication" if kind == "calculator" else "UtilitiesApplication",
             "operatingSystem": "Any browser",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         })
     if kind == "guide":
@@ -228,6 +230,7 @@ def page_html(p, site, index, examples):
         + toc(p)
         + sections_html(p, examples, site)
         + faq_html
+        + (R.promo(site) if p.get("cta") else "")
         + R.ad("bottom", site)
         + R.related_section(p.get("related", []), index)
         + "</main>"
@@ -259,6 +262,7 @@ def hub_html(site, index, cfg, examples):
         + R.ad("top", site)
         + sections_html(p, examples, site)
         + f'<ul class="cards grid">{cards}</ul>'
+        + (R.promo(site) if cfg.get("cta") else "")
         + R.ad("bottom", site)
         + "</main>" + R.footer(site)
     )
@@ -298,6 +302,7 @@ def home_html(site, index, cfg, examples):
         + '<section><h2 id="guides">Guides</h2>'
         + f'<ul class="cards">{pick("guide", 3)}</ul>'
         + '<p><a class="more" href="/blog/">All guides</a></p></section>'
+        + (R.promo(site) if cfg.get("cta") else "")
         + R.ad("bottom", site)
         + "</main>" + R.footer(site)
     )

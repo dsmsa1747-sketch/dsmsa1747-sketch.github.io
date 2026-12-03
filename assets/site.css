@@ -139,6 +139,18 @@ details > div { margin-top: 8px; color: var(--ink); }
 @media (min-width: 700px) { .adslot { min-height: 280px; } }
 .adslot ins { display: block; }
 
+/* store band: boilerplate chrome, repeated on the pages that ask for it */
+.promo {
+  border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--soft); padding: 16px 18px; margin: 34px 0 0;
+}
+.promo h2 { font-size: 18px; margin: 0 0 8px; }
+.promo p { margin: 0 0 6px; font-size: 15px; }
+.promo p:last-child { margin-bottom: 0; }
+.promo a { font-weight: 600; }
+.promo .small { color: var(--mute); font-size: 13px; }
+
 /* footer */
 footer.site { border-top: 1px solid var(--line); margin-top: 48px; padding: 26px 0 40px; background: var(--soft); }
 footer.site p { color: var(--mute); font-size: 14px; }

@@ -23,6 +23,11 @@ MAX_TITLE = 60
 MAX_DESC = 155
 SHINGLE_LIMIT = 0.35
 ADS_PER_PAGE = 3
+# Outbound hosts the site is allowed to link to. Anything else is a FAIL: an
+# editorial page that sends readers elsewhere should be a deliberate decision,
+# and the store band is the only one so far. Every approved link also has to
+# carry rel="noopener sponsored".
+ALLOWED_EXTERNAL = {"litt.ly"}
 
 # Single words are matched on word boundaries; phrases as plain substrings.
 BANNED_WORDS = ["guaranteed", "risk-free", "riskfree", "best", "cure"]
@@ -144,13 +149,18 @@ def main():
         valid.add("/" if slug == "" else f"/{slug}/")
     for extra in ("/404.html", "/sitemap.xml", "/robots.txt", "/ads.txt", "/feed.xml"):
         valid.add(extra)
-    broken, external = [], []
+    broken, external, approved = [], [], 0
     for slug, p in pages.items():
-        for href in re.findall(r'<a [^>]*href="([^"]+)"', p["html"]):
+        for m in re.finditer(r'<a ([^>]*href="([^"]+)"[^>]*)>', p["html"]):
+            attrs, href = m.group(1), m.group(2)
             if href.startswith("#"):
                 continue
             if href.startswith("http://") or href.startswith("https://"):
-                external.append(f"/{slug}/ -> {href}")
+                host = re.sub(r"^https?://([^/]+).*$", r"\1", href).lower()
+                if host in ALLOWED_EXTERNAL and 'rel="noopener sponsored"' in attrs:
+                    approved += 1
+                else:
+                    external.append(f"/{slug}/ -> {href}")
                 continue
             target = href.split("#")[0]
             if target and target not in valid and not target.startswith("/assets/"):
@@ -162,9 +172,10 @@ def main():
         ok(f"internal links: all {len(valid)} link targets resolve, 0 broken")
     if external:
         for e in external[:20]:
-            fail("external link in page body: " + e)
+            fail("external link outside the allowlist, or missing rel: " + e)
     else:
-        ok("external links: 0 in page bodies")
+        ok(f"external links: {approved} to allowlisted store hosts, each with "
+           f"rel=\"noopener sponsored\"; 0 elsewhere")
 
     # ---- banned language and placeholders
     hits = []

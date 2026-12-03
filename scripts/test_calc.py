@@ -203,6 +203,31 @@ CASES = [
 # First index of the 2026-12-02 block above.
 FEE_BASE = len(CASES) - 11
 
+# ---- 2026-12-03: margin, markup and break-even. Kept in their own list so the
+# index constants above stay valid whatever this block grows to.
+MARGIN_CASES = [
+    ("marginMarkup", {"unitCost": 24, "shippingCost": 6, "sellPrice": 49, "feePercent": 13,
+                      "feeFixed": 0.5, "targetMarginPercent": 40}),
+    ("marginMarkup", {"unitCost": 10, "shippingCost": 0, "sellPrice": 25, "feePercent": 0,
+                      "feeFixed": 0, "targetMarginPercent": 60}),
+    ("marginMarkup", {"unitCost": 20, "shippingCost": 5, "sellPrice": 26, "feePercent": 15,
+                      "feeFixed": 0.3, "targetMarginPercent": 30}),
+    ("marginMarkup", {"unitCost": 12, "shippingCost": 2, "sellPrice": 44, "feePercent": 40,
+                      "feeFixed": 0, "targetMarginPercent": 60}),
+    # ---- rejected: no cost, no price, a fee rate that leaves nothing, a target
+    #      above the limit the field allows
+    ("marginMarkup", {"unitCost": 0, "shippingCost": 6, "sellPrice": 49, "feePercent": 13,
+                      "feeFixed": 0.5, "targetMarginPercent": 40}),
+    ("marginMarkup", {"unitCost": 24, "shippingCost": 6, "sellPrice": "", "feePercent": 13,
+                      "feeFixed": 0.5, "targetMarginPercent": 40}),
+    ("marginMarkup", {"unitCost": 24, "shippingCost": 6, "sellPrice": 49, "feePercent": 100,
+                      "feeFixed": 0.5, "targetMarginPercent": 40}),
+    ("marginMarkup", {"unitCost": 24, "shippingCost": 6, "sellPrice": 49, "feePercent": 13,
+                      "feeFixed": 0.5, "targetMarginPercent": 96})
+]
+MARGIN_BASE = len(CASES)
+CASES.extend(MARGIN_CASES)
+
 try:
     R = engine.run([{"engine": e, "input": i} for e, i in CASES])
 except engine.EngineUnavailable as e:
@@ -395,6 +420,44 @@ check("Pay zero tax leaves gross and net equal",
       r[_f + 5].get("annualGross") == r[_f + 5].get("annualNet"))
 check("Pay no target reports no required rate", r[_f + 5].get("requiredHourly") is None)
 
+print("margin, markup and break-even, added 2026-12-03")
+_m = MARGIN_BASE
+check("Margin landed cost 24 + 6 = 30", near(r[_m].get("landedCost"), 30, 0.01), str(r[_m]))
+check("Margin fees 49 x 13% + 0.50 = 6.87", near(r[_m].get("feesTotal"), 6.87, 0.01))
+check("Margin profit per unit 12.13", near(r[_m].get("profitPerUnit"), 12.13, 0.01))
+check("Margin 12.13 / 49 = 24.76%", near(r[_m].get("marginPercent"), 24.76, 0.01))
+check("Markup 12.13 / 30 = 40.43%", near(r[_m].get("markupPercent"), 40.43, 0.01))
+check("Margin break-even 30.50 / 0.87 = 35.06", near(r[_m].get("breakEvenPrice"), 35.06, 0.01))
+check("Margin headroom 13.94", near(r[_m].get("headroom"), 13.94, 0.01))
+check("Margin target price 30.50 / 0.47 = 64.89", near(r[_m].get("targetPrice"), 64.89, 0.01))
+check("Margin target gap 15.89", near(r[_m].get("targetGap"), 15.89, 0.01))
+check("Margin of a 40% markup is 28.57%", near(r[_m].get("marginOfTargetMarkup"), 28.57, 0.01))
+check("Margin profitable at this price", r[_m].get("profitable") is True)
+check("Margin ladder has seven target rows", len(r[_m].get("ladder") or []) == 7,
+      str(len(r[_m].get("ladder") or [])))
+check("Margin ladder starts at 10% and ends at 40%",
+      [_row["margin"] for _row in r[_m]["ladder"]] == [10, 15, 20, 25, 30, 35, 40])
+check("Margin ladder 10% row prices at 39.61", near(r[_m]["ladder"][0]["price"], 39.61, 0.01))
+check("Margin ladder 40% row prices at 64.89", near(r[_m]["ladder"][-1]["price"], 64.89, 0.01))
+check("Margin ladder profit rises with the margin",
+      all(_a["profit"] < _b["profit"] for _a, _b in zip(r[_m]["ladder"], r[_m]["ladder"][1:])))
+check("No fees: profit 15 on a 25 price", near(r[_m + 1].get("profitPerUnit"), 15, 0.01))
+check("No fees: margin and markup split 60 / 150",
+      near(r[_m + 1].get("marginPercent"), 60, 0.01) and
+      near(r[_m + 1].get("markupPercent"), 150, 0.01), str(r[_m + 1]))
+check("No fees: break-even is the landed cost", near(r[_m + 1].get("breakEvenPrice"), 10, 0.01))
+check("No fees: the target price is the price already charged",
+      near(r[_m + 1].get("targetGap"), 0, 0.01))
+check("Loss-making price reports a negative profit", r[_m + 2].get("profitPerUnit") < 0,
+      str(r[_m + 2]))
+check("Loss-making price is not profitable", r[_m + 2].get("profitable") is False)
+check("Loss-making price still reports break-even",
+      near(r[_m + 2].get("breakEvenPrice"), 29.76, 0.01), str(r[_m + 2]))
+check("Fee plus target at 100% leaves no target price", r[_m + 3].get("targetPrice") is None,
+      str(r[_m + 3]))
+check("Fee plus target at 100% still reports the ladder rows that resolve",
+      len(r[_m + 3].get("ladder") or []) == 7)
+
 print("no NaN or Infinity anywhere in the results")
 _bad = []
 for _idx, _res in r.items():
@@ -422,6 +485,10 @@ REJECT = {
     FEE_BASE + 8: "a year of unpaid leave",
     FEE_BASE + 9: "a working day longer than 24 hours",
     FEE_BASE + 10: "a text hourly rate",
+    MARGIN_BASE + 4: "a cost of zero",
+    MARGIN_BASE + 5: "a blank selling price",
+    MARGIN_BASE + 6: "a fee rate of everything",
+    MARGIN_BASE + 7: "a target margin above the field limit",
 }
 for idx, label in REJECT.items():
     res = r[idx]

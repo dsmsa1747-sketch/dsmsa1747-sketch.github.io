@@ -147,8 +147,12 @@ def head(site, page, canonical, schema_blocks, extra_js=()):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{esc(canonical)}">
+<meta property="og:site_name" content="{esc(brand)}">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="{esc(site['siteUrl'])}/assets/img/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -218,6 +222,34 @@ def faq_section(faq):
         ],
     }
     return f'<section id="faq"><h2>Frequently asked questions</h2>{items}</section>', schema
+
+
+def promo(site):
+    """Store recommendation band, shown only on pages whose content file asks
+    for it with "cta": "seller".
+
+    The two outbound links are allowlisted by scripts/check_site.py, which
+    otherwise rejects external links, and they carry rel="noopener sponsored"
+    because the site earns nothing directly from them beyond the shop itself.
+    The band is marked data-nocount: it is boilerplate chrome repeated across
+    pages, not editorial copy, the same way the header and footer are.
+    """
+    store = site.get("store") or {}
+    if not store.get("url"):
+        return ""
+    extra = ""
+    if store.get("bookkeepingUrl"):
+        extra = (f' Or start with the <a href="{esc(store["bookkeepingUrl"])}" '
+                 'rel="noopener sponsored">bookkeeping workbook set</a>.')
+    note = f'<p class="small">{inline(store["note"])}</p>' if store.get("note") else ""
+    return (
+        '<aside class="promo" data-nocount aria-labelledby="store-h">'
+        f'<h2 id="store-h">{inline(store["heading"])}</h2>'
+        f'<p>{inline(store["body"])} '
+        f'<a href="{esc(store["url"])}" rel="noopener sponsored">'
+        f'{inline(store["linkLabel"])}</a>.{extra}</p>'
+        f'{note}</aside>'
+    )
 
 
 def related_section(related, index):

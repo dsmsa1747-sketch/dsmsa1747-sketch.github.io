@@ -1,0 +1,87 @@
+{
+  "slug": "utm-builder",
+  "order": 4,
+  "h1": "UTM Link Builder",
+  "title": "Free UTM Link Builder - Campaign URLs Without a Shortener",
+  "description": "Build a campaign URL with utm_source, utm_medium and utm_campaign, keep the parameters a page already uses, and copy the tagged link.",
+  "lede": "Add campaign parameters to a link so your analytics can tell where a visit came from, without a redirect in the middle and without an account.",
+  "cardLede": "Tagged campaign links built from five parameters, with no redirect.",
+  "widget": "utm-builder",
+  "cta": "seller",
+  "sections": [
+    {
+      "h": "What a tagged link does",
+      "blocks": [
+        { "p": "A UTM link is an ordinary URL with a few extra parameters on the end. When somebody clicks it, the parameters travel with the request and the analytics script on your page records them alongside the visit. Nothing needs to be configured on the destination page, and the same link works in an email, a post, a printed code and a paid advertisement, because the parameters are part of the address itself." },
+        { "p": "This tool assembles that address and shows it to you. There is no shortener in the middle, which matters for two practical reasons. A shortener is a redirect that can break, be blocked or be retired, and a link that stops working takes its history with it. A shortener also sits between the click and the page, so it has to be trusted with every visit and it can only report what its own dashboard saw. The link built here goes straight to your page, and your own analytics sees the visit as it happened." },
+        { "p": "The five parameters are utm_source, utm_medium, utm_campaign, utm_term and utm_content. The first three do most of the work. Source names the origin, medium names the kind of traffic, and campaign names the specific effort. Term and content exist for the narrower jobs: the paid keyword behind a search advertisement, and which of several links in the same campaign was clicked." },
+        { "p": "Values are case sensitive in most analytics tools. Email and email are two different sources, and a report that splits one campaign across four spellings is the most common way tagging quietly fails. The lowercase option on this page exists because of that, and it is worth leaving on until you have a reason not to." }
+      ]
+    },
+    {
+      "h": "The parameters, and which ones you need",
+      "blocks": [
+        { "p": "Source should be the name of the platform or the list, not the person who sent it. newsletter, instagram, partner_site and printed_flyer are useful values; leo, spring and link are not, because none of them tells you where the visit began. Pick a small vocabulary and reuse it, since every new spelling becomes a new row in the report." },
+        { "p": "Medium is the category of traffic and it is where reports are usually grouped. The conventional values are email, cpc for paid search, social for organic social, referral for another site's link, banner for display, and affiliate for partner traffic. Conventional values are worth keeping even if they feel dull, because analytics tools and advertising platforms already understand them and will sort your visits into the right default channel." },
+        { "p": "Campaign is the specific push, not the quarter or the product alone. A value such as spring_sale or launch_2027_02 stays unique enough to be reported on and specific enough to mean something six months later. If you run the same promotion every year, decide in advance whether the year belongs in the value; both choices are defensible, and mixing them within one account is not." },
+        { "p": "Term is the keyword for paid search and it is largely obsolete in email and social. Content distinguishes variants: two links to the same page from the same newsletter, one in the header and one in the footer, become content=header and content=footer, and the difference in clicks tells you where the attention is." },
+        { "p": "Only source, medium and campaign need a value for a link to be useful. A link with a source and no medium reports as an unassigned visit in many setups; a link with a medium and no source reports as unknown. If you only fill in one field, fill in source, because a source on its own at least tells you where the visit came from." }
+      ]
+    },
+    {
+      "h": "Rules that keep the data usable",
+      "blocks": [
+        { "ul": [
+          "Use lowercase for every value unless you have a reason. Mixed case splits a source into separate rows, and the split is invisible until you are comparing two reports that disagree.",
+          "Use underscores or hyphens, never spaces. A raw space in a URL is encoded as %20 by some tools and left as a space by others, and the two arrive as different values.",
+          "Do not put private data in a parameter. Campaign values appear in referral headers, browser history and shared screenshots, so a customer number or an email address does not belong there.",
+          "Keep the destination path clean. Tag the page you want people to read rather than a tracking endpoint of your own, because a redirect of your own adds a second place for the link to break.",
+          "Reuse the same campaign value across every channel for one push. If the newsletter says spring_sale and the paid search says spring-sale, you cannot total the campaign without manually merging rows."
+        ] },
+        { "p": "A destination that already carries parameters is handled rather than overwritten. If your page URL already ends in a product code or an affiliate identifier, the builder keeps that part and appends the campaign parameters after it, which avoids the second question mark that breaks a URL. If the address already contains utm parameters, they are replaced rather than duplicated, because a repeated key has no defined winner and different tools break the tie differently." },
+        { "p": "The hash fragment is put back at the end. A fragment belongs after the query string, and a link with the fragment in the wrong place silently loses every parameter in front of it. That is a small detail that catches people who edit a tagged link by hand in a hurry." }
+      ]
+    },
+    {
+      "h": "What tagging cannot tell you",
+      "blocks": [
+        { "p": "Tagging tells you where a visit came from, not who the visitor is. It does not identify a person, it does not survive a visit where the person types your address directly next time, and it says nothing about what happened before the click. Attribution is a chain of assumptions, and the parameters are only the first link in it." },
+        { "p": "Privacy settings and browser restrictions also interfere. Some browsers strip referral information across sites, some block the analytics script itself, and consent banners mean a share of visits are never recorded at all. The result is that the sum of attributed visits is usually lower than the number of people who actually arrived. Treat the relative sizes as meaningful and the absolute totals as approximate." },
+        { "p": "Sharing a tagged link is also a small disclosure. Whoever receives it can see the campaign name, and anyone can edit the parameters before passing the link on. That is one more reason to keep values generic and free of anything you would not put on a postcard." },
+        { "note": "The builder runs entirely in this page. The link is assembled in your browser and nothing is sent anywhere, which is also why there is no click history to look at afterwards." }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do UTM parameters affect search engine ranking?",
+      "a": "No. Parameters on a link that points at your page do not change the page itself or how it is indexed, and search engines treat them as ordinary addresses. What does cause trouble is tagging your own internal links, because two addresses for one page can split reporting on your own side. Tag outbound campaign links, not the navigation inside your site."
+    },
+    {
+      "q": "Why do some analytics tools show my campaign as direct traffic?",
+      "a": "Usually because the parameters were stripped somewhere between the link and the page. A redirect that does not carry the query string, a link pasted into an app that rewrites addresses, or a value that arrives empty will all produce an untagged visit. Check the final address in the browser's address bar after clicking your own link; if the parameters are missing there, the problem is the hop rather than the analytics."
+    },
+    {
+      "q": "Should I shorten the tagged link?",
+      "a": "Only when the full address will not fit, such as in a printed code or a printed advertisement. A shortener adds a redirect that can expire, break or be blocked, and it must be trusted with the visit. For email, social posts and partner links the full tagged URL is the safer choice, and this page deliberately does not shorten."
+    },
+    {
+      "q": "Is utm_term still useful?",
+      "a": "For paid search it is, because it records the keyword that matched. For email and social it is usually empty, and some analytics setups now read it as a keyword field only. Content is generally the more useful of the two when you are testing two links in one campaign."
+    },
+    {
+      "q": "What happens to parameters my page already uses?",
+      "a": "They are kept. The builder separates the existing query string from the path, drops any utm parameters already present, appends the new ones and puts the fragment back at the end. The final address is therefore valid and does not repeat a key."
+    },
+    {
+      "q": "Do the parameters work in an app rather than a browser?",
+      "a": "Yes, as long as the app opens the link in a browser or a web view that loads your page with the address intact. Apps that rewrite links, or that open a page in an in-app view without the query string, will lose the tags. That is a limit of the app rather than of the link."
+    }
+  ],
+  "related": [
+    "qr-code-generator",
+    "word-counter",
+    "case-converter",
+    "invoice-generator"
+  ]
+}
