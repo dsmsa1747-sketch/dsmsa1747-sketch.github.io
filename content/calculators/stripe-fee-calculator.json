@@ -130,5 +130,5 @@
     {"q": "Do refunds give the fees back?", "a": "Policies vary and have changed over time, so read your own processor's current terms rather than assuming. In many cases the percentage fee is not returned when you refund a sale, which means a refunded order can leave you worse off than if it had never happened. This calculator deliberately models the charge rather than the refund, because the refund rules differ by processor, by country and by date in a way that no fixed formula would survive."},
     {"q": "Why are there no built-in rates for each provider?", "a": "Because they would be wrong within months. Published schedules differ by country, by account, by card type and by plan, and they are revised regularly. The defaults here are the figures most commonly seen in the United States so the page is useful on arrival, but every one of them is an editable input. Copy the numbers from your own dashboard once and the arithmetic will stay correct."}
   ],
-  "related": ["freelance-hourly-rate-calculator", "freelance-tax-calculator", "saas-mrr-calculator", "invoice-generator"]
+  "related": ["freelance-hourly-rate-calculator", "freelance-tax-calculator", "saas-mrr-calculator", "invoice-generator", "margin-markup-calculator"]
 }
