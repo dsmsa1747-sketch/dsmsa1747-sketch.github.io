@@ -140,11 +140,6 @@
         "key": "breakEvenPrice",
         "label": "Item price that covers its costs",
         "fmt": "money"
-      },
-      {
-        "key": "profitable",
-        "label": "Makes money at this price",
-        "fmt": "bool"
       }
     ],
     "schedule": {
