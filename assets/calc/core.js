@@ -589,6 +589,7 @@
       marginPercent: round(profit / gross * 100, 2),
       breakEvenPrice: breakEvenGross === null
         ? null : round(Math.max(breakEvenGross - v.shippingCharged, 0) / v.quantity),
+      profitable: profit > 0,
       ladder: ladder
     };
   }

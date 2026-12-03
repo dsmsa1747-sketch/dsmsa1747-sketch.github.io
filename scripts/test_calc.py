@@ -514,6 +514,8 @@ check("Etsy cheap item loses 12.31% of the order to fees",
 check("Etsy cheap item profit 5.63", near(r[ROAS_BASE].get("profit"), 5.63, 0.01))
 check("Etsy cheap item break-even price 5.78",
       near(r[ROAS_BASE].get("breakEvenPrice"), 5.78, 0.01))
+check("Etsy sale is flagged as profitable", r[51].get("profitable") is True, str(r[51].get("profitable")))
+check("Etsy sale buried in fees is not profitable", r[52].get("profitable") is False, str(r[52].get("profitable")))
 check("Etsy cheap ladder starts almost at cost",
       near(r[ROAS_BASE]["ladder"][0]["profit"], 0.2, 0.01), str(r[ROAS_BASE]["ladder"][0]))
 check("Doubling the cheap item price nearly triples the profit",

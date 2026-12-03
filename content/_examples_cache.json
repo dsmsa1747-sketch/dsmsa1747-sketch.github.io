@@ -385,6 +385,7 @@
   "profit": 29.02,
   "marginPercent": 53.74,
   "breakEvenPrice": 15.93,
+  "profitable": true,
   "ladder": [
    {
     "price": 24,
@@ -451,6 +452,7 @@
   "profit": 5.63,
   "marginPercent": 35.19,
   "breakEvenPrice": 5.78,
+  "profitable": true,
   "ladder": [
    {
     "price": 6,
