@@ -371,6 +371,138 @@
   "interestSaved": 49687.51,
   "firstMinimumPayment": 120
  },
+ "etsy-base": {
+  "ok": true,
+  "gross": 54,
+  "listingFee": 0.2,
+  "transactionFee": 3.51,
+  "paymentFee": 1.87,
+  "advertisingFee": 0,
+  "feeTotal": 5.58,
+  "feePercentOfGross": 10.33,
+  "payout": 48.42,
+  "productCost": 19.4,
+  "profit": 29.02,
+  "marginPercent": 53.74,
+  "breakEvenPrice": 15.93,
+  "ladder": [
+   {
+    "price": 24,
+    "fees": 3.3,
+    "payout": 26.7,
+    "profit": 7.3,
+    "margin": 24.3
+   },
+   {
+    "price": 36,
+    "fees": 4.44,
+    "payout": 37.56,
+    "profit": 18.16,
+    "margin": 43.2
+   },
+   {
+    "price": 48,
+    "fees": 5.58,
+    "payout": 48.42,
+    "profit": 29.02,
+    "margin": 53.7
+   },
+   {
+    "price": 60,
+    "fees": 6.72,
+    "payout": 59.28,
+    "profit": 39.88,
+    "margin": 60.4
+   },
+   {
+    "price": 72,
+    "fees": 7.86,
+    "payout": 70.14,
+    "profit": 50.74,
+    "margin": 65.1
+   },
+   {
+    "price": 96,
+    "fees": 10.14,
+    "payout": 91.86,
+    "profit": 72.46,
+    "margin": 71
+   },
+   {
+    "price": 120,
+    "fees": 12.42,
+    "payout": 113.58,
+    "profit": 94.18,
+    "margin": 74.7
+   }
+  ]
+ },
+ "etsy-cheap": {
+  "ok": true,
+  "gross": 16,
+  "listingFee": 0.2,
+  "transactionFee": 1.04,
+  "paymentFee": 0.73,
+  "advertisingFee": 0,
+  "feeTotal": 1.97,
+  "feePercentOfGross": 12.31,
+  "payout": 14.03,
+  "productCost": 8.4,
+  "profit": 5.63,
+  "marginPercent": 35.19,
+  "breakEvenPrice": 5.78,
+  "ladder": [
+   {
+    "price": 6,
+    "fees": 1.4,
+    "payout": 8.6,
+    "profit": 0.2,
+    "margin": 2
+   },
+   {
+    "price": 9,
+    "fees": 1.69,
+    "payout": 11.32,
+    "profit": 2.91,
+    "margin": 22.4
+   },
+   {
+    "price": 12,
+    "fees": 1.97,
+    "payout": 14.03,
+    "profit": 5.63,
+    "margin": 35.2
+   },
+   {
+    "price": 15,
+    "fees": 2.26,
+    "payout": 16.75,
+    "profit": 8.35,
+    "margin": 43.9
+   },
+   {
+    "price": 18,
+    "fees": 2.54,
+    "payout": 19.46,
+    "profit": 11.06,
+    "margin": 50.3
+   },
+   {
+    "price": 24,
+    "fees": 3.11,
+    "payout": 24.89,
+    "profit": 16.49,
+    "margin": 58.9
+   },
+   {
+    "price": 30,
+    "fees": 3.68,
+    "payout": 30.32,
+    "profit": 21.92,
+    "margin": 64.5
+   }
+  ]
+ },
  "fire-base": {
   "ok": true,
   "fireNumber": 1000000,
@@ -1093,6 +1225,174 @@
   "extraMonthlyNeeded": 1171.31,
   "requiredMonthlyTotal": 1771.31,
   "months": 300
+ },
+ "roas-base": {
+  "ok": true,
+  "orderValue": 60,
+  "keptRevenue": 54,
+  "returnLoss": 3.8,
+  "feesPerOrder": 3.3,
+  "fulfillmentPerOrder": 7,
+  "contributionPerOrder": 23.9,
+  "contributionMarginPercent": 44.26,
+  "breakEvenRoas": 2.26,
+  "breakEvenRoasPercent": 225.9,
+  "breakEvenCpa": 23.9,
+  "profitableBeforeAds": true,
+  "targetAdSpendPerOrder": 15.8,
+  "targetRoas": 3.42,
+  "targetRoasPercent": 341.8,
+  "targetReachable": true,
+  "note": "Each order leaves this much to spend on acquiring it.",
+  "simulation": [
+   {
+    "roas": 1,
+    "adSpend": 54,
+    "profit": -30.1,
+    "margin": -55.7,
+    "perThousand": -30100
+   },
+   {
+    "roas": 1.5,
+    "adSpend": 36,
+    "profit": -12.1,
+    "margin": -22.4,
+    "perThousand": -12100
+   },
+   {
+    "roas": 2,
+    "adSpend": 27,
+    "profit": -3.1,
+    "margin": -5.7,
+    "perThousand": -3100
+   },
+   {
+    "roas": 2.5,
+    "adSpend": 21.6,
+    "profit": 2.3,
+    "margin": 4.3,
+    "perThousand": 2300
+   },
+   {
+    "roas": 3,
+    "adSpend": 18,
+    "profit": 5.9,
+    "margin": 10.9,
+    "perThousand": 5900
+   },
+   {
+    "roas": 4,
+    "adSpend": 13.5,
+    "profit": 10.4,
+    "margin": 19.3,
+    "perThousand": 10400
+   },
+   {
+    "roas": 5,
+    "adSpend": 10.8,
+    "profit": 13.1,
+    "margin": 24.3,
+    "perThousand": 13100
+   },
+   {
+    "roas": 6,
+    "adSpend": 9,
+    "profit": 14.9,
+    "margin": 27.6,
+    "perThousand": 14900
+   },
+   {
+    "roas": 8,
+    "adSpend": 6.75,
+    "profit": 17.15,
+    "margin": 31.8,
+    "perThousand": 17150
+   }
+  ]
+ },
+ "roas-returns": {
+  "ok": true,
+  "orderValue": 40,
+  "keptRevenue": 30,
+  "returnLoss": 5.5,
+  "feesPerOrder": 2.3,
+  "fulfillmentPerOrder": 6,
+  "contributionPerOrder": 8.2,
+  "contributionMarginPercent": 27.33,
+  "breakEvenRoas": 3.66,
+  "breakEvenRoasPercent": 365.9,
+  "breakEvenCpa": 8.2,
+  "profitableBeforeAds": true,
+  "targetAdSpendPerOrder": 5.2,
+  "targetRoas": 5.77,
+  "targetRoasPercent": 576.9,
+  "targetReachable": true,
+  "note": "Each order leaves this much to spend on acquiring it.",
+  "simulation": [
+   {
+    "roas": 1,
+    "adSpend": 30,
+    "profit": -21.8,
+    "margin": -72.7,
+    "perThousand": -21800
+   },
+   {
+    "roas": 1.5,
+    "adSpend": 20,
+    "profit": -11.8,
+    "margin": -39.3,
+    "perThousand": -11800
+   },
+   {
+    "roas": 2,
+    "adSpend": 15,
+    "profit": -6.8,
+    "margin": -22.7,
+    "perThousand": -6800
+   },
+   {
+    "roas": 2.5,
+    "adSpend": 12,
+    "profit": -3.8,
+    "margin": -12.7,
+    "perThousand": -3800
+   },
+   {
+    "roas": 3,
+    "adSpend": 10,
+    "profit": -1.8,
+    "margin": -6,
+    "perThousand": -1800
+   },
+   {
+    "roas": 4,
+    "adSpend": 7.5,
+    "profit": 0.7,
+    "margin": 2.3,
+    "perThousand": 700
+   },
+   {
+    "roas": 5,
+    "adSpend": 6,
+    "profit": 2.2,
+    "margin": 7.3,
+    "perThousand": 2200
+   },
+   {
+    "roas": 6,
+    "adSpend": 5,
+    "profit": 3.2,
+    "margin": 10.7,
+    "perThousand": 3200
+   },
+   {
+    "roas": 8,
+    "adSpend": 3.75,
+    "profit": 4.45,
+    "margin": 14.8,
+    "perThousand": 4450
+   }
+  ]
  },
  "mrr-base": {
   "ok": true,

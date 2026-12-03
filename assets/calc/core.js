@@ -563,6 +563,17 @@
     var profit = gross - feeTotal - cost;
     var fixedPart = v.listingFee + v.paymentFixed + cost;
     var breakEvenGross = pctSum >= 1 ? null : fixedPart / (1 - pctSum);
+    /* What the same order earns at other item prices, so the fixed fees can be
+       seen eating a cheap listing alive. Quantity, shipping and costs are held
+       at the values entered; only the item price moves. */
+    var ladder = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5].map(function (k) {
+      var p = round(v.itemPrice * k);
+      var g = p * v.quantity + v.shippingCharged;
+      var fs = v.listingFee + g * pctSum + v.paymentFixed;
+      var pf = g - fs - cost;
+      return { price: p, fees: round(fs), payout: round(g - fs), profit: round(pf),
+        margin: round(pf / g * 100, 1) };
+    });
     return {
       ok: true,
       gross: round(gross),
@@ -577,7 +588,8 @@
       profit: round(profit),
       marginPercent: round(profit / gross * 100, 2),
       breakEvenPrice: breakEvenGross === null
-        ? null : round(Math.max(breakEvenGross - v.shippingCharged, 0) / v.quantity)
+        ? null : round(Math.max(breakEvenGross - v.shippingCharged, 0) / v.quantity),
+      ladder: ladder
     };
   }
 
@@ -902,6 +914,68 @@
     };
   }
 
+  /* -------------------------------------- 23. Break-even and target ROAS */
+  /* Ad platforms report ROAS as revenue divided by spend, which says nothing
+     about whether the order made money until the margin is known. The ceiling
+     for ad spend on one order is its contribution: order value less goods,
+     fulfillment and fees, with returns counted first because a refunded order
+     keeps none of its revenue. */
+  function roasBreakEven(inp) {
+    var f = fields(inp, [
+      { k: 'price', name: 'Order value', min: 0.01, max: 1e7 },
+      { k: 'unitCost', name: 'Product cost per order', min: 0, max: 1e7 },
+      { k: 'fulfillment', name: 'Shipping and packing you pay', min: 0, max: 1e6 },
+      { k: 'feePercent', name: 'Payment and platform fee', min: 0, max: 50 },
+      { k: 'feeFixed', name: 'Fixed fee per order', min: 0, max: 100 },
+      { k: 'returnRate', name: 'Share of orders returned', min: 0, max: 90 },
+      { k: 'targetMargin', name: 'Margin you want after ads', min: 0, max: 90 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v, r = v.returnRate / 100, kept = 1 - r;
+    /* Revenue and goods cost are counted only on orders that stay sold. Fees
+       are charged on every order placed, including the ones refunded, which is
+       how most processors treat a refunded percentage. */
+    var revenue = v.price * kept;
+    var goods = v.unitCost * kept;
+    var fees = v.price * v.feePercent / 100 + v.feeFixed;
+    var contribution = revenue - goods - v.fulfillment - fees;
+    var margin = revenue > 0 ? contribution / revenue * 100 : null;
+    var beRoas = contribution > 0 ? revenue / contribution : null;
+    var beCpa = contribution > 0 ? contribution : 0;
+    var allowedAdSpend = revenue - goods - v.fulfillment - fees - v.targetMargin / 100 * revenue;
+    var targetRoas = allowedAdSpend > 0 ? revenue / allowedAdSpend : null;
+    var bands = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8];
+    var sim = bands.map(function (x) {
+      var spend = revenue / x;
+      var profit = contribution - spend;
+      return { roas: x, adSpend: round(spend), profit: round(profit),
+        margin: round(profit / revenue * 100, 1), perThousand: round(profit * 1000) };
+    });
+    return {
+      ok: true,
+      orderValue: round(v.price),
+      keptRevenue: round(revenue),
+      returnLoss: round(r * (v.price - v.unitCost)),
+      feesPerOrder: round(fees),
+      fulfillmentPerOrder: round(v.fulfillment),
+      contributionPerOrder: round(contribution),
+      contributionMarginPercent: margin === null ? null : round(margin, 2),
+      breakEvenRoas: beRoas === null ? null : round(beRoas, 2),
+      breakEvenRoasPercent: beRoas === null ? null : round(beRoas * 100, 1),
+      breakEvenCpa: round(beCpa),
+      profitableBeforeAds: contribution > 0,
+      targetAdSpendPerOrder: round(allowedAdSpend),
+      targetRoas: targetRoas === null ? null : round(targetRoas, 2),
+      targetRoasPercent: targetRoas === null ? null : round(targetRoas * 100, 1),
+      targetReachable: targetRoas !== null,
+      /* What no advertising can fix: the order loses money on its own costs. */
+      note: contribution > 0
+        ? 'Each order leaves this much to spend on acquiring it.'
+        : 'At these costs every order loses money before any ad spend, so no ROAS makes it profitable.',
+      simulation: sim
+    };
+  }
+
   return {
     _helpers: { pmt: pmt, months: months, round: round, num: num },
     _fire: { fireNumber: fireNumber, yearsToFI: yearsToFI, seTax: seTax },
@@ -928,6 +1002,7 @@
     youtubeRpm: youtubeRpm,
     paymentFee: paymentFee,
     hourlyToSalary: hourlyToSalary,
-    marginMarkup: marginMarkup
+    marginMarkup: marginMarkup,
+    roasBreakEven: roasBreakEven
   };
 });

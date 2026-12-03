@@ -1,0 +1,373 @@
+{
+  "slug": "etsy-fee-calculator",
+  "order": 24,
+  "h1": "Etsy Fee Calculator",
+  "title": "Etsy Fee Calculator - Fees, Payout and Profit",
+  "description": "See what an Etsy sale pays after listing, transaction, processing and ad fees: your payout, profit and margin, and the same at other prices.",
+  "lede": "An Etsy order reaches you smaller than the buyer paid, and the deductions do not shrink with the price. Enter your listing, shipping and costs to see the payout, the profit and what the same item earns at other prices.",
+  "cardLede": "Listing, transaction, processing and ad fees taken out, with payout and profit.",
+  "keyword": "etsy fee calculator",
+  "cta": "seller",
+  "ui": {
+    "engine": "etsyFee",
+    "fields": [
+      {
+        "id": "itemPrice",
+        "label": "Item price",
+        "value": 48,
+        "min": 0.01,
+        "help": "What the listing is priced at, before shipping is added."
+      },
+      {
+        "id": "quantity",
+        "label": "Units in the order",
+        "value": 1,
+        "min": 1,
+        "max": 10000,
+        "help": "A multi-item order pays the listing fee once, not once per unit."
+      },
+      {
+        "id": "shippingCharged",
+        "label": "Shipping you charge the buyer",
+        "value": 6,
+        "min": 0,
+        "help": "Zero if you ship free or build the postage into the item price."
+      },
+      {
+        "id": "listingFee",
+        "label": "Listing fee per listing",
+        "value": 0.2,
+        "min": 0,
+        "help": "Etsy charges it to publish, and again when the item sells or the four-month listing renews."
+      },
+      {
+        "id": "transactionPercent",
+        "label": "Transaction fee",
+        "value": 6.5,
+        "min": 0,
+        "max": 50,
+        "suffix": "%",
+        "help": "Charged on the item and the shipping together, not on the item alone."
+      },
+      {
+        "id": "paymentPercent",
+        "label": "Payment processing percentage",
+        "value": 3,
+        "min": 0,
+        "max": 50,
+        "suffix": "%",
+        "help": "Set by your country and payment method. Copy the rate from your payment account."
+      },
+      {
+        "id": "paymentFixed",
+        "label": "Payment processing fixed fee",
+        "value": 0.25,
+        "min": 0,
+        "max": 1000
+      },
+      {
+        "id": "adsPercent",
+        "label": "Offsite ads fee",
+        "value": 0,
+        "min": 0,
+        "max": 50,
+        "suffix": "%",
+        "help": "Fifteen per cent, or twelve above the yearly sales threshold, on orders that offsite ads brought in. Leave at zero when none apply."
+      },
+      {
+        "id": "unitCost",
+        "label": "Cost per unit",
+        "value": 14,
+        "min": 0,
+        "help": "What your supplier or your own materials cost for one item."
+      },
+      {
+        "id": "shippingCost",
+        "label": "What the shipping costs you",
+        "value": 5.4,
+        "min": 0,
+        "help": "Postage, label, box and packing for the whole order."
+      }
+    ],
+    "outputs": [
+      {
+        "key": "profit",
+        "label": "Profit after every fee",
+        "fmt": "money",
+        "primary": true
+      },
+      {
+        "key": "payout",
+        "label": "What you are paid",
+        "fmt": "money"
+      },
+      {
+        "key": "gross",
+        "label": "Order total the buyer pays",
+        "fmt": "money"
+      },
+      {
+        "key": "feeTotal",
+        "label": "Fees taken from the order",
+        "fmt": "money"
+      },
+      {
+        "key": "feePercentOfGross",
+        "label": "Fees as a share of the order",
+        "fmt": "pct"
+      },
+      {
+        "key": "transactionFee",
+        "label": "Of that, the transaction fee",
+        "fmt": "money"
+      },
+      {
+        "key": "paymentFee",
+        "label": "Of that, payment processing",
+        "fmt": "money"
+      },
+      {
+        "key": "productCost",
+        "label": "Your goods and shipping cost",
+        "fmt": "money"
+      },
+      {
+        "key": "marginPercent",
+        "label": "Margin on the order total",
+        "fmt": "pct"
+      },
+      {
+        "key": "breakEvenPrice",
+        "label": "Item price that covers its costs",
+        "fmt": "money"
+      },
+      {
+        "key": "profitable",
+        "label": "Makes money at this price",
+        "fmt": "bool"
+      }
+    ],
+    "schedule": {
+      "key": "ladder",
+      "caption": "Profit at other item prices, with the units, shipping and costs you entered",
+      "columns": [
+        {
+          "key": "price",
+          "label": "Item price",
+          "fmt": "money"
+        },
+        {
+          "key": "fees",
+          "label": "Fees taken",
+          "fmt": "money"
+        },
+        {
+          "key": "payout",
+          "label": "Payout",
+          "fmt": "money"
+        },
+        {
+          "key": "profit",
+          "label": "Profit",
+          "fmt": "money"
+        },
+        {
+          "key": "margin",
+          "label": "Margin",
+          "fmt": "pct"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "h": "The four deductions on one order",
+      "blocks": [
+        {
+          "p": "Etsy does not take a single commission. Four separate charges can land on one sale, and each of them works out differently. The listing fee is a flat twenty cents, charged when a listing is published and charged again when the item sells, because the sold listing is used up and has to be renewed. A listing that sits unsold renews itself every four months at the same twenty cents."
+        },
+        {
+          "p": "The transaction fee is a percentage of the order total, and on Etsy that total includes the shipping you charge. The processing fee is a percentage plus a small fixed amount, set by the country your shop is registered in and by the payment method the buyer chooses. Offsite ads add a further percentage, but only on orders the platform attributes to an advertisement it placed elsewhere, which is why that field opens at zero here."
+        },
+        {
+          "p": "Because the rates differ by country, by currency and by the buyer's payment method, none of them is fixed in the code. The figures this page opens with are the ones most commonly seen in the United States; every one of them can be edited, and copying your own numbers from a recent statement takes a moment. The arithmetic then stays right even after the schedule changes."
+        },
+        {
+          "example": {
+            "key": "etsy-base",
+            "engine": "etsyFee",
+            "input": {
+              "itemPrice": 48,
+              "quantity": 1,
+              "shippingCharged": 6,
+              "listingFee": 0.2,
+              "transactionPercent": 6.5,
+              "paymentPercent": 3,
+              "paymentFixed": 0.25,
+              "adsPercent": 0,
+              "unitCost": 14,
+              "shippingCost": 5.4
+            },
+            "lead": "The default numbers, run through the same engine the form uses:",
+            "caption": "A 48 item, 6 shipping, goods at 14 and postage at 5.40",
+            "show": [
+              [
+                "Order total the buyer pays",
+                "gross",
+                "money"
+              ],
+              [
+                "Fees taken from the order",
+                "feeTotal",
+                "money"
+              ],
+              [
+                "What you are paid",
+                "payout",
+                "money"
+              ],
+              [
+                "Profit after every fee",
+                "profit",
+                "money"
+              ],
+              [
+                "Margin on the order total",
+                "marginPercent",
+                "pct"
+              ],
+              [
+                "Item price that covers its costs",
+                "breakEvenPrice",
+                "money"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "Shipping carries a fee too",
+      "blocks": [
+        {
+          "p": "On some marketplaces the commission stops at the item price. Here it does not: the transaction fee is calculated on the item and the shipping together, so a postage charge is taxed like merchandise. That has a consequence sellers often miss. Moving six dollars of postage out of the shipping line and into the item price, so the listing offers free shipping, leaves the fee almost exactly where it was, because the total the buyer pays has not changed."
+        },
+        {
+          "p": "The free-shipping decision is therefore a question about how buyers behave, not about fees. What does change the fee is the actual postage: a six dollar charge against a 5.40 cost comes back as roughly three cents once the percentage fees are taken off that charge, and the fixed processing amount has to come from somewhere else. Postage is close to a pass-through, not a place where a shop earns anything."
+        },
+        {
+          "p": "That is the argument for weighing a parcel and pricing postage honestly rather than guessing. A shipping line that under-recovers by a dollar is not a marketing cost spread across the order; it comes straight off the profit, and it does so after the fees have already been counted. If you deliberately absorb postage, put the shortfall into the item price where the arithmetic can see it."
+        },
+        {
+          "p": "For a multi-unit order, the listing fee is charged once, which is why the quantity field matters. Two units at 40 are not two listings at 40: the listing fee is paid once, while the transaction and processing percentages apply to the larger total. Every extra unit in a basket therefore carries a slightly better margin than the first, a small effect that adds up on bundles."
+        }
+      ]
+    },
+    {
+      "h": "Why the margin climbs faster than the price",
+      "blocks": [
+        {
+          "p": "The two fixed charges, the listing fee and the fixed part of payment processing, do not care how much the item costs. On a twelve dollar sale they take forty-five cents, which is nearly four per cent of the order before any percentage has been applied. On a hundred and twenty dollar sale the same forty-five cents is a third of one per cent. Cheap listings are where the fixed fees hurt, and they are the ones sellers usually calculate last."
+        },
+        {
+          "p": "The table under the result holds everything else steady and moves only the item price, so the effect is visible in one place. Profit rises faster than the price does, because the percentage fees rise in step with the price while the fixed part does not. A shop whose range runs from small accessories to large furniture has two very different businesses inside it, and averaging their margins tells you nothing useful about either."
+        },
+        {
+          "p": "The break-even price answers a separate question: the item price at which the sale pays for the goods, the postage and every fee and leaves nothing. Below that figure a sale costs you money, however healthy the percentage looks. The distance between the break-even price and the price you charge is the discount room you have, and it is smaller than most promotional calendars assume once postage is counted at what it really costs."
+        },
+        {
+          "example": {
+            "key": "etsy-cheap",
+            "engine": "etsyFee",
+            "input": {
+              "itemPrice": 12,
+              "quantity": 1,
+              "shippingCharged": 4,
+              "listingFee": 0.2,
+              "transactionPercent": 6.5,
+              "paymentPercent": 3,
+              "paymentFixed": 0.25,
+              "adsPercent": 0,
+              "unitCost": 5,
+              "shippingCost": 3.4
+            },
+            "lead": "A small item shows the fixed charges at their worst:",
+            "caption": "A 12 item with 4 shipping, goods at 5 and postage at 3.40",
+            "show": [
+              [
+                "Fees taken from the order",
+                "feeTotal",
+                "money"
+              ],
+              [
+                "Fees as a share of the order",
+                "feePercentOfGross",
+                "pct"
+              ],
+              [
+                "Profit after every fee",
+                "profit",
+                "money"
+              ],
+              [
+                "Margin on the order total",
+                "marginPercent",
+                "pct"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "What this page does not subtract",
+      "blocks": [
+        {
+          "ul": [
+            "Promoted listings. These are charged per click and set by a bid, not as a share of the sale, so there is no rate to type into the offsite ads field. Treat that spend as a cost of acquiring an order and work it through the break-even ROAS calculator, which starts from what one order leaves.",
+            "Tax on the fees. Several countries add sales tax or value added tax to the platform's own charges, so the amount actually deducted can sit a little above the advertised rate. Check a statement in the currency your shop settles in.",
+            "Currency conversion. If your shop prices in one currency and settles in another, the platform converts at a spread that does not appear on the fee schedule. Price in the currency you are paid in where you can.",
+            "Returns and refunds. A refunded sale may return the item price but not always the processing fee, and the outbound postage is gone either way. A shop with a meaningful return rate should discount its margins before planning a season around them.",
+            "Subscriptions and one-off costs. A shop subscription, a photography prop, a craft fair, your own hours. None of these are per order, and per-order profit is the first test a product has to clear, not the final one."
+          ]
+        },
+        {
+          "note": "Every figure here is arithmetic on the numbers you type. Nothing on this page knows what your shop is charged, and none of it is accounting or tax advice."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does Etsy take from a sale?",
+      "a": "Four charges can apply: a twenty cent listing fee, a 6.5 per cent transaction fee on the item and shipping, a payment processing charge of about 3 per cent plus 0.25 in the United States, and an offsite ads fee of 15 per cent on orders that advertising brought in. Your own country and payment method decide the exact processing rate, so the fields above are editable rather than fixed."
+    },
+    {
+      "q": "Is the transaction fee charged on shipping as well as the item?",
+      "a": "Yes. The percentage applies to the order total, including the postage the buyer pays. Moving postage into the item price to advertise free shipping therefore leaves the fee roughly unchanged, because the total the buyer hands over is the same. Only a change in what you actually charge alters the fee."
+    },
+    {
+      "q": "Why does my profit not rise in proportion to the price?",
+      "a": "Because part of the fee is fixed. The twenty cent listing fee and the fixed part of payment processing are the same on a cheap item and an expensive one, so they take a much larger share of a small order. That is why the table under the result shows margin improving as the price climbs."
+    },
+    {
+      "q": "Does a sale use up the listing and charge another twenty cents?",
+      "a": "Yes. A sold listing is consumed and renews itself, so a second sale of the same item pays the fee again. An unsold listing renews every four months at the same amount. Put the fee in once per order rather than once per unit, which is what the quantity field does here."
+    },
+    {
+      "q": "Where do promoted listings fit?",
+      "a": "They are charged per click at a bid you set, so they are not a percentage of the sale and do not belong in the offsite ads field. Work out your average ad cost per order from the campaign report and run it through the break-even ROAS calculator, which shows the most you can spend to acquire an order at your costs."
+    },
+    {
+      "q": "Should the offsite ads field be on or off?",
+      "a": "It applies only to orders the platform attributes to an advertisement it placed elsewhere, and the rate is 15 per cent, or 12 for shops above the yearly sales threshold. If those orders are a small share of your total, leaving the field at zero gives the fee on an ordinary sale; entering the rate gives the worst case for an attributed one."
+    }
+  ],
+  "related": [
+    "roas-break-even-calculator",
+    "margin-markup-calculator",
+    "stripe-fee-calculator",
+    "saas-mrr-calculator",
+    "freelance-tax-calculator"
+  ]
+}

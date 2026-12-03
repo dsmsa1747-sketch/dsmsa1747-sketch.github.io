@@ -120,10 +120,26 @@
       "key": "ladder",
       "caption": "The price that produces each common target margin at your fee rate",
       "columns": [
-        { "key": "margin", "label": "Target margin", "fmt": "pct" },
-        { "key": "price", "label": "Price to charge", "fmt": "money" },
-        { "key": "markup", "label": "That is a markup of", "fmt": "pct" },
-        { "key": "profit", "label": "Profit per unit", "fmt": "money" }
+        {
+          "key": "margin",
+          "label": "Target margin",
+          "fmt": "pct"
+        },
+        {
+          "key": "price",
+          "label": "Price to charge",
+          "fmt": "money"
+        },
+        {
+          "key": "markup",
+          "label": "That is a markup of",
+          "fmt": "pct"
+        },
+        {
+          "key": "profit",
+          "label": "Profit per unit",
+          "fmt": "money"
+        }
       ]
     }
   },
@@ -131,66 +147,142 @@
     {
       "h": "Margin and markup are two different numbers",
       "blocks": [
-        { "p": "Both figures describe the same sale, but they divide the profit by different things. Margin divides profit by the selling price. Markup divides the same profit by what the goods cost you. A seller who says \"I work on forty per cent\" may mean either, and the difference between them is not small: a forty per cent markup is a margin of twenty-eight and a half per cent, because the price in that case is the cost multiplied by 1.4 rather than the cost divided by 0.6." },
-        { "p": "That is why the two fields on this page never match. Buy at 30 and sell at 50 and the profit is 20. Against the price, that is 40 per cent margin. Against the cost, it is 66.67 per cent markup. Neither number is wrong, and both are useful, which is exactly the trap: quoting one and calculating with the other is how a listing ends up priced below its own cost once fees arrive." },
-        { "p": "The practical rule is to decide which one you work in and stay there. Retail buyers usually think in margin, because margin is the share of the till left over and it is what a category target is expressed in. Suppliers and wholesalers usually quote markup, because they are adding a percentage to a cost they know. When a supplier offers you goods at a forty per cent markup and you promise your channel a forty per cent margin, the second promise costs you money on every unit." },
-        { "p": "Margin can never reach a hundred per cent, because the profit is a part of the price and the cost has to be something. Markup has no such ceiling: buy at a pound and sell at a hundred and the markup is 9,900 per cent. A very high markup therefore tells you less than it appears to. It says the cost is tiny relative to the price, which may be a healthy service business or a product about to be undercut by somebody with cheaper freight." }
+        {
+          "p": "Both figures describe the same sale, but they divide the profit by different things. Margin divides profit by the selling price. Markup divides the same profit by what the goods cost you. A seller who says \"I work on forty per cent\" may mean either, and the difference between them is not small: a forty per cent markup is a margin of twenty-eight and a half per cent, because the price in that case is the cost multiplied by 1.4 rather than the cost divided by 0.6."
+        },
+        {
+          "p": "That is why the two fields on this page never match. Buy at 30 and sell at 50 and the profit is 20. Against the price, that is 40 per cent margin. Against the cost, it is 66.67 per cent markup. Neither number is wrong, and both are useful, which is exactly the trap: quoting one and calculating with the other is how a listing ends up priced below its own cost once fees arrive."
+        },
+        {
+          "p": "The practical rule is to decide which one you work in and stay there. Retail buyers usually think in margin, because margin is the share of the till left over and it is what a category target is expressed in. Suppliers and wholesalers usually quote markup, because they are adding a percentage to a cost they know. When a supplier offers you goods at a forty per cent markup and you promise your channel a forty per cent margin, the second promise costs you money on every unit."
+        },
+        {
+          "p": "Margin can never reach a hundred per cent, because the profit is a part of the price and the cost has to be something. Markup has no such ceiling: buy at a pound and sell at a hundred and the markup is 9,900 per cent. A very high markup therefore tells you less than it appears to. It says the cost is tiny relative to the price, which may be a healthy service business or a product about to be undercut by somebody with cheaper freight."
+        }
       ]
     },
     {
       "h": "What fees and shipping do to the margin",
       "blocks": [
-        { "p": "A price is not what you keep. Marketplaces take a commission on the sale, payment processors take a percentage plus a small fixed amount, and both are calculated on the price rather than on your profit. This page takes those out before it reports anything, which changes the answer more than most sellers expect. Thirteen per cent commission and payment fees plus a fixed charge of fifty cents on a 49 sale leaves about 42.13 to cover goods, shipping and profit." },
-        { "example": {
-          "key": "margin-base",
-          "engine": "marginMarkup",
-          "input": { "unitCost": 24, "shippingCost": 6, "sellPrice": 49, "feePercent": 13, "feeFixed": 0.5, "targetMarginPercent": 40 },
-          "caption": "A 49 selling price on goods that cost 24 and ship for 6",
-          "lead": "The same numbers the form opens with, worked through the engine:",
-          "show": [
-            ["Profit per unit", "profitPerUnit", "money"],
-            ["Margin on the price", "marginPercent", "pct"],
-            ["Markup on the cost", "markupPercent", "pct"],
-            ["Fees taken from this sale", "feesTotal", "money"],
-            ["Price at which you break even", "breakEvenPrice", "money"]
-          ]
-        } },
-        { "p": "The landed cost field is where shipping belongs. Inbound freight, the box, the label and the packing tape are all part of getting one unit to a customer, and each of them is paid per unit sold. Leaving them out of the cost is the single most common reason a margin looks healthy on a spreadsheet and thin in the bank account. The calculator adds your unit cost and your shipping together and calls the result the landed cost, then subtracts it and the fees from the price." },
-        { "p": "Fixed fees hurt cheap items disproportionately. A fifty cent charge is one per cent of a 50 sale and five per cent of a 10 sale, and commission is charged on top of it. The result is that the same percentage margin on a cheap item demands a much larger percentage price rise than on an expensive one. If you sell a range at several price points, run this page for the cheapest unit in the range, not the average, because that is the one the fee schedule squeezes." },
-        { "p": "Break-even is shown separately from the target price on purpose. Break-even is the price at which the sale pays for the goods and the fees and leaves nothing; it is the floor, not a goal. Room to discount is the distance between your current price and that floor, and it tells you how much promotional room you actually have before a sale becomes a donation." }
+        {
+          "p": "A price is not what you keep. Marketplaces take a commission on the sale, payment processors take a percentage plus a small fixed amount, and both are calculated on the price rather than on your profit. This page takes those out before it reports anything, which changes the answer more than most sellers expect. Thirteen per cent commission and payment fees plus a fixed charge of fifty cents on a 49 sale leaves about 42.13 to cover goods, shipping and profit."
+        },
+        {
+          "example": {
+            "key": "margin-base",
+            "engine": "marginMarkup",
+            "input": {
+              "unitCost": 24,
+              "shippingCost": 6,
+              "sellPrice": 49,
+              "feePercent": 13,
+              "feeFixed": 0.5,
+              "targetMarginPercent": 40
+            },
+            "caption": "A 49 selling price on goods that cost 24 and ship for 6",
+            "lead": "The same numbers the form opens with, worked through the engine:",
+            "show": [
+              [
+                "Profit per unit",
+                "profitPerUnit",
+                "money"
+              ],
+              [
+                "Margin on the price",
+                "marginPercent",
+                "pct"
+              ],
+              [
+                "Markup on the cost",
+                "markupPercent",
+                "pct"
+              ],
+              [
+                "Fees taken from this sale",
+                "feesTotal",
+                "money"
+              ],
+              [
+                "Price at which you break even",
+                "breakEvenPrice",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The landed cost field is where shipping belongs. Inbound freight, the box, the label and the packing tape are all part of getting one unit to a customer, and each of them is paid per unit sold. Leaving them out of the cost is the single most common reason a margin looks healthy on a spreadsheet and thin in the bank account. The calculator adds your unit cost and your shipping together and calls the result the landed cost, then subtracts it and the fees from the price."
+        },
+        {
+          "p": "Fixed fees hurt cheap items disproportionately. A fifty cent charge is one per cent of a 50 sale and five per cent of a 10 sale, and commission is charged on top of it. The result is that the same percentage margin on a cheap item demands a much larger percentage price rise than on an expensive one. If you sell a range at several price points, run this page for the cheapest unit in the range, not the average, because that is the one the fee schedule squeezes."
+        },
+        {
+          "p": "Break-even is shown separately from the target price on purpose. Break-even is the price at which the sale pays for the goods and the fees and leaves nothing; it is the floor, not a goal. Room to discount is the distance between your current price and that floor, and it tells you how much promotional room you actually have before a sale becomes a donation."
+        }
       ]
     },
     {
       "h": "Working backwards from the margin you want",
       "blocks": [
-        { "p": "The more useful direction is often the reverse one. Instead of typing a price and reading the margin, you type the margin you need and read the price. Because the fee is charged on the price, the arithmetic cannot simply add the margin to the cost: the working is the landed cost plus the fixed fee, divided by one minus the fee rate minus the target margin. As the two percentages approach a hundred between them, the required price climbs steeply, and at the point where they meet there is no price that works at all." },
-        { "p": "The table underneath the result does that sum for a ladder of common targets, from ten to forty per cent, using the fee rate you entered. It converts each one into the markup it represents and the profit it leaves in cash, so a target that sounds achievable in percentage terms can be judged in money. If the forty per cent row asks for a price well above what the market pays, the honest conclusion is that the product needs a cheaper supply or a lower fee, not that the target should be quietly abandoned." },
-        { "example": {
-          "key": "margin-target",
-          "engine": "marginMarkup",
-          "input": { "unitCost": 24, "shippingCost": 6, "sellPrice": 49, "feePercent": 13, "feeFixed": 0.5, "targetMarginPercent": 40 },
-          "caption": "What a 40 per cent margin costs on the same goods",
-          "lead": "On the same costs and fees, a forty per cent margin needs this price:",
-          "show": [
-            ["Price for your target margin", "targetPrice", "money"],
-            ["Difference from the current price", "targetGap", "money"],
-            ["Room to discount before breaking even", "headroom", "money"]
-          ]
-        } },
-        { "p": "A target above the fee rate is impossible and the calculator says so by leaving the price blank rather than printing a negative one. A target of sixty per cent against fifteen per cent of fees leaves twenty-five per cent of the price to cover goods, which is a real constraint on cost rather than on pricing. Setting the target below the fee rate produces the same impossible arithmetic from the other side, and the ladder stops at the rows that still resolve." }
+        {
+          "p": "The more useful direction is often the reverse one. Instead of typing a price and reading the margin, you type the margin you need and read the price. Because the fee is charged on the price, the arithmetic cannot simply add the margin to the cost: the working is the landed cost plus the fixed fee, divided by one minus the fee rate minus the target margin. As the two percentages approach a hundred between them, the required price climbs steeply, and at the point where they meet there is no price that works at all."
+        },
+        {
+          "p": "The table underneath the result does that sum for a ladder of common targets, from ten to forty per cent, using the fee rate you entered. It converts each one into the markup it represents and the profit it leaves in cash, so a target that sounds achievable in percentage terms can be judged in money. If the forty per cent row asks for a price well above what the market pays, the honest conclusion is that the product needs a cheaper supply or a lower fee, not that the target should be quietly abandoned."
+        },
+        {
+          "example": {
+            "key": "margin-target",
+            "engine": "marginMarkup",
+            "input": {
+              "unitCost": 24,
+              "shippingCost": 6,
+              "sellPrice": 49,
+              "feePercent": 13,
+              "feeFixed": 0.5,
+              "targetMarginPercent": 40
+            },
+            "caption": "What a 40 per cent margin costs on the same goods",
+            "lead": "On the same costs and fees, a forty per cent margin needs this price:",
+            "show": [
+              [
+                "Price for your target margin",
+                "targetPrice",
+                "money"
+              ],
+              [
+                "Difference from the current price",
+                "targetGap",
+                "money"
+              ],
+              [
+                "Room to discount before breaking even",
+                "headroom",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "A target above the fee rate is impossible and the calculator says so by leaving the price blank rather than printing a negative one. A target of sixty per cent against fifteen per cent of fees leaves twenty-five per cent of the price to cover goods, which is a real constraint on cost rather than on pricing. Setting the target below the fee rate produces the same impossible arithmetic from the other side, and the ladder stops at the rows that still resolve."
+        }
       ]
     },
     {
       "h": "Assumptions, and where the number stops being true",
       "blocks": [
-        { "ul": [
-          "One unit at one price. Bundles, multibuys and volume discounts each need their own calculation, because the fixed fee is charged per order rather than per unit.",
-          "Fees as a single rate. If your channel charges different commissions by category, or an advertising fee that varies, enter the blended rate you actually see on a statement.",
-          "No returns. A returned unit costs you the outbound shipping and often the original fee, so a ten per cent return rate takes more than ten per cent of the profit. Compare your return rate against the margin before treating a thin profit as acceptable.",
-          "No tax. Sales tax and value added tax are collected on behalf of somebody else and should stay out of a margin calculation, but if you are not registered and the platform remits on your behalf, check how it appears in your own statements.",
-          "No fixed business costs. Rent, software and your own time are not per unit and are not in this page. Margin per unit is the first test a product has to pass, not the last one."
-        ] },
-        { "note": "Every figure here is arithmetic on the numbers you type. Nothing on this page knows what your channel charges, and none of it is accounting or tax advice." }
+        {
+          "ul": [
+            "One unit at one price. Bundles, multibuys and volume discounts each need their own calculation, because the fixed fee is charged per order rather than per unit.",
+            "Fees as a single rate. If your channel charges different commissions by category, or an advertising fee that varies, enter the blended rate you actually see on a statement.",
+            "No returns. A returned unit costs you the outbound shipping and often the original fee, so a ten per cent return rate takes more than ten per cent of the profit. Compare your return rate against the margin before treating a thin profit as acceptable.",
+            "No tax. Sales tax and value added tax are collected on behalf of somebody else and should stay out of a margin calculation, but if you are not registered and the platform remits on your behalf, check how it appears in your own statements.",
+            "No fixed business costs. Rent, software and your own time are not per unit and are not in this page. Margin per unit is the first test a product has to pass, not the last one."
+          ]
+        },
+        {
+          "note": "Every figure here is arithmetic on the numbers you type. Nothing on this page knows what your channel charges, and none of it is accounting or tax advice."
+        }
       ]
     }
   ],
@@ -225,6 +317,8 @@
     "freelance-tax-calculator",
     "invoice-generator",
     "hourly-to-salary-calculator",
-    "saas-mrr-calculator"
+    "saas-mrr-calculator",
+    "etsy-fee-calculator",
+    "roas-break-even-calculator"
   ]
 }

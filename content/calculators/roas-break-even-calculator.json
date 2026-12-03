@@ -1,0 +1,376 @@
+{
+  "slug": "roas-break-even-calculator",
+  "order": 25,
+  "h1": "Break-Even ROAS Calculator",
+  "title": "Break-Even ROAS Calculator - Max CPA and Target ROAS",
+  "description": "Find the ROAS where ads stop paying: contribution per order after goods, shipping, fees and returns, the break-even ROAS and CPA, and your target.",
+  "lede": "ROAS counts revenue, not profit, so the number that matters is the one where an order stops paying for itself. Enter your costs once to get that line, the most you can pay per order, and the ROAS that leaves the margin you want.",
+  "cardLede": "The ROAS that breaks even, the most you can pay per order, and the ROAS for your target margin.",
+  "keyword": "break even roas calculator",
+  "cta": "seller",
+  "ui": {
+    "engine": "roasBreakEven",
+    "fields": [
+      {
+        "id": "price",
+        "label": "Order value",
+        "value": 60,
+        "min": 0.01,
+        "help": "What one order brings in, shipping included, before any return."
+      },
+      {
+        "id": "unitCost",
+        "label": "Product cost per order",
+        "value": 22,
+        "min": 0,
+        "help": "Goods only, for the units in an average order. Postage goes in the next field."
+      },
+      {
+        "id": "fulfillment",
+        "label": "Shipping and packing you pay",
+        "value": 7,
+        "min": 0,
+        "help": "Postage, box and labour for one order, whether you charge the buyer for it or not."
+      },
+      {
+        "id": "feePercent",
+        "label": "Payment and platform fee",
+        "value": 5,
+        "min": 0,
+        "max": 50,
+        "suffix": "%",
+        "help": "Everything deducted as a share of the order total, added together."
+      },
+      {
+        "id": "feeFixed",
+        "label": "Fixed fee per order",
+        "value": 0.3,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "returnRate",
+        "label": "Share of orders returned",
+        "value": 10,
+        "min": 0,
+        "max": 90,
+        "suffix": "%",
+        "help": "A refunded order keeps no revenue but still pays its fees and its outbound postage."
+      },
+      {
+        "id": "targetMargin",
+        "label": "Margin you want after ad spend",
+        "value": 15,
+        "min": 0,
+        "max": 90,
+        "suffix": "%",
+        "help": "Profit as a share of revenue once advertising has been paid. Zero asks for break-even."
+      }
+    ],
+    "outputs": [
+      {
+        "key": "contributionPerOrder",
+        "label": "Left for ad spend on one order",
+        "fmt": "money",
+        "primary": true
+      },
+      {
+        "key": "contributionMarginPercent",
+        "label": "Share of revenue left for ads",
+        "fmt": "pct"
+      },
+      {
+        "key": "breakEvenRoas",
+        "label": "Break-even ROAS (revenue per 1 spent)",
+        "fmt": "num"
+      },
+      {
+        "key": "breakEvenRoasPercent",
+        "label": "Same figure as a percentage",
+        "fmt": "pct"
+      },
+      {
+        "key": "breakEvenCpa",
+        "label": "Most you can pay for one order",
+        "fmt": "money"
+      },
+      {
+        "key": "targetRoas",
+        "label": "ROAS that leaves your target margin",
+        "fmt": "num"
+      },
+      {
+        "key": "targetAdSpendPerOrder",
+        "label": "Ad spend per order at that ROAS",
+        "fmt": "money"
+      },
+      {
+        "key": "keptRevenue",
+        "label": "Revenue after returns",
+        "fmt": "money"
+      },
+      {
+        "key": "feesPerOrder",
+        "label": "Fees on one order",
+        "fmt": "money"
+      },
+      {
+        "key": "returnLoss",
+        "label": "Margin lost to returns",
+        "fmt": "money"
+      },
+      {
+        "key": "profitableBeforeAds",
+        "label": "Covers its costs before ads",
+        "fmt": "bool"
+      }
+    ],
+    "schedule": {
+      "key": "simulation",
+      "caption": "Profit on one order at each ROAS, with the costs and returns you entered",
+      "columns": [
+        {
+          "key": "roas",
+          "label": "ROAS",
+          "fmt": "num"
+        },
+        {
+          "key": "adSpend",
+          "label": "Ad spend per order",
+          "fmt": "money"
+        },
+        {
+          "key": "profit",
+          "label": "Profit per order",
+          "fmt": "money"
+        },
+        {
+          "key": "margin",
+          "label": "Margin on revenue",
+          "fmt": "pct"
+        },
+        {
+          "key": "perThousand",
+          "label": "Profit on 1,000 orders",
+          "fmt": "money"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "h": "ROAS measures revenue, not profit",
+      "blocks": [
+        {
+          "p": "Return on ad spend divides the revenue a campaign is credited with by what the campaign cost. A four times ROAS means four dollars of sales for every dollar of advertising. It is a clean number, reported by every platform in the same shape, and on its own it says nothing about whether the business made money, because it never looks at what the goods, the postage or the payment fees took out of those sales."
+        },
+        {
+          "formula": "ROAS = revenue credited to the campaign / ad spend"
+        },
+        {
+          "p": "The figure that decides profitability is what one order leaves behind after its own costs. Call it contribution: the order value, less the product, the fulfilment and the fees, with returns counted first. Divides that contribution by the revenue and you have the share of every sales dollar available to buy advertising. Invert the share and you have the break-even ROAS, the point where the campaign exactly pays for the orders it brought in and earns nothing."
+        },
+        {
+          "formula": "break-even ROAS = 1 / contribution margin"
+        },
+        {
+          "p": "A shop keeping forty per cent of each order after costs breaks even at two and a half times. A shop keeping twenty per cent breaks even at five times. The same campaign report that looks healthy for the first shop looks like a loss for the second, and nothing in the platform's dashboard says so. That is the whole reason this page exists: to put your own margin under the number."
+        },
+        {
+          "p": "Once break-even is known, the margin after ads is easy to state. Take the contribution margin and subtract one divided by the ROAS. At forty per cent contribution and three times ROAS, one divided by three is thirty-three point three per cent, so six point seven per cent of revenue survives as profit. At two times ROAS on the same shop, the subtraction leaves nothing at all."
+        },
+        {
+          "formula": "margin after ads = contribution margin - (1 / ROAS)"
+        }
+      ]
+    },
+    {
+      "h": "What one order leaves before advertising",
+      "blocks": [
+        {
+          "p": "Start from the order value, which is what the customer pays including any shipping charge. Take out the goods, then the postage and packing you actually pay, then the fees. What remains is the ceiling for acquisition cost: spend exactly this on advertising per order and you have bought a customer at no profit, spend less and the difference is yours, spend more and each additional order deepens the loss."
+        },
+        {
+          "p": "The fees field holds the combined rate of everything deducted as a share of the sale. On a marketplace that is the commission plus processing; on your own store it may be processing alone. If a fixed amount is charged per order as well, it goes in the next field, because a fixed charge is a much larger share of a small basket than of a large one."
+        },
+        {
+          "example": {
+            "key": "roas-base",
+            "engine": "roasBreakEven",
+            "input": {
+              "price": 60,
+              "unitCost": 22,
+              "fulfillment": 7,
+              "feePercent": 5,
+              "feeFixed": 0.3,
+              "returnRate": 10,
+              "targetMargin": 15
+            },
+            "lead": "A sixty dollar order with twenty-two in goods and seven in fulfilment, on which one order in ten comes back:",
+            "caption": "Order value 60, goods 22, fulfilment 7, fees 5 per cent plus 0.30, returns 10 per cent",
+            "show": [
+              [
+                "Revenue after returns",
+                "keptRevenue",
+                "money"
+              ],
+              [
+                "Fees on one order",
+                "feesPerOrder",
+                "money"
+              ],
+              [
+                "Left for ad spend on one order",
+                "contributionPerOrder",
+                "money"
+              ],
+              [
+                "Share of revenue left for ads",
+                "contributionMarginPercent",
+                "pct"
+              ],
+              [
+                "Break-even ROAS (revenue per 1 spent)",
+                "breakEvenRoas",
+                "num"
+              ],
+              [
+                "Most you can pay for one order",
+                "breakEvenCpa",
+                "money"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "Returns and fees move the line more than the ad account",
+      "blocks": [
+        {
+          "p": "A returned order is not a neutral event. The customer is refunded, so the revenue disappears; the goods may come back to stock, so the product cost largely does too; but the outbound postage and packing are spent, and on most payment arrangements the percentage fee is kept even when the sale is reversed. The whole margin on that order is gone, and some of the next order's margin goes with it."
+        },
+        {
+          "p": "This page handles returns before anything else. Revenue and product cost are counted only on the orders that stay sold, while fees and fulfilment are counted on all of them. The gap between those two treatments is the loss a return rate creates, and it is reported as a line of its own so it does not hide inside a blended margin."
+        },
+        {
+          "p": "How much it matters depends on how thin the margin already is. A shop keeping forty-four per cent can carry a one-in-ten return rate without the break-even line moving far. A shop keeping twenty per cent, where returns eat the postage and the fee on every reversal, can find the break-even ROAS rising by half a point or more. Thin-margin categories are the ones where a generous returns policy has to be paid for somewhere, and advertising is usually where it shows up first."
+        },
+        {
+          "example": {
+            "key": "roas-returns",
+            "engine": "roasBreakEven",
+            "input": {
+              "price": 40,
+              "unitCost": 18,
+              "fulfillment": 6,
+              "feePercent": 5,
+              "feeFixed": 0.3,
+              "returnRate": 25,
+              "targetMargin": 10
+            },
+            "lead": "The same kind of order with a quarter of them coming back:",
+            "caption": "Order value 40, goods 18, fulfilment 6, returns 25 per cent",
+            "show": [
+              [
+                "Revenue after returns",
+                "keptRevenue",
+                "money"
+              ],
+              [
+                "Margin lost to returns",
+                "returnLoss",
+                "money"
+              ],
+              [
+                "Left for ad spend on one order",
+                "contributionPerOrder",
+                "money"
+              ],
+              [
+                "Break-even ROAS (revenue per 1 spent)",
+                "breakEvenRoas",
+                "num"
+              ],
+              [
+                "ROAS that leaves your target margin",
+                "targetRoas",
+                "num"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "From break-even to the margin you wanted",
+      "blocks": [
+        {
+          "p": "Breaking even is a strange target to aim at. It means every order the campaign brings in is paid for and none of them produces profit, which is a way to buy customers at cost, not a way to run a shop. The target margin field turns the same arithmetic into a rule: how much of each order must survive as profit, which in turn caps what can be spent to win it."
+        },
+        {
+          "formula": "target ROAS = revenue / (contribution - target margin x revenue)"
+        },
+        {
+          "p": "The gap between the two lines is the room a campaign has before it stops being worth running. At a fifteen per cent target on the example above, the allowed ad spend per order falls from about twenty-four dollars to under sixteen, and the required ROAS rises from two and a quarter to about three and a half. A campaign that sits between the two is not unprofitable; it is simply buying growth without being paid for it, and that is a decision to take deliberately rather than by accident."
+        },
+        {
+          "p": "The CPA figure is the same ceiling expressed per order: the most you can pay to acquire one. Where a platform reports cost per purchase, compare it directly against this number instead of converting back and forth. Platforms differ in how they count a purchase, so read the definition once rather than trusting the label."
+        },
+        {
+          "p": "Two cautions when you compare against a dashboard. Platforms credit revenue from returning customers to the campaign that touched them last, so a blended figure can look better than the cost of winning someone new; where the platform reports new-customer revenue separately, judge that line against this break-even. And this page counts revenue after returns, while some reports count gross sales and adjust later, so a figure taken mid-month will look stronger than the month closes."
+        }
+      ]
+    },
+    {
+      "h": "Where the number stops being true",
+      "blocks": [
+        {
+          "ul": [
+            "One average order. If your catalogue mixes a fifteen dollar item with a two hundred dollar one, a blended contribution describes neither. Run the calculation for the product the campaign actually sells.",
+            "No fixed costs. Software, rent, salaries and your own time are not per order. Contribution is the money available to cover them, so a campaign at break-even covers none of them.",
+            "No repeat purchase. A shop whose customers return can justify spending more than one order's contribution on the first purchase, but only for customers who do come back. This page prices a single order.",
+            "No blended channel. Organic sales are not free, and attributing every sale in a period to the ad spend in that period flatters both. Compare like with like.",
+            "Steady costs. Postage, fees and supplier prices move, and a break-even line calculated last quarter may already be wrong. Re-enter the numbers when a rate changes."
+          ]
+        },
+        {
+          "note": "Every figure here is arithmetic on the numbers you type. Nothing on this page knows what your campaigns cost, and none of it is financial or tax advice."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a good ROAS?",
+      "a": "There is no figure that applies to every shop, because the answer comes from your margin. Break-even is one divided by the share of revenue left after costs, so a shop keeping fifty per cent breaks even at two times while a shop keeping twenty per cent needs five times. A campaign is good when it sits comfortably above its own break-even line, and that line is different for every product."
+    },
+    {
+      "q": "How do I calculate break-even ROAS?",
+      "a": "Work out the contribution on one order: order value less product cost, fulfilment and fees, with returns counted first. Divide that by the revenue the order brings in to get the contribution margin, then divide one by that margin. A contribution margin of 40 per cent gives a break-even ROAS of 1 / 0.40, which is 2.5 times."
+    },
+    {
+      "q": "What is the difference between break-even ROAS and break-even CPA?",
+      "a": "They are the same ceiling in different units. Break-even ROAS is revenue divided by the contribution, expressed as a multiple. Break-even CPA is the contribution itself, expressed as the most you can pay to acquire one order. A campaign at 3x ROAS on a 30 dollar order is paying 10 dollars per order, which is profitable only if the order leaves more than 10 after its costs."
+    },
+    {
+      "q": "Should returns be counted before or after calculating ROAS?",
+      "a": "Count them before, because a refunded order leaves no revenue to pay for the advertising that produced it. This page takes returns off the revenue first and keeps the fees and postage on every order, which is how a return actually behaves. If your platform reports gross revenue, a figure read mid-month will look better than the same month once refunds land."
+    },
+    {
+      "q": "Why is the target ROAS field blank?",
+      "a": "Because the margin you asked for is at or above the contribution margin. No amount of advertising produces a 30 per cent profit on an order that only leaves 25 per cent after its own costs. The arithmetic stops rather than printing a negative ad budget; either lower the target or find the margin in the product, the postage or the fees first."
+    },
+    {
+      "q": "Does this include the value of repeat customers?",
+      "a": "No. It prices a single order, which is the conservative way to judge a campaign that has to pay for itself. If a first order reliably produces later ones, the amount worth spending to acquire a customer can be higher than one order's contribution, but that case should be argued with retention data rather than assumed here."
+    }
+  ],
+  "related": [
+    "etsy-fee-calculator",
+    "margin-markup-calculator",
+    "stripe-fee-calculator",
+    "saas-mrr-calculator",
+    "youtube-rpm-calculator"
+  ]
+}

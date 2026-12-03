@@ -228,6 +228,41 @@ MARGIN_CASES = [
 MARGIN_BASE = len(CASES)
 CASES.extend(MARGIN_CASES)
 
+# ---- 2026-12-03 additions: the Etsy price ladder and break-even ROAS.
+# Kept in their own list like the margin block so earlier indices do not move.
+ROAS_CASES = [
+    # A cheap listing where the fixed fees dominate.
+    ("etsyFee", {"itemPrice": 12, "quantity": 1, "shippingCharged": 4, "listingFee": 0.2,
+                 "transactionPercent": 6.5, "paymentPercent": 3, "paymentFixed": 0.25,
+                 "adsPercent": 0, "unitCost": 5, "shippingCost": 3.4}),
+    # 60 order, 22 goods, 7 fulfilment, 5 per cent plus 0.30, one in ten returned.
+    ("roasBreakEven", {"price": 60, "unitCost": 22, "fulfillment": 7, "feePercent": 5,
+                       "feeFixed": 0.3, "returnRate": 10, "targetMargin": 15}),
+    # No returns and a target of zero, which asks for break-even itself.
+    ("roasBreakEven", {"price": 40, "unitCost": 18, "fulfillment": 6, "feePercent": 5,
+                       "feeFixed": 0.3, "returnRate": 0, "targetMargin": 0}),
+    # Costs above the order value: no ROAS rescues this.
+    ("roasBreakEven", {"price": 25, "unitCost": 20, "fulfillment": 8, "feePercent": 5,
+                       "feeFixed": 0.3, "returnRate": 0, "targetMargin": 10}),
+    # Half the orders returned on a thin margin.
+    ("roasBreakEven", {"price": 50, "unitCost": 20, "fulfillment": 6, "feePercent": 5,
+                       "feeFixed": 0.3, "returnRate": 50, "targetMargin": 20}),
+    # ---- rejected: blank order value, fee above the field limit, return rate
+    #      above the limit, target above the limit, order value of zero
+    ("roasBreakEven", {"price": "", "unitCost": 20, "fulfillment": 6, "feePercent": 5,
+                       "feeFixed": 0.3, "returnRate": 10, "targetMargin": 15}),
+    ("roasBreakEven", {"price": 40, "unitCost": 20, "fulfillment": 6, "feePercent": 60,
+                       "feeFixed": 0.3, "returnRate": 10, "targetMargin": 15}),
+    ("roasBreakEven", {"price": 40, "unitCost": 20, "fulfillment": 6, "feePercent": 5,
+                       "feeFixed": 0.3, "returnRate": 95, "targetMargin": 15}),
+    ("roasBreakEven", {"price": 40, "unitCost": 20, "fulfillment": 6, "feePercent": 5,
+                       "feeFixed": 0.3, "returnRate": 10, "targetMargin": 95}),
+    ("roasBreakEven", {"price": 0, "unitCost": 20, "fulfillment": 6, "feePercent": 5,
+                       "feeFixed": 0.3, "returnRate": 10, "targetMargin": 15})
+]
+ROAS_BASE = len(CASES)
+CASES.extend(ROAS_CASES)
+
 try:
     R = engine.run([{"engine": e, "input": i} for e, i in CASES])
 except engine.EngineUnavailable as e:
@@ -458,6 +493,99 @@ check("Fee plus target at 100% leaves no target price", r[_m + 3].get("targetPri
 check("Fee plus target at 100% still reports the ladder rows that resolve",
       len(r[_m + 3].get("ladder") or []) == 7)
 
+print("Etsy price ladder and break-even ROAS, added 2026-12-03")
+_lad = r[51].get("ladder") or []
+check("Etsy ladder has seven price bands", len(_lad) == 7, str(len(_lad)))
+check("Etsy ladder prices scale with the item price",
+      [row["price"] for row in _lad] == [24, 36, 48, 60, 72, 96, 120],
+      str([row["price"] for row in _lad]))
+check("Etsy ladder middle row repeats the headline profit",
+      near(_lad[2]["profit"], 29.02, 0.01), str(_lad[2]))
+check("Etsy ladder middle row repeats the fees", near(_lad[2]["fees"], 5.58, 0.01))
+check("Etsy ladder middle row repeats the payout", near(_lad[2]["payout"], 48.42, 0.01))
+check("Etsy ladder profit rises with the price",
+      all(a["profit"] < b["profit"] for a, b in zip(_lad, _lad[1:])))
+check("Etsy ladder margin rises with the price",
+      all(a["margin"] < b["margin"] for a, b in zip(_lad, _lad[1:])))
+check("Etsy ladder cheapest band is the thinnest at 24.3%", near(_lad[0]["margin"], 24.3, 0.01))
+check("Etsy cheap item pays 1.97 in fees", near(r[ROAS_BASE].get("feeTotal"), 1.97, 0.01), str(r[ROAS_BASE]))
+check("Etsy cheap item loses 12.31% of the order to fees",
+      near(r[ROAS_BASE].get("feePercentOfGross"), 12.31, 0.01))
+check("Etsy cheap item profit 5.63", near(r[ROAS_BASE].get("profit"), 5.63, 0.01))
+check("Etsy cheap item break-even price 5.78",
+      near(r[ROAS_BASE].get("breakEvenPrice"), 5.78, 0.01))
+check("Etsy cheap ladder starts almost at cost",
+      near(r[ROAS_BASE]["ladder"][0]["profit"], 0.2, 0.01), str(r[ROAS_BASE]["ladder"][0]))
+check("Doubling the cheap item price nearly triples the profit",
+      r[ROAS_BASE]["ladder"][2]["profit"] > 2.5 * r[ROAS_BASE]["ladder"][0]["profit"])
+
+_roas = r[ROAS_BASE + 1]
+check("ROAS keeps 54 of a 60 order after 10% returns",
+      near(_roas.get("keptRevenue"), 54, 0.01), str(_roas))
+check("ROAS fees on the order are 3.30", near(_roas.get("feesPerOrder"), 3.3, 0.01))
+check("ROAS contribution per order 23.90",
+      near(_roas.get("contributionPerOrder"), 23.9, 0.01))
+check("ROAS contribution margin 44.26%",
+      near(_roas.get("contributionMarginPercent"), 44.26, 0.01))
+check("ROAS break-even multiple 2.26", near(_roas.get("breakEvenRoas"), 2.26, 0.01))
+check("ROAS break-even percentage 225.9",
+      near(_roas.get("breakEvenRoasPercent"), 225.9, 0.1))
+check("ROAS break-even CPA equals the contribution",
+      near(_roas.get("breakEvenCpa"), 23.9, 0.01))
+check("ROAS target spend per order 15.80",
+      near(_roas.get("targetAdSpendPerOrder"), 15.8, 0.01))
+check("ROAS for a 15% target margin is 3.42", near(_roas.get("targetRoas"), 3.42, 0.01))
+check("ROAS target is reachable", _roas.get("targetReachable") is True)
+check("ROAS return loss 3.80", near(_roas.get("returnLoss"), 3.8, 0.01))
+check("ROAS costs are covered before ads", _roas.get("profitableBeforeAds") is True)
+_sim = _roas.get("simulation") or []
+check("ROAS simulation has nine bands", len(_sim) == 9, str(len(_sim)))
+check("ROAS simulation starts at 1x and ends at 8x",
+      [_row["roas"] for _row in _sim] == [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8])
+check("ROAS simulation at 1x spends the whole revenue",
+      near(_sim[0]["adSpend"], 54, 0.01) and near(_sim[0]["profit"], -30.1, 0.01))
+check("ROAS simulation profit rises with ROAS",
+      all(a["profit"] < b["profit"] for a, b in zip(_sim, _sim[1:])))
+check("ROAS simulation crosses zero between 2x and 2.5x, matching 2.26x",
+      _sim[2]["profit"] < 0 < _sim[3]["profit"], str([_sim[2], _sim[3]]))
+check("ROAS simulation profit on 1,000 orders is the profit times 1,000",
+      near(_sim[4]["perThousand"], _sim[4]["profit"] * 1000, 0.5))
+check("ROAS break-even times the contribution gives the revenue",
+      near(_roas["breakEvenRoas"] * _roas["contributionPerOrder"], _roas["keptRevenue"], 0.05))
+_roas0 = r[ROAS_BASE + 2]
+check("ROAS with no returns keeps the whole 40",
+      near(_roas0.get("keptRevenue"), 40, 0.01), str(_roas0))
+check("ROAS with no returns leaves 13.70",
+      near(_roas0.get("contributionPerOrder"), 13.7, 0.01))
+check("ROAS with no returns breaks even at 2.92", near(_roas0.get("breakEvenRoas"), 2.92, 0.01))
+check("ROAS target of zero repeats the break-even line",
+      near(_roas0.get("targetRoas"), _roas0.get("breakEvenRoas"), 0.01))
+check("ROAS with no returns loses nothing to returns", _roas0.get("returnLoss") == 0)
+_roasn = r[ROAS_BASE + 3]
+check("ROAS order that loses money before ads is flagged",
+      _roasn.get("profitableBeforeAds") is False, str(_roasn))
+check("ROAS order that loses money has a negative contribution",
+      near(_roasn.get("contributionPerOrder"), -4.55, 0.01))
+check("ROAS order that loses money reports no break-even ROAS",
+      _roasn.get("breakEvenRoas") is None)
+check("ROAS order that loses money reports no break-even CPA",
+      _roasn.get("breakEvenCpa") == 0)
+check("ROAS order that loses money reports no target", _roasn.get("targetReachable") is False)
+check("ROAS order that loses money loses at every band",
+      all(_row["profit"] < 0 for _row in _roasn["simulation"]))
+_roash = r[ROAS_BASE + 4]
+check("ROAS with half the orders returned keeps 25 of 50",
+      near(_roash.get("keptRevenue"), 25, 0.01), str(_roash))
+check("ROAS with half the orders returned loses 15 to returns",
+      near(_roash.get("returnLoss"), 15, 0.01))
+check("ROAS with half the orders returned breaks even at 4.03",
+      near(_roash.get("breakEvenRoas"), 4.03, 0.01))
+check("ROAS high returns push the target to 20.83", near(_roash.get("targetRoas"), 20.83, 0.01))
+check("ROAS high returns leave only 1.20 for ads at the target",
+      near(_roash.get("targetAdSpendPerOrder"), 1.2, 0.01))
+check("ROAS higher returns give a worse break-even than the clean order",
+      _roash["breakEvenRoas"] > _roas0["breakEvenRoas"])
+
 print("no NaN or Infinity anywhere in the results")
 _bad = []
 for _idx, _res in r.items():
@@ -489,6 +617,11 @@ REJECT = {
     MARGIN_BASE + 5: "a blank selling price",
     MARGIN_BASE + 6: "a fee rate of everything",
     MARGIN_BASE + 7: "a target margin above the field limit",
+    ROAS_BASE + 5: "a blank order value",
+    ROAS_BASE + 6: "a fee above the field limit",
+    ROAS_BASE + 7: "a return rate above the field limit",
+    ROAS_BASE + 8: "a target margin above the field limit",
+    ROAS_BASE + 9: "an order value of zero",
 }
 for idx, label in REJECT.items():
     res = r[idx]

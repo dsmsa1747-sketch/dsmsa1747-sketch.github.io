@@ -10,37 +10,153 @@
   "ui": {
     "engine": "saasMrr",
     "fields": [
-      {"id": "arpu", "label": "Revenue per customer each month", "value": 49, "min": 0.01, "help": "Your blended figure across plans, not the headline price of one tier."},
-      {"id": "customers", "label": "Paying customers today", "value": 120, "min": 0},
-      {"id": "newPerMonth", "label": "New customers a month", "value": 25, "min": 0, "help": "A steady monthly intake. Raise it later to test a faster funnel."},
-      {"id": "churnPercent", "label": "Monthly customer churn", "value": 4, "min": 0, "max": 100, "suffix": "%"},
-      {"id": "grossMarginPercent", "label": "Gross margin", "value": 80, "min": 0, "max": 100, "suffix": "%", "help": "Revenue left after hosting, support and payment fees."},
-      {"id": "cac", "label": "Cost to acquire one customer", "value": 180, "min": 0},
-      {"id": "arrMultipleLow", "label": "Lower ARR multiple", "value": 3, "min": 0, "max": 100, "suffix": "x ARR"},
-      {"id": "arrMultipleHigh", "label": "Upper ARR multiple", "value": 5, "min": 0, "max": 100, "suffix": "x ARR"}
+      {
+        "id": "arpu",
+        "label": "Revenue per customer each month",
+        "value": 49,
+        "min": 0.01,
+        "help": "Your blended figure across plans, not the headline price of one tier."
+      },
+      {
+        "id": "customers",
+        "label": "Paying customers today",
+        "value": 120,
+        "min": 0
+      },
+      {
+        "id": "newPerMonth",
+        "label": "New customers a month",
+        "value": 25,
+        "min": 0,
+        "help": "A steady monthly intake. Raise it later to test a faster funnel."
+      },
+      {
+        "id": "churnPercent",
+        "label": "Monthly customer churn",
+        "value": 4,
+        "min": 0,
+        "max": 100,
+        "suffix": "%"
+      },
+      {
+        "id": "grossMarginPercent",
+        "label": "Gross margin",
+        "value": 80,
+        "min": 0,
+        "max": 100,
+        "suffix": "%",
+        "help": "Revenue left after hosting, support and payment fees."
+      },
+      {
+        "id": "cac",
+        "label": "Cost to acquire one customer",
+        "value": 180,
+        "min": 0
+      },
+      {
+        "id": "arrMultipleLow",
+        "label": "Lower ARR multiple",
+        "value": 3,
+        "min": 0,
+        "max": 100,
+        "suffix": "x ARR"
+      },
+      {
+        "id": "arrMultipleHigh",
+        "label": "Upper ARR multiple",
+        "value": 5,
+        "min": 0,
+        "max": 100,
+        "suffix": "x ARR"
+      }
     ],
     "outputs": [
-      {"key": "mrrMonth12", "label": "Recurring revenue in month twelve", "fmt": "money", "primary": true},
-      {"key": "mrrNow", "label": "Recurring revenue today", "fmt": "money"},
-      {"key": "growthPercent", "label": "Growth over the twelve months", "fmt": "pct"},
-      {"key": "customersMonth12", "label": "Customers in month twelve", "fmt": "num"},
-      {"key": "arrMonth12", "label": "Annual run rate in month twelve", "fmt": "money"},
-      {"key": "churnedMrrFirstMonth", "label": "Revenue lost to churn next month", "fmt": "money"},
-      {"key": "netNewMrrFirstMonth", "label": "Net new revenue next month", "fmt": "money"},
-      {"key": "ltv", "label": "Lifetime value of a customer", "fmt": "money"},
-      {"key": "lifetimeMonths", "label": "Average months a customer stays", "fmt": "num"},
-      {"key": "ltvToCac", "label": "Lifetime value against acquisition cost", "fmt": "num"},
-      {"key": "cacPaybackMonths", "label": "Months to recover acquisition cost", "fmt": "num"},
-      {"key": "valuationLow", "label": "Valuation at the lower multiple", "fmt": "money"},
-      {"key": "valuationHigh", "label": "Valuation at the upper multiple", "fmt": "money"}
+      {
+        "key": "mrrMonth12",
+        "label": "Recurring revenue in month twelve",
+        "fmt": "money",
+        "primary": true
+      },
+      {
+        "key": "mrrNow",
+        "label": "Recurring revenue today",
+        "fmt": "money"
+      },
+      {
+        "key": "growthPercent",
+        "label": "Growth over the twelve months",
+        "fmt": "pct"
+      },
+      {
+        "key": "customersMonth12",
+        "label": "Customers in month twelve",
+        "fmt": "num"
+      },
+      {
+        "key": "arrMonth12",
+        "label": "Annual run rate in month twelve",
+        "fmt": "money"
+      },
+      {
+        "key": "churnedMrrFirstMonth",
+        "label": "Revenue lost to churn next month",
+        "fmt": "money"
+      },
+      {
+        "key": "netNewMrrFirstMonth",
+        "label": "Net new revenue next month",
+        "fmt": "money"
+      },
+      {
+        "key": "ltv",
+        "label": "Lifetime value of a customer",
+        "fmt": "money"
+      },
+      {
+        "key": "lifetimeMonths",
+        "label": "Average months a customer stays",
+        "fmt": "num"
+      },
+      {
+        "key": "ltvToCac",
+        "label": "Lifetime value against acquisition cost",
+        "fmt": "num"
+      },
+      {
+        "key": "cacPaybackMonths",
+        "label": "Months to recover acquisition cost",
+        "fmt": "num"
+      },
+      {
+        "key": "valuationLow",
+        "label": "Valuation at the lower multiple",
+        "fmt": "money"
+      },
+      {
+        "key": "valuationHigh",
+        "label": "Valuation at the upper multiple",
+        "fmt": "money"
+      }
     ],
     "schedule": {
       "key": "curve",
       "caption": "Month by month: customers retained plus new signups, and the recurring revenue that produces",
       "columns": [
-        {"key": "month", "label": "Month", "fmt": "int"},
-        {"key": "customers", "label": "Customers", "fmt": "num"},
-        {"key": "mrr", "label": "Recurring revenue", "fmt": "money"}
+        {
+          "key": "month",
+          "label": "Month",
+          "fmt": "int"
+        },
+        {
+          "key": "customers",
+          "label": "Customers",
+          "fmt": "num"
+        },
+        {
+          "key": "mrr",
+          "label": "Recurring revenue",
+          "fmt": "money"
+        }
       ]
     },
     "chart": {
@@ -53,79 +169,208 @@
     {
       "h": "The loop that produces the curve",
       "blocks": [
-        {"p": "A subscription business has a leak and a tap. Churn empties a share of the customer base every month, new signups refill it, and the recurring revenue you report is whatever the water level happens to be. That makes the projection a loop rather than a formula: each month starts from the customers who stayed, adds the ones who arrived, and hands the result to the next month."},
-        {"formula": "customers next month = customers x (1 - monthly churn) + new customers"},
-        {"formula": "recurring revenue = customers x revenue per customer each month"},
-        {"p": "The consequence that surprises people is that the curve flattens on its own. A hundred and twenty customers losing four per cent a month lose under five customers; three hundred customers losing the same four per cent lose twelve. The leak grows with the base while the tap stays where you set it, so growth slows every month even though nothing about your marketing changed."},
-        {"example": {
-          "key": "mrr-base",
-          "engine": "saasMrr",
-          "input": {"arpu": 49, "customers": 120, "newPerMonth": 25, "churnPercent": 4, "grossMarginPercent": 80, "cac": 180, "arrMultipleLow": 3, "arrMultipleHigh": 5},
-          "lead": "The default inputs, computed by the engine behind this page:",
-          "caption": "120 customers at 49 a month, 25 new a month, 4 per cent monthly churn",
-          "show": [
-            ["Recurring revenue today", "mrrNow", "money"],
-            ["Recurring revenue in month twelve", "mrrMonth12", "money"],
-            ["Customers in month twelve", "customersMonth12", "num"],
-            ["Revenue lost to churn next month", "churnedMrrFirstMonth", "money"],
-            ["Net new revenue next month", "netNewMrrFirstMonth", "money"],
-            ["Growth over the twelve months", "growthPercent", "pct"]
-          ]
-        }}
+        {
+          "p": "A subscription business has a leak and a tap. Churn empties a share of the customer base every month, new signups refill it, and the recurring revenue you report is whatever the water level happens to be. That makes the projection a loop rather than a formula: each month starts from the customers who stayed, adds the ones who arrived, and hands the result to the next month."
+        },
+        {
+          "formula": "customers next month = customers x (1 - monthly churn) + new customers"
+        },
+        {
+          "formula": "recurring revenue = customers x revenue per customer each month"
+        },
+        {
+          "p": "The consequence that surprises people is that the curve flattens on its own. A hundred and twenty customers losing four per cent a month lose under five customers; three hundred customers losing the same four per cent lose twelve. The leak grows with the base while the tap stays where you set it, so growth slows every month even though nothing about your marketing changed."
+        },
+        {
+          "example": {
+            "key": "mrr-base",
+            "engine": "saasMrr",
+            "input": {
+              "arpu": 49,
+              "customers": 120,
+              "newPerMonth": 25,
+              "churnPercent": 4,
+              "grossMarginPercent": 80,
+              "cac": 180,
+              "arrMultipleLow": 3,
+              "arrMultipleHigh": 5
+            },
+            "lead": "The default inputs, computed by the engine behind this page:",
+            "caption": "120 customers at 49 a month, 25 new a month, 4 per cent monthly churn",
+            "show": [
+              [
+                "Recurring revenue today",
+                "mrrNow",
+                "money"
+              ],
+              [
+                "Recurring revenue in month twelve",
+                "mrrMonth12",
+                "money"
+              ],
+              [
+                "Customers in month twelve",
+                "customersMonth12",
+                "num"
+              ],
+              [
+                "Revenue lost to churn next month",
+                "churnedMrrFirstMonth",
+                "money"
+              ],
+              [
+                "Net new revenue next month",
+                "netNewMrrFirstMonth",
+                "money"
+              ],
+              [
+                "Growth over the twelve months",
+                "growthPercent",
+                "pct"
+              ]
+            ]
+          }
+        }
       ]
     },
     {
       "h": "Where the curve settles, and why it stops",
       "blocks": [
-        {"p": "Run the loop long enough and it stops moving. Growth ends at the point where the customers you lose each month equal the customers you win, and that point is fixed by the two inputs you supplied rather than by ambition. Divide the monthly intake by the churn rate and you have it: twenty-five new customers a month against four per cent churn settles at six hundred and twenty-five customers, whatever the plan says."},
-        {"formula": "ceiling = new customers a month / monthly churn"},
-        {"p": "That single division is the most useful thing on this page. It says that a business adding twenty-five customers a month cannot reach a thousand customers while churn sits at four per cent, no matter how many months you project. Either the intake has to rise or the churn has to fall. Halving churn to two per cent doubles the ceiling to one thousand two hundred and fifty without a single extra signup, which is why retention work and acquisition work are not interchangeable even when they cost the same."},
-        {"p": "The twelve-month window shown here usually stops well short of that ceiling, and the chart makes the approach visible: steep early, bending by month six, nearly straight by month twelve. If your own curve is already flattening inside the first year, the ceiling is close and more marketing spend will mostly replace departures."},
-        {"example": {
-          "key": "mrr-churn",
-          "engine": "saasMrr",
-          "input": {"arpu": 49, "customers": 120, "newPerMonth": 25, "churnPercent": 2, "grossMarginPercent": 80, "cac": 180, "arrMultipleLow": 3, "arrMultipleHigh": 5},
-          "lead": "The same business with churn halved to two per cent and nothing else changed:",
-          "caption": "Identical inputs, monthly churn lowered from 4 per cent to 2 per cent",
-          "show": [
-            ["Recurring revenue in month twelve", "mrrMonth12", "money"],
-            ["Customers in month twelve", "customersMonth12", "num"],
-            ["Average months a customer stays", "lifetimeMonths", "num"],
-            ["Lifetime value of a customer", "ltv", "money"],
-            ["Lifetime value against acquisition cost", "ltvToCac", "num"]
-          ]
-        }}
+        {
+          "p": "Run the loop long enough and it stops moving. Growth ends at the point where the customers you lose each month equal the customers you win, and that point is fixed by the two inputs you supplied rather than by ambition. Divide the monthly intake by the churn rate and you have it: twenty-five new customers a month against four per cent churn settles at six hundred and twenty-five customers, whatever the plan says."
+        },
+        {
+          "formula": "ceiling = new customers a month / monthly churn"
+        },
+        {
+          "p": "That single division is the most useful thing on this page. It says that a business adding twenty-five customers a month cannot reach a thousand customers while churn sits at four per cent, no matter how many months you project. Either the intake has to rise or the churn has to fall. Halving churn to two per cent doubles the ceiling to one thousand two hundred and fifty without a single extra signup, which is why retention work and acquisition work are not interchangeable even when they cost the same."
+        },
+        {
+          "p": "The twelve-month window shown here usually stops well short of that ceiling, and the chart makes the approach visible: steep early, bending by month six, nearly straight by month twelve. If your own curve is already flattening inside the first year, the ceiling is close and more marketing spend will mostly replace departures."
+        },
+        {
+          "example": {
+            "key": "mrr-churn",
+            "engine": "saasMrr",
+            "input": {
+              "arpu": 49,
+              "customers": 120,
+              "newPerMonth": 25,
+              "churnPercent": 2,
+              "grossMarginPercent": 80,
+              "cac": 180,
+              "arrMultipleLow": 3,
+              "arrMultipleHigh": 5
+            },
+            "lead": "The same business with churn halved to two per cent and nothing else changed:",
+            "caption": "Identical inputs, monthly churn lowered from 4 per cent to 2 per cent",
+            "show": [
+              [
+                "Recurring revenue in month twelve",
+                "mrrMonth12",
+                "money"
+              ],
+              [
+                "Customers in month twelve",
+                "customersMonth12",
+                "num"
+              ],
+              [
+                "Average months a customer stays",
+                "lifetimeMonths",
+                "num"
+              ],
+              [
+                "Lifetime value of a customer",
+                "ltv",
+                "money"
+              ],
+              [
+                "Lifetime value against acquisition cost",
+                "ltvToCac",
+                "num"
+              ]
+            ]
+          }
+        }
       ]
     },
     {
       "h": "Lifetime value, and the version of it that is wrong",
       "blocks": [
-        {"p": "If four per cent of customers leave every month, the average customer stays twenty-five months, because one divided by the churn rate gives the expected lifetime. Multiply those months by the monthly revenue and you have a lifetime figure. Multiply them by the monthly gross margin instead and you have a figure you can spend against, which is the one reported here."},
-        {"formula": "average months = 1 / monthly churn"},
-        {"formula": "lifetime value = revenue per month x gross margin / monthly churn"},
-        {"p": "The difference is not cosmetic. At forty-nine a month and eighty per cent margin, the margin version gives nine hundred and eighty and the revenue version gives one thousand two hundred and twenty-five. Budget acquisition against the larger number and you are quietly committing to spend money that hosting, support and payment processing have already taken. The ratio against acquisition cost inherits the same error, which is how a campaign that looks comfortably profitable turns out to be running at break-even."},
-        {"p": "The payback figure answers a different and more immediate question: how many months of gross margin it takes to earn back what you paid to win the customer. One hundred and eighty of acquisition cost against thirty-nine and twenty of monthly margin is recovered in under five months. That matters for cash rather than for profit. A business with a healthy ratio and a fourteen-month payback can still run out of money, because the margin arrives slowly while the acquisition cost is paid up front."},
-        {"p": "Treat both figures as directional. They assume churn holds steady, that the customers you win next year behave like the ones you have, and that nobody upgrades. Expansion revenue from customers moving to larger plans breaks the assumption in your favour and is not modelled here; a cohort whose churn climbs after a price rise breaks it the other way."}
+        {
+          "p": "If four per cent of customers leave every month, the average customer stays twenty-five months, because one divided by the churn rate gives the expected lifetime. Multiply those months by the monthly revenue and you have a lifetime figure. Multiply them by the monthly gross margin instead and you have a figure you can spend against, which is the one reported here."
+        },
+        {
+          "formula": "average months = 1 / monthly churn"
+        },
+        {
+          "formula": "lifetime value = revenue per month x gross margin / monthly churn"
+        },
+        {
+          "p": "The difference is not cosmetic. At forty-nine a month and eighty per cent margin, the margin version gives nine hundred and eighty and the revenue version gives one thousand two hundred and twenty-five. Budget acquisition against the larger number and you are quietly committing to spend money that hosting, support and payment processing have already taken. The ratio against acquisition cost inherits the same error, which is how a campaign that looks comfortably profitable turns out to be running at break-even."
+        },
+        {
+          "p": "The payback figure answers a different and more immediate question: how many months of gross margin it takes to earn back what you paid to win the customer. One hundred and eighty of acquisition cost against thirty-nine and twenty of monthly margin is recovered in under five months. That matters for cash rather than for profit. A business with a healthy ratio and a fourteen-month payback can still run out of money, because the margin arrives slowly while the acquisition cost is paid up front."
+        },
+        {
+          "p": "Treat both figures as directional. They assume churn holds steady, that the customers you win next year behave like the ones you have, and that nobody upgrades. Expansion revenue from customers moving to larger plans breaks the assumption in your favour and is not modelled here; a cohort whose churn climbs after a price rise breaks it the other way."
+        }
       ]
     },
     {
       "h": "Reading the valuation range honestly",
       "blocks": [
-        {"p": "The two multiples turn the projected annual run rate into a range. Multiples are not a property of your business; they are a property of the market at the moment someone writes an offer, and they move with interest rates, with the buyer's own funding and with how transferable your revenue looks. Three to five times annual revenue is a defensible starting bracket for a small profitable subscription business, and it is a bracket rather than a number for a reason."},
-        {"formula": "valuation range = annual run rate x lower multiple to annual run rate x upper multiple"},
-        {"p": "Several things move a buyer inside that range, and most of them are not revenue. Churn is read first, because it tells a buyer how much of what they are buying will still exist in two years. Concentration matters next: revenue spread across three hundred customers is worth more than the same revenue from eight. Then the question of whether the business runs without you, since a product that needs its founder to close every deal is a job being sold as an asset. Growth rate and gross margin fill in the rest."},
-        {"p": "Use the figure as a sanity check rather than a price. It is calculated from a projection that assumes a steady intake and a fixed churn rate for twelve months, which is an assumption no real year has ever honoured. If you are preparing to sell, the work that moves the number is the work that reduces churn and spreads concentration, and both of those take quarters rather than weeks."},
-        {"p": "Set the two multiples to the same value if you want a single point estimate, and lower them both if your churn is above the five per cent a month that buyers treat as a warning sign. Nothing you enter here leaves your browser, so the figures can be your real ones."}
+        {
+          "p": "The two multiples turn the projected annual run rate into a range. Multiples are not a property of your business; they are a property of the market at the moment someone writes an offer, and they move with interest rates, with the buyer's own funding and with how transferable your revenue looks. Three to five times annual revenue is a defensible starting bracket for a small profitable subscription business, and it is a bracket rather than a number for a reason."
+        },
+        {
+          "formula": "valuation range = annual run rate x lower multiple to annual run rate x upper multiple"
+        },
+        {
+          "p": "Several things move a buyer inside that range, and most of them are not revenue. Churn is read first, because it tells a buyer how much of what they are buying will still exist in two years. Concentration matters next: revenue spread across three hundred customers is worth more than the same revenue from eight. Then the question of whether the business runs without you, since a product that needs its founder to close every deal is a job being sold as an asset. Growth rate and gross margin fill in the rest."
+        },
+        {
+          "p": "Use the figure as a sanity check rather than a price. It is calculated from a projection that assumes a steady intake and a fixed churn rate for twelve months, which is an assumption no real year has ever honoured. If you are preparing to sell, the work that moves the number is the work that reduces churn and spreads concentration, and both of those take quarters rather than weeks."
+        },
+        {
+          "p": "Set the two multiples to the same value if you want a single point estimate, and lower them both if your churn is above the five per cent a month that buyers treat as a warning sign. Nothing you enter here leaves your browser, so the figures can be your real ones."
+        }
       ]
     }
   ],
   "faq": [
-    {"q": "Should I use customer churn or revenue churn?", "a": "This page models customer churn, meaning the share of accounts that cancel each month. Revenue churn differs when your departing customers are not an average mix of plans, and it is the more informative figure once you have a wide price range. If your enterprise accounts stay and your cheapest tier leaves constantly, customer churn will look worse than your revenue actually is. Enter revenue churn instead and read the customer counts as revenue units if that fits your business better."},
-    {"q": "Why does my growth slow down even though signups are steady?", "a": "Because churn is a percentage of a growing base. Four per cent of a hundred and twenty customers is five departures a month; four per cent of three hundred is twelve. The intake stays flat while the losses grow, so each month adds less than the one before. Growth stops entirely at the point where new signups equal departures, which is your monthly intake divided by your churn rate."},
-    {"q": "What counts as gross margin for a software business?", "a": "Revenue minus the costs of delivering the service: hosting, third-party APIs you pay per use, payment processing fees and the support time attributable to serving customers. It excludes marketing, sales salaries and product development, which are operating costs rather than cost of revenue. Small subscription products usually land between seventy and ninety per cent. Using revenue in place of margin inflates the lifetime value and the ratio against acquisition cost by whatever your delivery costs are."},
-    {"q": "Is a lifetime value to acquisition cost ratio of three a target or a floor?", "a": "It is a widely used rule of thumb and it deserves to be treated as one. Three means you recover three times the acquisition cost over the customer's whole life, which leaves room for operating costs and some margin for error in the churn estimate. A ratio under one means you are paying more to win customers than they will ever return. A ratio far above three sometimes signals under-investment in growth rather than efficiency, since there may be profitable customers you are not acquiring."},
-    {"q": "Why is the payback period more important than the ratio for a small business?", "a": "Because the ratio says the money comes back and the payback period says when. Acquisition cost is spent today while margin arrives a month at a time, so a long payback consumes working capital even when the lifetime arithmetic is excellent. A bootstrapped business generally wants payback inside twelve months; a funded one can carry longer because the gap is filled by the raise."},
-    {"q": "Can I use this for annual plans instead of monthly?", "a": "Divide the annual price by twelve and enter that as the monthly revenue per customer, and enter the annual cancellation rate divided by twelve as the monthly churn. The projection will then be shaped correctly, though it will not show the cash advantage of collecting a year up front, which is real and is one of the strongest reasons to offer annual billing in the first place."}
+    {
+      "q": "Should I use customer churn or revenue churn?",
+      "a": "This page models customer churn, meaning the share of accounts that cancel each month. Revenue churn differs when your departing customers are not an average mix of plans, and it is the more informative figure once you have a wide price range. If your enterprise accounts stay and your cheapest tier leaves constantly, customer churn will look worse than your revenue actually is. Enter revenue churn instead and read the customer counts as revenue units if that fits your business better."
+    },
+    {
+      "q": "Why does my growth slow down even though signups are steady?",
+      "a": "Because churn is a percentage of a growing base. Four per cent of a hundred and twenty customers is five departures a month; four per cent of three hundred is twelve. The intake stays flat while the losses grow, so each month adds less than the one before. Growth stops entirely at the point where new signups equal departures, which is your monthly intake divided by your churn rate."
+    },
+    {
+      "q": "What counts as gross margin for a software business?",
+      "a": "Revenue minus the costs of delivering the service: hosting, third-party APIs you pay per use, payment processing fees and the support time attributable to serving customers. It excludes marketing, sales salaries and product development, which are operating costs rather than cost of revenue. Small subscription products usually land between seventy and ninety per cent. Using revenue in place of margin inflates the lifetime value and the ratio against acquisition cost by whatever your delivery costs are."
+    },
+    {
+      "q": "Is a lifetime value to acquisition cost ratio of three a target or a floor?",
+      "a": "It is a widely used rule of thumb and it deserves to be treated as one. Three means you recover three times the acquisition cost over the customer's whole life, which leaves room for operating costs and some margin for error in the churn estimate. A ratio under one means you are paying more to win customers than they will ever return. A ratio far above three sometimes signals under-investment in growth rather than efficiency, since there may be profitable customers you are not acquiring."
+    },
+    {
+      "q": "Why is the payback period more important than the ratio for a small business?",
+      "a": "Because the ratio says the money comes back and the payback period says when. Acquisition cost is spent today while margin arrives a month at a time, so a long payback consumes working capital even when the lifetime arithmetic is excellent. A bootstrapped business generally wants payback inside twelve months; a funded one can carry longer because the gap is filled by the raise."
+    },
+    {
+      "q": "Can I use this for annual plans instead of monthly?",
+      "a": "Divide the annual price by twelve and enter that as the monthly revenue per customer, and enter the annual cancellation rate divided by twelve as the monthly churn. The projection will then be shaped correctly, though it will not show the cash advantage of collecting a year up front, which is real and is one of the strongest reasons to offer annual billing in the first place."
+    }
   ],
-  "related": ["ai-roi-calculator", "freelance-hourly-rate-calculator", "cagr-calculator", "compound-interest-calculator"]
+  "related": [
+    "ai-roi-calculator",
+    "freelance-hourly-rate-calculator",
+    "cagr-calculator",
+    "compound-interest-calculator",
+    "roas-break-even-calculator",
+    "margin-markup-calculator"
+  ]
 }
