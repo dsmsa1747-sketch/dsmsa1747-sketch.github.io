@@ -2680,6 +2680,219 @@
   "alreadyCovered": true,
   "suggestedTermYears": 3
  },
+ "cim-annual": {
+  "ok": true,
+  "balance": 17908.48,
+  "fromPrincipal": 17908.48,
+  "fromContributions": 0,
+  "deposited": 10000,
+  "interest": 7908.48,
+  "effectiveAnnualRate": 6,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 10000,
+    "interest": 600,
+    "balance": 10600
+   },
+   {
+    "year": 2,
+    "deposited": 10000,
+    "interest": 1236,
+    "balance": 11236
+   },
+   {
+    "year": 3,
+    "deposited": 10000,
+    "interest": 1910.16,
+    "balance": 11910.16
+   },
+   {
+    "year": 4,
+    "deposited": 10000,
+    "interest": 2624.77,
+    "balance": 12624.77
+   },
+   {
+    "year": 5,
+    "deposited": 10000,
+    "interest": 3382.26,
+    "balance": 13382.26
+   },
+   {
+    "year": 6,
+    "deposited": 10000,
+    "interest": 4185.19,
+    "balance": 14185.19
+   },
+   {
+    "year": 7,
+    "deposited": 10000,
+    "interest": 5036.3,
+    "balance": 15036.3
+   },
+   {
+    "year": 8,
+    "deposited": 10000,
+    "interest": 5938.48,
+    "balance": 15938.48
+   },
+   {
+    "year": 9,
+    "deposited": 10000,
+    "interest": 6894.79,
+    "balance": 16894.79
+   },
+   {
+    "year": 10,
+    "deposited": 10000,
+    "interest": 7908.48,
+    "balance": 17908.48
+   }
+  ]
+ },
+ "cim-monthly": {
+  "ok": true,
+  "balance": 18193.97,
+  "fromPrincipal": 18193.97,
+  "fromContributions": 0,
+  "deposited": 10000,
+  "interest": 8193.97,
+  "effectiveAnnualRate": 6.168,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 10000,
+    "interest": 616.78,
+    "balance": 10616.78
+   },
+   {
+    "year": 2,
+    "deposited": 10000,
+    "interest": 1271.6,
+    "balance": 11271.6
+   },
+   {
+    "year": 3,
+    "deposited": 10000,
+    "interest": 1966.81,
+    "balance": 11966.81
+   },
+   {
+    "year": 4,
+    "deposited": 10000,
+    "interest": 2704.89,
+    "balance": 12704.89
+   },
+   {
+    "year": 5,
+    "deposited": 10000,
+    "interest": 3488.5,
+    "balance": 13488.5
+   },
+   {
+    "year": 6,
+    "deposited": 10000,
+    "interest": 4320.44,
+    "balance": 14320.44
+   },
+   {
+    "year": 7,
+    "deposited": 10000,
+    "interest": 5203.7,
+    "balance": 15203.7
+   },
+   {
+    "year": 8,
+    "deposited": 10000,
+    "interest": 6141.43,
+    "balance": 16141.43
+   },
+   {
+    "year": 9,
+    "deposited": 10000,
+    "interest": 7136.99,
+    "balance": 17136.99
+   },
+   {
+    "year": 10,
+    "deposited": 10000,
+    "interest": 8193.97,
+    "balance": 18193.97
+   }
+  ]
+ },
+ "cim-contrib": {
+  "ok": true,
+  "balance": 67357.77,
+  "fromPrincipal": 18193.97,
+  "fromContributions": 49163.8,
+  "deposited": 46000,
+  "interest": 21357.77,
+  "effectiveAnnualRate": 6.168,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 13600,
+    "interest": 717.45,
+    "balance": 14317.45
+   },
+   {
+    "year": 2,
+    "deposited": 17200,
+    "interest": 1701.18,
+    "balance": 18901.18
+   },
+   {
+    "year": 3,
+    "deposited": 20800,
+    "interest": 2967.64,
+    "balance": 23767.64
+   },
+   {
+    "year": 4,
+    "deposited": 24400,
+    "interest": 4534.24,
+    "balance": 28934.24
+   },
+   {
+    "year": 5,
+    "deposited": 28000,
+    "interest": 6419.51,
+    "balance": 34419.51
+   },
+   {
+    "year": 6,
+    "deposited": 31600,
+    "interest": 8643.1,
+    "balance": 40243.1
+   },
+   {
+    "year": 7,
+    "deposited": 35200,
+    "interest": 11225.87,
+    "balance": 46425.87
+   },
+   {
+    "year": 8,
+    "deposited": 38800,
+    "interest": 14189.99,
+    "balance": 52989.99
+   },
+   {
+    "year": 9,
+    "deposited": 42400,
+    "interest": 17558.96,
+    "balance": 59958.96
+   },
+   {
+    "year": 10,
+    "deposited": 46000,
+    "interest": 21357.77,
+    "balance": 67357.77
+   }
+  ]
+ },
  "guide-lvb-high": {
   "ok": true,
   "leaseMonthly": 528.89,

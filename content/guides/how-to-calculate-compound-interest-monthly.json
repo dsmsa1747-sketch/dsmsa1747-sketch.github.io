@@ -1,0 +1,225 @@
+{
+  "slug": "how-to-calculate-compound-interest-monthly",
+  "type": "guide",
+  "order": 12,
+  "date": "2026-12-09",
+  "updated": "2026-12-09",
+  "h1": "How Compound Interest Is Calculated Monthly",
+  "title": "Compound Interest Monthly - How It Is Calculated",
+  "description": "The monthly compounding formula worked through step by step, why twelve periods beats one, and how a contribution changes the calculation entirely.",
+  "lede": "Monthly compounding is one formula with four inputs, and almost every mistake people make with it comes from putting the wrong input in the exponent.",
+  "cardLede": "The monthly compounding formula, worked step by step, including contributions.",
+  "sections": [
+    {
+      "h": "The formula, and where each input goes",
+      "blocks": [
+        {
+          "p": "Compounding monthly means the interest is calculated and added twelve times a year, and each calculation includes the interest already added. The expression that describes it has four slots and the whole difficulty lies in filling them consistently."
+        },
+        {
+          "formula": "balance = principal x (1 + annual rate / periods) ^ (periods x years)"
+        },
+        {
+          "p": "With an annual rate of six per cent compounded monthly, the rate per period is six divided by twelve, which is nought point five per cent, or 0.005 as a decimal. The exponent is twelve multiplied by the number of years. Ten thousand over five years therefore becomes ten thousand multiplied by 1.005 raised to the sixtieth power, which is thirteen thousand four hundred and eighty-eight and a half."
+        },
+        {
+          "p": "Two errors account for most wrong answers. The first is dividing the rate by twelve but leaving the exponent as the number of years, which compounds the monthly rate annually and badly understates the result. The second is leaving the rate annual while multiplying the exponent by twelve, which compounds a six per cent charge every month and produces a figure roughly double what it should be. The rule that prevents both is simple: whatever you divide the rate by, multiply the exponent by the same thing."
+        },
+        {
+          "p": "It helps to see the first few steps without the exponent. Month one adds 0.005 multiplied by ten thousand, which is fifty, giving ten thousand and fifty. Month two adds 0.005 multiplied by ten thousand and fifty, which is fifty dollars and twenty-five cents. That extra twenty-five cents is the entire mechanism. It looks trivial at month two and it is the whole difference by year thirty."
+        }
+      ]
+    },
+    {
+      "h": "Why the number of periods matters less than people expect",
+      "blocks": [
+        {
+          "p": "Compounding more often does raise the result, but the gain shrinks quickly and has a hard ceiling. Moving from annual to monthly compounding at a given nominal rate adds a modest amount. Moving from monthly to daily adds very little on top of that. Pushing to continuous compounding, the mathematical limit, adds almost nothing beyond daily."
+        },
+        {
+          "example": {
+            "key": "cim-annual",
+            "engine": "compound",
+            "input": {
+              "principal": 10000,
+              "annualRate": 6,
+              "perYear": 1,
+              "years": 10,
+              "monthlyContribution": 0
+            },
+            "lead": "Ten thousand at six per cent for ten years, compounded once a year:",
+            "caption": "Annual compounding",
+            "show": [
+              [
+                "Balance after ten years",
+                "balance",
+                "money"
+              ],
+              [
+                "Growth",
+                "interest",
+                "money"
+              ],
+              [
+                "Effective annual rate",
+                "effectiveAnnualRate",
+                "pct"
+              ]
+            ]
+          }
+        },
+        {
+          "example": {
+            "key": "cim-monthly",
+            "engine": "compound",
+            "input": {
+              "principal": 10000,
+              "annualRate": 6,
+              "perYear": 12,
+              "years": 10,
+              "monthlyContribution": 0
+            },
+            "lead": "The same money and the same nominal rate, compounded twelve times a year:",
+            "caption": "Monthly compounding",
+            "show": [
+              [
+                "Balance after ten years",
+                "balance",
+                "money"
+              ],
+              [
+                "Growth",
+                "interest",
+                "money"
+              ],
+              [
+                "Effective annual rate",
+                "effectiveAnnualRate",
+                "pct"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The effective annual rate is the honest way to compare two offers quoted at different frequencies. It converts a nominal rate and a compounding frequency into the single annual rate that would produce the same outcome, which makes two products directly comparable regardless of how each one is advertised."
+        },
+        {
+          "formula": "effective annual rate = (1 + nominal / periods) ^ periods - 1"
+        },
+        {
+          "p": "Six per cent compounded monthly has an effective rate of about six point one seven per cent. That gap of seventeen basis points is what the extra eleven compounding events are worth over a year. It is real and it is small, which is why a difference in the quoted rate almost always matters more than a difference in the frequency. Choosing a product paying six and a quarter annually over one paying six monthly is the better arithmetic, even though the second sounds more sophisticated."
+        }
+      ]
+    },
+    {
+      "h": "Adding a monthly contribution changes the shape",
+      "blocks": [
+        {
+          "p": "The formula above handles a single lump sum. A regular contribution needs a second term, because each payment compounds for a different length of time: the first for the whole period, the last for barely any. Summing a series like that gives the future value of an annuity."
+        },
+        {
+          "formula": "contributions grow to payment x ((1 + i) ^ n - 1) / i"
+        },
+        {
+          "p": "Here i is the monthly rate and n the number of months. The total balance is the lump sum term plus this one. What matters practically is how differently the two behave. The lump sum term grows with the exponent and does its most dramatic work late. The contribution term grows closer to linearly at first, because early payments have had little time to compound, and only curves upward once there is a meaningful balance for growth to act on."
+        },
+        {
+          "example": {
+            "key": "cim-contrib",
+            "engine": "compound",
+            "input": {
+              "principal": 10000,
+              "annualRate": 6,
+              "perYear": 12,
+              "years": 10,
+              "monthlyContribution": 300
+            },
+            "lead": "The same starting amount with three hundred a month added:",
+            "caption": "Monthly compounding with a 300 monthly contribution",
+            "show": [
+              [
+                "Balance after ten years",
+                "balance",
+                "money"
+              ],
+              [
+                "Grown from the starting amount",
+                "fromPrincipal",
+                "money"
+              ],
+              [
+                "Grown from the contributions",
+                "fromContributions",
+                "money"
+              ],
+              [
+                "Total put in",
+                "deposited",
+                "money"
+              ],
+              [
+                "Growth on top",
+                "interest",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Splitting the result into what came from the opening balance and what came from the contributions is the most useful view of the whole calculation. Over a short horizon the contributions dominate and the growth is a rounding error. Over a long one the proportions invert. Anyone deciding whether to save harder or to wait for a better rate can read the answer directly off that split: early on, saving harder wins by a wide margin."
+        },
+        {
+          "p": "One detail routinely causes small discrepancies between two calculators given identical inputs. A contribution can be treated as arriving at the start of each month or at the end, and the start-of-month convention earns one extra month of growth on every payment. Over thirty years the two conventions can differ by a noticeable sum, so a gap of a per cent or two between tools is usually this and not an error in either."
+        }
+      ]
+    },
+    {
+      "h": "Checking a result before you rely on it",
+      "blocks": [
+        {
+          "p": "Three quick sanity checks catch most mistakes without recomputing anything. First, the growth should be less than the balance and more than zero for any positive rate; a growth figure larger than the deposits over a short horizon is a sign the rate or the exponent is wrong. Second, doubling time should be roughly seventy divided by the percentage rate, so six per cent should take somewhere near twelve years to double. Third, deposits should equal the opening balance plus the contribution multiplied by the number of months, exactly, with no growth in it."
+        },
+        {
+          "ul": [
+            "Divide the rate and multiply the exponent by the same number of periods.",
+            "Compare offers using the effective annual rate, not the nominal one.",
+            "Expect doubling in roughly seventy divided by the rate, in years.",
+            "A one or two per cent gap between calculators is usually a start-of-month versus end-of-month convention.",
+            "Fees come out of the rate before you enter it, not afterwards."
+          ]
+        },
+        {
+          "p": "The last point is the one most often skipped. A fund returning seven per cent with a one per cent annual charge compounds at six, and entering seven then subtracting the fees at the end understates their cost substantially, because the fee is charged on the growing balance every year rather than once at the finish. Subtract the charge from the rate first and the arithmetic takes care of the rest."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between nominal and effective rates?",
+      "a": "A nominal rate is the headline annual figure before compounding frequency is taken into account. The effective rate is what that nominal rate plus its frequency actually delivers over a year. Six per cent compounded monthly has an effective rate near six point one seven per cent. Comparing two products by their nominal rates when they compound at different frequencies is comparing two things that are not the same unit."
+    },
+    {
+      "q": "Does compounding daily instead of monthly make a meaningful difference?",
+      "a": "Barely. The gain from more frequent compounding has a ceiling at continuous compounding, and most of the distance to that ceiling is covered by the move from annual to monthly. Going from monthly to daily at six per cent adds a couple of basis points over a year. A product paying a tenth of a per cent more in the headline rate will beat a change in frequency almost every time."
+    },
+    {
+      "q": "Why do two calculators give slightly different answers for the same inputs?",
+      "a": "Most often because of when the contribution is assumed to arrive. Treating a payment as made at the start of the month gives it one extra month of growth, and across hundreds of payments that accumulates. Rounding at each step rather than at the end is a second cause. Differences of a per cent or two from these conventions are normal; differences of tens of per cent mean an input is in the wrong place."
+    },
+    {
+      "q": "How should I handle fees in the calculation?",
+      "a": "Subtract them from the rate before you enter it. An annual charge is levied on the balance every year, so it compounds against you in exactly the way the return compounds for you. Entering the gross return and deducting the total fees at the end treats a recurring charge as a one-off and understates its cost, sometimes by a large margin over long horizons."
+    },
+    {
+      "q": "Can I use this formula for a loan as well as savings?",
+      "a": "The compounding part is identical, but a loan with level repayments needs the payment formula rather than this one, because each payment splits between interest and principal and the split changes every month. The arithmetic of how the balance accrues interest is the same; what differs is that money is leaving rather than arriving on a fixed schedule."
+    }
+  ],
+  "related": [
+    "compound-interest-calculator",
+    "cagr-calculator",
+    "apr-vs-interest-rate",
+    "sip-calculator"
+  ]
+}

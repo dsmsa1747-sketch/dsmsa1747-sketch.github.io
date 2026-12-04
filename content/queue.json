@@ -717,7 +717,7 @@
       "note": "retired by dedupe: page already published"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "calculator",
       "usesEngine": true,
       "page": {
@@ -961,7 +961,9 @@
           "cagr-calculator",
           "freelance-hourly-rate-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-04",
+      "commit": "2ce4814"
     },
     {
       "status": "pending",
