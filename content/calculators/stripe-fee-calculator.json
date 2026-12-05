@@ -1,5 +1,6 @@
 {
   "slug": "stripe-fee-calculator",
+  "product": "p6-seller-margin-roas",
   "cta": "seller",
   "order": 18,
   "h1": "Stripe and PayPal Payment Fee Calculator",

@@ -2120,6 +2120,61 @@
   "limitedBy": "front-end 28% rule",
   "dti": 28
  },
+ "fna-25": {
+  "ok": true,
+  "fireNumber": 1000000,
+  "monthsToFI": 511,
+  "yearsToFI": 42.5,
+  "coastFireNumber": 181290.29,
+  "coastReached": false,
+  "projectedAtTarget": 648105.25,
+  "shortfallAtTarget": 351894.75,
+  "progressPercent": 1
+ },
+ "fna-32": {
+  "ok": true,
+  "fireNumber": 1000000,
+  "monthsToFI": 393,
+  "yearsToFI": 32.7,
+  "coastFireNumber": 255093.64,
+  "coastReached": false,
+  "projectedAtTarget": 751682.63,
+  "shortfallAtTarget": 248317.37,
+  "progressPercent": 4.5
+ },
+ "fna-40": {
+  "ok": true,
+  "fireNumber": 1000000,
+  "monthsToFI": 261,
+  "yearsToFI": 21.7,
+  "coastFireNumber": 376889.48,
+  "coastReached": false,
+  "projectedAtTarget": 893561.73,
+  "shortfallAtTarget": 106438.27,
+  "progressPercent": 14
+ },
+ "fna-48": {
+  "ok": true,
+  "fireNumber": 1000000,
+  "monthsToFI": 156,
+  "yearsToFI": 13,
+  "coastFireNumber": 556837.42,
+  "coastReached": false,
+  "projectedAtTarget": 929643.94,
+  "shortfallAtTarget": 70356.06,
+  "progressPercent": 30
+ },
+ "fna-55": {
+  "ok": true,
+  "fireNumber": 1000000,
+  "monthsToFI": 81,
+  "yearsToFI": 6.7,
+  "coastFireNumber": 783526.17,
+  "coastReached": false,
+  "projectedAtTarget": 864564.15,
+  "shortfallAtTarget": 135435.85,
+  "progressPercent": 52
+ },
  "q2-ret-4": {
   "ok": true,
   "target": 1125000,

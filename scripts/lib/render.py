@@ -252,6 +252,25 @@ def promo(site):
     )
 
 
+def product_line(site, pid):
+    """One-line paid-product pointer, shown only on pages whose content file
+    names a product with "product": "<id>" and whose id exists in
+    site.products. The host is allowlisted by scripts/check_site.py and the
+    link carries rel="noopener sponsored" like the store band.
+
+    Name and one-line description only: no price, no claim about results, no
+    review. data-nocount because it is repeated chrome, not editorial copy.
+    """
+    p = (site.get("products") or {}).get(pid)
+    if not p or not p.get("url"):
+        return ""
+    return (
+        '<p class="note product" data-nocount>Related product, from the same maker '
+        f'as {esc(site["brand"])}: <a href="{esc(p["url"])}" rel="noopener sponsored">'
+        f'{esc(p["name"])}</a> &mdash; {esc(p["blurb"])}.</p>'
+    )
+
+
 def related_section(related, index):
     if not related:
         return ""
@@ -287,3 +306,26 @@ def footer(site):
 </footer>
 </body>
 </html>"""
+
+
+def _demo():
+    """PYTHONUTF8=1 python scripts/lib/render.py -- self-check for product_line."""
+    site = {"brand": "ToolMint", "products": {
+        "p6": {"name": "Seller Profit & ROAS Tracker", "blurb": "four spreadsheets",
+               "url": "https://x.gumroad.com/l/p6"},
+        "nolink": {"name": "No link", "blurb": "x"},
+    }}
+    out = product_line(site, "p6")
+    assert 'href="https://x.gumroad.com/l/p6"' in out, out
+    assert 'rel="noopener sponsored"' in out, out
+    assert "data-nocount" in out, out
+    assert "Seller Profit &amp; ROAS Tracker" in out, "name not escaped"
+    assert out.count("<a ") == 1, "more than one link on a page"
+    assert product_line(site, "missing") == "", "unknown id must render nothing"
+    assert product_line(site, "nolink") == "", "product without a url must render nothing"
+    assert product_line({"brand": "X"}, "p6") == "", "no products block must render nothing"
+    print("render demo: 8 checks passed")
+
+
+if __name__ == "__main__":
+    _demo()

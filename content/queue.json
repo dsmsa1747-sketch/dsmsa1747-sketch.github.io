@@ -966,7 +966,7 @@
       "commit": "2ce4814"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
@@ -1193,7 +1193,9 @@
           "apr-vs-interest-rate",
           "sip-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-05",
+      "commit": "f086734"
     },
     {
       "status": "pending",

@@ -230,6 +230,7 @@ def page_html(p, site, index, examples):
         + toc(p)
         + sections_html(p, examples, site)
         + faq_html
+        + R.product_line(site, p.get("product"))
         + (R.promo(site) if p.get("cta") else "")
         + R.ad("bottom", site)
         + R.related_section(p.get("related", []), index)

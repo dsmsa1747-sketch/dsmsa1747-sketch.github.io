@@ -24,10 +24,11 @@ MAX_DESC = 155
 SHINGLE_LIMIT = 0.35
 ADS_PER_PAGE = 3
 # Outbound hosts the site is allowed to link to. Anything else is a FAIL: an
-# editorial page that sends readers elsewhere should be a deliberate decision,
-# and the store band is the only one so far. Every approved link also has to
-# carry rel="noopener sponsored".
-ALLOWED_EXTERNAL = {"litt.ly"}
+# editorial page that sends readers elsewhere should be a deliberate decision.
+# Two are approved: the store band (litt.ly) and the per-page related-product
+# line (gumroad). Every approved link also has to carry
+# rel="noopener sponsored".
+ALLOWED_EXTERNAL = {"litt.ly", "4327506206700.gumroad.com"}
 
 # Single words are matched on word boundaries; phrases as plain substrings.
 BANNED_WORDS = ["guaranteed", "risk-free", "riskfree", "best", "cure"]

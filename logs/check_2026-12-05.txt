@@ -2,7 +2,7 @@
 PASS  word counts: every page meets its minimum (calculators and tools 600, guides 1200, static 300)
 PASS  duplicate text: highest pair similarity 0.105 (// vs /calculators/), limit 0.35
 PASS  internal links: all 64 link targets resolve, 0 broken
-PASS  external links: 20 to allowlisted store hosts, each with rel="noopener sponsored"; 0 elsewhere
+PASS  external links: 29 to allowlisted store hosts, each with rel="noopener sponsored"; 0 elsewhere
 PASS  language: 0 banned terms (16 checked) and 0 placeholders
 PASS  metadata: titles within 60 chars, descriptions within 155, all unique, canonical present
 PASS  schema: every page carries its required JSON-LD types and all blocks parse

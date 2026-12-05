@@ -1,0 +1,286 @@
+{
+  "slug": "fire-number-by-age",
+  "type": "guide",
+  "order": 13,
+  "date": "2026-12-10",
+  "updated": "2026-12-10",
+  "h1": "FIRE Number by Age: Worked Examples",
+  "title": "FIRE Number by Age - Worked Examples",
+  "description": "Five worked examples at ages 25, 32, 40, 48 and 55 showing how the same target changes the monthly saving required, and what each age can still choose.",
+  "lede": "The target portfolio does not change with age. What changes is how many months are left to build it, and that single difference reorders every decision around it.",
+  "cardLede": "Worked examples at five ages showing how the timeline reshapes the monthly saving needed.",
+  "sections": [
+    {
+      "h": "Same target, different arithmetic",
+      "blocks": [
+        {
+          "p": "A target portfolio comes from spending and a withdrawal rate, and neither of those has anything to do with how old you are. Someone spending forty thousand a year needs the same figure at twenty-five as at fifty-five. The guide on the four per cent rule covers where that withdrawal figure came from and what the original research tested; this page takes the target as given and looks only at what age does to the path."
+        },
+        {
+          "p": "What age changes is the exponent. A twenty-five year old aiming at sixty has four hundred and twenty months of compounding available; a fifty year old has a hundred and twenty. Because growth enters the calculation as a power rather than a multiplier, losing three quarters of the months does far more than quadruple the monthly saving required. This is the single most useful thing to understand about the whole exercise, and it is why the examples below are so lopsided."
+        },
+        {
+          "p": "Each example uses the same target of one million, a five per cent real return, and asks what monthly contribution gets there by sixty from a realistic starting balance. The figures are illustrations of the arithmetic, not advice about what anyone should save, and they deliberately ignore pay rises, career breaks, inheritances and later pension income, all of which move the answer."
+        }
+      ]
+    },
+    {
+      "h": "Twenty-five and thirty-two: time doing the work",
+      "blocks": [
+        {
+          "example": {
+            "key": "fna-25",
+            "engine": "fire",
+            "input": {
+              "annualSpend": 40000,
+              "withdrawalRate": 4,
+              "currentSavings": 10000,
+              "monthlyContribution": 520,
+              "realReturn": 5,
+              "yearsToTarget": 35
+            },
+            "lead": "At twenty-five with ten thousand saved and thirty-five years to sixty:",
+            "caption": "Target 1,000,000, 5 per cent real, 520 a month",
+            "show": [
+              [
+                "Target portfolio",
+                "fireNumber",
+                "money"
+              ],
+              [
+                "Projected balance at sixty",
+                "projectedAtTarget",
+                "money"
+              ],
+              [
+                "Coast balance needed today",
+                "coastFireNumber",
+                "money"
+              ],
+              [
+                "Months of saving to reach the target",
+                "monthsToFI",
+                "months"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Five hundred and twenty a month gets a twenty-five year old to roughly the target by sixty. That is the arithmetic of a long exponent: total contributions across thirty-five years come to a little over two hundred thousand, and growth supplies the rest. Roughly four fifths of the final balance was never saved by anyone. No later age can reproduce that ratio, because the ratio is a function of time rather than of effort."
+        },
+        {
+          "example": {
+            "key": "fna-32",
+            "engine": "fire",
+            "input": {
+              "annualSpend": 40000,
+              "withdrawalRate": 4,
+              "currentSavings": 45000,
+              "monthlyContribution": 780,
+              "realReturn": 5,
+              "yearsToTarget": 28
+            },
+            "lead": "At thirty-two with forty-five thousand saved and twenty-eight years left:",
+            "caption": "Target 1,000,000, 5 per cent real, 780 a month",
+            "show": [
+              [
+                "Projected balance at sixty",
+                "projectedAtTarget",
+                "money"
+              ],
+              [
+                "Coast balance needed today",
+                "coastFireNumber",
+                "money"
+              ],
+              [
+                "Share of the target already saved",
+                "progressPercent",
+                "pct"
+              ],
+              [
+                "Months of saving to reach the target",
+                "monthsToFI",
+                "months"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Seven years later, with a larger balance already in place, the monthly figure has risen by half. The coast balance is the more interesting output at this age. It says what would have to be invested now for compounding alone to finish the job, and at twenty-eight years out it sits around a quarter of the target. Reaching that point early buys the option to stop contributing without abandoning the goal, which in practice is the option people most want."
+        }
+      ]
+    },
+    {
+      "h": "Forty and forty-eight: contributions taking over",
+      "blocks": [
+        {
+          "example": {
+            "key": "fna-40",
+            "engine": "fire",
+            "input": {
+              "annualSpend": 40000,
+              "withdrawalRate": 4,
+              "currentSavings": 140000,
+              "monthlyContribution": 1250,
+              "realReturn": 5,
+              "yearsToTarget": 20
+            },
+            "lead": "At forty with a hundred and forty thousand saved and twenty years left:",
+            "caption": "Target 1,000,000, 5 per cent real, 1,250 a month",
+            "show": [
+              [
+                "Projected balance at sixty",
+                "projectedAtTarget",
+                "money"
+              ],
+              [
+                "Coast balance needed today",
+                "coastFireNumber",
+                "money"
+              ],
+              [
+                "Shortfall at sixty",
+                "shortfallAtTarget",
+                "money"
+              ],
+              [
+                "Share of the target already saved",
+                "progressPercent",
+                "pct"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "At forty the balance between the two engines has shifted. Twenty years of compounding roughly two and a half times the opening balance, so the existing hundred and forty thousand does real work, but it cannot carry the whole target and the contribution has to supply the difference. Total contributions over twenty years come to three hundred thousand, which is a far larger share of the finish than the twenty-five year old needed."
+        },
+        {
+          "example": {
+            "key": "fna-48",
+            "engine": "fire",
+            "input": {
+              "annualSpend": 40000,
+              "withdrawalRate": 4,
+              "currentSavings": 300000,
+              "monthlyContribution": 1950,
+              "realReturn": 5,
+              "yearsToTarget": 12
+            },
+            "lead": "At forty-eight with three hundred thousand saved and twelve years left:",
+            "caption": "Target 1,000,000, 5 per cent real, 1,950 a month",
+            "show": [
+              [
+                "Projected balance at sixty",
+                "projectedAtTarget",
+                "money"
+              ],
+              [
+                "Coast balance needed today",
+                "coastFireNumber",
+                "money"
+              ],
+              [
+                "Shortfall at sixty",
+                "shortfallAtTarget",
+                "money"
+              ],
+              [
+                "Share of the target already saved",
+                "progressPercent",
+                "pct"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "By forty-eight the monthly figure has reached nearly two thousand, and the coast balance has climbed above half the target, because twelve years of compounding simply cannot multiply a balance very far. The useful move at this age is often not to save harder but to change one of the other inputs. Lowering the spending the portfolio must cover reduces the target directly and proportionally: five thousand less a year removes a hundred and twenty-five thousand from the target at a four per cent rate, which is worth more than several years of extra contributions."
+        }
+      ]
+    },
+    {
+      "h": "Fifty-five, and what the examples leave out",
+      "blocks": [
+        {
+          "example": {
+            "key": "fna-55",
+            "engine": "fire",
+            "input": {
+              "annualSpend": 40000,
+              "withdrawalRate": 4,
+              "currentSavings": 520000,
+              "monthlyContribution": 2900,
+              "realReturn": 5,
+              "yearsToTarget": 5
+            },
+            "lead": "At fifty-five with five hundred and twenty thousand saved and five years left:",
+            "caption": "Target 1,000,000, 5 per cent real, 2,900 a month",
+            "show": [
+              [
+                "Projected balance at sixty",
+                "projectedAtTarget",
+                "money"
+              ],
+              [
+                "Shortfall at sixty",
+                "shortfallAtTarget",
+                "money"
+              ],
+              [
+                "Share of the target already saved",
+                "progressPercent",
+                "pct"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "At five years out compounding has almost no leverage left and the contribution dominates completely. Nearly three thousand a month builds under two hundred thousand of the remaining gap, with growth supplying the rest from the existing balance. This is the age at which the levers reverse priority: the date and the spending figure move the outcome far more than the saving rate does, and working two years longer typically beats saving a third more."
+        },
+        {
+          "p": "Three omissions run through every example above and all of them favour the later ages. Later income is absent: a state pension or social insurance payment arriving partway through retirement reduces the portfolio the early years must carry, sometimes by a third. Pay growth is absent, so the contributions are level when real careers usually make them rise. And a mortgage reaching its end is absent, which for many households is the largest single drop in spending they will ever experience and therefore the largest single cut to the target."
+        },
+        {
+          "ul": [
+            "The target comes from spending and a withdrawal rate, not from age.",
+            "Losing months costs more than it appears, because growth is a power and not a multiplier.",
+            "Before about forty, saving more is the strongest lever available.",
+            "After about fifty, the retirement date and the spending figure move the result more than the saving rate.",
+            "Later pension income, pay growth and a cleared mortgage all lower the real requirement and none appear above."
+          ]
+        },
+        {
+          "p": "What the examples establish is a shape, not a plan. Run your own numbers with your own balance and spending, change one input at a time, and note which one moves the shortfall furthest. At every age one lever dominates the others, and knowing which one it is matters considerably more than the precision of the arithmetic."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why does the target not change with age?",
+      "a": "Because it is spending divided by a withdrawal rate, and neither input refers to age. A forty thousand annual spend at a four per cent rate needs a million whether you are twenty-five or fifty-five. Age changes how many months of compounding are available to build it, which changes the monthly contribution required, not the destination."
+    },
+    {
+      "q": "Is it realistic to use a single return figure for thirty-five years?",
+      "a": "It is arithmetically convenient and genuinely incomplete. A constant real return hides sequence risk entirely: a portfolio averaging five per cent that delivers its poor years first supports a different withdrawal than one that delivers them last. Use the result as the arithmetic of a plan rather than a forecast, and favour a conservative rate over an optimistic one in the input."
+    },
+    {
+      "q": "What should someone starting at fifty do differently?",
+      "a": "Change the inputs that still respond. With ten years left, compounding has little leverage, so the saving rate is the weakest of the available levers. Lowering the spending the portfolio must cover reduces the target proportionally, and moving the date adds months of both contribution and growth. Working two years longer commonly outperforms saving a third more at that stage."
+    },
+    {
+      "q": "How does a state pension change these figures?",
+      "a": "It lowers the portfolio required, often substantially, because the portfolio no longer has to fund every year of spending on its own. The clean way to model it is to reduce the annual spending figure by the expected payment for the years it covers, which reduces the target directly. None of the examples above include it, so they overstate the requirement for most people."
+    },
+    {
+      "q": "What is the coast balance used for in these examples?",
+      "a": "It is the amount that, invested today with no further contributions, would reach the target by the chosen date through growth alone. It gives a nearer milestone than the full target and a concrete one: reaching it means the portfolio no longer needs new money to arrive on schedule, which is usually the point at which reducing hours or changing careers becomes financially possible."
+    }
+  ],
+  "related": [
+    "fire-calculator",
+    "retirement-savings-calculator",
+    "four-percent-rule-examined",
+    "compound-interest-calculator"
+  ]
+}

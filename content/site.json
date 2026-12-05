@@ -15,5 +15,27 @@
     "linkLabel": "See the template packs",
     "note": "The packs and their walkthroughs are written in Korean, and the shop is separate from this site."
   },
+  "products": {
+    "p1-prompt-pack": {
+      "name": "AI Prompt Pack for Etsy, Amazon & Shopify Sellers",
+      "blurb": "thirty prompts for marketplace listing copy and customer replies",
+      "url": "https://4327506206700.gumroad.com/l/prompt-pack"
+    },
+    "p4-bookkeeping-xlsx": {
+      "name": "Small Business Bookkeeping & Cashflow Spreadsheet Bundle",
+      "blurb": "five spreadsheets: ledger, cashflow, payroll cost and receivables",
+      "url": "https://4327506206700.gumroad.com/l/bookkeeping-xlsx"
+    },
+    "p6-seller-margin-roas": {
+      "name": "Seller Profit & ROAS Tracker",
+      "blurb": "four spreadsheets for margin, fees, ad spend and ROAS",
+      "url": "https://4327506206700.gumroad.com/l/seller-margin-roas"
+    },
+    "p7-creator-revenue": {
+      "name": "Creator Revenue Tracker",
+      "blurb": "two spreadsheets for logging creator income by source and month",
+      "url": "https://4327506206700.gumroad.com/l/creator-revenue"
+    }
+  },
   "gaId": ""
 }
