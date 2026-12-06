@@ -1,0 +1,207 @@
+{
+  "slug": "cost-of-ai-per-employee",
+  "type": "guide",
+  "order": 14,
+  "date": "2026-12-11",
+  "updated": "2026-12-11",
+  "h1": "What AI Actually Costs per Employee",
+  "title": "Cost of AI per Employee - The Full Figure",
+  "description": "The subscription is the smallest line. Implementation, rework, review time, risk and the licences nobody uses make up the rest of the real per-seat cost.",
+  "lede": "Per-seat pricing makes the cost of a tool look like one number on an invoice. The figure that belongs in a budget is usually several times larger and almost none of it is the subscription.",
+  "cardLede": "Why per-seat pricing understates the real cost, and the five lines that make up the rest.",
+  "sections": [
+    {
+      "h": "The invoice is the easy part",
+      "blocks": [
+        {
+          "p": "Ask what a tool costs per employee and the answer arrives as a monthly subscription multiplied by a headcount. That figure is accurate and it is not the cost. Five genuine lines sit behind it, and in most rollouts the subscription is the smallest of them. Naming all five is what separates a budget that holds from one that gets revised in the second quarter."
+        },
+        {
+          "ol": [
+            "The subscription, per seat, per month, which is usually the single line anyone quotes.",
+            "Implementation: evaluation, setup, integration, documentation and training, charged once.",
+            "Rework: output that has to be checked or corrected, which cancels part of the time saved.",
+            "Review and governance: whoever signs off on what goes out, and the policy work behind it.",
+            "Unused licences: seats bought and not adopted, which cost the same as seats in daily use."
+          ]
+        },
+        {
+          "p": "The last of those is the quietest and often the largest. A rollout sized for a department of forty and actually used by twelve carries three times the per-user cost of the headline price, and nothing on the invoice indicates it. Measuring active use rather than licences issued converts a flattering number into a real one, and it is the cheapest piece of analysis available."
+        },
+        {
+          "p": "The honest way to express the result is cost per active user per month, with the one-off implementation spread over the period you expect the tool to stay in place. A two thousand setup across twelve months and twelve active users adds nearly fourteen a month per person on top of the subscription, which on a thirty dollar plan is a forty-six per cent increase nobody budgeted."
+        }
+      ]
+    },
+    {
+      "h": "Rework is a cost, not a caveat",
+      "blocks": [
+        {
+          "p": "Time saved and time spent correcting are the same currency, and only the net matters. If a drafting task that took an hour now takes twenty minutes of generation and fifteen of correction, the saving is twenty-five minutes rather than forty. Expressed as a share, that is a rework rate of about thirty-eight per cent, and it belongs in the arithmetic rather than in a footnote."
+        },
+        {
+          "p": "Measured rates cluster by how exposed the output is. Internal summaries and first drafts that a human was going to rewrite anyway sit low, often ten to fifteen per cent. Anything that reaches a customer, a contract or a regulator sits high, because every line has to be verified by someone qualified to verify it, and verification does not get faster with practice in the way that drafting does."
+        },
+        {
+          "example": {
+            "key": "coa-base",
+            "engine": "aiRoi",
+            "input": {
+              "seats": 12,
+              "hoursSavedPerWeek": 2.5,
+              "hourlyCost": 45,
+              "monthlyToolCost": 30,
+              "implementationCost": 6000,
+              "reworkRate": 25,
+              "incidentProbability": 4,
+              "incidentCost": 40000
+            },
+            "lead": "Twelve active seats, two and a half hours saved each week, twenty-five per cent rework:",
+            "caption": "12 seats, 2.5 hours, 45 an hour, 30 a seat a month, 6,000 implementation",
+            "show": [
+              [
+                "Time saved, valued",
+                "grossSaving",
+                "money"
+              ],
+              [
+                "After rework is deducted",
+                "reworkAdjustedSaving",
+                "money"
+              ],
+              [
+                "Subscriptions for a year",
+                "toolCost",
+                "money"
+              ],
+              [
+                "Expected cost of data risk",
+                "expectedIncidentCost",
+                "money"
+              ],
+              [
+                "Annual net benefit",
+                "annualNetBenefit",
+                "money"
+              ],
+              [
+                "Payback period in months",
+                "paybackMonths",
+                "num"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "There is a threshold worth watching for. When checking the output takes as long as producing it from scratch, the saving is not reduced, it is gone, and the correct entry is a rework rate near one hundred. That sounds like an edge case until you consider tasks where a single error is expensive enough that every line must be read by a specialist. The arithmetic then says plainly what the team already suspected, which is that the tool belongs at a different step in the process."
+        }
+      ]
+    },
+    {
+      "h": "The hourly rate that quietly triples everything",
+      "blocks": [
+        {
+          "p": "Every time-saving calculation multiplies hours by a rate, and the choice of rate moves the answer more than any other single input. A loaded internal cost is salary plus employer taxes plus benefits, divided by productive hours. A billable client rate is typically two to three times that, because it carries profit margin and overhead recovery that no hour of saved internal work generates."
+        },
+        {
+          "formula": "loaded hourly cost = (salary + employer costs + benefits) / productive hours a year"
+        },
+        {
+          "p": "Using the billable rate inflates the benefit by the same multiple, which is how a rollout that genuinely saves forty thousand gets presented as saving a hundred and twenty. The exception is narrow and real: if the freed hours are actually sold to clients and the sales exist to absorb them, a billable rate is defensible. That is a claim about pipeline rather than about tooling, and it needs the pipeline to back it."
+        },
+        {
+          "p": "The denominator matters too. Dividing an annual salary by two thousand and eighty hours assumes every paid hour is productive, which no year contains. Holiday, sickness, training, internal meetings and administration all come out first, and a realistic productive-hours figure is commonly fifteen to twenty per cent lower. A smaller denominator raises the hourly cost, which raises the value of a saved hour, so this correction cuts in favour of the rollout rather than against it."
+        },
+        {
+          "example": {
+            "key": "coa-billable",
+            "engine": "aiRoi",
+            "input": {
+              "seats": 12,
+              "hoursSavedPerWeek": 2.5,
+              "hourlyCost": 135,
+              "monthlyToolCost": 30,
+              "implementationCost": 6000,
+              "reworkRate": 25,
+              "incidentProbability": 4,
+              "incidentCost": 40000
+            },
+            "lead": "The identical rollout valued at a billable rate of a hundred and thirty-five instead:",
+            "caption": "Same inputs, hourly rate raised from 45 to 135",
+            "show": [
+              [
+                "Time saved, valued",
+                "grossSaving",
+                "money"
+              ],
+              [
+                "Annual net benefit",
+                "annualNetBenefit",
+                "money"
+              ],
+              [
+                "First-year return",
+                "roiPercent",
+                "pct"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "Risk, and a per-seat figure you can defend",
+      "blocks": [
+        {
+          "p": "The fifth line is the one most budgets omit entirely. Sending work to an external service carries a probability of an incident with a cost attached, and probability multiplied by consequence is a blunt but usable way to put it in the same table as everything else. The consequence is rarely just a penalty: investigation time, notifying affected parties, remediation, contract exposure and the internal work that stops while all of it happens typically exceed the direct fine."
+        },
+        {
+          "p": "Three structural choices move that probability more than any contract clause. Whether data leaves your own environment at all is the largest. Whether inputs are redacted before they go narrows what an incident could expose. Whether retention is short limits how much history sits in someone else's logs. Each is a lower probability you can justify rather than one you assumed, and keeping processing local removes most of the exposure outright."
+        },
+        {
+          "p": "Putting the five lines together gives a figure worth presenting. Take the annual subscription for active seats, add the implementation spread across the expected life, add the review and governance time valued at a loaded rate, add the expected incident cost, and divide by active users. Against that, set the time saved net of rework. The result is a per-seat cost and a per-seat benefit measured the same way, which is the comparison a decision actually needs."
+        },
+        {
+          "ul": [
+            "Count active users, not licences issued; unused seats cost full price.",
+            "Spread implementation over the expected life of the tool, not over one month.",
+            "Deduct rework from the hours saved before valuing them.",
+            "Use a loaded internal cost unless the freed hours are genuinely resold.",
+            "Price the data risk explicitly rather than leaving it out of the table."
+          ]
+        },
+        {
+          "p": "None of this argues against the tooling. It argues for a number that survives scrutiny, because the rollouts that get cancelled in year two are usually the ones justified with the gross saving in year one."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why not just use the subscription price per employee?",
+      "a": "Because it omits the four largest lines in most rollouts. Implementation is charged once but real, rework cancels part of the time saved, review and governance consume qualified hours, and unused licences cost the same as used ones. A department paying thirty a seat can easily carry a true cost of eighty or more per active user once those are included."
+    },
+    {
+      "q": "How do I measure the rework rate rather than guess it?",
+      "a": "Time one specific task with and without the tool for two weeks, and count the checking and correcting as part of the assisted time. The difference between the two timings is the real saving, and expressing the correction time as a share of the generation time gives the rate. An estimate produced in a meeting tends to match whatever the meeting had already decided."
+    },
+    {
+      "q": "Should unused licences really count as cost?",
+      "a": "Yes, because they are paid for. The point of counting them is not to apportion blame but to get the denominator right: a cost per active user is the figure that lets you compare one rollout against another. A tool with a high per-seat price and ninety per cent adoption can easily be cheaper per active user than a cheap tool with a third of the team using it."
+    },
+    {
+      "q": "Is probability times consequence a sound way to price data risk?",
+      "a": "It is a rough expected value with a known weakness: it treats a small chance of a severe loss as equivalent to a certainty of a small one, which is not how a business experiences the two. Use it to make the trade-off visible rather than to settle it. If the consequence could threaten the business, the decision belongs with whoever carries that risk."
+    },
+    {
+      "q": "What is the single most common error in these calculations?",
+      "a": "Valuing saved hours at a billable client rate instead of a loaded internal cost. The multiple is usually two to three, so it inflates the entire benefit by that factor in one step. The second most common is counting licences rather than active users, which understates the per-person cost by whatever the adoption gap happens to be."
+    }
+  ],
+  "related": [
+    "ai-roi-calculator",
+    "freelance-hourly-rate-calculator",
+    "pdf-tools-privacy-why-browser",
+    "cagr-calculator"
+  ]
+}

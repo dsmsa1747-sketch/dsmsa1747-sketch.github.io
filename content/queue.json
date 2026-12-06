@@ -1198,7 +1198,7 @@
       "commit": "f086734"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
@@ -1486,7 +1486,9 @@
           "four-percent-rule-examined",
           "compound-interest-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-06",
+      "commit": "2fd388d"
     },
     {
       "status": "pending",

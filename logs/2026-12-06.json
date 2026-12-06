@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-05T20:10:01+00:00",
+  "steps": [
+    {
+      "step": "sync",
+      "status": "ok",
+      "detail": "Already up to date."
+    },
+    {
+      "step": "queue",
+      "status": "ok",
+      "detail": "next page /fire-number-by-age/ (guide), 10 left after this"
+    },
+    {
+      "step": "write content",
+      "status": "ok",
+      "detail": "content\\guides\\fire-number-by-age.json"
+    },
+    {
+      "step": "build",
+      "status": "ok",
+      "detail": "examples: 77 computed by the engine |   pages: 23 calculators, 14 tools, 13 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 60"
+    },
+    {
+      "step": "test_calc",
+      "status": "ok",
+      "detail": "273 passed, 0 failed, 273 cases"
+    },
+    {
+      "step": "check_site",
+      "status": "ok",
+      "detail": "RESULT: 14 checks passed, 0 FAIL"
+    },
+    {
+      "step": "commit",
+      "status": "ok",
+      "detail": "2fd388d content: add fire-number-by-age (2026-12-06)"
+    },
+    {
+      "step": "push",
+      "status": "ok",
+      "detail": "origin main"
+    },
+    {
+      "step": "live",
+      "status": "ok",
+      "detail": "https://dsmsa1747-sketch.github.io/fire-number-by-age/ -> 200"
+    }
+  ],
+  "finishedAt": "2026-12-05T20:11:08+00:00",
+  "status": "deployed"
+}

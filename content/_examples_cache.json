@@ -2076,6 +2076,30 @@
    }
   ]
  },
+ "coa-base": {
+  "ok": true,
+  "grossSaving": 70200,
+  "reworkAdjustedSaving": 52650,
+  "toolCost": 4320,
+  "expectedIncidentCost": 1600,
+  "annualNetBenefit": 46730,
+  "roiPercent": 394.7,
+  "paybackMonths": 1.5,
+  "hoursSavedPerYear": 1560,
+  "worthwhile": true
+ },
+ "coa-billable": {
+  "ok": true,
+  "grossSaving": 210600,
+  "reworkAdjustedSaving": 157950,
+  "toolCost": 4320,
+  "expectedIncidentCost": 1600,
+  "annualNetBenefit": 152030,
+  "roiPercent": 1415,
+  "paybackMonths": 0.5,
+  "hoursSavedPerYear": 1560,
+  "worthwhile": true
+ },
  "guide-card-3": {
   "ok": true,
   "minimumMonths": 221,
