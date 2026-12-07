@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-06T20:10:02+00:00",
+  "steps": [
+    {
+      "step": "sync",
+      "status": "ok",
+      "detail": "Already up to date."
+    },
+    {
+      "step": "queue",
+      "status": "ok",
+      "detail": "next page /cost-of-ai-per-employee/ (guide), 9 left after this"
+    },
+    {
+      "step": "write content",
+      "status": "ok",
+      "detail": "content\\guides\\cost-of-ai-per-employee.json"
+    },
+    {
+      "step": "build",
+      "status": "ok",
+      "detail": "examples: 79 computed by the engine |   pages: 23 calculators, 14 tools, 14 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 61"
+    },
+    {
+      "step": "test_calc",
+      "status": "ok",
+      "detail": "273 passed, 0 failed, 273 cases"
+    },
+    {
+      "step": "check_site",
+      "status": "ok",
+      "detail": "RESULT: 14 checks passed, 0 FAIL"
+    },
+    {
+      "step": "commit",
+      "status": "ok",
+      "detail": "d4619e4 content: add cost-of-ai-per-employee (2026-12-07)"
+    },
+    {
+      "step": "push",
+      "status": "ok",
+      "detail": "origin main"
+    },
+    {
+      "step": "live",
+      "status": "ok",
+      "detail": "https://dsmsa1747-sketch.github.io/cost-of-ai-per-employee/ -> 200"
+    }
+  ],
+  "finishedAt": "2026-12-06T20:11:08+00:00",
+  "status": "deployed"
+}

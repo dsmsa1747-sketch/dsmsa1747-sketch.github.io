@@ -1491,7 +1491,7 @@
       "commit": "2fd388d"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
@@ -1700,7 +1700,9 @@
           "pdf-tools-privacy-why-browser",
           "cagr-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-07",
+      "commit": "d4619e4"
     },
     {
       "status": "pending",

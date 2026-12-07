@@ -3005,6 +3005,19 @@
   "difference": 3491.18,
   "monthlyDifference": 58.19
  },
+ "qet-80k": {
+  "ok": true,
+  "seBase": 73880,
+  "socialSecurity": 9161.12,
+  "medicare": 2142.52,
+  "seTaxTotal": 11303.64,
+  "halfDeduction": 5651.82,
+  "incomeTaxEntered": 9600,
+  "quarterlySetAside": 5225.91,
+  "takeHome": 59096.36,
+  "effectiveHourly": 49.25,
+  "wageBaseReached": false
+ },
  "q4-nominal": {
   "ok": true,
   "balance": 1137807.47,
