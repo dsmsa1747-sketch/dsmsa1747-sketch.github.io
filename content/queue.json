@@ -1705,7 +1705,7 @@
       "commit": "d4619e4"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
@@ -1858,7 +1858,9 @@
           "debt-to-income-ratio-explained",
           "cagr-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-08",
+      "commit": "77931b4"
     },
     {
       "status": "pending",

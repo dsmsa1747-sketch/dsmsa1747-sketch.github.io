@@ -70,10 +70,15 @@ code { background: var(--soft); padding: 2px 5px; border-radius: 4px; font-size:
 form .fields { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .field label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 4px; }
 .inputrow { display: flex; align-items: stretch; }
-input[type="text"], input[type="number"], select, textarea {
+input[type="text"], input[type="number"], input[type="date"], select, textarea {
   width: 100%; font: inherit; padding: 11px 12px; min-height: 44px;
   border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink);
 }
+/* Result text meant to be taken away: a reminder letter, a snippet. */
+.copyblock { margin-top: 20px; }
+.copyblock h3 { font-size: 16px; margin: 0 0 6px; }
+.copyblock textarea { font-size: 15px; line-height: 1.5; resize: vertical; }
+.copyblock button { margin-top: 8px; }
 input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
   outline: 3px solid #0b6b58; outline-offset: 2px;
 }

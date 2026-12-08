@@ -35,6 +35,11 @@
       "name": "Creator Revenue Tracker",
       "blurb": "two spreadsheets for logging creator income by source and month",
       "url": "https://4327506206700.gumroad.com/l/creator-revenue"
+    },
+    "p8-inventory-reorder": {
+      "name": "Inventory & Reorder Workbook",
+      "blurb": "two spreadsheets for reorder points by SKU and monthly stock turnover",
+      "url": "https://4327506206700.gumroad.com/l/inventory-reorder"
     }
   },
   "gaId": ""

@@ -1,0 +1,146 @@
+{
+  "slug": "late-payment-interest-calculator",
+  "product": "p4-bookkeeping-xlsx",
+  "order": 26,
+  "cta": "seller",
+  "h1": "Late Payment Interest Calculator",
+  "title": "Late Payment Interest Calculator and Reminder Wording",
+  "description": "Interest on an overdue invoice day by day, the balance as it grows, and first and second reminder wording built from the same figures.",
+  "lede": "An invoice that is sixty days late is not worth what it says on the front of it. Enter the amount, the due date and the rate your contract allows to see what has accrued, what one more day adds, and the wording of a reminder built from the same numbers.",
+  "cardLede": "Interest on an overdue invoice, a day-by-day table, and reminder wording you can copy.",
+  "keyword": "late payment interest calculator",
+  "ui": {
+    "engine": "latePaymentInterest",
+    "fields": [
+      { "id": "amount", "label": "Invoice amount", "value": 4800, "min": 0.01,
+        "help": "The amount still outstanding, before any interest." },
+      { "id": "dueDate", "label": "Due date on the invoice", "kind": "date", "value": "2026-10-15",
+        "help": "The date payment was contractually due, not the date you issued it." },
+      { "id": "paidDate", "label": "Date paid, or today", "kind": "date", "value": "",
+        "help": "Leave this blank to price the debt as it stands today." },
+      { "id": "annualRate", "label": "Interest rate your contract allows", "value": 8, "min": 0, "max": 100, "suffix": "%",
+        "help": "A yearly rate. Check the contract or the statutory rate where you invoice." },
+      { "id": "graceDays", "label": "Grace days before interest starts", "value": 0, "min": 0, "max": 365,
+        "help": "Some terms allow a short window after the due date before interest runs." },
+      { "id": "compounding", "label": "Interest basis", "value": "simple",
+        "options": [
+          { "value": "simple", "label": "Simple interest (usual default)" },
+          { "value": "monthly", "label": "Compounded monthly" }
+        ],
+        "help": "Simple unless the contract says otherwise. Compounding is not assumed." },
+      { "id": "invoiceRef", "label": "Invoice reference for the letter", "kind": "text", "value": "INV-2041",
+        "help": "Used in the reminder wording below. Nothing is sent anywhere." }
+    ],
+    "outputs": [
+      { "key": "totalOwed", "label": "Total now owed", "fmt": "money", "primary": true },
+      { "key": "principal", "label": "Invoice amount", "fmt": "money" },
+      { "key": "interest", "label": "Interest accrued", "fmt": "money" },
+      { "key": "daysElapsed", "label": "Days past the due date", "fmt": "int" },
+      { "key": "daysCharged", "label": "Days interest is charged on", "fmt": "int" },
+      { "key": "interestPerDay", "label": "What one more day adds", "fmt": "num" },
+      { "key": "interestSharePercent", "label": "Interest as a share of the invoice", "fmt": "pct" },
+      { "key": "dailyRatePercent", "label": "Daily rate applied", "fmt": "num" },
+      { "key": "basis", "label": "Basis used", "fmt": "text" },
+      { "key": "dueDate", "label": "Due date read", "fmt": "text" },
+      { "key": "asOfDate", "label": "Priced as at", "fmt": "text" },
+      { "key": "firstReminder", "label": "First reminder, polite", "fmt": "copy" },
+      { "key": "secondReminder", "label": "Second reminder, firmer", "fmt": "copy" }
+    ],
+    "fixed": {},
+    "schedule": {
+      "key": "schedule",
+      "caption": "What the debt costs at each stage of the delay, on the figures you entered",
+      "columns": [
+        { "key": "days", "label": "Days late", "fmt": "int" },
+        { "key": "interest", "label": "Interest accrued", "fmt": "money" },
+        { "key": "total", "label": "Balance owed", "fmt": "money" },
+        { "key": "sharePercent", "label": "Share of the invoice", "fmt": "pct" }
+      ]
+    },
+    "chart": null
+  },
+  "sections": [
+    {
+      "h": "Why an overdue invoice is worth less than its face value",
+      "blocks": [
+        { "p": "A business that pays ninety days after an invoice falls due has borrowed from its supplier for three months without asking. The supplier has already bought the materials, paid the staff and settled its own bills, so the cost of that delay is real even when nobody writes it down. Interest on a late payment is the price of that borrowing, and putting a figure on it changes the conversation from a favour being asked to a debt being quantified." },
+        { "p": "The arithmetic is a daily rate applied to the outstanding amount for the number of days it stayed outstanding. Simple interest is the usual basis, which means the interest does not itself earn interest while the invoice sits unpaid." },
+        { "formula": "interest = amount x annual rate x days late / 365" },
+        { "p": "On a 4,800 invoice at eight per cent a year, each day of delay costs about one dollar and five cents. That sounds trivial until the delay is measured properly: a quarter of a year is roughly ninety-six, and a shop carrying four such invoices at once is financing nearly four hundred dollars of someone else's working capital a quarter. The number is small per day and material per year, which is exactly why it goes unnoticed." },
+        { "p": "Some contracts specify monthly compounding instead, usually expressed as a monthly percentage. This page offers that basis as a choice rather than applying it quietly, because compounding a late payment charge is not permitted everywhere and is not the default anywhere. If the agreement does not say, simple interest is the conservative figure to put in a letter." },
+        { "formula": "monthly basis: interest = amount x ((1 + rate / 12) ^ (months elapsed) - 1)" }
+      ]
+    },
+    {
+      "h": "Counting the days the way a contract counts them",
+      "blocks": [
+        { "p": "Interest runs from the day after payment was due, not from the day the invoice was raised. Thirty-day terms on an invoice dated the first of the month make the money due around the thirty-first, and a payment landing on the fifteenth of the following month is a fortnight late rather than six weeks late. Getting this wrong in a reminder undermines the rest of it, because the recipient only has to check one date to dismiss the whole letter." },
+        { "p": "A grace period, where the terms grant one, shortens the chargeable window without changing the elapsed one. A payment twenty days late under a five-day grace clause has twenty days of delay and fifteen days of interest. Both figures appear above, since the first belongs in the letter and the second in the calculation." },
+        { "p": "The day count here uses calendar days and a 365-day year, which is how most commercial terms are written. A few contracts use a 360-day banking year, which raises the daily figure by about one and a half per cent of itself; on the amounts a small supplier is chasing, the difference is pennies and rarely worth arguing over." },
+        { "example": {
+          "key": "late1",
+          "engine": "latePaymentInterest",
+          "input": { "amount": 4800, "dueDate": "2026-10-15", "paidDate": "2026-12-08", "annualRate": 8, "graceDays": 0, "compounding": "simple", "invoiceRef": "INV-2041" },
+          "caption": "A 4,800 invoice due 15 October, still open on 8 December, at 8 per cent",
+          "show": [
+            ["Days past the due date", "daysElapsed", "int"],
+            ["Interest accrued", "interest", "money"],
+            ["Total now owed", "totalOwed", "money"],
+            ["What one more day adds", "interestPerDay", "num"]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "What the reminder should and should not say",
+      "blocks": [
+        { "p": "Most invoices are late for dull reasons. The approver was away, the purchase order number was missing, the invoice went to a personal inbox rather than the accounts address. A first reminder that assumes bad faith turns an administrative problem into a relationship problem, so the wording generated above opens by assuming the payment may already have gone out and asks for a date rather than an explanation." },
+        { "p": "The second reminder keeps the courtesy and adds the figures. It states the due date, the days elapsed, the interest accrued and the daily amount still running, then asks a question that is hard to leave unanswered: either a payment date, or what is blocking the invoice. Naming the blocker is the useful part, because a disputed line on a large invoice can usually be split out and the rest released while the dispute is settled." },
+        { "ul": [
+          "Quote the invoice reference and the due date, since accounts payable works from those two fields and not from your email subject.",
+          "Give one number as the balance now owed, with the interest shown separately so it can be checked rather than queried.",
+          "Ask for a date, not an apology. A date can be chased; a sentiment cannot.",
+          "Offer to resend the invoice and the bank details. A surprising share of late payments are simply lost documents.",
+          "Keep a copy of what you sent and when. A record of two polite reminders is what later steps are built on."
+        ] },
+        { "p": "Whether interest can actually be charged, and at what rate, comes from the contract or from local statute, not from a calculator. Several jurisdictions set a statutory rate for commercial debts that applies even when the contract is silent, and some cap what can be claimed from a consumer. Check which regime your invoice sits under before putting a rate in writing." },
+        { "note": "This page does arithmetic on the values you type. It is not legal advice and it does not send anything to anyone." }
+      ]
+    },
+    {
+      "h": "When interest is the wrong tool",
+      "blocks": [
+        { "p": "Interest prices a delay. It does not fix a customer who never intended to pay, and it does not recover an invoice from a business that has stopped trading. If two reminders have gone unanswered and the amount matters, the next steps are a formal demand, a mediation service, or a small claims process, and each of those wants evidence rather than arithmetic." },
+        { "p": "It is also the wrong tool when the pattern repeats. A customer who pays sixty days late every single time is not forgetting; they are using your terms as a credit line. That is a pricing and terms question: a deposit up front, staged invoicing, a discount for early settlement, or a higher price to cover the financing cost. Chasing the same invoice every quarter treats the symptom." },
+        { "ul": [
+          "One invoice, one rate. A list of overdue invoices needs the calculation run per invoice, since each has its own due date.",
+          "No currency conversion. Enter one currency and read the results in the same one.",
+          "No tax treatment. Interest received may be taxable income where you are; that belongs in the ledger, not here.",
+          "No partial payments. If some of the invoice was settled, run the calculation on the balance that was actually outstanding.",
+          "No recovery costs. Some regimes allow a fixed administrative charge on top of interest; add it yourself if yours does."
+        ] }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "How do I calculate interest on an overdue invoice?",
+      "a": "Multiply the outstanding amount by the annual rate, multiply by the number of days past the due date and divide by 365. A 4,800 invoice at eight per cent for 54 days gives 4,800 x 0.08 x 54 / 365, which is about 56.80. Interest runs from the day after payment was due, not from the invoice date." },
+    { "q": "What interest rate can I charge on a late payment?",
+      "a": "Whatever the contract says, and where it says nothing, whatever local statute allows for commercial debt. Several jurisdictions set a statutory rate expressed as a margin over a central bank reference rate, and some limit what may be claimed from a consumer. This page applies the rate you enter without judging whether you are entitled to it." },
+    { "q": "Should late payment interest be simple or compound?",
+      "a": "Simple interest unless the agreement specifically provides for compounding. Simple means the interest does not earn interest while the invoice is open, which is the conservative figure and the one a court is most likely to accept without argument. The monthly option here exists for contracts that state a monthly rate." },
+    { "q": "Do I have to charge interest if my terms allow it?",
+      "a": "No. It is a right rather than an obligation, and many suppliers calculate it, state it in the reminder and then waive it once payment arrives. Stating the figure is often what moves the invoice; collecting it is a separate decision about the relationship." },
+    { "q": "Does a grace period change the days I can charge for?",
+      "a": "Yes. The delay is counted from the due date, but interest only runs once the grace window has passed. A payment twenty days late with a five-day grace clause is twenty days overdue and carries fifteen days of interest. Both numbers are shown above because the letter needs the first and the invoice needs the second." },
+    { "q": "What if the customer disputes part of the invoice?",
+      "a": "Ask which line is in question and invoice the rest separately. A disputed item holding up an otherwise agreed invoice is the most common reason a payment stalls for months, and splitting it usually releases the bulk of the money while the disagreement is worked out." }
+  ],
+  "related": [
+    "invoice-generator",
+    "freelance-tax-calculator",
+    "freelance-hourly-rate-calculator",
+    "stripe-fee-calculator",
+    "quarterly-estimated-taxes-freelancers"
+  ]
+}

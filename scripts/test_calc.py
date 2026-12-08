@@ -263,6 +263,58 @@ ROAS_CASES = [
 ROAS_BASE = len(CASES)
 CASES.extend(ROAS_CASES)
 
+# ---- 2026-12-08 additions: overdue invoice interest and the return-rate hit.
+# Dates are passed as fixed strings so these cases do not drift with the clock.
+NICHE_CASES = [
+    # 4,800 due 15 Oct, still open 8 Dec: 54 days at 8 per cent simple.
+    ("latePaymentInterest", {"amount": 4800, "dueDate": "2026-10-15", "paidDate": "2026-12-08",
+                             "annualRate": 8, "graceDays": 0, "compounding": "simple",
+                             "invoiceRef": "INV-2041"}),
+    # Same invoice with a 10-day grace clause: 54 elapsed, 44 chargeable.
+    ("latePaymentInterest", {"amount": 4800, "dueDate": "2026-10-15", "paidDate": "2026-12-08",
+                             "annualRate": 8, "graceDays": 10, "compounding": "simple"}),
+    # A full year at 12 per cent, compounded monthly, is the 12.68 per cent AER.
+    ("latePaymentInterest", {"amount": 1000, "dueDate": "2025-12-08", "paidDate": "2026-12-08",
+                             "annualRate": 12, "graceDays": 0, "compounding": "monthly"}),
+    # A zero rate accrues nothing however long the delay runs.
+    ("latePaymentInterest", {"amount": 2500, "dueDate": "2026-01-01", "paidDate": "2026-12-08",
+                             "annualRate": 0, "graceDays": 0, "compounding": "simple"}),
+    # 48 price, 17 goods, 8 per cent fee, 9 ad cost, 12 per cent returned.
+    ("returnRateImpact", {"price": 48, "unitCost": 17, "feePercent": 8, "cpa": 9,
+                          "returnRate": 12, "returnShipping": 11, "resaleRate": 70,
+                          "monthlyOrders": 1000}),
+    # No returns at all: the blended margin is the margin on one kept order.
+    ("returnRateImpact", {"price": 48, "unitCost": 17, "feePercent": 8, "cpa": 9,
+                          "returnRate": 0, "returnShipping": 11, "resaleRate": 70,
+                          "monthlyOrders": 1000}),
+    # Thin-margin apparel past its own threshold.
+    ("returnRateImpact", {"price": 32, "unitCost": 13, "feePercent": 10, "cpa": 8,
+                          "returnRate": 30, "returnShipping": 10, "resaleRate": 60,
+                          "monthlyOrders": 1000}),
+    # Loses money before any return, so no rate rescues it.
+    ("returnRateImpact", {"price": 20, "unitCost": 14, "feePercent": 10, "cpa": 9,
+                          "returnRate": 5, "returnShipping": 8, "resaleRate": 80,
+                          "monthlyOrders": 500}),
+    # ---- rejected: a missing due date, a date that is not a date, 31 February,
+    #      a payment before the due date, a blank price, a resale share over 100
+    ("latePaymentInterest", {"amount": 4800, "dueDate": "", "paidDate": "2026-12-08",
+                             "annualRate": 8, "graceDays": 0}),
+    ("latePaymentInterest", {"amount": 4800, "dueDate": "15/10/2026", "paidDate": "2026-12-08",
+                             "annualRate": 8, "graceDays": 0}),
+    ("latePaymentInterest", {"amount": 4800, "dueDate": "2026-02-31", "paidDate": "2026-12-08",
+                             "annualRate": 8, "graceDays": 0}),
+    ("latePaymentInterest", {"amount": 4800, "dueDate": "2026-12-08", "paidDate": "2026-10-15",
+                             "annualRate": 8, "graceDays": 0}),
+    ("returnRateImpact", {"price": "", "unitCost": 17, "feePercent": 8, "cpa": 9,
+                          "returnRate": 12, "returnShipping": 11, "resaleRate": 70,
+                          "monthlyOrders": 1000}),
+    ("returnRateImpact", {"price": 48, "unitCost": 17, "feePercent": 8, "cpa": 9,
+                          "returnRate": 12, "returnShipping": 11, "resaleRate": 140,
+                          "monthlyOrders": 1000})
+]
+NICHE_BASE = len(CASES)
+CASES.extend(NICHE_CASES)
+
 try:
     R = engine.run([{"engine": e, "input": i} for e, i in CASES])
 except engine.EngineUnavailable as e:
@@ -588,6 +640,72 @@ check("ROAS high returns leave only 1.20 for ads at the target",
 check("ROAS higher returns give a worse break-even than the clean order",
       _roash["breakEvenRoas"] > _roas0["breakEvenRoas"])
 
+print("late payment interest anchors")
+_late = r[NICHE_BASE]
+check("Late 15 Oct to 8 Dec is 54 days", _late.get("daysElapsed") == 54, str(_late))
+# 4800 x 0.08 x 54 / 365 = 56.8109...
+check("Late 4,800 at 8 per cent for 54 days accrues 56.81",
+      near(_late.get("interest"), 56.81, 0.01))
+check("Late total owed is the invoice plus the interest",
+      near(_late.get("totalOwed"), 4856.81, 0.01))
+check("Late one more day adds 1.05", near(_late.get("interestPerDay"), 1.0521, 0.001))
+check("Late reminder names the invoice reference",
+      "INV-2041" in str(_late.get("firstReminder", "")))
+check("Late second reminder states the days overdue",
+      "54 days past that date" in str(_late.get("secondReminder", "")))
+check("Late schedule ends on the chargeable day count",
+      _late["schedule"][-1]["days"] == 54, str(_late["schedule"][-1]))
+_lateg = r[NICHE_BASE + 1]
+check("Late grace leaves the elapsed days alone", _lateg.get("daysElapsed") == 54, str(_lateg))
+check("Late grace charges 44 of those days", _lateg.get("daysCharged") == 44)
+check("Late grace accrues less than no grace", _lateg["interest"] < _late["interest"])
+_latec = r[NICHE_BASE + 2]
+# (1 + 0.12/12) ^ 12 - 1 = 12.6825 per cent on 1,000.
+check("Late monthly compounding over a year gives 126.83",
+      near(_latec.get("interest"), 126.83, 0.02), str(_latec))
+check("Late monthly compounding is labelled as such",
+      _latec.get("basis") == "monthly compounding")
+_latez = r[NICHE_BASE + 3]
+check("Late zero rate accrues nothing", _latez.get("interest") == 0, str(_latez))
+check("Late zero rate still owes the invoice", near(_latez.get("totalOwed"), 2500, 0.01))
+
+print("return rate impact anchors")
+_ret = r[NICHE_BASE + 4]
+# kept = 48 - 17 - 3.84 - 9 = 18.16
+check("Returns kept order earns 18.16", near(_ret.get("marginBeforeReturns"), 18.16, 0.01), str(_ret))
+# returned = -(3.84 + 9 + 11 + 17 x 0.30) = -28.94
+check("Returns one refund costs 28.94", near(_ret.get("lossOnOneReturn"), 28.94, 0.01))
+# 0.88 x 18.16 + 0.12 x -28.94 = 12.5080
+check("Returns blended margin is 12.51", near(_ret.get("marginAfterReturns"), 12.51, 0.01))
+check("Returns cost 5.65 of margin per order", near(_ret.get("marginLostPerOrder"), 5.65, 0.01))
+# 18.16 / (18.16 + 28.94) = 38.5563 per cent
+check("Returns break even at 38.56 per cent",
+      near(_ret.get("breakEvenReturnRatePercent"), 38.56, 0.01))
+check("Returns hidden monthly cost is 5,652 on 1,000 orders",
+      near(_ret.get("hiddenMonthlyLoss"), 5652, 1))
+check("Returns annual figure is twelve monthly ones",
+      near(_ret.get("annualHiddenLoss"), _ret["hiddenMonthlyLoss"] * 12, 1))
+check("Returns product still pays at 12 per cent", _ret.get("stillProfitable") is True)
+_ret0 = r[NICHE_BASE + 5]
+check("Returns at zero per cent leave the margin untouched",
+      near(_ret0.get("marginAfterReturns"), _ret0.get("marginBeforeReturns"), 0.01), str(_ret0))
+check("Returns at zero per cent cost nothing", _ret0.get("hiddenMonthlyLoss") == 0)
+_reta = r[NICHE_BASE + 6]
+# kept 7.80, returned -26.40, 30 per cent returned = -2.46
+check("Returns thin apparel loses 2.46 an order",
+      near(_reta.get("marginAfterReturns"), -2.46, 0.01), str(_reta))
+check("Returns thin apparel is flagged unprofitable", _reta.get("stillProfitable") is False)
+check("Returns thin apparel breaks even at 22.81 per cent",
+      near(_reta.get("breakEvenReturnRatePercent"), 22.81, 0.01))
+check("Returns thin apparel has negative headroom", _reta["headroomPoints"] < 0)
+_retl = r[NICHE_BASE + 7]
+check("Returns order that loses money before returns is flagged",
+      _retl.get("stillProfitable") is False, str(_retl))
+check("Returns no rate rescues a loss-making order",
+      _retl.get("breakEvenReturnRatePercent") == 0)
+check("Returns loss-making order reports no margin share lost",
+      _retl.get("marginLostSharePercent") is None)
+
 print("no NaN or Infinity anywhere in the results")
 _bad = []
 for _idx, _res in r.items():
@@ -624,6 +742,12 @@ REJECT = {
     ROAS_BASE + 7: "a return rate above the field limit",
     ROAS_BASE + 8: "a target margin above the field limit",
     ROAS_BASE + 9: "an order value of zero",
+    NICHE_BASE + 8: "a missing due date",
+    NICHE_BASE + 9: "a due date that is not in ISO form",
+    NICHE_BASE + 10: "the 31st of February",
+    NICHE_BASE + 11: "a payment made before the due date",
+    NICHE_BASE + 12: "a blank selling price on the return page",
+    NICHE_BASE + 13: "a resale share above everything returned",
 }
 for idx, label in REJECT.items():
     res = r[idx]

@@ -88,8 +88,14 @@ def calc_ui(p):
             control = f'<select id="{fid}" name="{fid}"{desc}>{opts}</select>'
             suffix = ""
         else:
-            attrs = [f'id="{fid}"', f'name="{fid}"', 'type="text"', 'inputmode="decimal"',
-                     f'value="{R.esc(f.get("value", ""))}"']
+            # kind "date" uses the browser's own date control; "text" is a plain
+            # string field. Anything else is a number, which is the default.
+            kind = f.get("kind", "number")
+            attrs = [f'id="{fid}"', f'name="{fid}"',
+                     'type="date"' if kind == "date" else 'type="text"']
+            if kind == "number":
+                attrs.append('inputmode="decimal"')
+            attrs.append(f'value="{R.esc(f.get("value", ""))}"')
             if f.get("min") is not None:
                 attrs.append(f'data-min="{f["min"]}"')
             if f.get("max") is not None:

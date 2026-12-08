@@ -53,5 +53,5 @@
     {"q": "Why does the PDF come from the print dialog rather than a download button?", "a": "Because the browser already contains a capable PDF writer and using it keeps your data on the device. A download button would mean either shipping a PDF library into the page or sending your invoice to a server to be rendered. The print route avoids both, and it gives you the dialog's own controls over paper size, margins and scale."},
     {"q": "Does it work on a phone?", "a": "Yes, though a phone is a poor place to lay out a document. The form and the preview both reflow to a narrow screen, and mobile browsers offer a print or share route that can produce a PDF. For anything you are sending to a client, a larger screen is worth the wait."}
   ],
-  "related": ["freelance-hourly-rate-calculator", "freelance-tax-calculator", "pdf-merge", "pdf-tools-privacy-why-browser", "margin-markup-calculator"]
+  "related": ["late-payment-interest-calculator", "freelance-hourly-rate-calculator", "freelance-tax-calculator", "pdf-merge", "margin-markup-calculator"]
 }

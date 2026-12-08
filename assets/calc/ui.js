@@ -68,18 +68,47 @@
       '</caption><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>';
   }
 
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* fmt "copy": a block of text the reader is meant to take away, shown in a
+     read-only textarea with a copy button rather than squeezed into a <dd>. */
+  function copyBlocks(res) {
+    var blocks = cfg.outputs.filter(function (o) { return o.fmt === 'copy'; });
+    if (!blocks.length) return '';
+    return blocks.map(function (o, i) {
+      var v = res[o.key];
+      if (v === null || v === undefined || v === '') return '';
+      return '<div class="copyblock"><h3>' + o.label + '</h3>' +
+        '<textarea id="cp' + i + '" rows="10" readonly>' + esc(v) + '</textarea>' +
+        '<button type="button" class="ghost" data-copy="cp' + i + '">Copy text</button></div>';
+    }).join('');
+  }
+
+  function wireCopy() {
+    out.querySelectorAll('button[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var ta = document.getElementById(b.dataset.copy);
+        if (ta) Site.copy(ta.value, b);
+      });
+    });
+  }
+
   function render(res) {
-    var rows = cfg.outputs.map(function (o) {
+    var rows = cfg.outputs.filter(function (o) { return o.fmt !== 'copy'; }).map(function (o) {
       var v = res[o.key];
       var text = (o.fmt === 'text') ? (v === null || v === undefined ? 'not available' : String(v))
         : Site.fmt(v, o.fmt);
       return '<div' + (o.primary ? ' class="primary"' : '') + '><dt>' + o.label +
-        '</dt><dd>' + text + '</dd></div>';
+        '</dt><dd>' + esc(text) + '</dd></div>';
     }).join('');
-    var note = res.note ? '<p class="outnote">' + res.note + '</p>' : '';
+    var note = res.note ? '<p class="outnote">' + esc(res.note) + '</p>' : '';
     out.innerHTML = '<dl>' + rows + '</dl>' + note +
       '<p class="outnote">These figures come from the values you entered and the ' +
-      'formula shown below. Fees, taxes and rate changes are not included.</p>';
+      'formula shown below. Fees, taxes and rate changes are not included.</p>' +
+      copyBlocks(res);
+    wireCopy();
     renderSchedule(res[(cfg.schedule && cfg.schedule.key) || 'schedule']);
   }
 

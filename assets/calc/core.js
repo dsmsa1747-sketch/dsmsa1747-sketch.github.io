@@ -977,8 +977,200 @@
     };
   }
 
+  /* ---------------------------------------------------------------- dates
+     Only the ISO form a date input produces is accepted. Parsed in UTC so the
+     reader's timezone cannot shift a day count by one. */
+  var ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
+  var DAY_MS = 86400000;
+
+  function day(v, name) {
+    if (v === null || v === undefined || v === '') return err(name + ' is required.');
+    var m = ISO.exec(String(v).trim());
+    if (!m) return err(name + ' must be a date in the form YYYY-MM-DD.');
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var t = Date.UTC(y, mo - 1, d);
+    var back = new Date(t);
+    /* Rejects 31 February and friends, which Date.UTC rolls over silently. */
+    if (back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) {
+      return err(name + ' is not a real date.');
+    }
+    return { ok: true, v: t };
+  }
+
+  function todayUtc() {
+    var n = new Date();
+    return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
+  }
+
+  function isoOf(t) {
+    return new Date(t).toISOString().slice(0, 10);
+  }
+
+  /* Interest on an invoice paid after its due date, plus the wording of a
+     reminder. Simple interest is the common statutory default; monthly
+     compounding is offered because some contracts specify it. */
+  function latePaymentInterest(inp) {
+    var f = fields(inp, [
+      { k: 'amount', name: 'Invoice amount', min: 0.01, max: 1e9 },
+      { k: 'annualRate', name: 'Annual interest rate', min: 0, max: 100 },
+      { k: 'graceDays', name: 'Grace days before interest starts', min: 0, max: 365 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var due = day(inp.dueDate, 'Due date');
+    if (!due.ok) return due;
+    var raw = inp.paidDate;
+    var paid = (raw === null || raw === undefined || raw === '')
+      ? { ok: true, v: todayUtc() }
+      : day(raw, 'Date paid or today');
+    if (!paid.ok) return paid;
+    if (paid.v < due.v) {
+      return err('That date is before the due date, so no interest is owed yet.');
+    }
+    var monthly = String(inp.compounding || 'simple') === 'monthly';
+    var elapsed = Math.round((paid.v - due.v) / DAY_MS);
+    var chargeable = Math.max(0, elapsed - v.graceDays);
+    var rate = v.annualRate / 100;
+
+    function accrued(days) {
+      if (days <= 0 || rate === 0) return 0;
+      /* Monthly basis: the annual rate split into twelve periods, a part
+         month counted pro rata rather than rounded up to a whole one. */
+      if (monthly) return v.amount * (Math.pow(1 + rate / 12, days * 12 / 365) - 1);
+      return v.amount * rate * days / 365;
+    }
+
+    var interest = accrued(chargeable);
+    var total = v.amount + interest;
+    var perDay = accrued(chargeable + 1) - interest;
+    var marks = [7, 14, 30, 60, 90, 180, 365].filter(function (d) { return d < chargeable; });
+    marks.push(chargeable);
+    var schedule = marks.map(function (d) {
+      var a = accrued(d);
+      return { days: d, interest: round(a), total: round(v.amount + a),
+        sharePercent: round(a / v.amount * 100, 2) };
+    });
+
+    function money(x) { return x.toFixed(2); }
+    var ref = String(inp.invoiceRef || '').trim().slice(0, 60) || 'the invoice below';
+    var first = 'Subject: Payment reminder - ' + ref + '\n\n'
+      + 'Hello,\n\n'
+      + 'My records show ' + ref + ' for ' + money(v.amount) + ', due on '
+      + isoOf(due.v) + ', is still open as of ' + isoOf(paid.v) + ' ('
+      + elapsed + ' days).\n\n'
+      + 'If payment has already gone out, please ignore this note and send me the '
+      + 'date it left your account so I can match it off.\n\n'
+      + 'If it has not, the amount outstanding is ' + money(total) + ': '
+      + money(v.amount) + ' for the invoice and ' + money(interest)
+      + ' in interest at ' + v.annualRate + ' per cent a year'
+      + (v.graceDays ? ' after the ' + v.graceDays + '-day grace period' : '') + '.\n\n'
+      + 'Could you confirm a payment date? I am happy to resend the invoice or the '
+      + 'bank details if that would help.\n\n'
+      + 'Kind regards,';
+    var second = 'Subject: Second reminder - ' + ref + ', ' + elapsed + ' days past due\n\n'
+      + 'Hello,\n\n'
+      + 'I wrote about this invoice earlier and have not had a reply, so I am '
+      + 'following it up once more.\n\n'
+      + 'The invoice (' + ref + ') for ' + money(v.amount) + ' fell due on '
+      + isoOf(due.v) + ' and is now ' + elapsed + ' days past that date. Interest '
+      + 'of ' + money(interest) + ' has accrued at ' + v.annualRate
+      + ' per cent a year, which brings the balance to ' + money(total)
+      + ' and adds about ' + money(perDay) + ' a day while it stays open.\n\n'
+      + 'Could you reply with either a payment date or, if something is holding '
+      + 'the invoice up, what you need from me to release it? If one line is in '
+      + 'question, tell me which and I will put the rest through separately.\n\n'
+      + 'Kind regards,';
+
+    return {
+      ok: true,
+      principal: round(v.amount),
+      dueDate: isoOf(due.v),
+      asOfDate: isoOf(paid.v),
+      daysElapsed: elapsed,
+      daysCharged: chargeable,
+      interest: round(interest),
+      totalOwed: round(total),
+      interestPerDay: round(perDay, 4),
+      interestSharePercent: round(interest / v.amount * 100, 2),
+      dailyRatePercent: round(rate / 365 * 100, 4),
+      basis: monthly ? 'monthly compounding' : 'simple interest',
+      firstReminder: first,
+      secondReminder: second,
+      note: chargeable === 0
+        ? 'Nothing is chargeable yet: the delay is still inside the grace period you entered.'
+        : 'These figures are arithmetic on the rate you typed. Whether you may charge '
+          + 'that rate comes from the contract or from local statute, not from this page.',
+      schedule: schedule
+    };
+  }
+
+  /* What a return rate takes out of a per-order margin once the refund, the
+     advertising already spent and the round-trip postage are all counted. */
+  function returnRateImpact(inp) {
+    var f = fields(inp, [
+      { k: 'price', name: 'Selling price', min: 0.01, max: 1e7 },
+      { k: 'unitCost', name: 'Product cost', min: 0, max: 1e7 },
+      { k: 'feePercent', name: 'Platform and payment fee', min: 0, max: 50 },
+      { k: 'cpa', name: 'Advertising cost per order', min: 0, max: 1e6 },
+      { k: 'returnRate', name: 'Share of orders returned', min: 0, max: 90 },
+      { k: 'returnShipping', name: 'Round-trip shipping on a return', min: 0, max: 1e5 },
+      { k: 'resaleRate', name: 'Share of returned stock resold', min: 0, max: 100 },
+      { k: 'monthlyOrders', name: 'Orders a month', min: 1, max: 1e6 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var r = v.returnRate / 100, resale = v.resaleRate / 100;
+    var fee = v.price * v.feePercent / 100;
+    /* An order that sticks. */
+    var kept = v.price - v.unitCost - fee - v.cpa;
+    /* An order that comes back: the sale is refunded, the percentage fee and
+       the advertising are already spent, postage goes out and back, and only
+       the resold share of the goods is recovered. */
+    var returned = -(fee + v.cpa + v.returnShipping + v.unitCost * (1 - resale));
+    var blended = (1 - r) * kept + r * returned;
+    var gap = kept - blended;
+    var breakEvenRate = kept > 0 ? kept / (kept - returned) * 100 : 0;
+
+    var bands = [0, 5, 10, 15, 20, 25, 30, 40, 50];
+    if (bands.indexOf(v.returnRate) === -1) bands.push(v.returnRate);
+    bands.sort(function (a, b) { return a - b; });
+    var sim = bands.map(function (x) {
+      var net = (1 - x / 100) * kept + (x / 100) * returned;
+      return { rate: x, netPerOrder: round(net),
+        marginPercent: round(net / v.price * 100, 2),
+        monthlyProfit: round(net * v.monthlyOrders),
+        monthlyLoss: round((kept - net) * v.monthlyOrders) };
+    });
+
+    return {
+      ok: true,
+      feePerOrder: round(fee),
+      marginBeforeReturns: round(kept),
+      marginBeforeReturnsPercent: round(kept / v.price * 100, 2),
+      lossOnOneReturn: round(-returned),
+      marginAfterReturns: round(blended),
+      marginAfterReturnsPercent: round(blended / v.price * 100, 2),
+      marginLostPerOrder: round(gap),
+      marginLostSharePercent: kept > 0 ? round(gap / kept * 100, 2) : null,
+      monthlyProfitBefore: round(kept * v.monthlyOrders),
+      monthlyProfitAfter: round(blended * v.monthlyOrders),
+      hiddenMonthlyLoss: round(gap * v.monthlyOrders),
+      annualHiddenLoss: round(gap * v.monthlyOrders * 12),
+      breakEvenReturnRatePercent: round(breakEvenRate, 2),
+      stillProfitable: blended > 0,
+      headroomPoints: round(breakEvenRate - v.returnRate, 2),
+      note: kept <= 0
+        ? 'Before a single return the order already loses money on goods, fees and '
+          + 'advertising, so there is no return rate it survives.'
+        : (blended > 0
+          ? 'The order still earns at this return rate; the threshold above is where it stops.'
+          : 'At this return rate the product loses money across every order sold.'),
+      simulation: sim
+    };
+  }
+
   return {
-    _helpers: { pmt: pmt, months: months, round: round, num: num },
+    _helpers: { pmt: pmt, months: months, round: round, num: num, day: day },
     _fire: { fireNumber: fireNumber, yearsToFI: yearsToFI, seTax: seTax },
     _rpm: { table: RPM, geo: GEO },
     emi: emi,
@@ -1004,6 +1196,8 @@
     paymentFee: paymentFee,
     hourlyToSalary: hourlyToSalary,
     marginMarkup: marginMarkup,
-    roasBreakEven: roasBreakEven
+    roasBreakEven: roasBreakEven,
+    latePaymentInterest: latePaymentInterest,
+    returnRateImpact: returnRateImpact
   };
 });

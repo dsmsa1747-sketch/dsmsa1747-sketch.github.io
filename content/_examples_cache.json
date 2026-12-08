@@ -371,6 +371,181 @@
   "interestSaved": 49687.51,
   "firstMinimumPayment": 120
  },
+ "ret1": {
+  "ok": true,
+  "feePerOrder": 3.84,
+  "marginBeforeReturns": 18.16,
+  "marginBeforeReturnsPercent": 37.83,
+  "lossOnOneReturn": 28.94,
+  "marginAfterReturns": 12.51,
+  "marginAfterReturnsPercent": 26.06,
+  "marginLostPerOrder": 5.65,
+  "marginLostSharePercent": 31.12,
+  "monthlyProfitBefore": 18160,
+  "monthlyProfitAfter": 12508,
+  "hiddenMonthlyLoss": 5652,
+  "annualHiddenLoss": 67824,
+  "breakEvenReturnRatePercent": 38.56,
+  "stillProfitable": true,
+  "headroomPoints": 26.56,
+  "note": "The order still earns at this return rate; the threshold above is where it stops.",
+  "simulation": [
+   {
+    "rate": 0,
+    "netPerOrder": 18.16,
+    "marginPercent": 37.83,
+    "monthlyProfit": 18160,
+    "monthlyLoss": 0
+   },
+   {
+    "rate": 5,
+    "netPerOrder": 15.81,
+    "marginPercent": 32.93,
+    "monthlyProfit": 15805,
+    "monthlyLoss": 2355
+   },
+   {
+    "rate": 10,
+    "netPerOrder": 13.45,
+    "marginPercent": 28.02,
+    "monthlyProfit": 13450,
+    "monthlyLoss": 4710
+   },
+   {
+    "rate": 12,
+    "netPerOrder": 12.51,
+    "marginPercent": 26.06,
+    "monthlyProfit": 12508,
+    "monthlyLoss": 5652
+   },
+   {
+    "rate": 15,
+    "netPerOrder": 11.1,
+    "marginPercent": 23.11,
+    "monthlyProfit": 11095,
+    "monthlyLoss": 7065
+   },
+   {
+    "rate": 20,
+    "netPerOrder": 8.74,
+    "marginPercent": 18.21,
+    "monthlyProfit": 8740,
+    "monthlyLoss": 9420
+   },
+   {
+    "rate": 25,
+    "netPerOrder": 6.39,
+    "marginPercent": 13.3,
+    "monthlyProfit": 6385,
+    "monthlyLoss": 11775
+   },
+   {
+    "rate": 30,
+    "netPerOrder": 4.03,
+    "marginPercent": 8.4,
+    "monthlyProfit": 4030,
+    "monthlyLoss": 14130
+   },
+   {
+    "rate": 40,
+    "netPerOrder": -0.68,
+    "marginPercent": -1.42,
+    "monthlyProfit": -680,
+    "monthlyLoss": 18840
+   },
+   {
+    "rate": 50,
+    "netPerOrder": -5.39,
+    "marginPercent": -11.23,
+    "monthlyProfit": -5390,
+    "monthlyLoss": 23550
+   }
+  ]
+ },
+ "ret2": {
+  "ok": true,
+  "feePerOrder": 3.2,
+  "marginBeforeReturns": 7.8,
+  "marginBeforeReturnsPercent": 24.38,
+  "lossOnOneReturn": 26.4,
+  "marginAfterReturns": -2.46,
+  "marginAfterReturnsPercent": -7.69,
+  "marginLostPerOrder": 10.26,
+  "marginLostSharePercent": 131.54,
+  "monthlyProfitBefore": 7800,
+  "monthlyProfitAfter": -2460,
+  "hiddenMonthlyLoss": 10260,
+  "annualHiddenLoss": 123120,
+  "breakEvenReturnRatePercent": 22.81,
+  "stillProfitable": false,
+  "headroomPoints": -7.19,
+  "note": "At this return rate the product loses money across every order sold.",
+  "simulation": [
+   {
+    "rate": 0,
+    "netPerOrder": 7.8,
+    "marginPercent": 24.38,
+    "monthlyProfit": 7800,
+    "monthlyLoss": 0
+   },
+   {
+    "rate": 5,
+    "netPerOrder": 6.09,
+    "marginPercent": 19.03,
+    "monthlyProfit": 6090,
+    "monthlyLoss": 1710
+   },
+   {
+    "rate": 10,
+    "netPerOrder": 4.38,
+    "marginPercent": 13.69,
+    "monthlyProfit": 4380,
+    "monthlyLoss": 3420
+   },
+   {
+    "rate": 15,
+    "netPerOrder": 2.67,
+    "marginPercent": 8.34,
+    "monthlyProfit": 2670,
+    "monthlyLoss": 5130
+   },
+   {
+    "rate": 20,
+    "netPerOrder": 0.96,
+    "marginPercent": 3,
+    "monthlyProfit": 960,
+    "monthlyLoss": 6840
+   },
+   {
+    "rate": 25,
+    "netPerOrder": -0.75,
+    "marginPercent": -2.34,
+    "monthlyProfit": -750,
+    "monthlyLoss": 8550
+   },
+   {
+    "rate": 30,
+    "netPerOrder": -2.46,
+    "marginPercent": -7.69,
+    "monthlyProfit": -2460,
+    "monthlyLoss": 10260
+   },
+   {
+    "rate": 40,
+    "netPerOrder": -5.88,
+    "marginPercent": -18.37,
+    "monthlyProfit": -5880,
+    "monthlyLoss": 13680
+   },
+   {
+    "rate": 50,
+    "netPerOrder": -9.3,
+    "marginPercent": -29.06,
+    "monthlyProfit": -9300,
+    "monthlyLoss": 17100
+   }
+  ]
+ },
  "etsy-base": {
   "ok": true,
   "gross": 54,
@@ -1047,6 +1222,49 @@
     "period": "Year",
     "gross": 67200,
     "net": 52416
+   }
+  ]
+ },
+ "late1": {
+  "ok": true,
+  "principal": 4800,
+  "dueDate": "2026-10-15",
+  "asOfDate": "2026-12-08",
+  "daysElapsed": 54,
+  "daysCharged": 54,
+  "interest": 56.81,
+  "totalOwed": 4856.81,
+  "interestPerDay": 1.0521,
+  "interestSharePercent": 1.18,
+  "dailyRatePercent": 0.0219,
+  "basis": "simple interest",
+  "firstReminder": "Subject: Payment reminder - INV-2041\n\nHello,\n\nMy records show INV-2041 for 4800.00, due on 2026-10-15, is still open as of 2026-12-08 (54 days).\n\nIf payment has already gone out, please ignore this note and send me the date it left your account so I can match it off.\n\nIf it has not, the amount outstanding is 4856.81: 4800.00 for the invoice and 56.81 in interest at 8 per cent a year.\n\nCould you confirm a payment date? I am happy to resend the invoice or the bank details if that would help.\n\nKind regards,",
+  "secondReminder": "Subject: Second reminder - INV-2041, 54 days past due\n\nHello,\n\nI wrote about this invoice earlier and have not had a reply, so I am following it up once more.\n\nThe invoice (INV-2041) for 4800.00 fell due on 2026-10-15 and is now 54 days past that date. Interest of 56.81 has accrued at 8 per cent a year, which brings the balance to 4856.81 and adds about 1.05 a day while it stays open.\n\nCould you reply with either a payment date or, if something is holding the invoice up, what you need from me to release it? If one line is in question, tell me which and I will put the rest through separately.\n\nKind regards,",
+  "note": "These figures are arithmetic on the rate you typed. Whether you may charge that rate comes from the contract or from local statute, not from this page.",
+  "schedule": [
+   {
+    "days": 7,
+    "interest": 7.36,
+    "total": 4807.36,
+    "sharePercent": 0.15
+   },
+   {
+    "days": 14,
+    "interest": 14.73,
+    "total": 4814.73,
+    "sharePercent": 0.31
+   },
+   {
+    "days": 30,
+    "interest": 31.56,
+    "total": 4831.56,
+    "sharePercent": 0.66
+   },
+   {
+    "days": 54,
+    "interest": 56.81,
+    "total": 4856.81,
+    "sharePercent": 1.18
    }
   ]
  },

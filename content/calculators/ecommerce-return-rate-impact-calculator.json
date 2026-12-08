@@ -1,0 +1,155 @@
+{
+  "slug": "ecommerce-return-rate-impact-calculator",
+  "product": "p8-inventory-reorder",
+  "order": 27,
+  "cta": "seller",
+  "h1": "Return Rate Profit Impact Calculator",
+  "title": "Return Rate Impact Calculator - Margin After Returns",
+  "description": "What returns take out of an order: margin before and after, the cost of one refund, the hidden monthly loss and your break-even return rate.",
+  "lede": "A refunded order gives back the revenue but not the advertising, the fee or the postage. Enter one product's numbers to see the margin you actually keep, what a single return costs, and the return rate at which the product stops making money.",
+  "cardLede": "Margin before and after returns, the hidden monthly loss, and your break-even return rate.",
+  "keyword": "return rate impact calculator",
+  "ui": {
+    "engine": "returnRateImpact",
+    "fields": [
+      { "id": "price", "label": "Selling price", "value": 48, "min": 0.01,
+        "help": "What the buyer pays for one order, shipping charge included." },
+      { "id": "unitCost", "label": "Product cost", "value": 17, "min": 0,
+        "help": "What the goods in one order cost you, landed." },
+      { "id": "feePercent", "label": "Platform and payment fee", "value": 8, "min": 0, "max": 50, "suffix": "%",
+        "help": "Commission plus processing, added together. Most of it is kept on a refund." },
+      { "id": "cpa", "label": "Advertising cost per order", "value": 9, "min": 0,
+        "help": "Ad spend divided by orders won. This is spent whether the order sticks or not." },
+      { "id": "returnRate", "label": "Share of orders returned", "value": 12, "min": 0, "max": 90, "suffix": "%",
+        "help": "Measured over a period long enough for the returns to land." },
+      { "id": "returnShipping", "label": "Round-trip shipping on a return", "value": 11, "min": 0,
+        "help": "Outbound postage plus the return label and handling, whoever is billed for it." },
+      { "id": "resaleRate", "label": "Share of returned stock resold", "value": 70, "min": 0, "max": 100, "suffix": "%",
+        "help": "How much of the returned goods goes back on the shelf at full price." },
+      { "id": "monthlyOrders", "label": "Orders a month", "value": 1000, "min": 1, "max": 1000000,
+        "help": "Used to scale the per-order figures into a monthly number." }
+    ],
+    "outputs": [
+      { "key": "marginAfterReturns", "label": "Margin you keep per order", "fmt": "money", "primary": true },
+      { "key": "marginBeforeReturns", "label": "Margin before returns are counted", "fmt": "money" },
+      { "key": "marginBeforeReturnsPercent", "label": "Margin before returns", "fmt": "pct" },
+      { "key": "marginAfterReturnsPercent", "label": "Margin after returns", "fmt": "pct" },
+      { "key": "marginLostPerOrder", "label": "Margin lost per order to returns", "fmt": "money" },
+      { "key": "marginLostSharePercent", "label": "Share of the margin returns take", "fmt": "pct" },
+      { "key": "lossOnOneReturn", "label": "Cost of one refunded order", "fmt": "money" },
+      { "key": "breakEvenReturnRatePercent", "label": "Return rate where the product stops paying", "fmt": "pct" },
+      { "key": "headroomPoints", "label": "Points of headroom before that", "fmt": "pct" },
+      { "key": "monthlyProfitBefore", "label": "Monthly profit if nothing came back", "fmt": "money" },
+      { "key": "monthlyProfitAfter", "label": "Monthly profit as things stand", "fmt": "money" },
+      { "key": "hiddenMonthlyLoss", "label": "Hidden monthly cost of returns", "fmt": "money" },
+      { "key": "annualHiddenLoss", "label": "Same figure over a year", "fmt": "money" },
+      { "key": "feePerOrder", "label": "Fee on one order", "fmt": "money" },
+      { "key": "stillProfitable", "label": "Product still pays at this rate", "fmt": "bool" }
+    ],
+    "fixed": {},
+    "schedule": {
+      "key": "simulation",
+      "caption": "The same product at each return rate, on the costs you entered",
+      "columns": [
+        { "key": "rate", "label": "Return rate", "fmt": "pct" },
+        { "key": "netPerOrder", "label": "Margin per order", "fmt": "money" },
+        { "key": "marginPercent", "label": "Margin on price", "fmt": "pct" },
+        { "key": "monthlyProfit", "label": "Monthly profit", "fmt": "money" },
+        { "key": "monthlyLoss", "label": "Given up to returns", "fmt": "money" }
+      ]
+    },
+    "chart": null
+  },
+  "sections": [
+    {
+      "h": "A refund gives back the revenue and nothing else",
+      "blocks": [
+        { "p": "When an order comes back, the sale reverses on the dashboard and the margin does not simply reset to zero. The advertising that won the order has already been spent and cannot be unspent. The percentage fee is kept by most processors even when the payment is reversed. The parcel went out and came back, so there are two legs of postage against an order that produced no revenue. Some of the goods return in a sellable state and some do not. Each of those is a cost carried by the orders that stayed sold." },
+        { "p": "That is why a blended margin is the figure that matters. One order either sticks, in which case it earns the difference between price and costs, or it comes back, in which case it loses the fee, the advertising, the round trip and whatever share of the goods cannot be sold again." },
+        { "formula": "kept order = price - goods - fee - ad cost" },
+        { "formula": "returned order = -(fee + ad cost + round-trip shipping + unsellable goods)" },
+        { "formula": "margin per order = (1 - return rate) x kept + return rate x returned" },
+        { "p": "The asymmetry is the whole point. On the default figures above, an order that sticks earns 18.16 and an order that comes back loses 28.94, which is more than one and a half times as much in the opposite direction. One return does not cancel one sale; it cancels one sale and eats into the next." }
+      ]
+    },
+    {
+      "h": "The number the dashboard does not show you",
+      "blocks": [
+        { "p": "Platform reports tend to show a return rate and a revenue figure net of refunds, which makes returns look like a revenue problem. They are a margin problem, and the gap between the two views is where the money goes missing. A product earning 37.83 per cent before returns and 26.06 per cent after them has given up almost a third of its margin, while the revenue line only fell by the refunded share." },
+        { "p": "Scaled up, the figure becomes something worth acting on. At a thousand orders a month, the same product earns 18,160 if nothing comes back and 12,508 as things actually stand, a hidden cost of 5,652 a month that appears nowhere as a line item. Over a year that is close to 68,000 against a business that believes it is running at a healthy margin." },
+        { "example": {
+          "key": "ret1",
+          "engine": "returnRateImpact",
+          "input": { "price": 48, "unitCost": 17, "feePercent": 8, "cpa": 9, "returnRate": 12, "returnShipping": 11, "resaleRate": 70, "monthlyOrders": 1000 },
+          "caption": "48 price, 17 goods, 8 per cent fee, 9 ad cost, 12 per cent returned, 11 round trip, 70 per cent resold",
+          "show": [
+            ["Margin before returns are counted", "marginBeforeReturns", "money"],
+            ["Margin you keep per order", "marginAfterReturns", "money"],
+            ["Cost of one refunded order", "lossOnOneReturn", "money"],
+            ["Hidden monthly cost of returns", "hiddenMonthlyLoss", "money"],
+            ["Return rate where the product stops paying", "breakEvenReturnRatePercent", "pct"]
+          ]
+        } },
+        { "p": "The resale share does more work in this calculation than most sellers expect. Goods that go straight back on the shelf cost nothing but the postage; goods that come back opened, worn or incomplete are a write-off on top of it. Moving the resale share from seventy per cent to forty on a seventeen dollar product adds about five dollars to the cost of every return, which on a one-in-eight return rate is roughly sixty cents off every order you sell." }
+      ]
+    },
+    {
+      "h": "The return rate where the product stops paying",
+      "blocks": [
+        { "p": "Because a kept order earns a fixed amount and a returned one loses a fixed amount, there is a single rate at which the two balance out. Above it the product loses money no matter how well the advertising performs, and that threshold is worth knowing before a category is scaled rather than after." },
+        { "formula": "break-even return rate = kept / (kept + loss on a return)" },
+        { "p": "On the default figures that line sits at 38.56 per cent, which is comfortable room for most categories. On thin margins it is not. Apparel at a 32 price with 13 of goods, a tenth in fees, eight dollars of advertising and a ten dollar round trip breaks even at under twenty-three per cent returned, which is inside the normal range for fitted clothing. The same catalogue can hold one product with thirty points of headroom and another already past its limit." },
+        { "example": {
+          "key": "ret2",
+          "engine": "returnRateImpact",
+          "input": { "price": 32, "unitCost": 13, "feePercent": 10, "cpa": 8, "returnRate": 30, "returnShipping": 10, "resaleRate": 60, "monthlyOrders": 1000 },
+          "caption": "Fitted apparel: 32 price, 13 goods, 10 per cent fee, 8 ad cost, 30 per cent returned",
+          "show": [
+            ["Margin before returns are counted", "marginBeforeReturns", "money"],
+            ["Margin you keep per order", "marginAfterReturns", "money"],
+            ["Return rate where the product stops paying", "breakEvenReturnRatePercent", "pct"],
+            ["Monthly profit as things stand", "monthlyProfitAfter", "money"],
+            ["Product still pays at this rate", "stillProfitable", "bool"]
+          ]
+        } },
+        { "p": "What to do with a product near its threshold is a product decision rather than an advertising one. Sizing charts and measurement tables cut apparel returns because most of those returns are fit, not quality. Photography that shows scale stops the parcel arriving smaller than expected. Charging for the return leg moves part of the cost, where the platform and the law allow it. Raising the price works too, since every extra dollar of margin widens the headroom on both sides of the equation." }
+      ]
+    },
+    {
+      "h": "Where this calculation stops being true",
+      "blocks": [
+        { "ul": [
+          "One product, one rate. A catalogue average hides the item quietly losing money, which is usually the one worth finding.",
+          "No repeat purchase. A customer whose first order was refunded may still buy again, and this page prices a single order only.",
+          "Fees are assumed kept on a refund. Some processors return the percentage and some do not; check your statement and lower the fee field if yours refunds it.",
+          "No restocking labour. Inspecting, repackaging and relisting a return takes time this calculation does not price.",
+          "No exchanges. An exchange is closer to a second order with a return attached than to a refund, and it behaves better than this model suggests.",
+          "Return rates lag sales. A rate measured on the current month understates reality, because the window on recent orders has not closed yet."
+        ] },
+        { "p": "The honest use of this page is to compare products against each other with the same assumptions, and to find the ones where a small rise in returns would push them under. The absolute figure is only as good as the return rate you feed it, and that rate is the hardest number in the whole calculation to measure well." },
+        { "note": "Every figure here is arithmetic on the values you type. Nothing on this page knows your platform data." }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "How do returns affect profit margin?",
+      "a": "A refunded order loses the platform fee, the advertising already spent, the outbound and return postage and whatever share of the goods cannot be resold, while giving back no revenue. That cost is carried by the orders that stayed sold, so the margin you keep is always below the margin a single successful order suggests." },
+    { "q": "What is a break-even return rate?",
+      "a": "The return rate at which the profit from orders that stick exactly covers the loss from orders that come back. Divide the margin on a kept order by that margin plus the cost of one return. A product earning 18.16 when it sticks and losing 28.94 when it comes back breaks even at 18.16 / 47.10, which is about 38.6 per cent." },
+    { "q": "Do I lose the platform fee when an order is refunded?",
+      "a": "Usually the percentage fee is kept and sometimes the fixed portion is returned, but it varies by processor and by the reason for the refund. This page assumes the percentage fee is kept, which is the common case. If your statement shows fees refunded in full, enter a lower fee rate to reflect that." },
+    { "q": "Why is my margin fine on paper but not in the bank?",
+      "a": "Because the figure on paper is usually the margin on an order that stayed sold, while the bank sees the blended result after refunds, return postage and unsellable stock. The gap between the two is reported above as the hidden monthly cost, and on thin-margin products it is often larger than the advertising budget." },
+    { "q": "How much does the resale rate matter?",
+      "a": "A great deal on expensive goods. Stock that goes straight back on the shelf costs only the postage, while stock that comes back unsellable is a full write-off on top of it. Dropping the resale share from seventy to forty per cent on a seventeen dollar item adds roughly five dollars to every return." },
+    { "q": "Should I charge customers for return shipping?",
+      "a": "It moves part of the cost rather than removing it, and it can reduce the order rate as well as the return rate, so the two effects have to be weighed together. Some platforms and some jurisdictions restrict what may be charged, particularly where the goods were faulty or wrongly described." }
+  ],
+  "related": [
+    "shopify-profit-calculator",
+    "etsy-fee-calculator",
+    "roas-break-even-calculator",
+    "margin-markup-calculator",
+    "stripe-fee-calculator"
+  ]
+}
