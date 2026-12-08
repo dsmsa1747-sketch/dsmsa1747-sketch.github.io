@@ -1,0 +1,159 @@
+{
+  "slug": "etsy-vs-shopify-fees",
+  "type": "guide",
+  "order": 16,
+  "date": "2026-12-13",
+  "updated": "2026-12-13",
+  "h1": "Etsy vs Shopify Fees: Real Take-Home",
+  "title": "Etsy vs Shopify Fees - Real Take-Home",
+  "description": "A per-sale commission and a monthly bill are different shapes of cost. Here is how to find the order volume where one overtakes the other.",
+  "lede": "One model charges you when you sell. The other charges you when the month ends. Comparing the headline percentages tells you almost nothing until you know your volume.",
+  "cardLede": "Commission against a monthly bill, and how to find the crossover volume.",
+  "sections": [
+    {
+      "h": "Two cost shapes, not two cost levels",
+      "blocks": [
+        {
+          "p": "A marketplace takes a percentage of every order and charges close to nothing in a month with no sales. An owned storefront charges a fixed monthly amount for the platform, apps and domain, plus a smaller percentage for payment processing. Those are different shapes, and a shape cannot be compared to a shape without a volume to evaluate both at."
+        },
+        {
+          "p": "The marketplace cost per order is roughly a listing fee plus the combined percentage applied to the order total, shipping included. The storefront cost per order is the payment percentage and its fixed part, with the monthly bill divided across however many orders arrived. The second term is the entire story: at ten orders a month a hundred dollar bill costs ten per order, and at five hundred orders it costs twenty cents."
+        },
+        {
+          "formula": "storefront cost per order = payment fees + monthly bill / orders"
+        },
+        {
+          "p": "This is why the two models feel so different to people at different stages. A seller doing fifteen orders a month genuinely does pay less on a marketplace, and is not being naive. A seller doing six hundred genuinely does pay less on their own site. Both can be looking at the same fee schedules and reaching opposite and correct conclusions."
+        }
+      ]
+    },
+    {
+      "h": "Finding your own crossover",
+      "blocks": [
+        {
+          "p": "The crossover is the order volume at which the percentage saved per order finally covers the monthly bill. It takes three numbers: the combined marketplace percentage, the combined storefront percentage, and your average order value."
+        },
+        {
+          "formula": "crossover orders = monthly fixed cost / (average order x percentage difference)"
+        },
+        {
+          "p": "Suppose a marketplace takes nine and a half per cent all in and a storefront takes three per cent all in, a gap of six and a half points. On a fifty dollar average order that is three dollars and twenty-five cents saved per order. A monthly bill of a hundred and five dollars therefore needs about thirty-three orders a month to break even on cost alone. Below that the marketplace is cheaper; above it the storefront is, and the advantage widens with every additional order."
+        },
+        {
+          "p": "Average order value moves the crossover as much as the fee gap does, and in the opposite direction from what people expect. A higher average order value means more saving per order, so the crossover arrives at fewer orders. A shop selling two hundred dollar items crosses over at a quarter of the volume of a shop selling fifty dollar items with identical fee structures. High-value, low-volume sellers reach the storefront advantage far earlier than the order count alone suggests."
+        },
+        {
+          "example": {
+            "key": "evs-store",
+            "engine": "shopifyProfit",
+            "input": {
+              "price": 50,
+              "unitsPerOrder": 1,
+              "ordersPerMonth": 33,
+              "unitCost": 18,
+              "shippingCharged": 0,
+              "shippingCost": 5.5,
+              "paymentPercent": 2.9,
+              "paymentFixed": 0.3,
+              "transactionPercent": 0,
+              "adCostPerOrder": 0,
+              "monthlyFixed": 105
+            },
+            "lead": "The storefront side of that comparison at exactly thirty-three orders:",
+            "caption": "50 order, 2.9 per cent plus 30 cents, 105 monthly fixed, no advertising",
+            "show": [
+              [
+                "Contribution per order",
+                "contributionPerOrder",
+                "money"
+              ],
+              [
+                "Fees per order",
+                "feesPerOrder",
+                "money"
+              ],
+              [
+                "Profit for the month",
+                "monthlyProfit",
+                "money"
+              ],
+              [
+                "Orders needed to cover fixed costs",
+                "breakEvenOrders",
+                "int"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "h": "The costs that are not on either fee schedule",
+      "blocks": [
+        {
+          "p": "Comparing published rates misses the two largest asymmetries, and both favour the marketplace in ways the schedule does not show. The first is traffic. A marketplace brings buyers who were already searching, and an owned storefront does not. Whatever you spend to replace that traffic is a real cost of the storefront model and belongs in the comparison, even though it appears on an advertising invoice rather than a platform one."
+        },
+        {
+          "p": "Add twelve dollars of acquisition cost per order to the storefront side and the crossover calculated above moves dramatically, often far enough to reverse the conclusion. The honest version of the comparison includes it. The version that gets used to justify leaving a marketplace usually does not, which is why the move sometimes disappoints."
+        },
+        {
+          "p": "The second asymmetry runs the other way. An owned storefront produces a customer list you can contact again, and a marketplace generally does not. If a meaningful share of buyers return, the second and third orders from the same customer carry no acquisition cost at all, and the storefront economics improve in a way no per-order fee comparison captures. That effect is real and it is also the one most often assumed before it has been measured."
+        },
+        {
+          "ul": [
+            "Traffic you no longer receive free is a cost of the storefront model; put it in the comparison.",
+            "A customer list you can contact again is a benefit of the storefront model; measure the repeat rate before counting it.",
+            "Marketplace percentages usually apply to the shipping you charge as well as the item.",
+            "Apps and add-ons are part of the monthly bill and tend to grow quietly.",
+            "Taxes collected on your behalf are not revenue on either platform."
+          ]
+        }
+      ]
+    },
+    {
+      "h": "Why most sellers end up on both",
+      "blocks": [
+        {
+          "p": "Framed as a choice the question has no general answer, which is why the common outcome is not a choice at all. Running both lets each model do what it is structurally good at: the marketplace supplies discovery for new customers, and the storefront captures the repeat purchases where the fee saving actually compounds. The fixed monthly cost is justified by the orders that would have paid a commission, and the commission is justified by the customers who would otherwise never have found the shop."
+        },
+        {
+          "p": "The cost of running both is real: two listings to maintain, two inventory counts to reconcile, and the risk of overselling the same stock twice. For a small catalogue that overhead is modest. For a large one it argues for keeping the marketplace presence narrow, listing a handful of products that work as discovery items rather than mirroring the whole range."
+        },
+        {
+          "p": "Whichever structure you end up with, the arithmetic above should be rerun when anything material changes: a fee schedule revision, a shift in average order value, or a new app on the monthly bill. All three happen more often than sellers recheck them, and a crossover calculated eighteen months ago at a different average order value is not a crossover any more."
+        },
+        {
+          "p": "Both calculators linked below take the same inputs from different angles, one per order and one per month, and the figures they produce are estimates built from what you enter rather than forecasts. Check them against a real payout statement and a real monthly bill before acting on the comparison."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which is cheaper overall?",
+      "a": "Neither in general; it depends entirely on volume and average order value. A commission costs little when you sell little, and a monthly bill costs little per order when you sell a lot. The crossover is your monthly fixed cost divided by the per-order saving, where the saving is the fee percentage difference applied to your average order value."
+    },
+    {
+      "q": "Does average order value really change the answer that much?",
+      "a": "Yes, and in the direction people find counter-intuitive. A larger average order means more absolute saving per order from a lower percentage, so the monthly bill is covered at a lower order count. Two shops with identical fee structures can have crossovers four times apart purely because one sells two hundred dollar items and the other sells fifty dollar items."
+    },
+    {
+      "q": "Should advertising be counted against the storefront?",
+      "a": "Yes, if you are buying traffic you previously received from marketplace search. Replacing free discovery with paid acquisition is a genuine cost of the model change, and leaving it out is the most common reason a move to an owned storefront underperforms the spreadsheet that justified it. Divide last month's ad spend by last month's orders and add it per order."
+    },
+    {
+      "q": "What about the customer list?",
+      "a": "It is a real advantage of owning the storefront, because repeat orders from a known customer carry no new acquisition cost. The caution is that it is usually assumed rather than measured. Wait until you have an actual repeat rate before using it to justify an acquisition cost that exceeds the first-order contribution."
+    },
+    {
+      "q": "Is running both platforms worth the extra work?",
+      "a": "For most small catalogues, yes, because the two models are complementary rather than competing: one supplies discovery and the other captures repeat purchases cheaply. The overhead is two listings to maintain and the real risk of selling the same unit twice, which argues for keeping the marketplace range narrow rather than mirroring everything."
+    }
+  ],
+  "related": [
+    "etsy-fee-calculator",
+    "shopify-profit-calculator",
+    "cagr-calculator",
+    "freelance-tax-calculator"
+  ]
+}

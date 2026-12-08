@@ -2362,6 +2362,19 @@
   "limitedBy": "front-end 28% rule",
   "dti": 28
  },
+ "evs-store": {
+  "ok": true,
+  "revenuePerOrder": 50,
+  "feesPerOrder": 1.75,
+  "variableCostPerOrder": 23.5,
+  "contributionPerOrder": 24.75,
+  "contributionMarginPercent": 49.5,
+  "monthlyRevenue": 1650,
+  "monthlyProfit": 711.75,
+  "netMarginPercent": 43.14,
+  "breakEvenOrders": 5,
+  "profitable": true
+ },
  "fna-25": {
   "ok": true,
   "fireNumber": 1000000,
