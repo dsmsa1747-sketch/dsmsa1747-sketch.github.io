@@ -1,1 +1,14 @@
 ﻿=== 2026-12-09 05:10:01 start ===
+[ok      ] sync  Already up to date.
+[ok      ] queue  next page /etsy-vs-shopify-fees/ (guide), 7 left after this
+[ok      ] write content  content\guides\etsy-vs-shopify-fees.json
+[ok      ] build  examples: 84 computed by the engine |   pages: 25 calculators, 14 tools, 16 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 65
+[ok      ] test_calc  310 passed, 0 failed, 310 cases
+[ok      ] check_site  RESULT: 14 checks passed, 0 FAIL
+[ok      ] commit  d2790c1 content: add etsy-vs-shopify-fees (2026-12-09)
+[ok      ] push  origin main
+[ok      ] live  https://dsmsa1747-sketch.github.io/etsy-vs-shopify-fees/ -> 200
+[ok      ] drive log  G:\???쒕씪?대툕\AI_?묒뾽\?먮룞?섏씡_?댁궗?댄듃\?쇱씪濡쒓렇\2026-12-09.md
+
+STATUS: deployed
+=== 2026-12-09 05:11:08 end exit=0 ===

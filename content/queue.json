@@ -1863,7 +1863,7 @@
       "commit": "77931b4"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
@@ -2024,7 +2024,9 @@
           "cagr-calculator",
           "freelance-tax-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-09",
+      "commit": "d2790c1"
     },
     {
       "status": "pending",

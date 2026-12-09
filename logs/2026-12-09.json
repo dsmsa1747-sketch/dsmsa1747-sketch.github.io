@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-08T20:10:02+00:00",
+  "steps": [
+    {
+      "step": "sync",
+      "status": "ok",
+      "detail": "Already up to date."
+    },
+    {
+      "step": "queue",
+      "status": "ok",
+      "detail": "next page /etsy-vs-shopify-fees/ (guide), 7 left after this"
+    },
+    {
+      "step": "write content",
+      "status": "ok",
+      "detail": "content\\guides\\etsy-vs-shopify-fees.json"
+    },
+    {
+      "step": "build",
+      "status": "ok",
+      "detail": "examples: 84 computed by the engine |   pages: 25 calculators, 14 tools, 16 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 65"
+    },
+    {
+      "step": "test_calc",
+      "status": "ok",
+      "detail": "310 passed, 0 failed, 310 cases"
+    },
+    {
+      "step": "check_site",
+      "status": "ok",
+      "detail": "RESULT: 14 checks passed, 0 FAIL"
+    },
+    {
+      "step": "commit",
+      "status": "ok",
+      "detail": "d2790c1 content: add etsy-vs-shopify-fees (2026-12-09)"
+    },
+    {
+      "step": "push",
+      "status": "ok",
+      "detail": "origin main"
+    },
+    {
+      "step": "live",
+      "status": "ok",
+      "detail": "https://dsmsa1747-sketch.github.io/etsy-vs-shopify-fees/ -> 200"
+    }
+  ],
+  "finishedAt": "2026-12-08T20:11:08+00:00",
+  "status": "deployed"
+}

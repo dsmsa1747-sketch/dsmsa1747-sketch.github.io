@@ -2346,6 +2346,18 @@
   "interestSaved": 52440.58,
   "firstMinimumPayment": 120
  },
+ "dbc-risk": {
+  "ok": true,
+  "grossSaving": 51480,
+  "reworkAdjustedSaving": 41184,
+  "toolCost": 2700,
+  "expectedIncidentCost": 1600,
+  "annualNetBenefit": 36884,
+  "roiPercent": 594.5,
+  "paybackMonths": 1,
+  "hoursSavedPerYear": 936,
+  "worthwhile": true
+ },
  "q1-dti-debt": {
   "ok": true,
   "monthlyBudget": 1960,

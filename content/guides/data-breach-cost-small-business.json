@@ -1,0 +1,163 @@
+{
+  "slug": "data-breach-cost-small-business",
+  "type": "guide",
+  "order": 17,
+  "date": "2026-12-14",
+  "updated": "2026-12-14",
+  "h1": "Data Breach Cost for a Small Business",
+  "title": "Data Breach Cost for a Small Business",
+  "description": "The cost lines a small firm actually pays after a breach, why the penalty is rarely the largest, and how to put a defensible number in a budget.",
+  "lede": "Published breach averages are dominated by large organisations and translate badly to a firm of nine people. The line items still apply; the magnitudes do not.",
+  "cardLede": "The real cost lines after a breach, and how to price the risk defensibly.",
+  "sections": [
+    {
+      "h": "Why the published averages mislead a small firm",
+      "blocks": [
+        {
+          "p": "Industry studies report breach costs as an average across organisations of wildly different sizes, and often as a cost per record. Both framings distort the picture for a small business. An average pulled upward by incidents at firms with thousands of staff describes a situation a nine-person consultancy will never be in. A cost per record multiplied by a small database produces a figure that looks reassuringly small and ignores every fixed cost of responding at all."
+        },
+        {
+          "p": "The fixed costs are the point. Determining what happened, deciding who must be told, telling them, and fixing the underlying weakness cost roughly the same whether two hundred records or two thousand were exposed. For a small firm those fixed costs dominate completely, which means the cost curve is nearly flat at the small end and a per-record estimate is the wrong model entirely."
+        },
+        {
+          "p": "The useful approach is to build the figure from the lines you would actually pay, using your own rates and your own headcount, and then treat that as the consequence in a risk calculation. It will not match any published average and it does not need to. It needs to be defensible to whoever signs it off."
+        }
+      ]
+    },
+    {
+      "h": "The lines a small firm actually pays",
+      "blocks": [
+        {
+          "p": "Six categories cover most of what a small business encounters, ordered roughly by how often they turn out to be the largest."
+        },
+        {
+          "ol": [
+            "Investigation. Working out what was accessed, by whom and for how long. Usually external, usually billed by the day, and usually the first invoice to arrive.",
+            "Internal time. Senior people stop doing their jobs for days or weeks. This is the line that is almost never counted and frequently the biggest.",
+            "Notification. Identifying and contacting affected people, and handling the questions that come back.",
+            "Remediation. Closing the weakness, rotating credentials, and often bringing forward work that was already planned.",
+            "Contract exposure. Customers whose data was involved may have notification requirements, audit rights or termination clauses you agreed to.",
+            "Regulatory penalty. Real, often slower to arrive than expected, and rarely the largest item for a small firm acting in good faith."
+          ]
+        },
+        {
+          "p": "Internal time deserves emphasis because it is systematically invisible. A founder and two senior staff absorbed for three weeks at a loaded cost of sixty an hour is roughly twenty thousand of real cost that appears on no invoice and in no budget line. The work those three people were going to do does not happen, and for a small firm that displacement is often more damaging than the direct spend."
+        },
+        {
+          "p": "Contract exposure is the line that surprises firms with enterprise customers. A single business customer with a data processing agreement can impose notification timelines, audit rights and liability terms that cost more to comply with than anything a regulator does. The agreements are usually signed years before anyone reads them again, which is an argument for reading them before an incident rather than during one."
+        }
+      ]
+    },
+    {
+      "h": "Turning a consequence into a budget figure",
+      "blocks": [
+        {
+          "p": "Once the consequence is estimated, a probability turns it into an annual cost that can sit beside other costs in the same table. Multiplying the two is a blunt instrument and it is considerably better than the usual alternative, which is leaving the risk out of the table entirely."
+        },
+        {
+          "formula": "expected annual cost = probability x consequence"
+        },
+        {
+          "p": "A four per cent annual probability against a forty thousand consequence is sixteen hundred a year of expected cost. That figure is immediately comparable to a subscription, an insurance premium or an engineering project, which is the whole purpose of calculating it. It is not a prediction that you will lose sixteen hundred; it is a way of making the trade-off visible."
+        },
+        {
+          "example": {
+            "key": "dbc-risk",
+            "engine": "aiRoi",
+            "input": {
+              "seats": 9,
+              "hoursSavedPerWeek": 2,
+              "hourlyCost": 55,
+              "monthlyToolCost": 25,
+              "implementationCost": 3000,
+              "reworkRate": 20,
+              "incidentProbability": 4,
+              "incidentCost": 40000
+            },
+            "lead": "The same risk sitting inside a tooling decision for a nine-person firm:",
+            "caption": "9 seats, 4 per cent annual probability, 40,000 consequence",
+            "show": [
+              [
+                "Expected cost of data risk",
+                "expectedIncidentCost",
+                "money"
+              ],
+              [
+                "Subscriptions for a year",
+                "toolCost",
+                "money"
+              ],
+              [
+                "Annual net benefit after risk",
+                "annualNetBenefit",
+                "money"
+              ],
+              [
+                "First-year return",
+                "roiPercent",
+                "pct"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The weakness of expected value is worth stating plainly. It treats a four per cent chance of forty thousand as equivalent to a certain sixteen hundred, and a small business does not experience those two the same way at all. One is an annoyance and one may be existential. Where the consequence is large enough to threaten the business, the decision belongs with whoever carries that risk rather than with the arithmetic, and the arithmetic should be presented alongside the raw consequence rather than instead of it."
+        }
+      ]
+    },
+    {
+      "h": "Reducing the probability rather than estimating it better",
+      "blocks": [
+        {
+          "p": "The probability input is the hardest to justify and the easiest to lower. Rather than reasoning from industry base rates, which describe other people's control environments, reason from your own exposure. Four structural questions do most of the work, and each has an answer you can change."
+        },
+        {
+          "ul": [
+            "Does the data leave your own environment at all? Processing locally removes most third-party exposure outright.",
+            "Is what you send redacted? A document with identifiers stripped is a smaller incident if it is exposed.",
+            "How long is it retained? A short retention window limits how much history sits in someone else's logs.",
+            "Can you tell what was sent? Without a record, the investigation line becomes far more expensive.",
+            "Who can access it internally? Most small-firm incidents involve ordinary credentials rather than sophisticated attacks."
+          ]
+        },
+        {
+          "p": "The first question has the largest effect and is often the cheapest to act on. Work that can be done in the browser on the person's own machine never produces a copy on a third-party server, which means there is no third-party server to be breached. That reasoning is why the file tools on this site are built to run locally, and the related guide explains the mechanics of how that is achieved and verified."
+        },
+        {
+          "p": "Two practical items complete the picture. Cyber insurance moves part of the consequence off your balance sheet, and its premium is directly comparable to the expected annual cost you calculated, which makes the decision unusually clean for once. And a written response plan, even a single page naming who decides, who calls the lawyer and where the contracts are filed, is the cheapest reduction available to the internal-time line, because most of the first week's cost is people working out what to do."
+        },
+        {
+          "p": "None of this is legal advice and obligations differ considerably by jurisdiction and by contract. Treat the figures as a planning estimate built from your own inputs, and get the notification requirements confirmed by someone qualified before you need them rather than after."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why not use the published average breach cost?",
+      "a": "Because those averages are dominated by large organisations and translate badly to a small firm. A cost per record also misleads at small scale, since investigation, notification and remediation cost roughly the same whether two hundred or two thousand records were exposed. Build the figure from the lines you would actually pay at your own rates instead."
+    },
+    {
+      "q": "Which cost line is usually the largest for a small business?",
+      "a": "Internal time, and it is the one least often counted. Senior people absorbed for weeks appear on no invoice, but the work they were going to do does not happen. A founder and two senior staff tied up for three weeks at a loaded sixty an hour is around twenty thousand of real cost before any external bill arrives."
+    },
+    {
+      "q": "Is multiplying probability by consequence good enough?",
+      "a": "It is adequate for putting the risk in the same table as other costs, which is its purpose. Its weakness is that it treats a small chance of a severe loss as equal to a certainty of a small one, and a small business does not experience those identically. Present the raw consequence alongside the expected value rather than replacing it."
+    },
+    {
+      "q": "How should I estimate the probability?",
+      "a": "From your own controls rather than from industry base rates. Whether data leaves your environment, whether it is redacted, how long it is retained and whether you have a record of what was sent are four questions with answers you can change. Each improvement gives you a lower probability you can justify, which is better than a lower probability you assumed."
+    },
+    {
+      "q": "Does cyber insurance make the calculation unnecessary?",
+      "a": "The opposite: it makes it useful. A premium is directly comparable to the expected annual cost, so having the number lets you judge whether the cover is priced sensibly for your exposure. Insurance also rarely covers the internal time line, which tends to be the largest, so the calculation still matters after the policy is bought."
+    }
+  ],
+  "related": [
+    "ai-roi-calculator",
+    "pdf-tools-privacy-why-browser",
+    "cost-of-ai-per-employee",
+    "hash-generator"
+  ]
+}

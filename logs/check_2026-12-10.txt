@@ -1,0 +1,19 @@
+      66 generated pages checked
+PASS  word counts: every page meets its minimum (calculators and tools 600, guides 1200, static 300)
+PASS  duplicate text: highest pair similarity 0.100 (// vs /calculators/), limit 0.35
+PASS  internal links: all 71 link targets resolve, 0 broken
+PASS  external links: 37 to allowlisted store hosts, each with rel="noopener sponsored"; 0 elsewhere
+PASS  language: 0 banned terms (16 checked) and 0 placeholders
+PASS  metadata: titles within 60 chars, descriptions within 155, all unique, canonical present
+PASS  schema: every page carries its required JSON-LD types and all blocks parse
+PASS  ads: exactly 3 slots on every page
+PASS  assets: every referenced asset exists; calculator configs parse and tool pages load their widget
+PASS  page weight: largest is /roas-break-even-calculator/ at 27 KB, limit 120 KB
+PASS  ads.txt matches the publisher line exactly: google.com, pub-8593643365115736, DIRECT, f08c47fec0942fa0
+PASS  sitemap.xml lists 66 urls, matching the 66 indexable pages
+PASS  robots.txt allows crawling and points at the sitemap
+PASS  .nojekyll present, so GitHub Pages serves files beginning with an underscore
+      page counts: calculator 25, guide 17, home 1, hub 3, page 6, tool 14
+      word totals: calculator min 961, guide min 1206, home min 513, hub min 342, page min 458, tool min 890
+
+RESULT: 14 checks passed, 0 FAIL
