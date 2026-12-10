@@ -1,0 +1,122 @@
+{
+  "slug": "gumroad-vs-payhip-fees",
+  "type": "guide",
+  "order": 18,
+  "date": "2026-12-15",
+  "updated": "2026-12-15",
+  "h1": "Gumroad vs Payhip Fees for Digital Sellers",
+  "title": "Gumroad vs Payhip Fees for Digital Sellers",
+  "description": "How to compare a flat commission against a monthly plan with a lower rate, where VAT handling matters more than the percentage, and what to check first.",
+  "lede": "Digital goods have no unit cost, which makes the fee structure almost the whole of the margin question. It also makes the comparison between two platforms unusually sensitive to volume.",
+  "cardLede": "Flat commission against a monthly plan, plus the VAT and payout details that matter more.",
+  "sections": [
+    {
+      "h": "No unit cost changes the whole calculation",
+      "blocks": [
+        {
+          "p": "Selling a physical product means the fee percentage competes with materials, packaging and postage for space in the margin. Selling a file means there is almost no variable cost at all: the second copy costs what the bandwidth costs. The consequence is that the platform fee is close to the entire difference between the price and the profit, and a few percentage points matter far more here than they would on a physical good with a forty per cent cost of goods."
+        },
+        {
+          "p": "That also makes volume unusually decisive. A platform charging a flat percentage with no monthly fee costs nothing in a quiet month. A platform charging a monthly subscription for a reduced percentage costs the subscription whether you sell one copy or four hundred. Which is cheaper is a question about how many copies you sell and at what price, not a question about which schedule looks better."
+        },
+        {
+          "formula": "fee per sale on a plan = price x lower rate + monthly plan / sales per month"
+        },
+        {
+          "p": "Both platforms publish their current rates and both change them, so the figures below are deliberately expressed as structures rather than as numbers. Look up the current schedule for each before running your own comparison, and note that payment processing may be bundled into the headline rate on one and charged separately on the other, which makes a naive side-by-side comparison of two percentages meaningless."
+        }
+      ]
+    },
+    {
+      "h": "Finding the volume where a plan pays for itself",
+      "blocks": [
+        {
+          "p": "The arithmetic is the same shape as any fixed-versus-variable comparison. Work out the percentage difference between the flat option and the plan option, apply it to your average sale price to get the saving per sale, then divide the monthly plan cost by that figure."
+        },
+        {
+          "formula": "sales needed = monthly plan cost / (average price x rate difference)"
+        },
+        {
+          "p": "A five point gap on a twenty-nine dollar product saves one dollar forty-five per sale. A thirty dollar monthly plan therefore needs about twenty-one sales a month before it is worth having. At nineteen sales the flat option is cheaper; at thirty the plan is clearly better and the advantage grows from there. Twenty-one is the number that matters, and it is specific to that price and that gap."
+        },
+        {
+          "p": "Price moves this threshold sharply. The same five point gap on a ninety-nine dollar product saves four dollars ninety-five per sale, so the plan pays for itself at about six sales a month. Sellers of higher-priced products reach the subscription advantage far sooner, which is the opposite of the intuition that a monthly fee is something you graduate to after reaching volume."
+        },
+        {
+          "p": "One caution about seasonality. A plan billed monthly is paid in slow months as well as busy ones, so a seller averaging twenty-five sales a month across a year with half of them in two months is paying the plan for ten thin months. Compare the annual total rather than the average month if your sales are lumpy, and remember that the flat option costs nothing in a month with no sales at all."
+        }
+      ]
+    },
+    {
+      "h": "The details that outweigh the percentage",
+      "blocks": [
+        {
+          "p": "Three structural differences routinely matter more than the fee gap, and none of them appears as a percentage on a pricing page."
+        },
+        {
+          "p": "The first is tax handling on cross-border digital sales. Selling a file to a consumer in another jurisdiction can create an obligation to charge and remit local value added tax from the first sale, with no threshold. A platform that acts as the merchant of record handles that for you; one that does not leaves it with you. For a seller with customers in several countries, that difference is worth considerably more than a few points of commission, because the alternative is either registrations in multiple jurisdictions or an unmanaged compliance exposure."
+        },
+        {
+          "p": "The second is payout mechanics: how often money is released, what the minimum threshold is, whether a currency conversion happens on the way, and what spread that conversion carries. A conversion spread of two per cent is invisible on the fee schedule and identical in effect to two points of commission. Sellers earning in one currency and banking in another should price the conversion before comparing the headline rates at all."
+        },
+        {
+          "p": "The third is what the platform does beyond processing the sale. Hosted checkout, licence keys, affiliate tools, discount codes, EU invoice generation, email delivery and failed-payment retries each either exist or have to be replaced with something. Replacing one of them with a separate subscription converts a saving on commission into a monthly cost somewhere else, which is a familiar way for a platform migration to end up cost-neutral and more complicated."
+        }
+      ]
+    },
+    {
+      "h": "What to check before moving",
+      "blocks": [
+        {
+          "p": "Migrating a digital catalogue is cheaper than migrating a physical one, but it is not free, and a short checklist prevents most of the regret."
+        },
+        {
+          "ol": [
+            "Compute the crossover volume with your own average price and your own last three months of sales, not an estimate of next year's.",
+            "Confirm which party is the merchant of record for cross-border tax, and what that leaves you responsible for.",
+            "Price the payout path end to end, including any currency conversion spread.",
+            "List the features you currently rely on and check each exists or has a replacement with a cost attached.",
+            "Check what happens to existing customers, licence keys and update delivery for files already sold."
+          ]
+        },
+        {
+          "p": "The last item is the one that catches people. Buyers who purchased through one platform often expect updates to arrive the same way, and a migration can orphan them unless the files are re-delivered deliberately. Planning that communication before the move costs an hour; discovering it afterwards costs a week of support correspondence."
+        },
+        {
+          "p": "A reasonable default for someone starting out is the option with no monthly fee, because a thin month costs nothing and the crossover volume has not been reached yet. Revisit it once sales are steady, since the arithmetic above flips at a volume most sellers reach earlier than they expect, especially at higher price points. Neither platform link is included here because rates change; look up the current schedules directly."
+        },
+        {
+          "p": "If the product is a file, the margin question really is mostly the fee question, which makes this one of the few comparisons where a few percentage points genuinely deserve the attention they get."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I compare a flat commission against a monthly plan?",
+      "a": "Find the percentage difference between the two rates, multiply it by your average sale price to get a saving per sale, then divide the monthly plan cost by that saving. The result is the number of sales a month at which the plan pays for itself. Below it the flat option is cheaper; above it the plan wins and keeps widening."
+    },
+    {
+      "q": "Why does my product price change which option is better?",
+      "a": "Because the saving per sale is a percentage of the price. The same five point gap saves far more on a ninety-nine dollar product than on a nineteen dollar one, so the monthly plan is covered at a much lower sales volume. Higher-priced products reach the subscription advantage early, which runs against the usual assumption that a plan is something you graduate to."
+    },
+    {
+      "q": "What matters more than the fee percentage?",
+      "a": "Usually cross-border tax handling. Selling a digital file to a consumer in another jurisdiction can create an obligation to charge and remit local value added tax from the first sale. A platform acting as merchant of record absorbs that; one that does not leaves it with you, and the compliance cost of handling it yourself dwarfs a few points of commission."
+    },
+    {
+      "q": "Does a currency conversion really count as a fee?",
+      "a": "In effect, yes. A two per cent conversion spread on the way to your bank account reduces your take-home by the same amount as two points of commission, and it does not appear on any fee schedule. If you earn in one currency and bank in another, price the whole payout path before comparing headline rates."
+    },
+    {
+      "q": "Is it worth moving platforms to save a few points?",
+      "a": "Only after checking what you would lose. Hosted checkout, licence keys, affiliate tools, discount codes, invoicing and failed-payment retries each either exist on the new platform or need replacing with something that costs money. A migration that saves three points on commission and adds two subscriptions elsewhere has achieved nothing but complexity."
+    }
+  ],
+  "related": [
+    "etsy-fee-calculator",
+    "shopify-profit-calculator",
+    "cagr-calculator",
+    "freelance-tax-calculator"
+  ]
+}

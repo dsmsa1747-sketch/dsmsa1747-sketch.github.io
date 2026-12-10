@@ -2029,7 +2029,7 @@
       "commit": "d2790c1"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
@@ -2194,7 +2194,9 @@
           "cost-of-ai-per-employee",
           "hash-generator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-10",
+      "commit": "3f3228e"
     },
     {
       "status": "pending",
