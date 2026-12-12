@@ -1,0 +1,37 @@
+{
+  "startedAt": "2026-12-12T02:05:41+00:00",
+  "steps": [
+    {
+      "step": "sync",
+      "status": "ok",
+      "detail": "Already up to date."
+    },
+    {
+      "step": "queue",
+      "status": "ok",
+      "detail": "next page /adsense-approval-checklist/ (guide), 4 left after this"
+    },
+    {
+      "step": "write content",
+      "status": "ok",
+      "detail": "content/guides/adsense-approval-checklist.json"
+    },
+    {
+      "step": "build",
+      "status": "ok",
+      "detail": "examples: engine unavailable (node runtime not found on PATH); using cache |   pages: 25 calculators, 14 tools, 19 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 68"
+    },
+    {
+      "step": "check_site",
+      "status": "ok",
+      "detail": "RESULT: 14 checks passed, 0 FAIL"
+    },
+    {
+      "step": "commit",
+      "status": "fail",
+      "detail": "e tell me who you are.\n\nRun\n\n  git config --global user.email \"you@example.com\"\n  git config --global user.name \"Your Name\"\n\nto set your account's default identity.\nOmit --global to set the identity only in this repository.\n\nfatal: unable to auto-detect email address (got 'unknown@workspace.(none)')"
+    }
+  ],
+  "finishedAt": "2026-12-12T02:05:49+00:00",
+  "status": "commit_failed"
+}

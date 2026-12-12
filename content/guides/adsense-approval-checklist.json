@@ -1,0 +1,121 @@
+{
+  "slug": "adsense-approval-checklist",
+  "type": "guide",
+  "order": 19,
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "h1": "AdSense Approval Checklist for New Sites",
+  "title": "AdSense Approval Checklist for New Sites",
+  "description": "What a review looks for on a new site: substantive pages, the required policy pages, working navigation, and the thin-content patterns that get declined.",
+  "lede": "Most declines come down to one judgement: whether a visitor arriving from a search result finds something worth their time. Everything on this list is a way of making that judgement easy.",
+  "cardLede": "What a review looks for on a new site, and the thin-content patterns that get declined.",
+  "sections": [
+    {
+      "h": "The question behind every criterion",
+      "blocks": [
+        {
+          "p": "A review of a new site is trying to establish whether the pages exist for readers or for the ad slots. Every published requirement is a proxy for that one question, which is why a site can satisfy each item on a checklist literally and still be declined. Reading the list as a set of boxes produces a site that passes nothing; reading it as evidence of usefulness produces one that generally passes."
+        },
+        {
+          "p": "That framing explains the single most common failure, which is scaled near-duplicate content. Twenty pages generated from one template with a word swapped are twenty pages that answer the same question once. They look like coverage and read like padding, and the similarity is trivially measurable. A site with eight genuinely distinct pages is in a stronger position than one with eighty variants, and the eight are also far easier to maintain."
+        },
+        {
+          "p": "The second most common failure is a site that is clearly unfinished. Navigation links that lead nowhere, a contact page with no way to make contact, placeholder text left in a footer, a theme's demo copy still on the home page. None of these is about content quality; all of them say the site is not ready to be read, and a reviewer has no reason to look further."
+        }
+      ]
+    },
+    {
+      "h": "Content: depth before breadth",
+      "blocks": [
+        {
+          "ul": [
+            "Enough substantive pages that the site has a subject rather than a sample. Fifteen to twenty-five real pages is a common working range for a new site.",
+            "Each page long enough to answer its own question properly. Short pages are not disqualifying, but a site made entirely of them is.",
+            "Original text. Rewritten descriptions, scraped specifications and syndicated articles do not establish that the site has anything of its own.",
+            "Low similarity between your own pages. If two pages share most of their sentences, one of them should not exist.",
+            "A clear topic. A site covering finance, recipes and phone reviews looks like inventory rather than a publication."
+          ]
+        },
+        {
+          "p": "For a site built around tools or calculators there is a specific trap. A page containing a working calculator and forty words of text is a utility, not a page, and it reads as thin regardless of how useful the tool is. The fix is to explain the calculation: the formula, where each input comes from, a worked example, the boundary cases where the answer is unavailable, and what the model does not cover. That material is genuinely useful to someone who wants to trust the output, which is exactly why it also satisfies the review."
+        },
+        {
+          "p": "Worked examples computed by the same engine the page uses are worth the effort twice over. They demonstrate that the tool works, they give a reader something concrete to check their own understanding against, and they cannot be produced by a template because the numbers have to be real."
+        }
+      ]
+    },
+    {
+      "h": "The pages a site needs before review",
+      "blocks": [
+        {
+          "p": "Four pages are expected and their absence is an easy decline. They take an afternoon and there is no reason to submit without them."
+        },
+        {
+          "ol": [
+            "Privacy policy. What data is collected, by whom, including third-party advertising cookies, and how a visitor can opt out. If your tools process files locally without uploading them, say so explicitly, because it is both true and reassuring.",
+            "Terms of use. What the site is, what it is not, and the limits of what a visitor may rely on.",
+            "Contact. A real route for a reader or a reviewer to reach someone. A form that works or an address that receives mail.",
+            "About. Who publishes this and why they are in a position to. Two honest paragraphs beat a page of invented credentials."
+          ]
+        },
+        {
+          "p": "A disclaimer belongs alongside those four for any site touching money, health or law. A single clear statement that the output is an estimate and not professional advice is both accurate and protective, and it should appear on the pages themselves rather than only on a separate page nobody visits."
+        },
+        {
+          "p": "All five should be reachable from every page, normally in the footer. A policy page that exists but is only linked from the home page is weaker evidence than one linked everywhere, because the point is that a visitor on any page can find it."
+        }
+      ]
+    },
+    {
+      "h": "Technical basics, and what to do while waiting",
+      "blocks": [
+        {
+          "p": "The technical requirements are modest and mostly about not looking broken. Every internal link resolves. The site works on a phone, where most visitors will arrive. Pages load without a long wait. A sitemap exists and lists the pages that should be indexed. The robots file permits crawling rather than accidentally blocking it, which happens more often than people expect after a staging site goes live with its blocking rules intact."
+        },
+        {
+          "ul": [
+            "No broken internal links anywhere, including in footers and related-content blocks.",
+            "Readable on a narrow screen without horizontal scrolling.",
+            "A sitemap listing the real pages, and a robots file that allows crawling.",
+            "No placeholder text, demo content or empty sections left anywhere.",
+            "The required verification file or snippet in place, served correctly rather than returning a not-found."
+          ]
+        },
+        {
+          "p": "Waiting is the hard part, and the productive use of it is to keep publishing. A site that adds a substantive page every few days during review is demonstrating exactly what the review is looking for. A site frozen at the moment of submission is demonstrating nothing. Publishing from a queue of pages written in advance makes that cadence sustainable, which matters because the alternative is padding the queue with variants and reintroducing the thin-content problem the queue was meant to avoid."
+        },
+        {
+          "p": "If a decline arrives, treat the stated reason as a category rather than a verdict on a specific page. Thin content means the depth is not there yet, not that one article was short. The sensible response is to add genuinely new pages and improve the weakest existing ones, wait a reasonable interval, and reapply. Resubmitting an unchanged site is the one approach with no chance of a different outcome."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many pages does a new site need?",
+      "a": "There is no published number, and fifteen to twenty-five substantive pages is a common working range. Depth matters more than count: eight pages that each answer a real question properly put a site in a stronger position than eighty template variants, which are easy to detect and are the most common reason a new site is declined."
+    },
+    {
+      "q": "Why is a calculator page often judged thin?",
+      "a": "Because the tool is not text and the review assesses the page a visitor reads. A working calculator with forty words around it offers nothing to someone trying to decide whether to trust the output. Explaining the formula, the inputs, a worked example and the boundary cases fixes the judgement and genuinely helps the reader at the same time."
+    },
+    {
+      "q": "Which policy pages are required?",
+      "a": "A privacy policy that covers third-party advertising cookies, terms of use, a working contact route and an about page. A disclaimer is effectively necessary for anything touching money, health or law. All of them should be linked from every page, usually in the footer, rather than only from the home page."
+    },
+    {
+      "q": "Should I keep publishing while the review is pending?",
+      "a": "Yes. A site that adds substantive pages during the review demonstrates the activity the review is assessing, while a frozen site demonstrates nothing. Publishing from a queue of pages written in advance makes a steady cadence possible without resorting to template variants, which would undo the benefit."
+    },
+    {
+      "q": "What should I do after a decline for thin content?",
+      "a": "Read it as a statement about the site's overall depth rather than about one page. Add genuinely new pages on distinct questions, strengthen the weakest existing ones, remove near-duplicates, then wait a reasonable interval before reapplying. Resubmitting the same site unchanged is the one response that cannot produce a different result."
+    }
+  ],
+  "related": [
+    "pdf-tools-privacy-why-browser",
+    "word-counter",
+    "utm-builder",
+    "etsy-fee-calculator"
+  ]
+}

@@ -104,6 +104,11 @@ def finish(state, status, code):
 def write_drive_summary(status):
     """Human-readable copy of the run for the Drive folder. Optional: a missing
     or unmounted drive must not fail the publish."""
+    if sys.platform != "win32":
+        # On another OS the G: path would be created as a literal folder inside
+        # the repo and swept into the commit, so skip it entirely.
+        step("drive log", "skipped", "only written from the Windows machine")
+        return
     try:
         DRIVE_LOGS.mkdir(parents=True, exist_ok=True)
         lines = [f"# {date.today().isoformat()} ToolSite daily publish", "",
@@ -170,6 +175,12 @@ def main():
     kind = page.get("type", "guide")
     left = sum(1 for i in queue["items"] if i.get("status") == "pending") - 1
     step("queue", "ok", f"next page /{slug}/ ({kind}), {left} left after this")
+
+    # A queued page carries the date written when the queue was prepared, which
+    # can be days ahead of the run that publishes it. The site should show when
+    # the page actually went live, so stamp the run date here rather than
+    # letting a future date reach the visible byline and the Article schema.
+    page["date"] = page["updated"] = today
 
     target = CONTENT / FOLDER[kind] / f"{slug}.json"
     save(target, page)
