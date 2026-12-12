@@ -53,7 +53,8 @@ def collect_examples(pages):
     try:
         results = engine.run(jobs)
         out = dict(zip(keys, results))
-        CACHE.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        CACHE.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8",
+                         newline="\n")
         print(f"  examples: {len(out)} computed by the engine")
         return out
     except engine.EngineUnavailable as e:

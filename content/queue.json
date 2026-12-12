@@ -2327,7 +2327,7 @@
       "note": "retired by dedupe: page already published"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": false,
       "page": {
@@ -2450,7 +2450,9 @@
           "utm-builder",
           "etsy-fee-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-12",
+      "commit": "588aba9"
     },
     {
       "status": "pending",

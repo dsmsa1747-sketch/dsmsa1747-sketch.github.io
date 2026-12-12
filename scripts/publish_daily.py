@@ -48,7 +48,11 @@ def load(path, default):
 
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    # Line endings are pinned to LF so a run from a different machine does not
+    # rewrite every line of queue.json, the state file and the log.
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
 
 def run(cmd, **kw):
