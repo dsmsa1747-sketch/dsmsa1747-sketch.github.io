@@ -1,0 +1,161 @@
+{
+  "slug": "pricing-digital-products-first-100-customers",
+  "type": "guide",
+  "order": 20,
+  "date": "2026-12-13",
+  "updated": "2026-12-13",
+  "h1": "Pricing Digital Products for Your First 100 Customers",
+  "title": "Pricing Digital Products - First 100 Customers",
+  "description": "Why a low launch price is harder to recover from than a high one, how tiers change the average order, and what a hundred sales can and cannot tell you.",
+  "lede": "The first price is a guess. What matters is whether it is a guess you can move, and prices are far easier to raise from a considered starting point than from a number chosen out of nervousness.",
+  "cardLede": "Setting a first price you can move, tier design, and what 100 sales actually prove.",
+  "sections": [
+    {
+      "h": "Zero marginal cost removes the usual anchor",
+      "blocks": [
+        {
+          "p": "Pricing a physical product has a floor built into it. The materials cost something, the postage costs something, and no sensible price sits below their sum. A file has effectively no marginal cost, which removes that floor entirely and leaves nothing to anchor against. The result is that first prices for digital products are set by the seller's nerve rather than by arithmetic, and nerve systematically produces a number that is too low."
+        },
+        {
+          "p": "What replaces the cost floor is the value of the problem solved and the cost of the alternative. If a template saves a buyer four hours of work they would otherwise do themselves, the comparison is four hours of their time, not the five minutes it took to copy the file. If a spreadsheet replaces a monthly subscription, the comparison is a year of that subscription. Those are the anchors a buyer actually uses, and they sit far above the production cost."
+        },
+        {
+          "p": "There is a practical asymmetry that should govern the first decision. Raising a price annoys the people who have not bought yet and nobody else. Lowering a price annoys everyone who already paid, and the available remedies are to grandfather them or to refund the difference, both of which cost money and attention. Start higher than feels comfortable, because that is the direction with the cheaper mistake."
+        }
+      ]
+    },
+    {
+      "h": "Tiers change the average more than the price does",
+      "blocks": [
+        {
+          "p": "A single price forces every buyer into the same decision. Three tiers let buyers sort themselves by how much of the problem they want solved, and the arithmetic of what that does to revenue is more interesting than the headline price."
+        },
+        {
+          "p": "Take a product priced at twenty-four with a hundred sales: twenty-four hundred in revenue. Now offer fourteen, twenty-four and thirty-four, with the middle tier adding a working spreadsheet and the top tier adding a second product. A common distribution is roughly a quarter at the low tier, half at the middle and a quarter at the top. Across a hundred sales that is three hundred and fifty, twelve hundred and eight hundred and fifty, which is twenty-four hundred as well."
+        },
+        {
+          "p": "The identical total is the useful part of the example, because it shows where the gain actually comes from. Tiers do not raise revenue by shifting the mix; they raise it by converting buyers who would not have paid twenty-four at all, and by letting the ones who would happily have paid more do so. The lower tier buys volume and the upper tier buys average order value, and whether either effect appears depends on your audience rather than on the structure."
+        },
+        {
+          "p": "Designing the tiers badly removes the effect entirely. Each tier has to contain something a buyer can see the shape of, and the gaps have to be legible. A middle tier that adds a vaguely described bonus will not pull anyone upward. A middle tier that adds the input spreadsheet the main product tells you to build yourself will, because the buyer can see exactly what the extra ten dollars removes from their afternoon."
+        },
+        {
+          "example": {
+            "key": "pdp-fee",
+            "engine": "etsyFee",
+            "input": {
+              "itemPrice": 24,
+              "quantity": 1,
+              "shippingCharged": 0,
+              "listingFee": 0,
+              "transactionPercent": 10,
+              "paymentPercent": 2.9,
+              "paymentFixed": 0.3,
+              "adsPercent": 0,
+              "unitCost": 0,
+              "shippingCost": 0
+            },
+            "lead": "What a twenty-four dollar digital sale leaves after a ten per cent commission and payment processing:",
+            "caption": "24 price, 10 per cent platform fee, 2.9 per cent plus 30 cents processing, no unit cost",
+            "show": [
+              [
+                "Buyer pays",
+                "gross",
+                "money"
+              ],
+              [
+                "All fees together",
+                "feeTotal",
+                "money"
+              ],
+              [
+                "Fees as a share of the order",
+                "feePercentOfGross",
+                "pct"
+              ],
+              [
+                "Profit on the order",
+                "profit",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "That example makes a point worth absorbing before setting any price: the fixed component of payment processing is a far larger share of a nine dollar sale than of a ninety dollar one. Very low prices are disproportionately expensive to collect, which is an argument against the instinct to launch at the lowest number that feels defensible."
+        }
+      ]
+    },
+    {
+      "h": "What a hundred sales actually tells you",
+      "blocks": [
+        {
+          "p": "A hundred sales is enough to learn some things and nowhere near enough to learn others, and conflating the two is how sellers draw confident conclusions from noise."
+        },
+        {
+          "ul": [
+            "Learnable at a hundred: whether anyone will pay at all, which tier they choose, what they ask before buying, and what they complain about after.",
+            "Learnable at a hundred: the refund rate, roughly, provided it is not a rate near zero where the sample says little.",
+            "Not learnable at a hundred: whether twenty-four converts better than twenty-nine. The difference is smaller than the noise at that volume.",
+            "Not learnable at a hundred: seasonality, repeat purchase behaviour, or the effect of a channel you only used once.",
+            "Not learnable at a hundred: whether a price rise reduces volume, unless the rise is large."
+          ]
+        },
+        {
+          "p": "The questions buyers ask before purchasing are worth more than the sales figures at this stage. Every pre-sale question is a gap in the page, and the same question arriving five times is a page that needs rewriting rather than a product that needs changing. Refund reasons work the same way: a refund because the buyer expected something the page implied is a description problem, and fixing it raises revenue without touching the price."
+        },
+        {
+          "p": "The one experiment that does work at low volume is a large price change, because the effect is bigger than the noise. Moving from nineteen to thirty-nine produces a signal you can read after thirty sales. Moving from nineteen to twenty-four does not, and running that test at a hundred sales will produce a number that looks like an answer and is not one."
+        }
+      ]
+    },
+    {
+      "h": "A sequence that works",
+      "blocks": [
+        {
+          "ol": [
+            "Set the first price from the value of the alternative, not from the production cost, and set it higher than feels comfortable.",
+            "Launch with three tiers whose differences a buyer can see at a glance.",
+            "Keep every pre-sale question and every refund reason. These are the data worth having.",
+            "Fix the page before touching the price. Most early conversion problems are description problems.",
+            "After a hundred sales, raise the price if demand held, and grandfather existing buyers rather than discounting."
+          ]
+        },
+        {
+          "p": "Two things are worth avoiding entirely in the first hundred sales. Permanent discount codes train an audience to wait, and once a product has a standing twenty per cent off, the real price is the discounted one and the headline is decoration. And a launch price advertised as temporary has to actually end, because a temporary price that never rises teaches buyers that nothing you say about pricing is load-bearing."
+        },
+        {
+          "p": "The last point is about where the margin goes. With no unit cost, almost the entire difference between the price and the profit is the platform fee and payment processing, so the fee structure deserves as much attention as the price itself. The calculators linked below handle the per-sale and per-month views of that, and both produce estimates from the figures you enter rather than forecasts."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I set a first price with no production cost to anchor on?",
+      "a": "Anchor on the alternative instead. What would the buyer otherwise spend in time, in subscription fees, or in hiring someone? A template that saves four hours is competing with four hours of their time, not with the cost of hosting a file. That comparison almost always supports a higher price than the seller's instinct does."
+    },
+    {
+      "q": "Is it better to start low and raise later?",
+      "a": "Starting low is the more expensive mistake. Raising a price only affects people who have not bought yet, while lowering one affects everybody who already paid and leaves you grandfathering or refunding. Since the downside is asymmetric, the sensible bias is to start above the number that feels comfortable."
+    },
+    {
+      "q": "Do three tiers actually increase revenue?",
+      "a": "Sometimes, and not through the mechanism people expect. The gain comes from converting buyers who would not have paid the single price and from letting willing buyers pay more, not from shifting the mix. It only works if each tier contains something visible: a vague bonus tier pulls nobody upward, while a tier adding the spreadsheet the main product tells you to build yourself does."
+    },
+    {
+      "q": "Can I A/B test price at a hundred sales?",
+      "a": "Only with a large difference. Nineteen against thirty-nine produces a signal you can read fairly quickly because the effect exceeds the noise. Nineteen against twenty-four does not at that volume, and the result will look like an answer while being indistinguishable from chance. Test big gaps or wait for volume."
+    },
+    {
+      "q": "Should I use launch discounts?",
+      "a": "Sparingly and with a real end date. A permanent discount code makes the discounted figure the actual price and the headline decoration, and an audience that learns to wait for a sale will wait. A temporary launch price is fine provided it genuinely rises, because a temporary price that never ends teaches buyers to discount everything else you say."
+    }
+  ],
+  "related": [
+    "etsy-fee-calculator",
+    "shopify-profit-calculator",
+    "freelance-hourly-rate-calculator",
+    "cagr-calculator"
+  ]
+}

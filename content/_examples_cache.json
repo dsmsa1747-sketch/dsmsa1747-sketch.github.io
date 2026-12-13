@@ -3248,6 +3248,73 @@
   "difference": 3491.18,
   "monthlyDifference": 58.19
  },
+ "pdp-fee": {
+  "ok": true,
+  "gross": 24,
+  "listingFee": 0,
+  "transactionFee": 2.4,
+  "paymentFee": 1,
+  "advertisingFee": 0,
+  "feeTotal": 3.4,
+  "feePercentOfGross": 14.15,
+  "payout": 20.6,
+  "productCost": 0,
+  "profit": 20.6,
+  "marginPercent": 85.85,
+  "breakEvenPrice": 0.34,
+  "profitable": true,
+  "ladder": [
+   {
+    "price": 12,
+    "fees": 1.85,
+    "payout": 10.15,
+    "profit": 10.15,
+    "margin": 84.6
+   },
+   {
+    "price": 18,
+    "fees": 2.62,
+    "payout": 15.38,
+    "profit": 15.38,
+    "margin": 85.4
+   },
+   {
+    "price": 24,
+    "fees": 3.4,
+    "payout": 20.6,
+    "profit": 20.6,
+    "margin": 85.9
+   },
+   {
+    "price": 30,
+    "fees": 4.17,
+    "payout": 25.83,
+    "profit": 25.83,
+    "margin": 86.1
+   },
+   {
+    "price": 36,
+    "fees": 4.94,
+    "payout": 31.06,
+    "profit": 31.06,
+    "margin": 86.3
+   },
+   {
+    "price": 48,
+    "fees": 6.49,
+    "payout": 41.51,
+    "profit": 41.51,
+    "margin": 86.5
+   },
+   {
+    "price": 60,
+    "fees": 8.04,
+    "payout": 51.96,
+    "profit": 51.96,
+    "margin": 86.6
+   }
+  ]
+ },
  "qet-80k": {
   "ok": true,
   "seBase": 73880,
