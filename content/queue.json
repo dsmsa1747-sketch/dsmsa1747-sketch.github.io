@@ -2455,15 +2455,15 @@
       "commit": "588aba9"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
         "slug": "pricing-digital-products-first-100-customers",
         "type": "guide",
         "order": 20,
-        "date": "2026-12-17",
-        "updated": "2026-12-17",
+        "date": "2026-12-13",
+        "updated": "2026-12-13",
         "h1": "Pricing Digital Products for Your First 100 Customers",
         "title": "Pricing Digital Products - First 100 Customers",
         "description": "Why a low launch price is harder to recover from than a high one, how tiers change the average order, and what a hundred sales can and cannot tell you.",
@@ -2618,7 +2618,9 @@
           "freelance-hourly-rate-calculator",
           "cagr-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-13",
+      "commit": "6ee4036"
     },
     {
       "status": "pending",

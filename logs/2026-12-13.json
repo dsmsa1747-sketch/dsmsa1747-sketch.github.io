@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-13T02:03:12+00:00",
+  "steps": [
+    {
+      "step": "sync",
+      "status": "ok",
+      "detail": "Already up to date."
+    },
+    {
+      "step": "queue",
+      "status": "ok",
+      "detail": "next page /pricing-digital-products-first-100-customers/ (guide), 3 left after this"
+    },
+    {
+      "step": "write content",
+      "status": "ok",
+      "detail": "content/guides/pricing-digital-products-first-100-customers.json"
+    },
+    {
+      "step": "build",
+      "status": "ok",
+      "detail": "examples: 86 computed by the engine |   pages: 25 calculators, 14 tools, 20 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 69"
+    },
+    {
+      "step": "test_calc",
+      "status": "ok",
+      "detail": "310 passed, 0 failed, 310 cases"
+    },
+    {
+      "step": "check_site",
+      "status": "ok",
+      "detail": "RESULT: 14 checks passed, 0 FAIL"
+    },
+    {
+      "step": "commit",
+      "status": "ok",
+      "detail": "6ee4036 content: add pricing-digital-products-first-100-customers (2026-12-13)"
+    },
+    {
+      "step": "push",
+      "status": "ok",
+      "detail": "origin main"
+    },
+    {
+      "step": "live",
+      "status": "ok",
+      "detail": "https://dsmsa1747-sketch.github.io/pricing-digital-products-first-100-customers/ -> 200"
+    }
+  ],
+  "finishedAt": "2026-12-13T02:04:15+00:00",
+  "status": "deployed"
+}
