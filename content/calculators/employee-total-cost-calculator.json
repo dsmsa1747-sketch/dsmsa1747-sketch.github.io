@@ -1,0 +1,140 @@
+{
+  "slug": "employee-total-cost-calculator",
+  "product": "p4-bookkeeping-xlsx",
+  "order": 28,
+  "h1": "Employee Total Cost Calculator",
+  "title": "Employee Total Cost Calculator - True Cost of a Hire",
+  "description": "What one employee really costs a year: salary, employer taxes, pension, benefits and overhead, plus cost per productive hour and a contractor comparison.",
+  "lede": "A salary is the number on the offer letter, not the number on the business's books. Add the employer's share of taxes and insurance, pension, benefits and the cost of a seat, then divide by the hours actually worked.",
+  "cardLede": "Salary plus employer taxes, benefits and overhead, per year and per productive hour.",
+  "keyword": "employee cost calculator",
+  "cta": "seller",
+  "ui": {
+    "engine": "employeeTotalCost",
+    "fields": [
+      { "id": "baseSalary", "label": "Annual base salary", "value": 50000, "min": 1,
+        "help": "Gross pay before the employee's own deductions, for one year." },
+      { "id": "payrollTaxPercent", "label": "Employer payroll taxes and insurance", "value": 7.65, "min": 0, "max": 100, "suffix": "%",
+        "help": "The share the employer pays on top of salary: social security, health and employment insurance, payroll tax. Use your own country's combined employer rate." },
+      { "id": "retirementPercent", "label": "Pension or severance accrual", "value": 3, "min": 0, "max": 100, "suffix": "%",
+        "help": "Employer pension contribution, or the amount set aside each year for severance or retirement pay where the law requires it." },
+      { "id": "benefitsAnnual", "label": "Benefits per year", "value": 6000, "min": 0,
+        "help": "Health plan premiums, meal or transport allowances and other benefits the business pays, as a yearly amount." },
+      { "id": "overheadAnnual", "label": "Equipment, software and space per year", "value": 4000, "min": 0,
+        "help": "Laptop spread over its life, software seats, desk space and anything else that exists because this person works here." },
+      { "id": "workDays", "label": "Paid working days in a year", "value": 260, "min": 1, "max": 366,
+        "help": "Weekdays in a year is about 260. Use the number your contract pays for." },
+      { "id": "leaveDays", "label": "Paid days not worked", "value": 25, "min": 0, "max": 365,
+        "help": "Annual leave plus public holidays plus a realistic allowance for sick days. These are paid but produce no work." },
+      { "id": "hoursPerDay", "label": "Hours in a working day", "value": 8, "min": 0.5, "max": 24,
+        "help": "Contracted hours, not hours at the desk." },
+      { "id": "contractorRate", "label": "Contractor hourly rate to compare", "value": 45, "min": 0,
+        "help": "Optional. Enter 0 to skip the comparison." }
+    ],
+    "outputs": [
+      { "key": "totalCost", "label": "Total cost to the business per year", "fmt": "money", "primary": true },
+      { "key": "monthlyCost", "label": "Per month", "fmt": "money" },
+      { "key": "costMultiplier", "label": "Total cost as a multiple of salary", "fmt": "num" },
+      { "key": "onCostPercent", "label": "On-costs above salary", "fmt": "pct" },
+      { "key": "employerTaxes", "label": "Employer payroll taxes and insurance", "fmt": "money" },
+      { "key": "retirementCost", "label": "Pension or severance accrual", "fmt": "money" },
+      { "key": "productiveHours", "label": "Productive hours in the year", "fmt": "num" },
+      { "key": "costPerHour", "label": "Cost per productive hour", "fmt": "money" },
+      { "key": "leavePay", "label": "Salary paid for days not worked", "fmt": "money" },
+      { "key": "contractorAnnual", "label": "Contractor for the same hours", "fmt": "money" },
+      { "key": "contractorDifference", "label": "Contractor minus employee", "fmt": "money" },
+      { "key": "note", "label": "Comparison", "fmt": "text" }
+    ],
+    "schedule": {
+      "key": "breakdown",
+      "caption": "Where the yearly cost of one employee goes",
+      "columns": [
+        { "key": "item", "label": "Cost", "fmt": "text" },
+        { "key": "annual", "label": "Per year", "fmt": "money" },
+        { "key": "share", "label": "Share of the total", "fmt": "pct" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "h": "Why an employee costs more than the salary",
+      "blocks": [
+        { "p": "When a business hires, the salary is only the visible part of the commitment. In most countries the employer pays its own share of social insurance or payroll tax on top of the gross wage, and that share is not deducted from the employee's pay: it is an additional bill. Pension contributions, statutory severance accruals, health plans and allowances sit on top of that. Then there are the costs that exist only because the seat is filled, such as a computer, software licences and a share of the rent." },
+        { "p": "Added together these on-costs commonly lift the true cost well above the salary, and the gap is largest for small businesses that pay for benefits at retail prices. The calculator adds each item separately so you can see which one drives the total, rather than applying a rule of thumb multiplier that may not match your situation. Every rate is yours to enter, because employer contributions differ by country, by region and sometimes by the size of the business." },
+        { "example": {
+          "key": "employee-base",
+          "engine": "employeeTotalCost",
+          "input": { "baseSalary": 50000, "payrollTaxPercent": 7.65, "retirementPercent": 3, "benefitsAnnual": 6000,
+                     "overheadAnnual": 4000, "workDays": 260, "leaveDays": 25, "hoursPerDay": 8, "contractorRate": 45 },
+          "caption": "A 50,000 salary with typical on-costs",
+          "lead": "The numbers the form opens with, worked through the engine:",
+          "show": [
+            ["Total cost to the business per year", "totalCost", "money"],
+            ["Total cost as a multiple of salary", "costMultiplier", "num"],
+            ["Productive hours in the year", "productiveHours", "num"],
+            ["Cost per productive hour", "costPerHour", "money"]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "Cost per productive hour",
+      "blocks": [
+        { "p": "Paid leave does not change the yearly bill, because holiday pay is already inside the salary. What it changes is how many hours that bill buys. A full-time contract of 260 paid days with 25 days of leave, public holidays and sickness leaves 235 days of work. At eight hours a day that is 1,880 productive hours, and the total cost divided by those hours is the figure to compare against anything you might buy by the hour instead." },
+        { "p": "That hourly figure is the honest basis for pricing work too. If you bill clients for the time of your staff, the rate has to cover the cost per productive hour before it covers anything else, and the hours that are paid but not billable, such as training, meetings and admin, push the real figure higher still. Reduce the hours per day to the billable share if you want to see that effect directly." },
+        { "p": "The salary paid for days not worked is shown separately because it is a common surprise. It is not an extra cost, but it is the portion of the salary that buys leave rather than output, and it grows with every additional day of leave a role carries." }
+      ]
+    },
+    {
+      "h": "Employee or contractor",
+      "blocks": [
+        { "p": "Enter an hourly rate and the calculator prices the same productive hours bought from a contractor. A contractor usually charges more per hour because the rate has to cover their own taxes, insurance, equipment, unpaid gaps between projects and leave. The comparison tells you whether that premium is larger or smaller than your own on-costs for an employee doing the same hours." },
+        { "example": {
+          "key": "employee-contractor",
+          "engine": "employeeTotalCost",
+          "input": { "baseSalary": 50000, "payrollTaxPercent": 7.65, "retirementPercent": 3, "benefitsAnnual": 6000,
+                     "overheadAnnual": 4000, "workDays": 260, "leaveDays": 25, "hoursPerDay": 8, "contractorRate": 45 },
+          "caption": "The same hours bought at 45 an hour",
+          "lead": "Pricing the 1,880 productive hours at a contractor rate:",
+          "show": [
+            ["Contractor for the same hours", "contractorAnnual", "money"],
+            ["Contractor minus employee", "contractorDifference", "money"]
+          ]
+        } },
+        { "p": "Money is only part of the decision. A contractor can be engaged for exactly the hours a project needs, which is where they often come out ahead: if the work only fills half a year, compare against half the hours. An employee carries knowledge forward and can be directed day to day. Many countries also have rules about when a contractor must legally be treated as an employee, and those rules turn on how the work is controlled rather than on the price, so take advice before converting a role." }
+      ]
+    },
+    {
+      "h": "Assumptions, and where the number stops being true",
+      "blocks": [
+        { "ul": [
+          "Flat percentages. Some employer contributions stop at an earnings cap or change in bands; enter the effective rate for this salary.",
+          "One year at one salary. Pay rises, bonuses and overtime need their own runs.",
+          "Recruitment and onboarding are not included. They are real but one-off; spread them over the expected tenure and add them to overhead if you want them in the yearly figure.",
+          "No productivity curve. A new hire usually takes months to reach full output, which raises the effective cost per useful hour in the first year."
+        ] },
+        { "note": "Every figure here is arithmetic on the numbers you type. Nothing on this page knows the contribution rates in your country, and none of it is payroll, tax or legal advice." }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "How much more than the salary does an employee cost?",
+      "a": "It depends on the employer contribution rates where you are and on the benefits you offer. Enter your own rates above: the calculator reports the total as a multiple of the salary and as a percentage of on-costs, so you can see the figure for your case instead of relying on a general rule." },
+    { "q": "Does paid holiday increase the cost of an employee?",
+      "a": "Not the yearly cost, because holiday pay is part of the salary. It reduces the number of hours worked, so the cost per productive hour goes up. The page shows both the hours and the salary attributable to leave." },
+    { "q": "How do I compare an employee with a contractor?",
+      "a": "Enter the contractor's hourly rate. The calculator multiplies it by the same productive hours the employee would work and shows the difference. If the contractor would only be needed for part of the year, compare against that smaller number of hours instead." },
+    { "q": "What should go into overhead?",
+      "a": "Anything the business pays because this person works there: equipment spread over its useful life, software seats, a share of office space, phone and training. Leave out costs that would exist anyway with or without the hire." },
+    { "q": "Is the employer contribution rate the same everywhere?",
+      "a": "No. Rates differ between countries and sometimes between regions, salary bands and business sizes, and some contributions stop above an earnings ceiling. Use the combined employer rate that applies to this salary." }
+  ],
+  "related": [
+    "hourly-to-salary-calculator",
+    "freelance-hourly-rate-calculator",
+    "freelance-tax-calculator",
+    "margin-markup-calculator",
+    "import-landed-cost-calculator",
+    "invoice-generator"
+  ]
+}

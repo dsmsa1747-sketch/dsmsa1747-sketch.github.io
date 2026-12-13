@@ -1169,6 +1169,129 @@
     };
   }
 
+  /* ------------------------------- 26. Employee total cost (employer view) */
+  /* What one employee costs the business in a year, not what the payslip
+     says: salary plus the employer share of payroll taxes and social
+     insurance, pension or severance accrual, benefits and the overhead that
+     follows a seat. Paid leave does not add cost (it is inside the salary)
+     but it removes working hours, so the cost per productive hour rises. The
+     contractor line prices the same productive hours at an hourly rate. */
+  function employeeTotalCost(inp) {
+    var f = fields(inp, [
+      { k: 'baseSalary', name: 'Annual base salary', min: 1, max: 1e9 },
+      { k: 'payrollTaxPercent', name: 'Employer payroll taxes and insurance', min: 0, max: 100 },
+      { k: 'retirementPercent', name: 'Pension or severance accrual', min: 0, max: 100 },
+      { k: 'benefitsAnnual', name: 'Benefits per year', min: 0, max: 1e9 },
+      { k: 'overheadAnnual', name: 'Equipment, software and space per year', min: 0, max: 1e9 },
+      { k: 'workDays', name: 'Paid working days in a year', min: 1, max: 366 },
+      { k: 'leaveDays', name: 'Paid days not worked', min: 0, max: 365 },
+      { k: 'hoursPerDay', name: 'Hours in a working day', min: 0.5, max: 24 },
+      { k: 'contractorRate', name: 'Contractor hourly rate to compare', min: 0, max: 1e6 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    if (v.leaveDays >= v.workDays) return err('Paid days not worked must be fewer than the paid working days.');
+    var taxes = v.baseSalary * v.payrollTaxPercent / 100;
+    var retire = v.baseSalary * v.retirementPercent / 100;
+    var total = v.baseSalary + taxes + retire + v.benefitsAnnual + v.overheadAnnual;
+    var days = v.workDays - v.leaveDays;
+    var hours = days * v.hoursPerDay;
+    var contractor = v.contractorRate * hours;
+    var parts = [
+      ['Base salary', v.baseSalary], ['Employer payroll taxes and insurance', taxes],
+      ['Pension or severance accrual', retire], ['Benefits', v.benefitsAnnual],
+      ['Equipment, software and space', v.overheadAnnual]
+    ];
+    return {
+      ok: true,
+      totalCost: round(total),
+      monthlyCost: round(total / 12),
+      costMultiplier: round(total / v.baseSalary, 2),
+      onCostPercent: round((total - v.baseSalary) / v.baseSalary * 100, 1),
+      employerTaxes: round(taxes),
+      retirementCost: round(retire),
+      productiveDays: round(days, 1),
+      productiveHours: round(hours, 1),
+      costPerHour: round(total / hours),
+      leavePay: round(v.baseSalary / v.workDays * v.leaveDays),
+      contractorAnnual: v.contractorRate > 0 ? round(contractor) : null,
+      contractorDifference: v.contractorRate > 0 ? round(contractor - total) : null,
+      contractorCheaper: v.contractorRate > 0 ? contractor < total : null,
+      note: v.contractorRate > 0
+        ? (contractor < total
+          ? 'At this rate a contractor working the same productive hours costs less than the employee.'
+          : 'At this rate a contractor working the same productive hours costs more than the employee.')
+        : 'Enter a contractor hourly rate to compare the same hours bought by the hour.',
+      breakdown: parts.map(function (p) {
+        return { item: p[0], annual: round(p[1]), share: round(p[1] / total * 100, 1) };
+      })
+    };
+  }
+
+  /* ------------------------------------- 27. Import landed cost and margin */
+  /* Customs value here is CIF: goods at the origin price plus international
+     freight plus insurance, which is the basis most customs authorities use.
+     Duty is charged on that value, and import VAT or GST on value plus duty.
+     Enter 0 for the import tax when it is reclaimed, because a reclaimed tax
+     is a cash-flow timing issue, not a cost. Every shipment-level charge is
+     spread evenly over the units in it. */
+  function importLandedCost(inp) {
+    var f = fields(inp, [
+      { k: 'unitPrice', name: 'Price per unit from the supplier', min: 0.0001, max: 1e9 },
+      { k: 'quantity', name: 'Units in the shipment', min: 1, max: 1e9 },
+      { k: 'freight', name: 'International freight for the shipment', min: 0, max: 1e10 },
+      { k: 'insurancePercent', name: 'Cargo insurance', min: 0, max: 100 },
+      { k: 'dutyPercent', name: 'Import duty rate', min: 0, max: 1000 },
+      { k: 'importTaxPercent', name: 'Import VAT or GST you cannot reclaim', min: 0, max: 100 },
+      { k: 'brokerage', name: 'Customs broker and port fees', min: 0, max: 1e10 },
+      { k: 'domesticFreight', name: 'Freight from port to your warehouse', min: 0, max: 1e10 },
+      { k: 'sellPrice', name: 'Selling price per unit', min: 0.01, max: 1e9 },
+      { k: 'sellFeePercent', name: 'Selling fees as a share of the price', min: 0, max: 99 },
+      { k: 'targetMarginPercent', name: 'Margin you want to reach', min: 0, max: 95 }
+    ]);
+    if (!f.ok) return f;
+    var v = f.v;
+    var goods = v.unitPrice * v.quantity;
+    var insurance = goods * v.insurancePercent / 100;
+    var customsValue = goods + v.freight + insurance;
+    var duty = customsValue * v.dutyPercent / 100;
+    var tax = (customsValue + duty) * v.importTaxPercent / 100;
+    var landedTotal = customsValue + duty + tax + v.brokerage + v.domesticFreight;
+    var unit = landedTotal / v.quantity;
+    var fee = v.sellFeePercent / 100;
+    var feeUnit = v.sellPrice * fee;
+    var profit = v.sellPrice - feeUnit - unit;
+    var head = 1 - fee - v.targetMarginPercent / 100;
+    var target = head > 0.0001 ? unit / head : null;
+    var parts = [
+      ['Goods at the supplier price', goods], ['International freight', v.freight], ['Insurance', insurance],
+      ['Import duty', duty], ['Import VAT or GST not reclaimed', tax],
+      ['Broker and port fees', v.brokerage], ['Port to warehouse freight', v.domesticFreight]
+    ];
+    return {
+      ok: true,
+      landedPerUnit: round(unit),
+      landedTotal: round(landedTotal),
+      customsValue: round(customsValue),
+      dutyTotal: round(duty),
+      importTaxTotal: round(tax),
+      landedMultiplier: round(unit / v.unitPrice, 2),
+      sellFeePerUnit: round(feeUnit),
+      profitPerUnit: round(profit),
+      marginPercent: round(profit / v.sellPrice * 100, 2),
+      shipmentProfit: round(profit * v.quantity),
+      breakEvenPrice: round(unit / (1 - fee)),
+      targetPrice: target === null ? null : round(target),
+      profitable: profit > 0,
+      note: profit > 0
+        ? 'Each unit covers its landed cost and its selling fees at this price.'
+        : 'At this price each unit loses money once duty, freight and fees are counted.',
+      breakdown: parts.map(function (p) {
+        return { item: p[0], total: round(p[1]), perUnit: round(p[1] / v.quantity), share: round(p[1] / landedTotal * 100, 1) };
+      })
+    };
+  }
+
   return {
     _helpers: { pmt: pmt, months: months, round: round, num: num, day: day },
     _fire: { fireNumber: fireNumber, yearsToFI: yearsToFI, seTax: seTax },
@@ -1196,6 +1319,8 @@
     paymentFee: paymentFee,
     hourlyToSalary: hourlyToSalary,
     marginMarkup: marginMarkup,
+    employeeTotalCost: employeeTotalCost,
+    importLandedCost: importLandedCost,
     roasBreakEven: roasBreakEven,
     latePaymentInterest: latePaymentInterest,
     returnRateImpact: returnRateImpact

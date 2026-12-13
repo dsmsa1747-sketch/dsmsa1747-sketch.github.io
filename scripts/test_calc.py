@@ -315,6 +315,42 @@ NICHE_CASES = [
 NICHE_BASE = len(CASES)
 CASES.extend(NICHE_CASES)
 
+# ---- 2026-12-13 additions: employee total cost and import landed cost.
+# Own list again so every index above stays where it was.
+PAYROLL_CASES = [
+    ("employeeTotalCost", {"baseSalary": 50000, "payrollTaxPercent": 7.65, "retirementPercent": 3,
+                           "benefitsAnnual": 6000, "overheadAnnual": 4000, "workDays": 260,
+                           "leaveDays": 25, "hoursPerDay": 8, "contractorRate": 45}),
+    ("employeeTotalCost", {"baseSalary": 36000, "payrollTaxPercent": 10, "retirementPercent": 8.33,
+                           "benefitsAnnual": 0, "overheadAnnual": 0, "workDays": 250,
+                           "leaveDays": 15, "hoursPerDay": 8, "contractorRate": 0}),
+    ("importLandedCost", {"unitPrice": 8, "quantity": 500, "freight": 600, "insurancePercent": 0.5,
+                          "dutyPercent": 12, "importTaxPercent": 10, "brokerage": 150,
+                          "domesticFreight": 200, "sellPrice": 29, "sellFeePercent": 15,
+                          "targetMarginPercent": 30}),
+    ("importLandedCost", {"unitPrice": 10, "quantity": 100, "freight": 0, "insurancePercent": 0,
+                          "dutyPercent": 0, "importTaxPercent": 0, "brokerage": 0,
+                          "domesticFreight": 0, "sellPrice": 9, "sellFeePercent": 50,
+                          "targetMarginPercent": 60}),
+    # ---- rejected: leave as long as the year, blank salary, zero units, blank price
+    ("employeeTotalCost", {"baseSalary": 50000, "payrollTaxPercent": 7.65, "retirementPercent": 3,
+                           "benefitsAnnual": 0, "overheadAnnual": 0, "workDays": 260,
+                           "leaveDays": 260, "hoursPerDay": 8, "contractorRate": 0}),
+    ("employeeTotalCost", {"baseSalary": "", "payrollTaxPercent": 7.65, "retirementPercent": 3,
+                           "benefitsAnnual": 0, "overheadAnnual": 0, "workDays": 260,
+                           "leaveDays": 20, "hoursPerDay": 8, "contractorRate": 0}),
+    ("importLandedCost", {"unitPrice": 8, "quantity": 0, "freight": 600, "insurancePercent": 0.5,
+                          "dutyPercent": 12, "importTaxPercent": 10, "brokerage": 150,
+                          "domesticFreight": 200, "sellPrice": 29, "sellFeePercent": 15,
+                          "targetMarginPercent": 30}),
+    ("importLandedCost", {"unitPrice": 8, "quantity": 500, "freight": 600, "insurancePercent": 0.5,
+                          "dutyPercent": 12, "importTaxPercent": 10, "brokerage": 150,
+                          "domesticFreight": 200, "sellPrice": "", "sellFeePercent": 15,
+                          "targetMarginPercent": 30}),
+]
+PAYROLL_BASE = len(CASES)
+CASES.extend(PAYROLL_CASES)
+
 try:
     R = engine.run([{"engine": e, "input": i} for e, i in CASES])
 except engine.EngineUnavailable as e:
@@ -640,6 +676,40 @@ check("ROAS high returns leave only 1.20 for ads at the target",
 check("ROAS higher returns give a worse break-even than the clean order",
       _roash["breakEvenRoas"] > _roas0["breakEvenRoas"])
 
+print("employee total cost and import landed cost anchors")
+_emp = r[PAYROLL_BASE]
+# 50,000 + 3,825 tax + 1,500 pension + 6,000 benefits + 4,000 overhead = 65,325
+check("Employee total cost 65,325", near(_emp.get("totalCost"), 65325, 0.01), str(_emp))
+check("Employee cost is 1.31 x salary", near(_emp.get("costMultiplier"), 1.31, 0.001))
+# 260 - 25 days = 235 days x 8 h = 1,880 h; 65,325 / 1,880 = 34.75
+check("Employee productive hours 1,880", near(_emp.get("productiveHours"), 1880, 0.01))
+check("Employee cost per productive hour 34.75", near(_emp.get("costPerHour"), 34.75, 0.01))
+check("Employee leave pay 4,807.69", near(_emp.get("leavePay"), 4807.69, 0.01))
+# 45 x 1,880 = 84,600, which is 19,275 more than the employee
+check("Contractor same hours 84,600", near(_emp.get("contractorAnnual"), 84600, 0.01))
+check("Contractor costs 19,275 more", near(_emp.get("contractorDifference"), 19275, 0.01)
+      and _emp.get("contractorCheaper") is False)
+check("Employee breakdown shares add to 100", near(sum(b["share"] for b in _emp["breakdown"]), 100, 0.2))
+_emp2 = r[PAYROLL_BASE + 1]
+check("Employee without contractor rate leaves the comparison blank",
+      _emp2.get("contractorAnnual") is None and _emp2.get("ok") is True, str(_emp2))
+check("Employee 36,000 + 10% + 8.33% = 42,598.80", near(_emp2.get("totalCost"), 42598.8, 0.01))
+_imp = r[PAYROLL_BASE + 2]
+# goods 4,000; insurance 20; CIF 4,620; duty 554.40; tax 517.44; + 150 + 200 = 6,041.84
+check("Import customs value 4,620", near(_imp.get("customsValue"), 4620, 0.01), str(_imp))
+check("Import duty 554.40", near(_imp.get("dutyTotal"), 554.4, 0.01))
+check("Import VAT on value plus duty 517.44", near(_imp.get("importTaxTotal"), 517.44, 0.01))
+check("Import landed total 6,041.84", near(_imp.get("landedTotal"), 6041.84, 0.01))
+check("Import landed per unit 12.08", near(_imp.get("landedPerUnit"), 12.08, 0.01))
+check("Import profit per unit 12.57", near(_imp.get("profitPerUnit"), 12.57, 0.01))
+check("Import margin 43.33%", near(_imp.get("marginPercent"), 43.33, 0.01))
+check("Import break-even price 14.22", near(_imp.get("breakEvenPrice"), 14.22, 0.01))
+check("Import price for 30% margin 21.97", near(_imp.get("targetPrice"), 21.97, 0.01))
+check("Import breakdown shares add to 100", near(sum(b["share"] for b in _imp["breakdown"]), 100, 0.2))
+_imp2 = r[PAYROLL_BASE + 3]
+check("Import loss case is flagged and target is impossible",
+      _imp2.get("profitable") is False and _imp2.get("targetPrice") is None, str(_imp2))
+
 print("late payment interest anchors")
 _late = r[NICHE_BASE]
 check("Late 15 Oct to 8 Dec is 54 days", _late.get("daysElapsed") == 54, str(_late))
@@ -748,6 +818,10 @@ REJECT = {
     NICHE_BASE + 11: "a payment made before the due date",
     NICHE_BASE + 12: "a blank selling price on the return page",
     NICHE_BASE + 13: "a resale share above everything returned",
+    PAYROLL_BASE + 4: "leave days as long as the working year",
+    PAYROLL_BASE + 5: "a blank salary",
+    PAYROLL_BASE + 6: "a shipment of zero units",
+    PAYROLL_BASE + 7: "a blank selling price on the import page",
 }
 for idx, label in REJECT.items():
     res = r[idx]

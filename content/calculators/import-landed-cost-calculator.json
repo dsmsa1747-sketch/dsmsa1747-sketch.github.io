@@ -1,0 +1,150 @@
+{
+  "slug": "import-landed-cost-calculator",
+  "product": "p6-seller-margin-roas",
+  "order": 29,
+  "h1": "Import Landed Cost Calculator",
+  "title": "Import Landed Cost Calculator - Duty, Freight and Margin",
+  "description": "Turn a supplier price into landed cost per unit with freight, insurance, duty, import VAT and broker fees, then see margin and break-even price.",
+  "lede": "The supplier's price is where the cost of an imported product starts, not where it ends. Freight, insurance, duty, import tax and clearance fees are all paid before a unit reaches your shelf, and the margin has to survive every one of them.",
+  "cardLede": "Supplier price to landed cost per unit, with duty, freight, fees and margin.",
+  "keyword": "landed cost calculator",
+  "cta": "seller",
+  "ui": {
+    "engine": "importLandedCost",
+    "fields": [
+      { "id": "unitPrice", "label": "Price per unit from the supplier", "value": 8, "min": 0.0001,
+        "help": "The price on the supplier's invoice, for example the FOB price at the port of export." },
+      { "id": "quantity", "label": "Units in the shipment", "value": 500, "min": 1,
+        "help": "Shipment-level costs below are spread evenly across these units." },
+      { "id": "freight", "label": "International freight for the shipment", "value": 600, "min": 0,
+        "help": "Sea, air or courier charge from the origin port to the destination port." },
+      { "id": "insurancePercent", "label": "Cargo insurance", "value": 0.5, "min": 0, "max": 100, "suffix": "%",
+        "help": "As a share of the goods value. Enter 0 if the shipment is not insured." },
+      { "id": "dutyPercent", "label": "Import duty rate", "value": 12, "min": 0, "max": 1000, "suffix": "%",
+        "help": "The rate for your product's tariff code in the destination country." },
+      { "id": "importTaxPercent", "label": "Import VAT or GST you cannot reclaim", "value": 10, "min": 0, "max": 100, "suffix": "%",
+        "help": "Charged on the customs value plus duty. Enter 0 if your business reclaims it." },
+      { "id": "brokerage", "label": "Customs broker and port fees", "value": 150, "min": 0,
+        "help": "Clearance, documentation, terminal handling and similar charges for the whole shipment." },
+      { "id": "domesticFreight", "label": "Freight from port to your warehouse", "value": 200, "min": 0,
+        "help": "The last leg, for the whole shipment." },
+      { "id": "sellPrice", "label": "Selling price per unit", "value": 29, "min": 0.01,
+        "help": "What the customer pays, before marketplace fees." },
+      { "id": "sellFeePercent", "label": "Selling fees as a share of the price", "value": 15, "min": 0, "max": 99, "suffix": "%",
+        "help": "Marketplace commission and payment processing combined." },
+      { "id": "targetMarginPercent", "label": "Margin you want to reach", "value": 30, "min": 0, "max": 95, "suffix": "%",
+        "help": "The calculator works out the selling price that leaves this share of the price as profit." }
+    ],
+    "outputs": [
+      { "key": "landedPerUnit", "label": "Landed cost per unit", "fmt": "money", "primary": true },
+      { "key": "landedMultiplier", "label": "Landed cost as a multiple of the supplier price", "fmt": "num" },
+      { "key": "landedTotal", "label": "Landed cost of the shipment", "fmt": "money" },
+      { "key": "customsValue", "label": "Customs value (goods, freight, insurance)", "fmt": "money" },
+      { "key": "dutyTotal", "label": "Import duty", "fmt": "money" },
+      { "key": "importTaxTotal", "label": "Import VAT or GST not reclaimed", "fmt": "money" },
+      { "key": "profitPerUnit", "label": "Profit per unit after selling fees", "fmt": "money" },
+      { "key": "marginPercent", "label": "Margin on the selling price", "fmt": "pct" },
+      { "key": "shipmentProfit", "label": "Profit on the whole shipment", "fmt": "money" },
+      { "key": "breakEvenPrice", "label": "Price at which you break even", "fmt": "money" },
+      { "key": "targetPrice", "label": "Price for your target margin", "fmt": "money" },
+      { "key": "profitable", "label": "Covers its costs at this price", "fmt": "bool" }
+    ],
+    "schedule": {
+      "key": "breakdown",
+      "caption": "What the landed cost of the shipment is made of",
+      "columns": [
+        { "key": "item", "label": "Cost", "fmt": "text" },
+        { "key": "total", "label": "Shipment", "fmt": "money" },
+        { "key": "perUnit", "label": "Per unit", "fmt": "money" },
+        { "key": "share", "label": "Share", "fmt": "pct" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "h": "From supplier price to landed cost",
+      "blocks": [
+        { "p": "Landed cost is everything you pay to get one unit from the supplier's door to your own stock: the goods, the international freight, the insurance, the import duty, any import tax you cannot recover, the customs broker and the last leg to your warehouse. It is the figure a margin should be calculated against, because every one of those charges is paid whether the unit sells or not." },
+        { "p": "The calculator follows the order in which the costs arise. Goods, freight and insurance together make the customs value, which is the basis most customs authorities use, often called CIF. Duty is charged as a percentage of that value. Import VAT or GST is then charged on the customs value plus the duty, which is why a high duty rate raises the tax bill too. Broker fees and domestic freight are added last, and every shipment-level cost is divided evenly across the units." },
+        { "example": {
+          "key": "import-base",
+          "engine": "importLandedCost",
+          "input": { "unitPrice": 8, "quantity": 500, "freight": 600, "insurancePercent": 0.5, "dutyPercent": 12,
+                     "importTaxPercent": 10, "brokerage": 150, "domesticFreight": 200, "sellPrice": 29,
+                     "sellFeePercent": 15, "targetMarginPercent": 30 },
+          "caption": "500 units bought at 8 each",
+          "lead": "The shipment the form opens with, worked through the engine:",
+          "show": [
+            ["Customs value", "customsValue", "money"],
+            ["Import duty", "dutyTotal", "money"],
+            ["Import VAT or GST not reclaimed", "importTaxTotal", "money"],
+            ["Landed cost per unit", "landedPerUnit", "money"],
+            ["Landed cost as a multiple of the supplier price", "landedMultiplier", "num"]
+          ]
+        } }
+      ]
+    },
+    {
+      "h": "What the landed cost does to the margin",
+      "blocks": [
+        { "p": "Once the landed cost per unit is known, the margin is calculated the same way as for any product: the selling price less the selling fees less the landed cost, divided by the selling price. The break-even price is the landed cost divided by one minus the fee rate, because the fee is charged on the price itself. The target price works backwards from the margin you ask for and is left blank when no price can reach it." },
+        { "example": {
+          "key": "import-margin",
+          "engine": "importLandedCost",
+          "input": { "unitPrice": 8, "quantity": 500, "freight": 600, "insurancePercent": 0.5, "dutyPercent": 12,
+                     "importTaxPercent": 10, "brokerage": 150, "domesticFreight": 200, "sellPrice": 29,
+                     "sellFeePercent": 15, "targetMarginPercent": 30 },
+          "caption": "Selling the same units at 29 with 15 per cent fees",
+          "lead": "Margin and prices on that landed cost:",
+          "show": [
+            ["Profit per unit after selling fees", "profitPerUnit", "money"],
+            ["Margin on the selling price", "marginPercent", "pct"],
+            ["Price at which you break even", "breakEvenPrice", "money"],
+            ["Price for your target margin", "targetPrice", "money"]
+          ]
+        } },
+        { "p": "Small shipments are where landed cost surprises sellers most. Broker fees and minimum freight charges barely change between a hundred units and a thousand, so on a trial order they can add more per unit than the duty does. Run the calculator at the quantity you will actually order, and again at the quantity you hope to reorder at, before setting a price for the long term." }
+      ]
+    },
+    {
+      "h": "Duty basis, reclaimed tax and currency",
+      "blocks": [
+        { "p": "Some countries charge duty on the goods value alone rather than on the value including freight and insurance. If yours does, the duty figure here will be slightly high; you can correct it by lowering the duty rate in proportion, or simply treat the result as a cautious estimate. Your customs broker can confirm which basis applies to your tariff code." },
+        { "p": "Import VAT or GST is often reclaimable for a registered business, in which case it is a timing cost rather than a real one and should be entered as zero here. If you are not registered, or the tax cannot be recovered on these goods, it is a genuine cost and belongs in the landed figure." },
+        { "p": "All amounts must be in one currency. If the supplier invoices in another currency, convert the unit price and the freight at the rate you expect to pay, and remember that the rate on the day of payment can move the landed cost more than a small change in duty." }
+      ]
+    },
+    {
+      "h": "Assumptions, and where the number stops being true",
+      "blocks": [
+        { "ul": [
+          "Every unit carries an equal share of shipment costs. If a shipment mixes products of very different size or value, allocate by volume or value instead.",
+          "One duty rate. Anti-dumping duties, excise and quota charges are not included.",
+          "No storage, returns or damaged stock. Add an allowance to domestic freight if these are material for you.",
+          "No marketing cost. Advertising per sale reduces the profit shown here; see the break-even ROAS calculator for that step."
+        ] },
+        { "note": "Every figure here is arithmetic on the numbers you type. Nothing on this page knows the tariff for your goods, and none of it is customs, tax or legal advice." }
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What is included in landed cost?",
+      "a": "The supplier price plus international freight, insurance, import duty, any import tax you cannot reclaim, customs broker and port fees, and freight from the port to your warehouse. It is the full cost of a unit sitting in your stock, ready to sell." },
+    { "q": "Is duty charged on the product price or on the price including shipping?",
+      "a": "It depends on the destination. Many countries use the CIF value, which includes freight and insurance, and this calculator follows that. Some use the goods value alone. Check with your customs broker which basis applies to your product." },
+    { "q": "Should import VAT be part of the landed cost?",
+      "a": "Only if you cannot reclaim it. A VAT- or GST-registered business usually recovers import tax, so it affects cash flow but not profit; enter 0 in that case." },
+    { "q": "Why does a small order cost so much more per unit?",
+      "a": "Broker fees, documentation and minimum freight charges are largely fixed per shipment. Spread across fewer units, they add more to each one. Compare the landed cost at your trial quantity and at your planned reorder quantity." },
+    { "q": "How do I set a price from the landed cost?",
+      "a": "Enter the margin you want. The calculator divides the landed cost by one minus the fee rate minus the target margin and shows the selling price that achieves it, or leaves it blank if fees and margin together leave nothing to cover the goods." }
+  ],
+  "related": [
+    "margin-markup-calculator",
+    "shopify-profit-calculator",
+    "roas-break-even-calculator",
+    "ecommerce-return-rate-impact-calculator",
+    "employee-total-cost-calculator",
+    "etsy-fee-calculator"
+  ]
+}

@@ -133,5 +133,7 @@
     {"q": "What deduction rate should I enter?", "a": "A blended rate covering income tax plus any compulsory contributions at your income, which you can read off a recent payslip by dividing total deductions by gross pay. It is deliberately a single number rather than a modelled tax system, because bands, local taxes and relief differ by country and change yearly. If you are self-employed the rate is typically several points higher than an employee's on the same income, since contributions are not shared with an employer."},
     {"q": "Does this handle overtime or shift premiums?", "a": "Not directly, and you can approximate it. Enter the blended average rate you receive across all your hours rather than the base rate: if a quarter of your hours pay one and a half times, your blended rate is about twelve and a half per cent above base. For a precise figure, run the base hours and the premium hours separately and add the two annual totals."}
   ],
-  "related": ["freelance-hourly-rate-calculator", "freelance-tax-calculator", "stripe-fee-calculator", "invoice-generator"]
+  "related": [
+    "employee-total-cost-calculator",
+    "import-landed-cost-calculator","freelance-hourly-rate-calculator", "freelance-tax-calculator", "stripe-fee-calculator", "invoice-generator"]
 }
