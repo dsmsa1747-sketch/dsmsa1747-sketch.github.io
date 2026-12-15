@@ -1,0 +1,178 @@
+{
+  "slug": "emergency-fund-vs-investing",
+  "type": "guide",
+  "order": 21,
+  "date": "2026-12-15",
+  "updated": "2026-12-15",
+  "h1": "Emergency Fund vs Investing: The Order That Works",
+  "title": "Emergency Fund vs Investing - The Right Order",
+  "description": "Why a cash buffer comes before investing even though it earns less, how large it needs to be, and where high-interest debt fits into the sequence.",
+  "lede": "Cash earns less than a diversified portfolio over any long period. It still goes first, and the reason has nothing to do with returns.",
+  "cardLede": "Why cash goes first despite earning less, how much to hold, and where debt fits.",
+  "sections": [
+    {
+      "h": "The buffer is not an investment decision",
+      "blocks": [
+        {
+          "p": "Comparing a savings account against a portfolio looks like a return comparison and is not one. The buffer exists so that an unexpected cost can be paid without selling anything, and the value of that is not measured in interest. It is measured in what the forced sale would have cost."
+        },
+        {
+          "p": "Consider the mechanics of not having one. A boiler fails, there is no cash, and the money has to come from the portfolio. If the sale happens during a market decline, shares are sold at a reduced price and those shares do not come back when the market recovers. The permanent loss is the difference between what they were sold for and what they would have been worth, compounded across every year that remains. A two thousand pound withdrawal taken at the wrong moment in a thirty-year horizon can cost several times its face value."
+        },
+        {
+          "p": "Three further costs tend to accompany the forced sale. Selling may crystallise a tax liability in a year you did not choose. Settlement takes days, which does not help an urgent problem. And the alternative to selling, which is a credit card, charges a rate that comfortably exceeds any plausible portfolio return. The buffer avoids all four outcomes, and avoiding them is worth considerably more than the two or three percentage points of return it gives up."
+        },
+        {
+          "p": "That is why the sequencing question answers itself. The buffer is not competing with the portfolio for returns; it is protecting the portfolio from being interrupted. Cash yielding little that prevents one badly timed sale has already justified several years of its own opportunity cost."
+        }
+      ]
+    },
+    {
+      "h": "Sizing it from your own expenses",
+      "blocks": [
+        {
+          "p": "The standard advice is three to six months of expenses, which is a reasonable starting point and a poor stopping point, because the right figure depends on how quickly your income could be replaced and how variable it is. Two inputs set it: essential monthly spending, and the number of months of exposure you actually face."
+        },
+        {
+          "formula": "buffer = essential monthly spending x months of exposure"
+        },
+        {
+          "p": "Essential spending is not total spending. It is rent or mortgage, utilities, food, transport, insurance and minimum debt payments: what continues if the income stops. Holidays, subscriptions and discretionary purchases do not belong in the figure, and including them inflates the target by a third or more for no benefit. Most households find the essential figure is meaningfully below what they actually spend, which makes the target less daunting than it first appears."
+        },
+        {
+          "p": "Months of exposure is where individual circumstances dominate. A salaried employee in a field with steady demand and a working partner on a separate income has little exposure and three months is defensible. A sole trader with a concentrated client base, or a single-income household, or someone in a specialised role where a comparable job takes nine months to find, has considerably more. Freelancers also have the separate problem that income is lumpy even when it is healthy, so the buffer absorbs normal variation as well as genuine emergencies, and six to twelve months is a common conclusion rather than a cautious one."
+        },
+        {
+          "example": {
+            "key": "efi-cash",
+            "engine": "compound",
+            "input": {
+              "principal": 15000,
+              "annualRate": 2,
+              "perYear": 12,
+              "years": 10,
+              "monthlyContribution": 0
+            },
+            "lead": "Fifteen thousand held as cash at two per cent for ten years:",
+            "caption": "The opportunity cost side of the trade, held in cash",
+            "show": [
+              [
+                "Balance after ten years",
+                "balance",
+                "money"
+              ],
+              [
+                "Growth",
+                "interest",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "example": {
+            "key": "efi-invested",
+            "engine": "compound",
+            "input": {
+              "principal": 15000,
+              "annualRate": 6,
+              "perYear": 12,
+              "years": 10,
+              "monthlyContribution": 0
+            },
+            "lead": "The same amount invested at six per cent over the same period:",
+            "caption": "The same money invested, for comparison",
+            "show": [
+              [
+                "Balance after ten years",
+                "balance",
+                "money"
+              ],
+              [
+                "Growth",
+                "interest",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The gap between those two figures is the honest price of holding a buffer, and it is not trivial. It is also the correct price to pay, because the alternative is a portfolio exposed to forced withdrawals at whatever moment the emergency chooses."
+        }
+      ]
+    },
+    {
+      "h": "Where high-interest debt interrupts the sequence",
+      "blocks": [
+        {
+          "p": "The ordering becomes less obvious once expensive debt is involved, because a card charging twenty per cent is a certain return on repayment that no portfolio can promise. Paying it down is arithmetically superior to investing in almost every case, and the open question is how it interacts with building the buffer."
+        },
+        {
+          "p": "Doing them strictly in sequence fails in a specific way. Clearing the card completely before saving any cash leaves no buffer, so the next unexpected expense goes straight back onto the card and the progress is undone. A small buffer first, enough to absorb a routine problem rather than a catastrophe, breaks that loop. One month of essential expenses is usually sufficient for the purpose."
+        },
+        {
+          "ol": [
+            "Build a small buffer, roughly one month of essential expenses, so an ordinary surprise does not reach the credit card.",
+            "Clear high-interest debt aggressively. The rate avoided is the return earned and it is not uncertain.",
+            "Extend the buffer to your full months of exposure.",
+            "Invest the surplus, having removed the main reason you would have to sell at a bad moment."
+          ]
+        },
+        {
+          "p": "An employer pension match is the standard and justified exception to step two. Matched contributions are an immediate uplift on the money contributed, which exceeds the cost of almost any consumer debt, so contributing enough to capture the full match belongs alongside step one rather than after step three. Beyond the match, the debt rate usually wins."
+        }
+      ]
+    },
+    {
+      "h": "Keeping the buffer usable",
+      "blocks": [
+        {
+          "p": "A buffer that cannot be reached quickly is not a buffer. Instant or same-day access matters more than the interest rate, because the entire function is to be available on the day the problem arrives. A notice account paying slightly more defeats the purpose if the notice period is thirty days and the boiler failed today."
+        },
+        {
+          "ul": [
+            "Hold it in cash with instant or same-day access, in a separate account from day-to-day spending.",
+            "Size it on essential expenses, not total spending.",
+            "Set months of exposure from your own income security, not from a general rule.",
+            "Keep a small buffer even while clearing expensive debt, or the debt returns.",
+            "Capture a full employer pension match before paying down debt beyond the minimum."
+          ]
+        },
+        {
+          "p": "Separation from the current account is a practical detail with a real effect. Money sitting in the account that pays for groceries is spent on groceries, slowly and without a decision being made. A separate account with a name on it is not a psychological trick so much as a reduction in friction for the behaviour you want and an increase for the behaviour you do not."
+        },
+        {
+          "p": "Once the buffer is at its target it should be left alone and reviewed when circumstances change rather than when markets do. A pay rise, a new mortgage, a child or a move to self-employment all change the essential spending figure or the months of exposure. A market decline changes neither, and moving the buffer into a portfolio because cash is earning little is exactly the decision the buffer exists to prevent."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why hold cash when a portfolio returns more?",
+      "a": "Because the comparison is not about returns. The buffer prevents a forced sale at a moment you did not choose, and shares sold during a decline are a permanent loss compounded across every remaining year. Preventing one badly timed withdrawal typically outweighs several years of the interest the cash gave up."
+    },
+    {
+      "q": "How many months should the buffer cover?",
+      "a": "Three to six is the common starting point, but set it from your own income security. A salaried worker in steady demand with a second household income has little exposure; a sole trader with concentrated clients or a single-income household has a lot. Freelancers often conclude six to twelve months, which absorbs normal income variation as well as genuine emergencies."
+    },
+    {
+      "q": "Should I pay off debt before building the buffer?",
+      "a": "Build a small buffer first, around one month of essential expenses, then attack the debt. Clearing a card to zero with no cash behind it means the next surprise goes straight back on the card, which undoes the progress. Once the expensive debt is gone, extend the buffer to its full size before investing the surplus."
+    },
+    {
+      "q": "Does a pension match change the order?",
+      "a": "Yes, and it is the main exception. Matched employer contributions are an immediate uplift on the money you put in, which exceeds the cost of almost any consumer debt. Contribute enough to capture the full match alongside building the first small buffer, then return to the normal sequence for anything beyond the match."
+    },
+    {
+      "q": "Should the buffer be in a high-interest notice account?",
+      "a": "Only if the notice period is short enough to be useful. Access matters more than the rate, because the whole function of the money is to be available on the day the problem appears. A slightly better rate behind a thirty-day notice period is not an emergency fund; it is a savings product that happens to be labelled as one."
+    }
+  ],
+  "related": [
+    "compound-interest-calculator",
+    "credit-card-payoff-calculator",
+    "credit-card-minimum-payment-trap",
+    "fire-calculator"
+  ]
+}

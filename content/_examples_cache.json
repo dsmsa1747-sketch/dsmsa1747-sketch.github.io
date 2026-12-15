@@ -2374,6 +2374,148 @@
   "limitedBy": "front-end 28% rule",
   "dti": 28
  },
+ "efi-cash": {
+  "ok": true,
+  "balance": 18317.99,
+  "fromPrincipal": 18317.99,
+  "fromContributions": 0,
+  "deposited": 15000,
+  "interest": 3317.99,
+  "effectiveAnnualRate": 2.018,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 15000,
+    "interest": 302.77,
+    "balance": 15302.77
+   },
+   {
+    "year": 2,
+    "deposited": 15000,
+    "interest": 611.64,
+    "balance": 15611.64
+   },
+   {
+    "year": 3,
+    "deposited": 15000,
+    "interest": 926.75,
+    "balance": 15926.75
+   },
+   {
+    "year": 4,
+    "deposited": 15000,
+    "interest": 1248.22,
+    "balance": 16248.22
+   },
+   {
+    "year": 5,
+    "deposited": 15000,
+    "interest": 1576.18,
+    "balance": 16576.18
+   },
+   {
+    "year": 6,
+    "deposited": 15000,
+    "interest": 1910.76,
+    "balance": 16910.76
+   },
+   {
+    "year": 7,
+    "deposited": 15000,
+    "interest": 2252.1,
+    "balance": 17252.1
+   },
+   {
+    "year": 8,
+    "deposited": 15000,
+    "interest": 2600.32,
+    "balance": 17600.32
+   },
+   {
+    "year": 9,
+    "deposited": 15000,
+    "interest": 2955.57,
+    "balance": 17955.57
+   },
+   {
+    "year": 10,
+    "deposited": 15000,
+    "interest": 3317.99,
+    "balance": 18317.99
+   }
+  ]
+ },
+ "efi-invested": {
+  "ok": true,
+  "balance": 27290.95,
+  "fromPrincipal": 27290.95,
+  "fromContributions": 0,
+  "deposited": 15000,
+  "interest": 12290.95,
+  "effectiveAnnualRate": 6.168,
+  "yearly": [
+   {
+    "year": 1,
+    "deposited": 15000,
+    "interest": 925.17,
+    "balance": 15925.17
+   },
+   {
+    "year": 2,
+    "deposited": 15000,
+    "interest": 1907.4,
+    "balance": 16907.4
+   },
+   {
+    "year": 3,
+    "deposited": 15000,
+    "interest": 2950.21,
+    "balance": 17950.21
+   },
+   {
+    "year": 4,
+    "deposited": 15000,
+    "interest": 4057.34,
+    "balance": 19057.34
+   },
+   {
+    "year": 5,
+    "deposited": 15000,
+    "interest": 5232.75,
+    "balance": 20232.75
+   },
+   {
+    "year": 6,
+    "deposited": 15000,
+    "interest": 6480.66,
+    "balance": 21480.66
+   },
+   {
+    "year": 7,
+    "deposited": 15000,
+    "interest": 7805.54,
+    "balance": 22805.54
+   },
+   {
+    "year": 8,
+    "deposited": 15000,
+    "interest": 9212.14,
+    "balance": 24212.14
+   },
+   {
+    "year": 9,
+    "deposited": 15000,
+    "interest": 10705.49,
+    "balance": 25705.49
+   },
+   {
+    "year": 10,
+    "deposited": 15000,
+    "interest": 12290.95,
+    "balance": 27290.95
+   }
+  ]
+ },
  "evs-store": {
   "ok": true,
   "revenuePerOrder": 50,
