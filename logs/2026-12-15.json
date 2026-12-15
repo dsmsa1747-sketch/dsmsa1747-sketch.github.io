@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-15T02:07:55+00:00",
+  "steps": [
+    {
+      "step": "sync",
+      "status": "ok",
+      "detail": "Already up to date."
+    },
+    {
+      "step": "queue",
+      "status": "ok",
+      "detail": "next page /emergency-fund-vs-investing/ (guide), 2 left after this"
+    },
+    {
+      "step": "write content",
+      "status": "ok",
+      "detail": "content/guides/emergency-fund-vs-investing.json"
+    },
+    {
+      "step": "build",
+      "status": "ok",
+      "detail": "examples: 88 computed by the engine |   pages: 25 calculators, 14 tools, 21 guides, 6 static, 3 hubs + home + 404 |   sitemap urls: 70"
+    },
+    {
+      "step": "test_calc",
+      "status": "ok",
+      "detail": "310 passed, 0 failed, 310 cases"
+    },
+    {
+      "step": "check_site",
+      "status": "ok",
+      "detail": "RESULT: 14 checks passed, 0 FAIL"
+    },
+    {
+      "step": "commit",
+      "status": "ok",
+      "detail": "d44d581 content: add emergency-fund-vs-investing (2026-12-15)"
+    },
+    {
+      "step": "push",
+      "status": "ok",
+      "detail": "origin main"
+    },
+    {
+      "step": "live",
+      "status": "ok",
+      "detail": "https://dsmsa1747-sketch.github.io/emergency-fund-vs-investing/ -> 200"
+    }
+  ],
+  "finishedAt": "2026-12-15T02:08:58+00:00",
+  "status": "deployed"
+}

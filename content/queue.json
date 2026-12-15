@@ -2623,15 +2623,15 @@
       "commit": "6ee4036"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
         "slug": "emergency-fund-vs-investing",
         "type": "guide",
         "order": 21,
-        "date": "2026-12-18",
-        "updated": "2026-12-18",
+        "date": "2026-12-15",
+        "updated": "2026-12-15",
         "h1": "Emergency Fund vs Investing: The Order That Works",
         "title": "Emergency Fund vs Investing - The Right Order",
         "description": "Why a cash buffer comes before investing even though it earns less, how large it needs to be, and where high-interest debt fits into the sequence.",
@@ -2803,7 +2803,9 @@
           "credit-card-minimum-payment-trap",
           "fire-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-15",
+      "commit": "d44d581"
     },
     {
       "status": "pending",
