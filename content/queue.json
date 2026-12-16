@@ -2808,15 +2808,15 @@
       "commit": "d44d581"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
         "slug": "freelance-rate-vs-salary",
         "type": "guide",
         "order": 22,
-        "date": "2026-12-19",
-        "updated": "2026-12-19",
+        "date": "2026-12-16",
+        "updated": "2026-12-16",
         "h1": "Freelance Rate vs Salary: What You Must Charge",
         "title": "Freelance Rate vs Salary - What to Charge",
         "description": "Converting a salary into an hourly rate means adding back benefits, paid leave, employer taxes and unbillable time. The multiple is usually far above two.",
@@ -3002,7 +3002,9 @@
           "quarterly-estimated-taxes-freelancers",
           "fire-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-16",
+      "commit": "b5c7170"
     },
     {
       "status": "pending",
