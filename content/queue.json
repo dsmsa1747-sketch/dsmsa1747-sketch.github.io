@@ -3225,6 +3225,106 @@
           "cagr-calculator"
         ]
       }
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "break-even-point-calculator",
+      "title": "Break-Even Point Calculator",
+      "method": "fixed costs / (price - variable cost per unit); units and revenue to break even, margin of safety",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "customer-lifetime-value-calculator",
+      "title": "Customer Lifetime Value (CLV) Calculator",
+      "method": "average order x orders per year x gross margin x expected years (or / churn); CLV:CAC ratio",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "cac-payback-period-calculator",
+      "title": "CAC Payback Period Calculator",
+      "method": "acquisition cost / (monthly revenue per customer x gross margin); months to recover",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "inventory-turnover-calculator",
+      "title": "Inventory Turnover Calculator",
+      "method": "COGS / average inventory; days of inventory = 365 / turnover",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "rent-vs-buy-calculator",
+      "title": "Rent vs Buy Calculator",
+      "method": "total cost of owning (mortgage interest, tax, upkeep, opportunity cost of down payment) vs renting over N years",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "savings-goal-calculator",
+      "title": "Savings Goal Calculator",
+      "method": "monthly deposit needed to reach a target by a date at a given return (annuity formula)",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "vat-sales-tax-calculator",
+      "title": "VAT and Sales Tax Calculator",
+      "method": "add or remove tax from a price; net = gross / (1 + rate)",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "paypal-fee-calculator",
+      "title": "PayPal Fee Calculator",
+      "method": "percentage + fixed fee per transaction; amount to invoice to receive a target net",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "ebay-fee-calculator",
+      "title": "eBay Fee Calculator",
+      "method": "final value fee % + per-order fee on item + shipping; profit after cost and shipping",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
+    },
+    {
+      "status": "planned",
+      "type": "calculator",
+      "usesEngine": true,
+      "slug": "debt-snowball-vs-avalanche-calculator",
+      "title": "Debt Snowball vs Avalanche Calculator",
+      "method": "month-by-month payoff of several debts ordered by balance vs by rate; total interest and months",
+      "addedAt": "2026-12-16",
+      "note": "Topic only. publish_daily.py picks up status 'pending' items that carry a full 'page'; write the page, add the engine function and tests, then set status to pending."
     }
   ]
 }

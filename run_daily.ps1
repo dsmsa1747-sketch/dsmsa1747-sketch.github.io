@@ -14,8 +14,17 @@ $logFile = Join-Path $logDir ("run_" + (Get-Date -Format 'yyyyMMdd') + ".log")
 
 "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') start ===" | Out-File -FilePath $logFile -Append -Encoding utf8
 
-$python = (Get-Command python -ErrorAction SilentlyContinue).Source
-if (-not $python) { $python = (Get-Command py -ErrorAction SilentlyContinue).Source }
+# scripts/lib/render.py needs Python 3.12+ (f-string syntax). On a machine where
+# an older python is first on PATH, prefer the launcher's 3.12+ interpreter.
+$python = $null
+$py = (Get-Command py -ErrorAction SilentlyContinue).Source
+if ($py) {
+  foreach ($v in '-3.13', '-3.12') {
+    $cand = (& $py $v -c "import sys; print(sys.executable)" 2>$null)
+    if ($LASTEXITCODE -eq 0 -and $cand) { $python = $cand.Trim(); break }
+  }
+}
+if (-not $python) { $python = (Get-Command python -ErrorAction SilentlyContinue).Source }
 if (-not $python) {
   "python not found on PATH" | Out-File -FilePath $logFile -Append -Encoding utf8
   exit 9
