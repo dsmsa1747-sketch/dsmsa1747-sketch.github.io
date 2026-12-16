@@ -106,5 +106,5 @@
     {"q": "Is multiplying probability by consequence a sound way to price risk?", "a": "It is a rough expected value, and it has a known weakness: it treats a five per cent chance of a two hundred thousand loss as identical to a certain ten thousand loss, which is not how a small business experiences the two. Use it to make the trade-off visible rather than to settle it. If the consequence figure is large enough to threaten the business, the decision belongs with whoever carries that risk, not with the arithmetic."},
     {"q": "Does the calculation include the time spent choosing and rolling out the tool?", "a": "Yes, if you put it in the implementation cost. That field is meant to hold everything that happens once: evaluation, setup, integration work, training, documentation and the meetings. Teams routinely leave the internal time out and count only the invoice, which understates the one-off cost and shortens the payback period. Value the internal hours at the same loaded cost you used above."}
   ],
-  "related": ["freelance-hourly-rate-calculator", "cagr-calculator", "pdf-tools-privacy-why-browser", "compound-interest-calculator"]
+  "related": ["freelance-hourly-rate-calculator", "cagr-calculator", "pdf-tools-privacy-why-browser", "compound-interest-calculator", "data-breach-cost-small-business", "cost-of-ai-per-employee"]
 }

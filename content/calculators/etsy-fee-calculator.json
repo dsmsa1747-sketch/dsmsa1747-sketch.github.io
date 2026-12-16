@@ -364,6 +364,7 @@
     "margin-markup-calculator",
     "stripe-fee-calculator",
     "saas-mrr-calculator",
-    "freelance-tax-calculator"
+    "freelance-tax-calculator",
+    "etsy-vs-shopify-fees"
   ]
 }

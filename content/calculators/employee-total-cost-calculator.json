@@ -135,6 +135,7 @@
     "freelance-tax-calculator",
     "margin-markup-calculator",
     "import-landed-cost-calculator",
-    "invoice-generator"
+    "invoice-generator",
+    "cost-of-ai-per-employee"
   ]
 }

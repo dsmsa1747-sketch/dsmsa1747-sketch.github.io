@@ -406,6 +406,7 @@
     "invoice-generator",
     "margin-markup-calculator",
     "etsy-fee-calculator",
-    "roas-break-even-calculator"
+    "roas-break-even-calculator",
+    "gumroad-vs-payhip-fees"
   ]
 }

@@ -132,5 +132,5 @@
     {"q": "Should I build a channel in a high-RPM category instead of one I know?", "a": "Category RPM is only one term. A finance channel with no audience earns nothing, and audience growth depends far more on whether you can make something people want to watch repeatedly. The useful way to read the category effect is as a cost of choosing: an entertainment channel needs roughly five times the views to reach the same ad revenue, so it needs either a much larger audience or income from sponsorship and products rather than advertising."},
     {"q": "Does the estimate include the months when rates collapse?", "a": "No. It applies one steady range across all twelve months, while real advertiser spending peaks in the final quarter and drops hard in January. Annual figures from this page are therefore smoother than reality. If you are budgeting month by month, expect the final quarter to run above the estimate and the first quarter to run below it."}
   ],
-  "related": ["ai-roi-calculator", "saas-mrr-calculator", "freelance-hourly-rate-calculator", "cagr-calculator"]
+  "related": ["ai-roi-calculator", "saas-mrr-calculator", "freelance-hourly-rate-calculator", "cagr-calculator", "adsense-approval-checklist", "utm-builder"]
 }

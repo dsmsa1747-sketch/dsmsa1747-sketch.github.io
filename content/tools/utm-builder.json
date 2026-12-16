@@ -82,6 +82,8 @@
     "qr-code-generator",
     "word-counter",
     "case-converter",
-    "invoice-generator"
+    "invoice-generator",
+    "adsense-approval-checklist",
+    "youtube-rpm-calculator"
   ]
 }

@@ -246,6 +246,18 @@
   {
    "q": "How do I model a one-off withdrawal?",
    "a": "This page has no withdrawal field, so split the calculation. Run the years up to the withdrawal, subtract the amount from the resulting balance, then run a second calculation using that figure as the new starting amount for the remaining years."
+  },
+  {
+   "q": "Should I enter a quoted rate or an effective annual yield?",
+   "a": "Enter the quoted nominal rate and choose the compounding frequency the account uses; the calculator splits the rate across those periods and reports the effective annual rate it produces. If you only know an effective yield, set compounding to once a year so the yield is not compounded a second time."
+  },
+  {
+   "q": "When in the month are contributions assumed to arrive?",
+   "a": "Each monthly contribution is treated as paid at the end of its month and then grows at one twelfth of the annual rate, whatever frequency you choose for the starting amount. Money paid at the start of each month would earn one extra month of growth, so a real plan that debits early ends slightly above this figure."
+  },
+  {
+   "q": "Does the result allow for inflation or tax?",
+   "a": "No. The balance is in future money before any tax on the interest, so it is a gross nominal figure. To judge what it will buy, enter a return with inflation already taken off, and check how interest is taxed where you live before treating the growth line as money you keep."
   }
  ],
  "related": [
@@ -253,6 +265,8 @@
   "retirement-savings-calculator",
   "cagr-calculator",
   "sip-vs-lump-sum",
-  "fire-calculator"
+  "fire-calculator",
+  "how-to-calculate-compound-interest-monthly",
+  "real-vs-nominal-returns"
  ]
 }

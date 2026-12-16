@@ -217,12 +217,25 @@
     {
       "q": "Can I use this for a car loan or a personal loan?",
       "a": "Yes. Any loan that is repaid in equal instalments over a fixed number of months uses the same formula, so the result is valid for car and personal loans too. Loans with interest-only periods, balloon payments or fees charged inside the rate are not covered by this simple model."
+    },
+    {
+      "q": "Does the instalment include insurance, fees or property tax?",
+      "a": "No. The instalment covers principal and interest only, which is what the standard EMI formula describes. Processing fees, mandatory insurance, property tax and maintenance are charged separately by most lenders and councils, so add them to the monthly figure when you check whether the loan fits your budget."
+    },
+    {
+      "q": "What happens to the instalment when a floating rate changes?",
+      "a": "The formula is the same, but it only holds while the rate stays put. When a floating rate resets, the lender works out a new instalment or a new remaining term from the balance on that date. Run the calculator again with the outstanding balance, the new rate and the months left to see the effect."
+    },
+    {
+      "q": "Is the rate entered per year or per month?",
+      "a": "Enter the annual rate the lender quotes. The calculator divides it by twelve to get the monthly rate used in each instalment, the convention almost every home loan uses. A lender that quotes a monthly rate is unusual; multiply it by twelve before entering it here."
     }
   ],
   "related": [
     "mortgage-affordability-calculator",
     "auto-loan-payoff-calculator",
     "how-emi-is-calculated",
-    "compound-interest-calculator"
+    "compound-interest-calculator",
+    "why-two-calculators-disagree"
   ]
 }

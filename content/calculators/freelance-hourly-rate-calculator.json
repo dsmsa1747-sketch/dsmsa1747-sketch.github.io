@@ -257,6 +257,8 @@
     "cagr-calculator",
     "compound-interest-calculator",
     "word-counter",
-    "retirement-savings-calculator"
+    "retirement-savings-calculator",
+    "youtube-rpm-calculator",
+    "late-payment-interest-calculator"
   ]
 }

@@ -259,12 +259,27 @@
     {
       "q": "Why does the gap shrink so much when I add years?",
       "a": "Because extra years act on both sides. The contributions you make compound for longer, the existing balance grows for longer, and the target itself does not move. The combination is why a plan that looks impossible at twenty years can look routine at thirty."
+    },
+    {
+      "q": "How is the target pot worked out?",
+      "a": "The target pot is your annual spending divided by the withdrawal rate. At a lower withdrawal rate the same spending needs a larger pot, because each year takes a smaller share of it. Try a rate a little below the one you planned to see how sensitive the target is to that single assumption."
+    },
+    {
+      "q": "Should employer contributions go into the monthly saving?",
+      "a": "Yes, if they are paid into the same pot. The calculator grows whatever monthly amount you enter, so a matched pension contribution should be entered as your share plus the employer's share. Leave the match out if it is not yet vested or you may leave before it is."
+    },
+    {
+      "q": "Are taxes on withdrawals included?",
+      "a": "No. The spending you enter is what the pot has to pay out, so if withdrawals will be taxed, enter spending before tax rather than the amount you expect to have in hand. Otherwise the target pot will come out too small."
     }
   ],
   "related": [
     "compound-interest-calculator",
     "sip-calculator",
     "life-insurance-needs-calculator",
-    "cagr-calculator"
+    "cagr-calculator",
+    "real-vs-nominal-returns",
+    "fire-number-by-age",
+    "emergency-fund-vs-investing"
   ]
 }

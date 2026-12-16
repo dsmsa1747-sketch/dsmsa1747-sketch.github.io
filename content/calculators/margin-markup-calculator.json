@@ -311,6 +311,18 @@
     {
       "q": "Why is the target price blank for a high margin?",
       "a": "Because no price satisfies it. Once the fee rate and the target margin add up to a hundred per cent, every extra pound of price is divided between the channel and the profit and nothing is left to pay for the goods. Lower the target or negotiate the fee; a price cannot be calculated from an impossible equation."
+    },
+    {
+      "q": "Can markup be higher than one hundred per cent?",
+      "a": "Yes. Markup is measured against cost, so a price more than double the cost gives a markup above one hundred per cent. Margin is measured against the selling price, so it can never reach one hundred per cent unless the cost is zero. That difference is why the two numbers are so easy to confuse."
+    },
+    {
+      "q": "How is the break-even price worked out?",
+      "a": "It is the price at which profit is zero after the unit cost, the shipping you pay, the percentage fees and the fixed fee. The calculator adds the cost, shipping and fixed fee, then divides by one minus the fee share, because the percentage fee rises with the price itself."
+    },
+    {
+      "q": "What does room to discount mean?",
+      "a": "It is how far the selling price could fall before the sale stops covering its costs, measured from your current price down to the break-even price. A small figure means a promotion or a coupon could turn the sale into a loss once fees are taken."
     }
   ],
   "related": [
@@ -322,6 +334,8 @@
     "hourly-to-salary-calculator",
     "saas-mrr-calculator",
     "etsy-fee-calculator",
-    "roas-break-even-calculator"
+    "roas-break-even-calculator",
+    "pricing-digital-products-first-100-customers",
+    "gumroad-vs-payhip-fees"
   ]
 }
