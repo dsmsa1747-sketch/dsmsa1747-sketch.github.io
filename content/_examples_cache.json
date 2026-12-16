@@ -546,6 +546,94 @@
    }
   ]
  },
+ "employee-base": {
+  "ok": true,
+  "totalCost": 65325,
+  "monthlyCost": 5443.75,
+  "costMultiplier": 1.31,
+  "onCostPercent": 30.7,
+  "employerTaxes": 3825,
+  "retirementCost": 1500,
+  "productiveDays": 235,
+  "productiveHours": 1880,
+  "costPerHour": 34.75,
+  "leavePay": 4807.69,
+  "contractorAnnual": 84600,
+  "contractorDifference": 19275,
+  "contractorCheaper": false,
+  "note": "At this rate a contractor working the same productive hours costs more than the employee.",
+  "breakdown": [
+   {
+    "item": "Base salary",
+    "annual": 50000,
+    "share": 76.5
+   },
+   {
+    "item": "Employer payroll taxes and insurance",
+    "annual": 3825,
+    "share": 5.9
+   },
+   {
+    "item": "Pension or severance accrual",
+    "annual": 1500,
+    "share": 2.3
+   },
+   {
+    "item": "Benefits",
+    "annual": 6000,
+    "share": 9.2
+   },
+   {
+    "item": "Equipment, software and space",
+    "annual": 4000,
+    "share": 6.1
+   }
+  ]
+ },
+ "employee-contractor": {
+  "ok": true,
+  "totalCost": 65325,
+  "monthlyCost": 5443.75,
+  "costMultiplier": 1.31,
+  "onCostPercent": 30.7,
+  "employerTaxes": 3825,
+  "retirementCost": 1500,
+  "productiveDays": 235,
+  "productiveHours": 1880,
+  "costPerHour": 34.75,
+  "leavePay": 4807.69,
+  "contractorAnnual": 84600,
+  "contractorDifference": 19275,
+  "contractorCheaper": false,
+  "note": "At this rate a contractor working the same productive hours costs more than the employee.",
+  "breakdown": [
+   {
+    "item": "Base salary",
+    "annual": 50000,
+    "share": 76.5
+   },
+   {
+    "item": "Employer payroll taxes and insurance",
+    "annual": 3825,
+    "share": 5.9
+   },
+   {
+    "item": "Pension or severance accrual",
+    "annual": 1500,
+    "share": 2.3
+   },
+   {
+    "item": "Benefits",
+    "annual": 6000,
+    "share": 9.2
+   },
+   {
+    "item": "Equipment, software and space",
+    "annual": 4000,
+    "share": 6.1
+   }
+  ]
+ },
  "etsy-base": {
   "ok": true,
   "gross": 54,
@@ -1222,6 +1310,128 @@
     "period": "Year",
     "gross": 67200,
     "net": 52416
+   }
+  ]
+ },
+ "import-base": {
+  "ok": true,
+  "landedPerUnit": 12.08,
+  "landedTotal": 6041.84,
+  "customsValue": 4620,
+  "dutyTotal": 554.4,
+  "importTaxTotal": 517.44,
+  "landedMultiplier": 1.51,
+  "sellFeePerUnit": 4.35,
+  "profitPerUnit": 12.57,
+  "marginPercent": 43.33,
+  "shipmentProfit": 6283.16,
+  "breakEvenPrice": 14.22,
+  "targetPrice": 21.97,
+  "profitable": true,
+  "note": "Each unit covers its landed cost and its selling fees at this price.",
+  "breakdown": [
+   {
+    "item": "Goods at the supplier price",
+    "total": 4000,
+    "perUnit": 8,
+    "share": 66.2
+   },
+   {
+    "item": "International freight",
+    "total": 600,
+    "perUnit": 1.2,
+    "share": 9.9
+   },
+   {
+    "item": "Insurance",
+    "total": 20,
+    "perUnit": 0.04,
+    "share": 0.3
+   },
+   {
+    "item": "Import duty",
+    "total": 554.4,
+    "perUnit": 1.11,
+    "share": 9.2
+   },
+   {
+    "item": "Import VAT or GST not reclaimed",
+    "total": 517.44,
+    "perUnit": 1.03,
+    "share": 8.6
+   },
+   {
+    "item": "Broker and port fees",
+    "total": 150,
+    "perUnit": 0.3,
+    "share": 2.5
+   },
+   {
+    "item": "Port to warehouse freight",
+    "total": 200,
+    "perUnit": 0.4,
+    "share": 3.3
+   }
+  ]
+ },
+ "import-margin": {
+  "ok": true,
+  "landedPerUnit": 12.08,
+  "landedTotal": 6041.84,
+  "customsValue": 4620,
+  "dutyTotal": 554.4,
+  "importTaxTotal": 517.44,
+  "landedMultiplier": 1.51,
+  "sellFeePerUnit": 4.35,
+  "profitPerUnit": 12.57,
+  "marginPercent": 43.33,
+  "shipmentProfit": 6283.16,
+  "breakEvenPrice": 14.22,
+  "targetPrice": 21.97,
+  "profitable": true,
+  "note": "Each unit covers its landed cost and its selling fees at this price.",
+  "breakdown": [
+   {
+    "item": "Goods at the supplier price",
+    "total": 4000,
+    "perUnit": 8,
+    "share": 66.2
+   },
+   {
+    "item": "International freight",
+    "total": 600,
+    "perUnit": 1.2,
+    "share": 9.9
+   },
+   {
+    "item": "Insurance",
+    "total": 20,
+    "perUnit": 0.04,
+    "share": 0.3
+   },
+   {
+    "item": "Import duty",
+    "total": 554.4,
+    "perUnit": 1.11,
+    "share": 9.2
+   },
+   {
+    "item": "Import VAT or GST not reclaimed",
+    "total": 517.44,
+    "perUnit": 1.03,
+    "share": 8.6
+   },
+   {
+    "item": "Broker and port fees",
+    "total": 150,
+    "perUnit": 0.3,
+    "share": 2.5
+   },
+   {
+    "item": "Port to warehouse freight",
+    "total": 200,
+    "perUnit": 0.4,
+    "share": 3.3
    }
   ]
  },

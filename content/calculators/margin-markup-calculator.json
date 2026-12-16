@@ -314,6 +314,8 @@
     }
   ],
   "related": [
+    "employee-total-cost-calculator",
+    "import-landed-cost-calculator",
     "stripe-fee-calculator",
     "freelance-tax-calculator",
     "invoice-generator",

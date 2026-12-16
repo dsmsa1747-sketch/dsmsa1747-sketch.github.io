@@ -235,6 +235,8 @@
     }
   ],
   "related": [
+    "employee-total-cost-calculator",
+    "import-landed-cost-calculator",
     "etsy-fee-calculator",
     "freelance-tax-calculator",
     "cagr-calculator",
