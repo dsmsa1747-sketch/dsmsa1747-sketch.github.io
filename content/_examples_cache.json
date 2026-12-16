@@ -2604,6 +2604,28 @@
   "requiredMonthlyTotal": 2191.29,
   "months": 264
  },
+ "frs-rate": {
+  "ok": true,
+  "hourlyRate": 76.3,
+  "requiredRevenue": 93243.24,
+  "billableHours": 1222,
+  "taxAmount": 24243.24,
+  "dayRate": 610.43,
+  "effectiveHoursPerWeek": 23.5
+ },
+ "frs-tax": {
+  "ok": true,
+  "seBase": 87732.5,
+  "socialSecurity": 10878.83,
+  "medicare": 2544.24,
+  "seTaxTotal": 13423.07,
+  "halfDeduction": 6711.54,
+  "incomeTaxEntered": 13300,
+  "quarterlySetAside": 6680.77,
+  "takeHome": 68276.93,
+  "effectiveHourly": 55.87,
+  "wageBaseReached": false
+ },
  "guide-emi-20y": {
   "ok": true,
   "payment": 1791.08,

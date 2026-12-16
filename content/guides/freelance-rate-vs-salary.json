@@ -1,0 +1,192 @@
+{
+  "slug": "freelance-rate-vs-salary",
+  "type": "guide",
+  "order": 22,
+  "date": "2026-12-16",
+  "updated": "2026-12-16",
+  "h1": "Freelance Rate vs Salary: What You Must Charge",
+  "title": "Freelance Rate vs Salary - What to Charge",
+  "description": "Converting a salary into an hourly rate means adding back benefits, paid leave, employer taxes and unbillable time. The multiple is usually far above two.",
+  "lede": "Dividing a salary by two thousand hours and adding a margin produces a rate that looks generous and leaves the freelancer worse off than the job they left.",
+  "cardLede": "Converting a salary to an hourly rate, and why the multiple is bigger than it looks.",
+  "sections": [
+    {
+      "h": "What the salary was actually worth",
+      "blocks": [
+        {
+          "p": "A salary is the visible part of a package. Replacing it as a freelancer means replacing the invisible parts too, and each one is a cost that moves from the employer to you."
+        },
+        {
+          "ul": [
+            "Employer payroll contributions, which an employer paid alongside your salary and which you now pay in full.",
+            "Paid leave: holiday and public holidays, which are weeks of income that arrived without invoices.",
+            "Sick pay, which is income during time you could not work.",
+            "Pension contributions made by the employer, which were deferred pay rather than a benefit.",
+            "Equipment, software, training, insurance and a workspace, all previously provided."
+          ]
+        },
+        {
+          "p": "Those five lines commonly total between thirty and fifty per cent on top of the salary itself, which is why a sixty thousand salary is not a sixty thousand problem to solve. Before a single hour of unbillable time is considered, the revenue target is closer to eighty or ninety thousand. The exact figure depends on the jurisdiction and the generosity of the package, and the method matters more than any general multiple."
+        }
+      ]
+    },
+    {
+      "h": "Billable hours are the bigger correction",
+      "blocks": [
+        {
+          "p": "The second correction is larger than the first and more often ignored. An employee is paid for hours that are not productive output: internal meetings, administration, training, the hour lost to a system outage. A freelancer invoices only the hours a client agreed to pay for, and everything else is overhead carried personally."
+        },
+        {
+          "p": "Start from a working year. Fifty-two weeks less five weeks of holiday and public holidays leaves forty-seven. At five days that is two hundred and thirty-five working days, and at eight hours a day, eighteen hundred and eighty hours. Now remove the unbillable portion: finding work, proposals and pitches, invoicing and chasing payment, bookkeeping, your own training, and the revisions nobody pays for. A billable share of sixty to seventy per cent of a working year is normal rather than pessimistic, which means eleven hundred to thirteen hundred billable hours."
+        },
+        {
+          "formula": "required rate = (target income + expenses) / (1 - tax rate) / billable hours"
+        },
+        {
+          "example": {
+            "key": "frs-rate",
+            "engine": "freelanceRate",
+            "input": {
+              "targetIncome": 60000,
+              "businessExpenses": 9000,
+              "taxRate": 26,
+              "workDays": 235,
+              "hoursPerDay": 8,
+              "utilization": 65
+            },
+            "lead": "Replacing a sixty thousand take-home with nine thousand of business expenses, at sixty-five per cent billable:",
+            "caption": "Target 60,000 take-home, 9,000 expenses, 26 per cent tax, 235 days, 65 per cent billable",
+            "show": [
+              [
+                "Required hourly rate",
+                "hourlyRate",
+                "money"
+              ],
+              [
+                "Revenue needed",
+                "requiredRevenue",
+                "money"
+              ],
+              [
+                "Billable hours a year",
+                "billableHours",
+                "num"
+              ],
+              [
+                "Day rate at that figure",
+                "dayRate",
+                "money"
+              ],
+              [
+                "Effective billable hours a week",
+                "effectiveHoursPerWeek",
+                "num"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "The required rate that comes out of that is typically two to three times a naive salary-divided-by-two-thousand figure. That multiple is not a premium for freelancing; it is the arithmetic of carrying costs the employer used to carry while invoicing fewer hours than you work. A rate at the low end of that range is not competitive pricing, it is a pay cut dressed as one."
+        }
+      ]
+    },
+    {
+      "h": "Tax, and checking the rate from the other end",
+      "blocks": [
+        {
+          "p": "The third correction is that self-employment generally carries both halves of the payroll contribution an employer previously shared. Charged on an adjusted base rather than on profit, it is predictable from profit alone, which is more than can be said for income tax, where brackets, filing status and deductions interact in ways no single percentage captures."
+        },
+        {
+          "example": {
+            "key": "frs-tax",
+            "engine": "freelanceTax",
+            "input": {
+              "netEarnings": 95000,
+              "ssWageBase": 168600,
+              "incomeTaxRate": 14,
+              "billableHours": 1222
+            },
+            "lead": "Working backwards from ninety-five thousand of net earnings at that billable count:",
+            "caption": "US federal estimate only. Not tax advice. Wage base shown is an example figure",
+            "show": [
+              [
+                "Self-employment tax",
+                "seTaxTotal",
+                "money"
+              ],
+              [
+                "Income tax at the rate entered",
+                "incomeTaxEntered",
+                "money"
+              ],
+              [
+                "Left after both taxes",
+                "takeHome",
+                "money"
+              ],
+              [
+                "Effective hourly rate after tax",
+                "effectiveHourly",
+                "money"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Running the calculation in both directions is the check worth doing. Forward, from a target take-home to a required rate, tells you what to quote. Backward, from a rate and an hour count to an after-tax hourly figure, tells you whether the quote you already gave was adequate. Freelancers who only ever do it forwards discover the shortfall at the end of the year; doing it backwards once a quarter catches it while there is still time to raise the rate."
+        },
+        {
+          "p": "One structural asymmetry is worth naming. An employee's pay continues during a week with no work. A freelancer's does not, and the rate has to carry the gaps as well as the overhead. That is the real argument for the upper end of the range rather than the lower: the rate is not only buying your time, it is buying the weeks when nobody bought it."
+        }
+      ]
+    },
+    {
+      "h": "What the arithmetic cannot settle",
+      "blocks": [
+        {
+          "p": "Three things sit outside the calculation and all of them matter to the decision. Market rates set a ceiling: a required rate above what clients in your field pay means the plan needs different inputs, whether that is lower expenses, a higher billable share, or a different service. Client concentration sets a risk level that no hourly figure reflects, since one client supplying eighty per cent of revenue is closer to employment with none of the protections. And the value of autonomy is real, personal, and not convertible into a number."
+        },
+        {
+          "ol": [
+            "Compute the required rate from your own target, expenses, tax rate and billable hours.",
+            "Compare it against the market rate for the work, not against your old salary divided by hours.",
+            "Check it backwards: at that rate and that hour count, what does the after-tax hourly figure become?",
+            "Repeat the check quarterly, because the billable share is the input that drifts most.",
+            "Treat the result as a floor to quote from rather than a target to negotiate down to."
+          ]
+        },
+        {
+          "p": "The billable share is the figure to watch over time, because it moves without anyone deciding that it should. A quarter spent on proposals that did not convert, or on a client who needed three rounds of unpaid revisions, lowers it materially, and a rate calculated at seventy per cent billable does not cover a year delivered at fifty-five. Measuring it from actual invoices rather than from memory is the cheapest correction available, and it is usually the one that explains why a year that felt busy did not pay."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What multiple of my salary should my hourly rate be?",
+      "a": "Commonly two to three times a naive salary divided by two thousand hours, but the multiple is a result rather than an input. Compute it: add employer contributions, paid leave, pension and equipment to the salary, divide by your realistic billable hours, and gross up for tax. The multiple falls out of those figures and differs considerably by jurisdiction and by how much unbillable time your work requires."
+    },
+    {
+      "q": "What billable share should I assume?",
+      "a": "Sixty to seventy per cent of a working year is normal for most freelance work once selling, proposals, invoicing, bookkeeping, training and unpaid revisions are removed. Higher than seventy is achievable with a steady retainer and little business development; lower than sixty is common in the first year or in fields with long sales cycles. Measure it from invoices after two quarters rather than assuming it."
+    },
+    {
+      "q": "Should I include holiday in the calculation?",
+      "a": "Yes, by removing those weeks from the working year rather than by adding a line to the costs. Taking five weeks off leaves forty-seven working weeks to earn a full year's income, which raises the rate required from every remaining hour. Freelancers who plan a year at fifty-two weeks and then take holiday are quietly funding it from the income they needed."
+    },
+    {
+      "q": "How do I handle the tax part if I do not know my rate?",
+      "a": "The self-employment portion is predictable from profit, so it can be calculated directly. For income tax, take your effective rate from last year's return rather than guessing a bracket, since brackets, filing status, deductions and credits interact in ways a single percentage does not capture. Treat the combined figure as an estimate for planning and keep the set-aside slightly above it."
+    },
+    {
+      "q": "What if the rate I need is above the market rate?",
+      "a": "Then the inputs need changing, not the conclusion. The available levers are lower business expenses, a higher billable share, a different service with better pricing, or a lower target income. Quoting below the required rate because the market appears to demand it is a decision to earn less than the salary you left, which is worth making deliberately rather than by default."
+    }
+  ],
+  "related": [
+    "freelance-hourly-rate-calculator",
+    "freelance-tax-calculator",
+    "quarterly-estimated-taxes-freelancers",
+    "fire-calculator"
+  ]
+}
