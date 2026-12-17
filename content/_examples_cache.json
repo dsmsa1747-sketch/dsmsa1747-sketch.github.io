@@ -2128,6 +2128,32 @@
   "blendedRpm": 0.36,
   "monetisedViews": 1050000
  },
+ "afd-fba": {
+  "ok": true,
+  "revenuePerOrder": 34,
+  "feesPerOrder": 5.1,
+  "variableCostPerOrder": 19.4,
+  "contributionPerOrder": 9.5,
+  "contributionMarginPercent": 27.94,
+  "monthlyRevenue": 7480,
+  "monthlyProfit": 1750,
+  "netMarginPercent": 23.4,
+  "breakEvenOrders": 36,
+  "profitable": true
+ },
+ "afd-drop": {
+  "ok": true,
+  "revenuePerOrder": 34,
+  "feesPerOrder": 1.29,
+  "variableCostPerOrder": 25.7,
+  "contributionPerOrder": 7.01,
+  "contributionMarginPercent": 20.63,
+  "monthlyRevenue": 7480,
+  "monthlyProfit": 1438.08,
+  "netMarginPercent": 19.23,
+  "breakEvenOrders": 15,
+  "profitable": true
+ },
  "q3-apr-lowrate": {
   "ok": true,
   "payment": 1199.1,

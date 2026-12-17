@@ -3007,15 +3007,15 @@
       "commit": "b5c7170"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
         "slug": "amazon-fba-vs-dropshipping-costs",
         "type": "guide",
         "order": 23,
-        "date": "2026-12-20",
-        "updated": "2026-12-20",
+        "date": "2026-12-17",
+        "updated": "2026-12-17",
         "h1": "Amazon FBA vs Dropshipping Costs",
         "title": "Amazon FBA vs Dropshipping Costs Compared",
         "description": "Capital tied up in stock against thinner margins and slower shipping. The cost lines that differ, and the ones both models share and sellers forget.",
@@ -3224,7 +3224,9 @@
           "etsy-vs-shopify-fees",
           "cagr-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-17",
+      "commit": "aebb46c"
     },
     {
       "status": "planned",
