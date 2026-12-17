@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-17T02:05:54+00:00",
+  "startedAt": "2026-12-17T02:06:07+00:00",
   "steps": [
     {
       "step": "sync",
@@ -33,10 +33,20 @@
     },
     {
       "step": "commit",
-      "status": "skipped",
-      "detail": "--dry; generated page removed and site rebuilt"
+      "status": "ok",
+      "detail": "aebb46c content: add amazon-fba-vs-dropshipping-costs (2026-12-17)"
+    },
+    {
+      "step": "push",
+      "status": "ok",
+      "detail": "origin main"
+    },
+    {
+      "step": "live",
+      "status": "ok",
+      "detail": "https://dsmsa1747-sketch.github.io/amazon-fba-vs-dropshipping-costs/ -> 200"
     }
   ],
-  "finishedAt": "2026-12-17T02:05:56+00:00",
-  "status": "dry_run"
+  "finishedAt": "2026-12-17T02:07:10+00:00",
+  "status": "deployed"
 }

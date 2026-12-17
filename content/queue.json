@@ -3007,7 +3007,7 @@
       "commit": "b5c7170"
     },
     {
-      "status": "pending",
+      "status": "done",
       "type": "guide",
       "usesEngine": true,
       "page": {
@@ -3224,7 +3224,9 @@
           "etsy-vs-shopify-fees",
           "cagr-calculator"
         ]
-      }
+      },
+      "publishedAt": "2026-12-17",
+      "commit": "aebb46c"
     }
   ]
 }
