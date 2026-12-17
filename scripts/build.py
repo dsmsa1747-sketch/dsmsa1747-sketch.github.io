@@ -381,7 +381,8 @@ def main():
     # Stale generated directories are removed so a renamed slug cannot linger.
     for d in ROOT.iterdir():
         if d.is_dir() and d.name not in {
-            ".git", "assets", "content", "scripts", "state", "logs", "node_modules"
+            ".git", "assets", "content", "scripts", "state", "logs", "node_modules",
+            "save",  # hand-written link hub, not generated (kept out of the sitemap)
         }:
             shutil.rmtree(d)
 
