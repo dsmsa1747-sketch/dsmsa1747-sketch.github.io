@@ -9,13 +9,14 @@
     {
       "h": "Last updated",
       "blocks": [
-        { "p": "This policy was last updated on 1 December 2026. It applies to the whole of this website. If it changes, the date here changes with it and the new version replaces this one from the moment it is published." }
+        { "p": "This policy was last updated on 22 December 2026. It applies to the whole of this website. If it changes, the date here changes with it and the new version replaces this one from the moment it is published." }
       ]
     },
     {
       "h": "What this site does not collect",
       "blocks": [
-        { "p": "There is no account system, so there is nothing to register and no profile to store. The site installs no analytics package, no tracking pixel and no behavioural profiling of its own. No newsletter list is operated." },
+        { "p": "There is no account system, so there is nothing to register and no profile to store. The site installs no third-party analytics package, no tracking pixel and no behavioural profiling. It does count page visits with its own small counter, described next. No newsletter list is operated." },
+        { "p": "Page visits are counted without cookies. When a page opens, the browser sends the page path, the domain of the site you came from and the optional campaign tag in the address (the v value) to a counter run by the operator. No IP address, cookie or browser information is stored." },
         { "p": "Values you type into a calculator are processed by JavaScript in your browser and are never transmitted to this site or anywhere else. Files you open in a PDF, image or text tool are read by your browser and processed in your device's memory. They are not uploaded, not stored and not seen by anyone operating this site. Closing the tab removes them from memory." },
         { "p": "The one exception to local-only processing is that a few tools remember a preference, such as a chosen output format, using your browser's local storage. That data stays on your device, is readable only by this site, and can be cleared at any time through your browser settings." }
       ]
@@ -36,7 +37,7 @@
     {
       "h": "Retention",
       "blocks": [
-        { "p": "Because this site collects nothing itself, it retains nothing itself. There is no database of inputs, results, files or visitors to keep or to delete. Retention of hosting request logs is governed by the hosting provider, and retention of advertising cookies is governed by Google and set out in its own policies." },
+        { "p": "There is no database of inputs, results or files to keep or to delete. The visit counter keeps one row per page view with the time, the page path, the referring site's domain and the optional campaign tag; it holds no IP address, cookie or browser details, so it cannot identify a visitor. Retention of hosting request logs is governed by the hosting provider, and retention of advertising cookies is governed by Google and set out in its own policies." },
         { "p": "Email you send to the contact address is kept only as long as needed to deal with the matter and any follow-up, and is not added to any list or used for marketing." }
       ]
     },

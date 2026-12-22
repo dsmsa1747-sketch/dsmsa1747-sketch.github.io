@@ -411,7 +411,8 @@ def main():
                     key=lambda m: m.get("date", ""), reverse=True)
     write(ROOT / "feed.xml", feed(site, guides))
     write(ROOT / "robots.txt",
-          f"User-agent: *\nAllow: /\n\nSitemap: {site['siteUrl']}/sitemap.xml\n")
+          f"User-agent: *\nAllow: /\n\nSitemap: {site['siteUrl']}/sitemap.xml\n"
+          f"Sitemap: {site['siteUrl']}/save/sitemap-ko.xml\n")  # Korean /save/ articles (hand-written)
     write(ROOT / "ads.txt", site["adsTxt"] + "\n")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 
