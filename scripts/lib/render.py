@@ -133,6 +133,8 @@ def head(site, page, canonical, schema_blocks, extra_js=()):
     adsense = ""
     if site.get("adsenseClient"):
         adsense = f'<meta name="google-adsense-account" content="{esc(site["adsenseClient"])}">'
+        if site.get("adsEnabled"):
+            adsense += f'\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={esc(site["adsenseClient"])}" crossorigin="anonymous"></script>'
     return f"""{GEN_NOTE}
 <!doctype html>
 <html lang="{esc(site.get('lang', 'en'))}">

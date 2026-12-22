@@ -32,7 +32,8 @@
       "h": "How the site pays for itself",
       "blocks": [
         { "p": "Hosting static files costs effectively nothing, and advertising on the pages covers the rest. That is the whole business model: there is no paid tier, no affiliate relationship with a lender or insurer, and no sponsored placement in any calculator or guide. No result changes depending on who is advertising." },
-        { "p": "The site installs no analytics, no tracking pixel and no behavioural profiling of its own. Advertising does involve third-party cookies, and how that works is set out on the privacy page." }
+        { "p": "The site installs no analytics, no tracking pixel and no behavioural profiling of its own. Advertising does involve third-party cookies, and how that works is set out on the privacy page." },
+        { "p": "This site shows Google AdSense ads, and Google may use cookies to serve them. The privacy page explains those cookies and how to opt out of personalised advertising." }
       ]
     },
     {
