@@ -382,7 +382,8 @@ def main():
     for d in ROOT.iterdir():
         if d.is_dir() and d.name not in {
             ".git", "assets", "content", "scripts", "state", "logs", "node_modules",
-            "save",  # hand-written link hub, not generated (kept out of the sitemap)
+            "save",  # Korean library, built by scripts/build_save.py (own sitemap)
+            "docs",  # notes such as links_utm.md
         }:
             shutil.rmtree(d)
 
