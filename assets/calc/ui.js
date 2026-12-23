@@ -33,6 +33,9 @@
   });
   var shown = null;   /* the inputs behind the result on screen */
 
+  /* Rates are often quoted to three decimals (6.875%), money is not. */
+  function decimals(f) { return /^%/.test(f.suffix || '') ? 3 : 2; }
+
   /* The value as it travels in the link, or null when it is not acceptable. */
   function cleanValue(f, raw) {
     raw = String(raw === null || raw === undefined ? '' : raw).trim();
@@ -41,7 +44,8 @@
     }
     var t = raw.replace(/[\s,]/g, '');
     if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
-    var n = Math.round(Number(t) * 100) / 100;
+    var m = Math.pow(10, decimals(f));
+    var n = Math.round(Number(t) * m) / m;
     if (!isFinite(n) || Math.abs(n) > 1e15) return null;
     if (f.min !== undefined && f.min !== null && n < f.min) return null;
     if (f.max !== undefined && f.max !== null && n > f.max) return null;
@@ -95,7 +99,7 @@
     b.addEventListener('click', function () {
       var s = shareLink(shown);
       if (s.error) { msg.textContent = s.error; return; }
-      var note = s.rounded ? ' Values are rounded to 2 decimals in the link, so its result can differ slightly.' : '';
+      var note = s.rounded ? ' Values are rounded in the link (rates to 3 decimals, others to 2), so its result can differ slightly.' : '';
       function manual() {
         box.value = s.url; box.hidden = false; box.focus(); box.select();
         msg.textContent = 'Copying is blocked here. Select the link below and copy it.' + note;
