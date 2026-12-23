@@ -136,6 +136,7 @@
     { "q": "Why is the weekly figure higher than annual pay divided by fifty-two?", "a": "The weekly figure is the pay for one full working week, while annual pay only counts the weeks you are paid. When you enter fewer than fifty-two paid weeks or some unpaid days, the annual total is spread more thinly than a full week's pay would suggest." },
     { "q": "Are the figures before or after tax?", "a": "Both are shown. The before figures use the hourly rate alone, and the after figures remove the tax and deductions percentage you enter. That single percentage is an estimate; real deductions depend on where you live and your allowances, so check net pay with your tax authority's own tools." }
   ],
+  "relatedTools": ["freelance-hourly-rate-calculator", "employee-total-cost-calculator", "freelance-tax-calculator"],
   "related": [
     "employee-total-cost-calculator",
     "import-landed-cost-calculator","freelance-hourly-rate-calculator", "freelance-tax-calculator", "stripe-fee-calculator", "invoice-generator",

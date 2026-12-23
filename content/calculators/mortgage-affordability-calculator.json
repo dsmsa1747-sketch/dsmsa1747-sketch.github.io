@@ -104,5 +104,6 @@
     { "q": "Why does a higher interest rate lower the price I can afford?", "a": "The monthly budget comes from your income and the two ratios, so it does not move when rates change. At a higher rate more of that fixed payment goes to interest, which leaves less to repay principal. The loan the budget supports shrinks, and the estimated purchase price falls with it." },
     { "q": "Is the estimate the same as a lender's approval?", "a": "No. It applies the common front-end and back-end ratios to the figures you enter. A lender also looks at your credit history, the stability of your income, the source of the down payment and its own limits, and may approve more or less than this estimate." }
   ],
+  "relatedTools": ["home-loan-emi-calculator", "credit-card-payoff-calculator"],
   "related": ["home-loan-emi-calculator", "credit-card-payoff-calculator", "how-emi-is-calculated", "student-loan-payoff-calculator", "why-two-calculators-disagree", "debt-to-income-ratio-explained", "how-much-life-insurance-coverage"]
 }

@@ -97,5 +97,6 @@
     { "q": "Why is the doubling time useful?", "a": "It converts a percentage into something easier to judge. Most people have no intuition for whether sixteen per cent a year is high, but doubling every four and a half years is immediately recognisable as fast. It is also a quick plausibility test on any quoted growth rate." },
     { "q": "Can I use this for revenue or users instead of money?", "a": "Yes. The formula is indifferent to what the values represent, so it works for revenue, headcount, subscribers or any other quantity measured at two dates. The same caution applies: the rate smooths away everything between the endpoints." }
   ],
+  "relatedTools": ["compound-interest-calculator", "sip-calculator", "retirement-savings-calculator"],
   "related": ["compound-interest-calculator", "sip-calculator", "sip-vs-lump-sum", "freelance-hourly-rate-calculator"]
 }

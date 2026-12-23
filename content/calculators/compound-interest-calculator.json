@@ -260,6 +260,7 @@
    "a": "No. The balance is in future money before any tax on the interest, so it is a gross nominal figure. To judge what it will buy, enter a return with inflation already taken off, and check how interest is taxed where you live before treating the growth line as money you keep."
   }
  ],
+ "relatedTools": ["sip-calculator", "cagr-calculator", "retirement-savings-calculator"],
  "related": [
   "sip-calculator",
   "retirement-savings-calculator",

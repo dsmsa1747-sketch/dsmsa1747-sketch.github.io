@@ -367,6 +367,7 @@
       "a": "No. It prices a single order, which is the conservative way to judge a campaign that has to pay for itself. If a first order reliably produces later ones, the amount worth spending to acquire a customer can be higher than one order's contribution, but that case should be argued with retention data rather than assumed here."
     }
   ],
+  "relatedTools": ["margin-markup-calculator", "shopify-profit-calculator", "ecommerce-return-rate-impact-calculator"],
   "related": [
     "ecommerce-return-rate-impact-calculator",
     "etsy-fee-calculator",

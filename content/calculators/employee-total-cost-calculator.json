@@ -129,6 +129,7 @@
     { "q": "Is the employer contribution rate the same everywhere?",
       "a": "No. Rates differ between countries and sometimes between regions, salary bands and business sizes, and some contributions stop above an earnings ceiling. Use the combined employer rate that applies to this salary." }
   ],
+  "relatedTools": ["hourly-to-salary-calculator", "freelance-hourly-rate-calculator"],
   "related": [
     "hourly-to-salary-calculator",
     "freelance-hourly-rate-calculator",

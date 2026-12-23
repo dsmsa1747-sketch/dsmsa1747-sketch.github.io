@@ -108,5 +108,6 @@
     { "q": "How is interest charged each month?", "a": "The calculator charges one twelfth of the APR on the balance each month. Many issuers compute interest daily on the average balance, which gives a figure very close to this one when no new purchases are made. The small differences do not change which payment plan clears the card sooner." },
     { "q": "Does the calculation assume no new spending on the card?", "a": "Yes. Both routes assume the card is not used again until the balance is cleared. New purchases add to the balance the payments are working against, so the real payoff date would be later. If you keep using the card, pay those purchases off in full each month and treat the old balance as a separate goal." }
   ],
+  "relatedTools": ["student-loan-payoff-calculator", "auto-loan-payoff-calculator"],
   "related": ["credit-card-minimum-payment-trap", "student-loan-payoff-calculator", "auto-loan-payoff-calculator", "mortgage-affordability-calculator"]
 }

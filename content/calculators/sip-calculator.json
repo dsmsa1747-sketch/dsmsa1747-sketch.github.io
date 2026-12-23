@@ -102,5 +102,6 @@
     { "q": "What does times your money mean?", "a": "It is the value at the end divided by the total you invested. A figure of two means the plan ended at twice what you paid in. It ignores timing: money paid in during the last year has had little time to grow, so the multiple is lower than a single lump sum would show." },
     { "q": "Does the calculator account for exit load or tax?", "a": "It does not. The figure is a gross projection at a constant rate, before any exit load charged on early withdrawal and before capital gains tax on redemption. Both depend on the fund and the holding period, so check the scheme documents and subtract them before relying on the number." }
   ],
+  "relatedTools": ["compound-interest-calculator", "cagr-calculator", "retirement-savings-calculator"],
   "related": ["compound-interest-calculator", "sip-vs-lump-sum", "cagr-calculator", "retirement-savings-calculator", "how-to-calculate-compound-interest-monthly", "emergency-fund-vs-investing"]
 }

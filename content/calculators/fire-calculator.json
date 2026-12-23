@@ -93,5 +93,6 @@
     {"q": "Why does the timeline sometimes say the figure is not available?", "a": "Two situations produce no finite answer. If the real return and the monthly contribution are both zero, the balance never grows, so no number of months reaches a positive target. If annual spending is zero, the target is zero and the plan is degenerate rather than complete. In both cases the calculator reports the timeline as unavailable instead of printing a zero, an infinity or an error value that could be mistaken for a result."},
     {"q": "Does the calculation account for a market crash early in retirement?", "a": "No. It uses one constant real return, so the order of returns is invisible. In practice a poor first decade is the main risk to a withdrawal plan, because withdrawals taken from a shrunken portfolio remove shares that are not there to recover. That is an argument for a lower withdrawal rate, flexible spending, or a cash buffer, none of which this arithmetic can show you."}
   ],
+  "relatedTools": ["retirement-savings-calculator", "compound-interest-calculator", "sip-calculator"],
   "related": ["compound-interest-calculator", "retirement-savings-calculator", "four-percent-rule-examined", "cagr-calculator", "fire-number-by-age"]
 }

@@ -113,5 +113,6 @@
     { "q": "How do I pick a comparison window?", "a": "Use the period you can realistically commit to. If you know you want a different car every three years, set the window to 36 months and accept that the purchase case ends with an early sale. If you keep cars for a decade, a 120 month window makes buying look much stronger, which is a fair reflection of reality." },
     { "q": "Does this handle a lease buyout at the end?", "a": "Not directly. A buyout turns the lease into a purchase at the residual price, which is a separate decision made with information you do not have today. You can approximate it by running this page as a purchase using the residual as the price and your remaining horizon as the window." }
   ],
+  "relatedTools": ["auto-loan-payoff-calculator", "home-loan-emi-calculator"],
   "related": ["auto-loan-payoff-calculator", "lease-vs-buy-car-real-cost", "home-loan-emi-calculator", "break-even-point-calculator"]
 }

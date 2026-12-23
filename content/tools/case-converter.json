@@ -90,6 +90,7 @@
       "a": "No. All eight conversions are computed in JavaScript in this tab as you type, and nothing is transmitted or stored. Closing the page clears everything."
     }
   ],
+  "relatedTools": ["word-counter", "json-formatter"],
   "related": [
     "word-counter",
     "json-formatter",

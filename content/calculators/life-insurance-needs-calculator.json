@@ -101,5 +101,6 @@
     { "q": "What if the calculator says I am already covered?", "a": "It means your stated assets and existing cover exceed the obligations you listed, so the gap is zero. Check two things before relaxing: whether the existing cover is tied to your job, and whether the assets are genuinely available rather than locked in a pension or the family home." },
     { "q": "Does this include funeral costs?", "a": "Only if you put them in. There is no separate field, so the convention is to add an allowance for funeral and estate administration to the debts total. It is a real and immediate cost, and leaving it out is one of the more common ways this estimate comes in low." }
   ],
+  "relatedTools": ["retirement-savings-calculator", "mortgage-affordability-calculator"],
   "related": ["how-much-life-insurance-coverage", "retirement-savings-calculator", "home-loan-emi-calculator", "compound-interest-calculator"]
 }

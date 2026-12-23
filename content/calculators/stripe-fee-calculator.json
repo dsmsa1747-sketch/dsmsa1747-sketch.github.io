@@ -399,6 +399,7 @@
       "a": "Because they would be wrong within months. Published schedules differ by country, by account, by card type and by plan, and they are revised regularly. The defaults here are the figures most commonly seen in the United States so the page is useful on arrival, but every one of them is an editable input. Copy the numbers from your own dashboard once and the arithmetic will stay correct."
     }
   ],
+  "relatedTools": ["etsy-fee-calculator", "shopify-profit-calculator", "margin-markup-calculator"],
   "related": [
     "freelance-hourly-rate-calculator",
     "freelance-tax-calculator",

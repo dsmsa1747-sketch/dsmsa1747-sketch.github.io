@@ -273,6 +273,7 @@
       "a": "No. The spending you enter is what the pot has to pay out, so if withdrawals will be taxed, enter spending before tax rather than the amount you expect to have in hand. Otherwise the target pot will come out too small."
     }
   ],
+  "relatedTools": ["fire-calculator", "compound-interest-calculator", "sip-calculator"],
   "related": [
     "compound-interest-calculator",
     "sip-calculator",

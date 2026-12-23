@@ -366,6 +366,7 @@
       "a": "Divide the annual price by twelve and enter that as the monthly revenue per customer, and enter the annual cancellation rate divided by twelve as the monthly churn. The projection will then be shaped correctly, though it will not show the cash advantage of collecting a year up front, which is real and is one of the strongest reasons to offer annual billing in the first place."
     }
   ],
+  "relatedTools": ["stripe-fee-calculator", "ai-roi-calculator", "roas-break-even-calculator"],
   "related": [
     "ai-roi-calculator",
     "freelance-hourly-rate-calculator",

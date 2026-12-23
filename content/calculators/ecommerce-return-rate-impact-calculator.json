@@ -145,6 +145,7 @@
     { "q": "Should I charge customers for return shipping?",
       "a": "It moves part of the cost rather than removing it, and it can reduce the order rate as well as the return rate, so the two effects have to be weighed together. Some platforms and some jurisdictions restrict what may be charged, particularly where the goods were faulty or wrongly described." }
   ],
+  "relatedTools": ["shopify-profit-calculator", "margin-markup-calculator", "roas-break-even-calculator"],
   "related": [
     "shopify-profit-calculator",
     "etsy-fee-calculator",

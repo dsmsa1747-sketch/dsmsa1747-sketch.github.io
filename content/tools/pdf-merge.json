@@ -58,5 +58,6 @@
     { "q": "The merged file is larger than I expected. Why?", "a": "Because nothing is re-compressed. Each page keeps its original fonts and images, so the output is roughly the sum of the inputs plus a small amount of structural overhead. If size matters more than fidelity, compress the images before building the PDF rather than after." },
     { "q": "Does it work offline?", "a": "Once the page and its library have loaded, yes. The merge itself needs no network, so a merge started after you lose connection will still finish. Reloading the page while offline will not work unless your browser has cached it." }
   ],
+  "relatedTools": ["pdf-split", "pdf-to-images"],
   "related": ["pdf-split", "pdf-to-images", "pdf-tools-privacy-why-browser", "image-compressor"]
 }

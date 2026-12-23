@@ -58,5 +58,6 @@
     { "q": "Should I download PNG or SVG?", "a": "PNG for screens, messaging and anywhere a plain image is expected. SVG for print and for layout software, because it is vector and will not go soft or pixelated when resized. Both encode exactly the same matrix, so they scan identically." },
     { "q": "Can I put a logo in the middle?", "a": "Often yes, if you use a high error correction level and keep the covered area small, because the redundancy can absorb the loss. This tool does not add logos, and if you overlay one yourself, test the result with several phones before printing anything." }
   ],
+  "relatedTools": ["utm-builder", "password-generator"],
   "related": ["password-generator", "hash-generator", "image-converter", "third-party-licenses", "utm-builder"]
 }

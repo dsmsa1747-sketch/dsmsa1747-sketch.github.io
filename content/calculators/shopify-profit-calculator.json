@@ -234,6 +234,7 @@
       "a": "Find the percentage difference between the two fee structures, apply it to your average order value to get a saving per order, then divide your monthly fixed costs by that saving. The result is the number of orders a month at which the owned storefront becomes cheaper. Below it the marketplace costs less; above it the monthly bill is outweighed by the commission you no longer pay."
     }
   ],
+  "relatedTools": ["etsy-fee-calculator", "margin-markup-calculator", "ecommerce-return-rate-impact-calculator"],
   "related": [
     "employee-total-cost-calculator",
     "import-landed-cost-calculator",

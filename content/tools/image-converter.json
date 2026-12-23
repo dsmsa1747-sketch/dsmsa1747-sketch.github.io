@@ -57,5 +57,6 @@
     { "q": "Why did my converted file get bigger?", "a": "Almost always because the target format suits the content less well than the source did. Photographs grow dramatically as PNG; screenshots grow as JPEG. Match the format to what is in the picture rather than to a general rule about which format is better." },
     { "q": "Can I convert several files at once?", "a": "Not in this tool, which handles one file per run so the size comparison is unambiguous. Each conversion takes a fraction of a second and nothing uploads, so running a small batch one at a time is quick in practice." }
   ],
+  "relatedTools": ["image-compressor", "image-resizer"],
   "related": ["image-compressor", "image-resizer", "pdf-to-images", "third-party-licenses"]
 }

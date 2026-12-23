@@ -253,6 +253,7 @@
       "a": "Only what you put in. There are no tax tables on this page, so the rate you enter should be your own combined effective rate including income tax and any self-employment or social contributions. If you are unsure, an accountant's estimate for your situation is worth more than any default this site could offer."
     }
   ],
+  "relatedTools": ["freelance-tax-calculator", "hourly-to-salary-calculator", "late-payment-interest-calculator"],
   "related": [
     "cagr-calculator",
     "compound-interest-calculator",

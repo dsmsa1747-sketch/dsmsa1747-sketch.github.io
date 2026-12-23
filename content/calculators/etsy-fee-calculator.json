@@ -359,6 +359,7 @@
       "a": "It applies only to orders the platform attributes to an advertisement it placed elsewhere, and the rate is 15 per cent, or 12 for shops above the yearly sales threshold. If those orders are a small share of your total, leaving the field at zero gives the fee on an ordinary sale; entering the rate gives the worst case for an attributed one."
     }
   ],
+  "relatedTools": ["stripe-fee-calculator", "margin-markup-calculator", "shopify-profit-calculator"],
   "related": [
     "roas-break-even-calculator",
     "margin-markup-calculator",

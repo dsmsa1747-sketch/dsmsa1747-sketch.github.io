@@ -106,5 +106,6 @@
     { "q": "Why is half of the self-employment tax deductible?", "a": "An employee's Social Security and Medicare are split with the employer, who deducts its half as a business cost. A self-employed person pays both halves, so the employer-equivalent half can be deducted when working out income tax. The page shows that half so you can include it in your return." },
     { "q": "Does this apply outside the United States?", "a": "No. Self-employment tax, the Social Security wage base and the 92.35 per cent base are United States rules. Other countries tax freelance profit with their own contributions and thresholds, so use this page only for US income and check local rules for anything else." }
   ],
+  "relatedTools": ["freelance-hourly-rate-calculator", "hourly-to-salary-calculator"],
   "related": ["freelance-hourly-rate-calculator", "fire-calculator", "cagr-calculator", "debt-to-income-ratio-explained", "freelance-rate-vs-salary", "quarterly-estimated-taxes-freelancers"]
 }

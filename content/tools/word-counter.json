@@ -58,5 +58,6 @@
     { "q": "Does it count characters the way Twitter or a database would?", "a": "Approximately. This counts the characters as your browser sees them, which matches most systems for plain text. Platforms with their own counting rules treat links, emoji and some scripts differently, so check against the platform itself when you are close to a hard limit." },
     { "q": "Is my text private?", "a": "Yes. Counting happens in JavaScript in this tab as you type, nothing is transmitted, and nothing is stored once you close the page. You can confirm it with your browser's network panel: typing produces no requests." }
   ],
+  "relatedTools": ["case-converter", "json-formatter"],
   "related": ["case-converter", "json-formatter", "freelance-hourly-rate-calculator", "hash-generator"]
 }

@@ -59,5 +59,6 @@
     { "q": "Can I extract the original embedded images instead?", "a": "Not with this tool. Rendering draws the whole page, including text and vector artwork, as one flat picture. Pulling out the original image objects at their native resolution is a different operation and this tool does not do it." },
     { "q": "Is the text in the image still searchable?", "a": "No. Once a page is rendered to PNG or JPEG it is just pixels, so no text layer remains. If you need searchable text, keep the PDF or run the image through optical character recognition, which this site does not provide." }
   ],
+  "relatedTools": ["pdf-merge", "pdf-split", "image-converter"],
   "related": ["pdf-merge", "pdf-split", "image-converter", "pdf-tools-privacy-why-browser"]
 }

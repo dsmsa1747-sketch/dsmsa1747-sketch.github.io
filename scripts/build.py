@@ -240,7 +240,9 @@ def page_html(p, site, index, examples):
         + R.product_line(site, p.get("product"))
         + (R.promo(site) if p.get("cta") else "")
         + R.ad("bottom", site)
-        + R.related_section(p.get("related", []), index)
+        + R.related_tools(p.get("relatedTools", []), index)
+        # the cards just shown are not repeated in the wider list
+        + R.related_section([x for x in p.get("related", []) if x not in p.get("relatedTools", [])], index)
         + "</main>"
         + R.footer(site)
     )
