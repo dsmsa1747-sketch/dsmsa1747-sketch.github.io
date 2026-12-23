@@ -22,6 +22,92 @@
     return data;
   }
 
+  /* Share link: ?a=..&b=.., one letter per field in page order, so reordering the
+     fields of a page breaks links already sent. The visit counter owns "v", which
+     no page reaches (21 fields). Only numbers and fixed choices are carried; a page
+     with a date or free-text field gets no button, because its link would open on a
+     different result. */
+  var MAX_QUERY = 200;
+  var shareable = cfg.fields.length <= 21 && cfg.fields.every(function (f) {
+    return f.options || (f.kind || 'number') === 'number';
+  });
+  var shown = null;   /* the inputs behind the result on screen */
+
+  /* The value as it travels in the link, or null when it is not acceptable. */
+  function cleanValue(f, raw) {
+    raw = String(raw === null || raw === undefined ? '' : raw).trim();
+    if (f.options) {
+      return f.options.some(function (o) { return String(o.value) === raw; }) ? raw : null;
+    }
+    var t = raw.replace(/[\s,]/g, '');
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
+    var n = Math.round(Number(t) * 100) / 100;
+    if (!isFinite(n) || Math.abs(n) > 1e15) return null;
+    if (f.min !== undefined && f.min !== null && n < f.min) return null;
+    if (f.max !== undefined && f.max !== null && n > f.max) return null;
+    return String(n);
+  }
+
+  function key(i) { return String.fromCharCode(97 + i); }
+
+  /* { url, rounded } or { error } */
+  function shareLink(data) {
+    var all = [], changed = [], rounded = false, bad = false;
+    cfg.fields.forEach(function (f, i) {
+      var v = cleanValue(f, data[f.id]);
+      if (v === null) { bad = true; return; }
+      if (!f.options && Number(v) !== Number(String(data[f.id]).replace(/[\s,]/g, ''))) rounded = true;
+      var pair = key(i) + '=' + encodeURIComponent(v);
+      all.push(pair);
+      if (v !== cleanValue(f, f.value)) changed.push(pair);
+    });
+    if (bad) return { error: 'One of these values is too small or too large to fit in a link.' };
+    var q = '?' + all.join('&');
+    if (q.length > MAX_QUERY) q = '?' + changed.join('&');
+    if (q.length > MAX_QUERY) return { error: 'These values are too long to fit in a link.' };
+    return { url: location.origin + location.pathname + q, rounded: rounded };
+  }
+
+  /* Fill the form from a share link. Anything invalid keeps the page default. */
+  function applyQuery() {
+    if (!shareable || !location.search) return;
+    var q = new URLSearchParams(location.search);
+    cfg.fields.forEach(function (f, i) {
+      if (!q.has(key(i))) return;
+      var v = cleanValue(f, q.get(key(i)));
+      var el = document.getElementById(f.id);
+      if (v !== null && el) el.value = v;
+    });
+  }
+
+  function shareHtml() {
+    if (!shareable) return '';
+    return '<div class="share"><button type="button" class="ghost" id="share-btn">Copy link to this result</button>' +
+      '<p class="outnote" id="share-msg">The link contains the numbers entered above, so anyone who has it can see them.</p>' +
+      '<input type="text" id="share-url" aria-label="Link to this result" readonly hidden></div>';
+  }
+
+  function wireShare() {
+    var b = document.getElementById('share-btn');
+    if (!b) return;
+    var msg = document.getElementById('share-msg');
+    var box = document.getElementById('share-url');
+    b.addEventListener('click', function () {
+      var s = shareLink(shown);
+      if (s.error) { msg.textContent = s.error; return; }
+      var note = s.rounded ? ' Values are rounded to 2 decimals in the link, so its result can differ slightly.' : '';
+      function manual() {
+        box.value = s.url; box.hidden = false; box.focus(); box.select();
+        msg.textContent = 'Copying is blocked here. Select the link below and copy it.' + note;
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { manual(); return; }
+      navigator.clipboard.writeText(s.url).then(function () {
+        box.hidden = true;
+        msg.textContent = 'Link copied. Anyone who has it can see these numbers.' + note;
+      }, manual);
+    });
+  }
+
   /* The loan pages predate the columns option, so their layout is the default. */
   var LOAN_COLS = [
     { key: 'year', label: 'Year', fmt: 'int' },
@@ -107,14 +193,16 @@
     out.innerHTML = '<dl>' + rows + '</dl>' + note +
       '<p class="outnote">These figures come from the values you entered and the ' +
       'formula shown below. Fees, taxes and rate changes are not included.</p>' +
-      copyBlocks(res);
+      copyBlocks(res) + shareHtml();
     wireCopy();
+    wireShare();
     renderSchedule(res[(cfg.schedule && cfg.schedule.key) || 'schedule']);
   }
 
   function run(e) {
     if (e) e.preventDefault();
-    var res = window.Calc[cfg.engine](readInputs());
+    var data = readInputs();
+    var res = window.Calc[cfg.engine](data);
     if (!res || res.ok === false) {
       errBox.textContent = (res && res.error) || 'Could not calculate with those values.';
       errBox.hidden = false;
@@ -124,6 +212,7 @@
     }
     errBox.hidden = true;
     errBox.textContent = '';
+    shown = data;
     render(res);
   }
 
@@ -135,6 +224,7 @@
       if (schedBox) schedBox.innerHTML = '';
     }, 0);
   });
+  applyQuery();
   /* Show a result straight away so the page is useful before any typing. */
   run(null);
 })();

@@ -9,7 +9,7 @@
     {
       "h": "Last updated",
       "blocks": [
-        { "p": "This policy was last updated on 22 December 2026. It applies to the whole of this website. If it changes, the date here changes with it and the new version replaces this one from the moment it is published." }
+        { "p": "This policy was last updated on 24 December 2026. It applies to the whole of this website. If it changes, the date here changes with it and the new version replaces this one from the moment it is published." }
       ]
     },
     {
@@ -17,7 +17,7 @@
       "blocks": [
         { "p": "There is no account system, so there is nothing to register and no profile to store. The site installs no third-party analytics package, no tracking pixel and no behavioural profiling. It does count page visits with its own small counter, described next. No newsletter list is operated." },
         { "p": "Page visits are counted without cookies. When a page opens, the browser sends the page path, the domain of the site you came from and the optional campaign tag in the address (the v value) to a counter run by the operator. No IP address, cookie or browser information is stored." },
-        { "p": "Values you type into a calculator are processed by JavaScript in your browser and are never transmitted to this site or anywhere else. Files you open in a PDF, image or text tool are read by your browser and processed in your device's memory. They are not uploaded, not stored and not seen by anyone operating this site. Closing the tab removes them from memory." },
+        { "p": "Values you type into a calculator are processed by JavaScript in your browser and are not transmitted anywhere while you use the page. The one exception is a link you choose to make: \"Copy link to this result\" puts the numbers in the address, so anyone who has that link can read them, and when it is opened the address reaches the hosting provider and may reach Google's advertising code. Do not share such a link if the figures are private. Files you open in a PDF, image or text tool are read by your browser and processed in your device's memory. They are not uploaded, not stored and not seen by anyone operating this site. Closing the tab removes them from memory." },
         { "p": "The one exception to local-only processing is that a few tools remember a preference, such as a chosen output format, using your browser's local storage. That data stays on your device, is readable only by this site, and can be cleared at any time through your browser settings." }
       ]
     },

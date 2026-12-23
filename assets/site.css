@@ -110,6 +110,8 @@ section.tool h2 { margin-top: 0; }
 .results dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
 .results dl > div.primary dd { font-size: 20px; color: var(--accent); }
 .outnote { color: var(--mute); font-size: 14px; margin-top: 10px; }
+.share { margin-top: 16px; }
+.share input { width: 100%; min-height: 44px; margin-top: 8px; }
 
 /* tables */
 .tablewrap { overflow-x: auto; margin: 16px 0; }
