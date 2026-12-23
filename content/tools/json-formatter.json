@@ -96,6 +96,7 @@
       "a": "No. Parsing and serialising both happen in this tab using your browser's own JSON implementation, and no request is made. That matters for the common case of inspecting an API response that contains credentials or personal data."
     }
   ],
+  "relatedTools": ["case-converter", "word-counter", "hash-generator"],
   "related": [
     "word-counter",
     "case-converter",

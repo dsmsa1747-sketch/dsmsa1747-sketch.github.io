@@ -58,5 +58,6 @@
     { "q": "Does compressing twice halve the size again?", "a": "No, and it will visibly damage the image. The second pass works on pixels that already contain the first pass's artefacts and has to encode those faithfully. Always compress once from the original rather than iterating on the output." },
     { "q": "Can I compress several images at once?", "a": "Not in this tool, which handles one image at a time so the before and after comparison is clear. Running a handful one after another is quick, since nothing uploads and each pass takes a fraction of a second." }
   ],
+  "relatedTools": ["image-resizer", "image-converter"],
   "related": ["image-resizer", "image-converter", "pdf-to-images", "pdf-tools-privacy-why-browser"]
 }

@@ -59,5 +59,6 @@
     { "q": "Do the page numbers match the numbers printed on the page?", "a": "Not necessarily. This tool counts physical pages from the start of the file, so a report with a cover and two unnumbered front pages will have its printed page 1 at file position 4. Check the first range on a small selection before splitting a long document." },
     { "q": "Will a signed document still be valid after splitting?", "a": "No. A digital signature covers the exact bytes of the document it was applied to, so any change, including removing pages, breaks it. That is the signature working correctly. If the signature matters, keep the original intact and treat the extract as a copy for reading." }
   ],
+  "relatedTools": ["pdf-merge", "pdf-to-images"],
   "related": ["pdf-merge", "pdf-to-images", "pdf-tools-privacy-why-browser", "image-converter"]
 }

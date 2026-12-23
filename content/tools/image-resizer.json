@@ -58,5 +58,6 @@
     { "q": "Does resizing reduce the file size?", "a": "Usually a great deal, because file size scales roughly with pixel count. Halving both dimensions quarters the number of pixels and typically produces a much smaller file. If you want to reduce size without changing dimensions, use the compressor instead." },
     { "q": "What is the largest image this can handle?", "a": "Each side is capped at 10,000 pixels, and in practice your device's memory and the browser's maximum canvas area will bind first. Very large photographs may fail on a phone and succeed on a desktop; the symptom is a failed conversion rather than a corrupt file." }
   ],
+  "relatedTools": ["image-compressor", "image-converter"],
   "related": ["image-compressor", "image-converter", "pdf-to-images", "qr-code-generator"]
 }

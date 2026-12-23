@@ -100,5 +100,6 @@
     { "q": "Does the interest saving account for tax relief?", "a": "No. Where student loan interest is deductible, part of the interest you avoid also removes a deduction, so the net saving is smaller than shown. The size of that effect depends on your tax position, which this page does not ask for and should not guess." },
     { "q": "How accurate is the month count?", "a": "The formula gives a fractional number of months and the result is rounded up, since you cannot make most of a payment. Real servicers also apply daily interest accrual and specific posting dates, so the actual final payment can differ by a small amount. The timeline is accurate to about a month." }
   ],
+  "relatedTools": ["credit-card-payoff-calculator", "auto-loan-payoff-calculator"],
   "related": ["auto-loan-payoff-calculator", "credit-card-payoff-calculator", "mortgage-affordability-calculator", "how-emi-is-calculated"]
 }

@@ -58,5 +58,6 @@
     { "q": "Is hashing a file here safe for confidential documents?", "a": "Yes. The file is read into this tab and passed to your browser's built-in digest function, and no part of it is transmitted. That is precisely why local hashing is worth doing: uploading a confidential file to get its checksum would expose the thing you were trying to verify." },
     { "q": "What is a collision and why does it matter?", "a": "A collision is two different inputs that produce the same digest. Every hash function has them in theory, because there are more possible inputs than outputs. What matters is whether anyone can construct one deliberately. For MD5 and SHA-1 they can, cheaply, which is why neither can be relied on to confirm that a file is the one you expected." }
   ],
+  "relatedTools": ["password-generator", "json-formatter"],
   "related": ["password-generator", "json-formatter", "qr-code-generator", "privacy"]
 }

@@ -231,6 +231,7 @@
       "a": "Enter the annual rate the lender quotes. The calculator divides it by twelve to get the monthly rate used in each instalment, the convention almost every home loan uses. A lender that quotes a monthly rate is unusual; multiply it by twelve before entering it here."
     }
   ],
+  "relatedTools": ["mortgage-affordability-calculator", "auto-loan-payoff-calculator"],
   "related": [
     "mortgage-affordability-calculator",
     "auto-loan-payoff-calculator",

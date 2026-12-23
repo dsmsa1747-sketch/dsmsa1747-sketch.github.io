@@ -136,6 +136,7 @@
     { "q": "What if the customer disputes part of the invoice?",
       "a": "Ask which line is in question and invoice the rest separately. A disputed item holding up an otherwise agreed invoice is the most common reason a payment stalls for months, and splitting it usually releases the bulk of the money while the disagreement is worked out." }
   ],
+  "relatedTools": ["freelance-hourly-rate-calculator", "freelance-tax-calculator"],
   "related": [
     "invoice-generator",
     "freelance-tax-calculator",

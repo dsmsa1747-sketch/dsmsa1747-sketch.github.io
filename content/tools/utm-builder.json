@@ -78,6 +78,7 @@
       "a": "Yes, as long as the app opens the link in a browser or a web view that loads your page with the address intact. Apps that rewrite links, or that open a page in an in-app view without the query string, will lose the tags. That is a limit of the app rather than of the link."
     }
   ],
+  "relatedTools": ["qr-code-generator", "word-counter"],
   "related": [
     "qr-code-generator",
     "word-counter",

@@ -273,6 +273,21 @@ def product_line(site, pid):
     )
 
 
+def related_tools(slugs, index):
+    """Two or three same-topic tools. No mapping (or fewer than 2 live pages) -> no section."""
+    metas = [index[x] for x in slugs if x in index]
+    if len(metas) < 2:
+        return ""
+    items = "".join(
+        f'<li><a href="/{m["slug"]}/"><strong>{esc(m["h1"])}</strong>'
+        f'<span>{esc(m["lede"])}</span></a></li>' for m in metas
+    )
+    return (
+        '<section class="related-tools" data-nocount><h2>Tools that work well with this one</h2>'
+        f'<ul class="cards grid">{items}</ul></section>'
+    )
+
+
 def related_section(related, index):
     if not related:
         return ""

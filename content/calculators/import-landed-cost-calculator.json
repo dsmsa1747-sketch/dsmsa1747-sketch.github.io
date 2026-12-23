@@ -139,6 +139,7 @@
     { "q": "How do I set a price from the landed cost?",
       "a": "Enter the margin you want. The calculator divides the landed cost by one minus the fee rate minus the target margin and shows the selling price that achieves it, or leaves it blank if fees and margin together leave nothing to cover the goods." }
   ],
+  "relatedTools": ["margin-markup-calculator", "shopify-profit-calculator", "ecommerce-return-rate-impact-calculator"],
   "related": [
     "margin-markup-calculator",
     "shopify-profit-calculator",

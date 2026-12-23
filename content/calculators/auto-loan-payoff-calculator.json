@@ -104,5 +104,6 @@
     { "q": "Where do I find the current balance?", "a": "Use the principal balance on your latest statement or in the lender's online account, not the original loan amount. The payoff quote a lender gives can be slightly higher because it adds interest accrued since the last payment. Enter the balance with your current rate and payment for the closest schedule." },
     { "q": "Does a prepayment fee change the result?", "a": "The calculator does not include fees. If your contract charges for early repayment, subtract that fee from the interest avoided to see the net saving. Many car loans have no such fee, but the contract or the lender will tell you for certain." }
   ],
+  "relatedTools": ["car-lease-vs-buy-calculator", "student-loan-payoff-calculator", "credit-card-payoff-calculator"],
   "related": ["home-loan-emi-calculator", "student-loan-payoff-calculator", "credit-card-payoff-calculator", "car-lease-vs-buy-calculator", "lease-vs-buy-car-real-cost"]
 }
