@@ -282,6 +282,43 @@ def main():
     else:
         ok("schema: every page carries its required JSON-LD types and all blocks parse")
 
+    # ---- breadcrumbs and sitemaps, English site and /save/ together. The home page
+    # needs no breadcrumb; the 404 page, noindex pages and redirects must stay out.
+    listed = [u for f in ("sitemap.xml", "save/sitemap-ko.xml")
+              for u in re.findall(r"<loc>(.*?)</loc>", (ROOT / f).read_text(encoding="utf-8"))]
+    crumb_fail, indexable = [], set()
+    for path in files:
+        html = path.read_text(encoding="utf-8")
+        if path.name == "404.html" or "noindex" in html or 'http-equiv="refresh"' in html:
+            continue
+        canon = (re.search(r'rel="canonical" href="(.*?)"', html) or [None, ""])[1]
+        rel = path.parent.relative_to(ROOT).as_posix().strip(".")
+        indexable.add(canon or rel)
+        if not rel:
+            continue
+        try:
+            data = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        except json.JSONDecodeError as e:
+            crumb_fail.append(f"/{rel}/ has invalid JSON-LD: {e}")
+            continue
+        flat = [d for b in data for d in (b if isinstance(b, list) else [b])]
+        lists = [d for d in flat if d.get("@type") == "BreadcrumbList"]
+        if len(lists) != 1:
+            crumb_fail.append(f"/{rel}/ has {len(lists)} BreadcrumbList blocks, expected 1")
+        elif lists[0]["itemListElement"][-1]["item"] != canon:
+            crumb_fail.append(f"/{rel}/ breadcrumb does not end at its canonical URL")
+        if len(re.findall(r'<nav[^>]*aria-label="breadcrumb"', html, re.I)) != 1:
+            crumb_fail.append(f"/{rel}/ does not show exactly one breadcrumb line")
+    crumb_fail += [f"{u} is indexable but in no sitemap" for u in sorted(indexable - set(listed))]
+    crumb_fail += [f"{u} is in a sitemap but not indexable" for u in sorted(set(listed) - indexable)]
+    if len(listed) != len(set(listed)):
+        crumb_fail.append("a url is listed twice across the sitemaps")
+    if crumb_fail:
+        for c in crumb_fail[:30]:
+            fail("breadcrumb/sitemap: " + c)
+    else:
+        ok(f"breadcrumb/sitemap: {len(indexable)} indexable pages all listed once, each with one matching breadcrumb")
+
     # ---- ad slots
     slot_fail = []
     for slug, p in pages.items():

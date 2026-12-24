@@ -47,14 +47,25 @@ code{display:block;background:#eef2f6;border-radius:8px;padding:10px;margin:0 0 
 .note{font-size:14px;color:#55606d;margin:18px 0 0}
 footer{font-size:13px;color:#55606d;text-align:center;margin-top:32px;line-height:1.8}footer a{color:inherit}
 """
+CRUMB_CSS = ".crumbs{font-size:14px;color:#55606d;margin:16px 0 0}.crumbs a{color:inherit}\n"
 NAV = [("/save/", "떠날돈 자료실"), ("/save/#guide", "번호 가이드"), ("/save/free/", "무료 자료"),
        ("/save/news/", "소식"), ("/save/shop/", "추천 물건"), ("/search/", "검색")]
 
 
+def breadcrumb(path, label):
+    """화면 경로 한 줄과 같은 내용의 BreadcrumbList."""
+    trail = [("/", "홈"), ("/save/", "떠날돈 자료실")] + ([(path, label)] if path != "/save/" else [])
+    nav = " › ".join([f'<a href="{h}">{e(t)}</a>' for h, t in trail[:-1]] + [f'<span aria-current="page">{e(trail[-1][1])}</span>'])
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": t, "item": SITE + h} for i, (h, t) in enumerate(trail, 1)]}
+    return f'<nav class="crumbs" aria-label="breadcrumb">{nav}</nav>\n', ld
+
+
 def page(path, title, desc, body, ads=True, index=True, ld=None):
     url = f"{SITE}{path}"
+    crumb, crumb_ld = breadcrumb(path, title.split(" — ")[0]) if index else ("", None)
     nav = "".join(f'<a href="{h}"{" class=home" if i == 0 else ""}>{t}</a>' for i, (h, t) in enumerate(NAV))
-    head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' if ld else ""
+    head = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld, crumb_ld) if x)
     robots = "" if index else '<meta name="robots" content="noindex, follow">\n'
     priv = PRIV if ads else PRIV.split(" 광고는 ")[0]
     out = f"""<!doctype html>
@@ -77,12 +88,12 @@ def page(path, title, desc, body, ads=True, index=True, ld=None):
 <meta property="og:image:alt" content="떠날돈 자료실 — 번호로 찾는 여행 준비·생활비 무료 가이드">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
-{head}{ADS if ads else ""}<style>{CSS}</style>
+{head}{ADS if ads else ""}<style>{CSS}{CRUMB_CSS if crumb else ""}</style>
 </head>
 <body>
 <header class="top"><nav aria-label="자료실 메뉴">{nav}</nav></header>
 <main class="wrap">
-{body}
+{crumb}{body}
 <footer>
 디에스컴퍼니 · 대표 오금주 · 사업자등록번호 119-20-86708<br>
 <a href="/save/contact/">문의·광고문의</a> · <a href="/privacy/">개인정보처리방침(영문)</a><br>
@@ -134,7 +145,7 @@ def article(a):
     src = "".join(f'<li><a href="{u}" rel="noopener nofollow">{e(n)}</a></li>' for n, u in a["sources"])
     rel = [b for b in ART if b is not a and b["cat"] == a["cat"]] or [b for b in ART if b is not a]
     rel = (rel + [b for b in ART if b is not a and b not in rel])[:4]
-    body = f"""<p class="note"><a href="/save/">자료실</a> › {e(a['cat'])}</p>
+    body = f"""<p class="note">{e(a['cat'])}</p>
 <h1><span class="no">No.{a['no']}</span> {e(a['title'])}</h1>
 <p class="lede">{e(a['lede'])}</p>
 {steps}
@@ -149,10 +160,7 @@ def article(a):
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
           "inLanguage": "ko", "mainEntityOfPage": SITE + path, "datePublished": PUB,
           "author": {"@type": "Organization", "name": "디에스컴퍼니"}}
-    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "떠날돈 자료실", "item": SITE + "/save/"},
-        {"@type": "ListItem", "position": 2, "name": a["title"], "item": SITE + path}]}
-    page(path, a["title"], a["desc"], body, ld=[ld, crumbs])
+    page(path, a["title"], a["desc"], body, ld=ld)
     if a.get("oldSlug"):  # 2026-12-22 에 공개한 옛 주소 → 새 번호 주소
         write(f"save/{a['oldSlug']}/index.html", f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>{e(a['title'])}</title>
