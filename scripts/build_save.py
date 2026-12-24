@@ -69,6 +69,13 @@ def page(path, title, desc, body, ads=True, index=True, ld=None):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="{'article' if ld else 'website'}">
+<meta property="og:site_name" content="떠날돈 자료실">
+<meta property="og:image" content="{SITE}/assets/img/og-save.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="떠날돈 자료실 — 번호로 찾는 여행 준비·생활비 무료 가이드">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 {head}{ADS if ads else ""}<style>{CSS}</style>
 </head>
@@ -142,7 +149,10 @@ def article(a):
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
           "inLanguage": "ko", "mainEntityOfPage": SITE + path, "datePublished": PUB,
           "author": {"@type": "Organization", "name": "디에스컴퍼니"}}
-    page(path, a["title"], a["desc"], body, ld=ld)
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "떠날돈 자료실", "item": SITE + "/save/"},
+        {"@type": "ListItem", "position": 2, "name": a["title"], "item": SITE + path}]}
+    page(path, a["title"], a["desc"], body, ld=[ld, crumbs])
     if a.get("oldSlug"):  # 2026-12-22 에 공개한 옛 주소 → 새 번호 주소
         write(f"save/{a['oldSlug']}/index.html", f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>{e(a['title'])}</title>
