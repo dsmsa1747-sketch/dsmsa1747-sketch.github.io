@@ -353,8 +353,10 @@ def feed(site, guides):
 
 
 def search_index(pages):
-    """Titles and descriptions the pages already carry; nothing written for the index."""
-    out = [{"title": p["title"], "description": p["description"], "url": f"/{p['slug']}/", "type": "도구"}
+    """Titles and descriptions the pages already carry, plus Korean search words for the
+    English-titled tools (content/search-ko.json; a tool without them stops the build)."""
+    ko = json.loads((CONTENT / "search-ko.json").read_text(encoding="utf-8"))
+    out = [{"title": p["title"], "description": p["description"], "url": f"/{p['slug']}/", "type": "도구", "keywords": ko[p["slug"]]}
            for p in sorted(pages, key=lambda p: (p["type"], p.get("order", 999))) if p["type"] in ("calculator", "tool")]
     arts = json.loads((CONTENT / "save" / "articles.json").read_text(encoding="utf-8"))
     arts = arts["articles"] if isinstance(arts, dict) else arts
@@ -377,8 +379,8 @@ def search_html(site, index):
         '<form id="search-form" role="search" action="/search/"><div class="field">'
         '<label for="q">Calculators, tools and guides <span lang="ko">(계산기·도구·자료실)</span></label>'
         '<input type="text" id="q" name="q" autocomplete="off" enterkeyhint="search" aria-describedby="q-help">'
-        '<span class="help" id="q-help">Calculators and tools are titled in English, the library in Korean. '
-        '<span lang="ko">계산기와 도구는 영어로, 자료실 글은 한국어로 검색하세요.</span></span></div></form>'
+        '<span class="help" id="q-help">Search in English or Korean. '
+        '<span lang="ko">한국어로도 찾을 수 있습니다. 계산기와 도구 화면은 영어입니다.</span></span></div></form>'
         '<p id="search-msg" class="meta" role="status"></p><ul id="search-out" class="cards"></ul>'
         '<section id="search-popular"><h2>Popular calculators <span lang="ko">인기 도구</span></h2>'
         f'<ul class="cards">{popular}</ul></section>'

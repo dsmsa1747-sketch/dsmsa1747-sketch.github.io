@@ -1,5 +1,5 @@
-/* Site search over /search-index.json. Plain substring match on the page titles
-   and descriptions; the query stays in this tab. */
+/* Site search over /search-index.json. Plain substring match on the page titles,
+   descriptions and Korean search words; the query stays in this tab. */
 (function () {
   'use strict';
   var box = document.getElementById('q');
@@ -15,7 +15,7 @@
     var words = norm(q).split(/\s+/).filter(Boolean);
     if (!words.length) return [];
     return index.map(function (it) {
-      var t = norm(it.title), all = t + ' ' + norm(it.description);
+      var t = norm(it.title + ' ' + (it.keywords || '')), all = t + ' ' + norm(it.description);
       if (!words.every(function (w) { return all.indexOf(w) !== -1; })) return null;
       return { it: it, hits: words.filter(function (w) { return t.indexOf(w) !== -1; }).length };
     }).filter(Boolean).sort(function (a, b) { return b.hits - a.hits; })   // title matches first
