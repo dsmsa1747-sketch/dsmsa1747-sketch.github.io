@@ -229,6 +229,33 @@ def main():
         ok(f"metadata: titles within {MAX_TITLE} chars, descriptions within {MAX_DESC}, "
            "all unique, canonical present")
 
+    # ---- the Korean library (/save/) shares the domain, so titles, descriptions
+    # and headings must be present and unique across both. Old-address redirects
+    # never appear in search and are skipped.
+    seen, uniq_fail, n = defaultdict(list), [], 0
+    files = [p["path"] for p in pages.values()] + sorted((ROOT / "save").rglob("index.html"))
+    for path in files:
+        html = path.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in html:
+            continue
+        n += 1
+        where = "/" + path.parent.relative_to(ROOT).as_posix().strip(".") + "/"
+        for name, pat in (("title", r"<title>(.*?)</title>"),
+                          ("description", r'<meta name="description" content="(.*?)">'),
+                          ("h1", r"<h1[^>]*>(.*?)</h1>")):
+            m = re.search(pat, html, re.S)
+            value = re.sub(r"\s+", " ", TAG.sub("", m.group(1))).strip() if m else ""
+            if not value:
+                uniq_fail.append(f"{where} has no {name}")
+            else:
+                seen[(name, value.lower())].append(where)
+    uniq_fail += [f"duplicate {k[0]} across " + ", ".join(v) for k, v in seen.items() if len(v) > 1]
+    if uniq_fail:
+        for u in uniq_fail[:30]:
+            fail("site-wide metadata: " + u)
+    else:
+        ok(f"site-wide metadata: 0 missing and 0 duplicate titles, descriptions or h1 on {n} pages including /save/")
+
     # ---- schema
     schema_fail = []
     for slug, p in pages.items():
