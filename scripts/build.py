@@ -203,7 +203,7 @@ def page_html(p, site, index, examples):
     if kind == "calculator":
         extra_js = ["/assets/calc/core.js", "/assets/calc/ui.js"]
     elif kind == "tool":
-        extra_js = [f"/assets/tools/{p['widget']}.js"] + list(p.get("vendor", []))
+        extra_js = list(p.get("vendor", [])) + [f"/assets/tools/{p['widget']}.js"]  # deferred scripts run in order: library first
 
     banner = ""
     if kind == "calculator":
