@@ -45,6 +45,14 @@ header.site nav a {
 }
 header.site nav a:hover, header.site nav a[aria-current] { color: var(--accent); }
 header.site nav a[aria-current] { font-weight: 600; }
+/* Sits beside the logo on a phone and after the menu on a wide screen. The
+   negative margin keeps the 44px target from making the header taller. */
+.find {
+  order: 1; margin: -10px 0; padding: 10px 2px; min-height: 44px; line-height: 24px;
+  color: var(--mute); text-decoration: none; font-size: 15px;
+}
+.find:hover, .find[aria-current] { color: var(--accent); }
+@media (max-width: 620px) { .find { order: 0; margin-left: auto; } }
 
 /* text */
 h1 { font-size: 30px; line-height: 1.25; margin: 22px 0 10px; }

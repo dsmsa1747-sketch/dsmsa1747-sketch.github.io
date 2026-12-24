@@ -176,6 +176,7 @@ def header(site, current):
 <header class="site" data-nocount>
   <div class="wrap">
     <a class="logo" href="/"><span>{esc(site['brand'])}</span></a>
+    <a class="find" href="/search/"{' aria-current="page"' if current == "/search/" else ""}>Search</a>
     <nav aria-label="Main"><ul>{items}</ul></nav>
   </div>
 </header>"""

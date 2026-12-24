@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-MIN_WORDS = {"calculator": 600, "tool": 600, "guide": 1200, "page": 300, "hub": 150, "home": 150}
+MIN_WORDS = {"calculator": 600, "tool": 600, "guide": 1200, "page": 300, "hub": 150, "home": 150, "search": 0}
 MAX_HTML_BYTES = 120 * 1024
 MAX_TITLE = 60
 MAX_DESC = 155
@@ -87,6 +87,7 @@ def collect():
     for h in hubs["hubs"]:
         kinds[h["slug"]] = "hub"
     kinds[""] = "home"
+    kinds["search"] = "search"  # form and script only: no prose minimum, no ad slots
     return site, kinds
 
 
@@ -243,6 +244,7 @@ def main():
                 "guide": {"BreadcrumbList", "Article", "FAQPage"},
                 "page": {"BreadcrumbList"},
                 "hub": {"BreadcrumbList"},
+                "search": {"BreadcrumbList"},
                 "home": {"WebSite"}}[p["kind"]]
         missing = need - types
         if missing:
@@ -257,13 +259,14 @@ def main():
     slot_fail = []
     for slug, p in pages.items():
         n = len(re.findall(r'class="adslot"', p["html"]))
-        if n != ADS_PER_PAGE:
-            slot_fail.append(f"/{slug}/ has {n} ad slots, expected {ADS_PER_PAGE}")
+        want = 0 if p["kind"] == "search" else ADS_PER_PAGE
+        if n != want:
+            slot_fail.append(f"/{slug}/ has {n} ad slots, expected {want}")
     if slot_fail:
         for s in slot_fail[:30]:
             fail("ads: " + s)
     else:
-        ok(f"ads: exactly {ADS_PER_PAGE} slots on every page")
+        ok(f"ads: exactly {ADS_PER_PAGE} slots on every page, none on /search/")
 
     # ---- every referenced asset exists, and tool pages embed usable wiring
     asset_fail = []

@@ -352,6 +352,42 @@ def feed(site, guides):
             f"<lastBuildDate>{now}</lastBuildDate>{items}</channel></rss>\n")
 
 
+def search_index(pages):
+    """Titles and descriptions the pages already carry; nothing written for the index."""
+    out = [{"title": p["title"], "description": p["description"], "url": f"/{p['slug']}/", "type": "도구"}
+           for p in sorted(pages, key=lambda p: (p["type"], p.get("order", 999))) if p["type"] in ("calculator", "tool")]
+    arts = json.loads((CONTENT / "save" / "articles.json").read_text(encoding="utf-8"))
+    arts = arts["articles"] if isinstance(arts, dict) else arts
+    return out + [{"title": f"No.{a['no']} {a['title']}", "description": a["desc"],
+                   "url": f"/save/no-{a['no']:02d}/", "type": "자료실"} for a in arts]
+
+
+def search_html(site, index):
+    """/search/ carries no ads: a results page has no editorial content of its own."""
+    p = {"title": "Search Calculators, Tools and Guides | " + site["brand"],
+         "description": "Search every ToolMint calculator and browser tool, and the Korean travel and household guides. 계산기, 도구, 자료실 글을 한 번에 검색하세요."}
+    popular = "".join(
+        f'<li><a href="/{m["slug"]}/"><strong>{R.esc(m["h1"])}</strong><span>{R.esc(m["lede"])}</span></a></li>'
+        for m in sorted((m for m in index.values() if m["type"] == "calculator"), key=lambda m: m["order"])[:3])
+    crumbs, crumb_schema = R.breadcrumb(site, [("/", "Home"), ("/search/", "Search")])
+    return (
+        R.head({**site, "adsEnabled": False}, p, site["siteUrl"] + "/search/", [crumb_schema], ["/assets/search.js"])
+        + R.header(site, "/search/")
+        + f'<main id="main" class="wrap">{crumbs}<h1>Search <span lang="ko">검색</span></h1>'
+        '<form id="search-form" role="search" action="/search/"><div class="field">'
+        '<label for="q">Calculators, tools and guides <span lang="ko">(계산기·도구·자료실)</span></label>'
+        '<input type="text" id="q" name="q" autocomplete="off" enterkeyhint="search" aria-describedby="q-help">'
+        '<span class="help" id="q-help">Calculators and tools are titled in English, the library in Korean. '
+        '<span lang="ko">계산기와 도구는 영어로, 자료실 글은 한국어로 검색하세요.</span></span></div></form>'
+        '<p id="search-msg" class="meta" role="status"></p><ul id="search-out" class="cards"></ul>'
+        '<section id="search-popular"><h2>Popular calculators <span lang="ko">인기 도구</span></h2>'
+        f'<ul class="cards">{popular}</ul></section>'
+        '<noscript><p>Search needs JavaScript. Browse <a href="/calculators/">all calculators</a> or '
+        '<a href="/tools/">all tools</a>.</p></noscript></main>'
+        + R.footer(site)
+    )
+
+
 def not_found(site):
     p = {"slug": "404", "type": "page", "h1": "Page not found",
          "title": f"Page not found | {site['brand']}",
@@ -407,6 +443,10 @@ def main():
     write(ROOT / "index.html", home_html(site, index, hubs["home"], examples))
     urls.insert(0, {"href": "/", "lastmod": str(datetime.now().date()),
                     "freq": "daily", "prio": "1.0"})
+
+    write(ROOT / "search" / "index.html", search_html(site, index))
+    write(ROOT / "search-index.json", json.dumps(search_index(pages), ensure_ascii=False, separators=(",", ":")) + "\n")
+    urls.append({"href": "/search/", "lastmod": str(datetime.now().date()), "freq": "weekly", "prio": "0.3"})
 
     write(ROOT / "404.html", not_found(site))
     write(ROOT / "sitemap.xml", sitemap(site, urls))

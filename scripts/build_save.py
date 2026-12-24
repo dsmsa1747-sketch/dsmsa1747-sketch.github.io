@@ -48,7 +48,7 @@ code{display:block;background:#eef2f6;border-radius:8px;padding:10px;margin:0 0 
 footer{font-size:13px;color:#55606d;text-align:center;margin-top:32px;line-height:1.8}footer a{color:inherit}
 """
 NAV = [("/save/", "떠날돈 자료실"), ("/save/#guide", "번호 가이드"), ("/save/free/", "무료 자료"),
-       ("/save/news/", "소식"), ("/save/shop/", "추천 물건")]
+       ("/save/news/", "소식"), ("/save/shop/", "추천 물건"), ("/search/", "검색")]
 
 
 def page(path, title, desc, body, ads=True, index=True, ld=None):
