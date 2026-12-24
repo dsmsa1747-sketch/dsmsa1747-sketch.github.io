@@ -74,5 +74,49 @@
     box.hidden = !msg;
   };
 
+  /* "Copy results" under the figures of the tools that have no copy button of
+     their own. Copies the label/value list and the page address, never the
+     text or file the visitor put in. */
+  var COPY_TOOLS = ['word-counter', 'image-compressor', 'image-converter', 'image-resizer',
+    'pdf-to-images', 'qr-code-generator'];
+
+  function resultText(out) {
+    if (out.querySelector('dl > .primary > dd') && out.querySelector('dl > .primary > dd').textContent === '0') return '';
+    var rows = Array.prototype.map.call(out.querySelectorAll('dl > div'), function (d) {
+      return d.querySelector('dt').textContent + ': ' + d.querySelector('dd').textContent;
+    });
+    return rows.length ? rows.join('\n') + '\n' + location.origin + location.pathname : '';
+  }
+
+  function addResultCopy() {
+    var root = document.getElementById('tool-root');
+    var out = document.getElementById('tool-out');
+    if (!root || !out || COPY_TOOLS.indexOf(root.dataset.tool) === -1) return;
+    var box = document.createElement('div');
+    box.className = 'share';
+    box.innerHTML = '<button type="button" class="ghost" aria-label="Copy results as text">Copy results</button>' +
+      '<p class="outnote" role="status"></p>' +
+      '<textarea rows="6" readonly hidden aria-label="Results as text"></textarea>';
+    out.parentNode.insertBefore(box, out.nextSibling);
+    var btn = box.querySelector('button'), msg = box.querySelector('p'), ta = box.querySelector('textarea'), timer;
+    function sync() { btn.disabled = !resultText(out); ta.hidden = true; msg.textContent = ''; }
+    new MutationObserver(sync).observe(out, { childList: true });
+    sync();
+    btn.addEventListener('click', function () {
+      var text = resultText(out);
+      function manual() {
+        ta.value = text; ta.hidden = false; ta.focus(); ta.select();
+        msg.textContent = 'Copying is blocked here. Select the text below and copy it.';
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { manual(); return; }
+      navigator.clipboard.writeText(text).then(function () {
+        msg.textContent = 'Copied';
+        clearTimeout(timer);
+        timer = setTimeout(function () { msg.textContent = ''; }, 2000);
+      }, manual);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', addResultCopy);
+
   window.Site = Site;
 })();
