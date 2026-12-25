@@ -8,6 +8,7 @@ Checks word counts, near-duplicate text, internal links, required metadata and
 schema, banned marketing language, leftover placeholders, ad slot counts,
 page weight and the ads.txt contents.
 """
+from html import unescape
 import json
 import re
 import sys
@@ -281,6 +282,37 @@ def main():
             fail("schema: " + s)
     else:
         ok("schema: every page carries its required JSON-LD types and all blocks parse")
+
+    # ---- FAQ: what the page shows and what FAQPage declares must be the same text
+    def plain(x):
+        return re.sub(r"\s+", "", unescape(TAG.sub("", x)))
+
+    faq_fail, faq_n = [], 0
+    for slug, p in pages.items():
+        shown = re.search(r'<section id="faq">(.*?)</section>', p["html"], re.S)
+        shown = re.findall(r"<summary>(.*?)</summary>(.*?)</details>", shown.group(1), re.S) if shown else []
+        declared = []
+        for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', p["html"], re.S):
+            try:
+                d = json.loads(b)
+            except json.JSONDecodeError:
+                continue   # reported by the schema check
+            if d.get("@type") == "FAQPage":
+                declared += [(q["name"], q["acceptedAnswer"]["text"]) for q in d["mainEntity"]]
+        if p["kind"] in ("calculator", "tool") and not shown:
+            faq_fail.append(f"/{slug}/ shows no FAQ")
+        if len(shown) != len(declared):
+            faq_fail.append(f"/{slug}/ shows {len(shown)} questions but FAQPage has {len(declared)}")
+        elif [(plain(q), plain(t)) for q, t in shown] != [(plain(q), plain(t)) for q, t in declared]:
+            faq_fail.append(f"/{slug}/ FAQ text differs from its FAQPage data")
+        if any(not plain(q) or not plain(t) for q, t in shown + declared):
+            faq_fail.append(f"/{slug}/ has an empty question or answer")
+        faq_n += len(shown)
+    if faq_fail:
+        for x in faq_fail[:30]:
+            fail("faq: " + x)
+    else:
+        ok(f"faq: {faq_n} questions, each shown once with the same text in FAQPage, none empty")
 
     # ---- breadcrumbs and sitemaps, English site and /save/ together. The home page
     # needs no breadcrumb; the 404 page, noindex pages and redirects must stay out.
