@@ -66,11 +66,11 @@
     row.className = 'lineitem';
     row.innerHTML =
       '<div class="field"><label for="d' + i + '">Description</label>' +
-      '<div class="inputrow"><input id="d' + i + '" value="' + esc(desc) + '"></div></div>' +
+      '<div class="inputrow"><input type="text" id="d' + i + '" value="' + esc(desc) + '"></div></div>' +
       '<div class="field"><label for="q' + i + '">Quantity</label>' +
-      '<div class="inputrow"><input id="q' + i + '" inputmode="decimal" value="' + esc(qty) + '"></div></div>' +
+      '<div class="inputrow"><input type="text" id="q' + i + '" inputmode="decimal" value="' + esc(qty) + '"></div></div>' +
       '<div class="field"><label for="p' + i + '">Unit price</label>' +
-      '<div class="inputrow"><input id="p' + i + '" inputmode="decimal" value="' + esc(price) + '"></div></div>' +
+      '<div class="inputrow"><input type="text" id="p' + i + '" inputmode="decimal" value="' + esc(price) + '"></div></div>' +
       '<div class="field"><button type="button" class="ghost rm">Remove</button></div>';
     row.querySelector('.rm').addEventListener('click', function () {
       if (itemsBox.children.length > 1) { row.remove(); render(); }
