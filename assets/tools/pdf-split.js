@@ -26,7 +26,9 @@
     if (!file.files[0]) return;
     file.files[0].arrayBuffer().then(function (b) {
       buf = b;
-      return PDFLib.PDFDocument.load(b);
+      return Site.lib('PDFLib');
+    }).then(function (lib) {
+      return lib.PDFDocument.load(buf);
     }).then(function (doc) {
       pageCount = doc.getPageCount();
       out.innerHTML = '<dl><div><dt>Pages in this file</dt><dd>' + pageCount + '</dd></div></dl>';

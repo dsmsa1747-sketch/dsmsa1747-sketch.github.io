@@ -28,12 +28,6 @@
   var out = document.getElementById('tool-out');
   var MAX_PAGES = 10;
 
-  if (!window.pdfjsLib) {
-    Site.showError('The PDF renderer did not load. Reload the page and try again.');
-    return;
-  }
-  pdfjsLib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdf.worker.min.js';
-
   file.addEventListener('change', function () {
     Site.showError('');
     out.innerHTML = '';
@@ -66,8 +60,11 @@
     go.textContent = 'Rendering...';
     out.innerHTML = '<p class="outnote">Rendering pages in your browser...</p>';
 
-    file.files[0].arrayBuffer().then(function (buf) {
-      return pdfjsLib.getDocument({ data: buf }).promise;
+    Site.lib('pdfjsLib').then(function (lib) {
+      lib.GlobalWorkerOptions.workerSrc = '/assets/vendor/pdf.worker.min.js';
+      return file.files[0].arrayBuffer().then(function (buf) {
+        return lib.getDocument({ data: buf }).promise;
+      });
     }).then(function (pdf) {
       if (from > pdf.numPages) {
         throw new Error('This PDF has ' + pdf.numPages + ' pages, so page ' + from + ' does not exist.');

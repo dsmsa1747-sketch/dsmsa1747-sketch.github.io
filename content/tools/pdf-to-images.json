@@ -8,6 +8,7 @@
   "cardLede": "Render PDF pages to PNG or JPEG at 1x, 2x or 3x, locally.",
   "widget": "pdf-to-images",
   "vendor": ["/assets/vendor/pdf.min.js"],
+  "vendorLater": true,
   "sections": [
     {
       "h": "How to use this tool",

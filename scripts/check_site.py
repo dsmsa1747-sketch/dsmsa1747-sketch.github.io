@@ -425,6 +425,26 @@ def main():
     if len(set(locs)) != len(locs):
         fail("sitemap.xml contains duplicate urls")
 
+    # ---- speed: nothing in <head> may hold up the first paint, images reserve their space
+    slow, n_html = [], 0
+    for path in sorted(ROOT.rglob("*.html")):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith((".git", "logs/", "node_modules/")):
+            continue
+        n_html += 1
+        html = path.read_text(encoding="utf-8")
+        for attrs in re.findall(r"<script\b([^>]*)>", html.split("</head>")[0]):
+            if "src=" in attrs and not re.search(r"\b(async|defer)\b|type=\"module\"", attrs):
+                slow.append(f"{rel} has a blocking script in <head>: {attrs.strip()[:80]}")
+        for img in re.findall(r"<img\b[^>]*>", html):
+            if not (re.search(r"\bwidth=", img) and re.search(r"\bheight=", img)):
+                slow.append(f"{rel} has an img without width and height: {img[:80]}")
+    if slow:
+        for x in slow[:30]:
+            fail("speed: " + x)
+    else:
+        ok(f"speed: {n_html} html files, no blocking script in <head>, no img without width and height")
+
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if "Allow: /" in robots and "sitemap.xml" in robots.lower() and "Disallow: /" not in robots:
         ok("robots.txt allows crawling and points at the sitemap")

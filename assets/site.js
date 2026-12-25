@@ -41,6 +41,22 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
   };
 
+  /* A page draws its form before the large PDF library has arrived. Resolves with
+     the library once its deferred script has run, or rejects if it failed. */
+  Site.lib = function (name) {
+    var tag = document.querySelector('script[src^="/assets/vendor/"]');
+    return new Promise(function (resolve, reject) {
+      function settle() {
+        if (window[name]) resolve(window[name]);
+        else reject(new Error('the PDF library did not load. Reload the page and try again.'));
+      }
+      if (window[name] || !tag || document.readyState === 'complete') { settle(); return; }
+      tag.addEventListener('load', settle);
+      tag.addEventListener('error', settle);
+      window.addEventListener('load', settle);
+    });
+  };
+
   Site.copy = function (text, button) {
     var done = function () {
       if (!button) return;

@@ -50,7 +50,7 @@
     Site.showError('');
     go.disabled = true;
     go.textContent = 'Merging...';
-    merge().catch(function (e) {
+    Site.lib('PDFLib').then(merge).catch(function (e) {
       Site.showError(readable(e));
     }).then(function () {
       go.disabled = false;

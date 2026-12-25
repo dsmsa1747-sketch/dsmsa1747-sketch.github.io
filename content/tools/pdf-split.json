@@ -8,6 +8,7 @@
   "cardLede": "Pull pages or ranges out of a PDF into separate files, locally.",
   "widget": "pdf-split",
   "vendor": ["/assets/vendor/pdf-lib.min.js"],
+  "vendorLater": true,
   "sections": [
     {
       "h": "How to use this tool",

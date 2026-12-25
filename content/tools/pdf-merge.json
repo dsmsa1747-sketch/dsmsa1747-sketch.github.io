@@ -8,6 +8,7 @@
   "cardLede": "Combine up to 20 PDFs into one file without uploading anything.",
   "widget": "pdf-merge",
   "vendor": ["/assets/vendor/pdf-lib.min.js"],
+  "vendorLater": true,
   "sections": [
     {
       "h": "How to use this tool",
